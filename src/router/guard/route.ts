@@ -1,9 +1,9 @@
 import type { LocationQueryRaw, NavigationGuardNext, RouteLocationNormalized, RouteLocationRaw, Router } from 'vue-router';
 import type { RouteKey, RoutePath } from '@elegant-router/types';
+import { localStg } from '@/utils/storage';
 import { useAuthStore } from '@/store/modules/auth';
 import { clearAuthStorage } from '@/store/modules/auth/shared';
 import { useRouteStore } from '@/store/modules/route';
-import { localStg } from '@/utils/storage';
 import { getRouteName } from '@/router/elegant/transform';
 
 /**

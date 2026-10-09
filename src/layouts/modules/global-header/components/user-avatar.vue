@@ -1,10 +1,19 @@
 <script setup lang="ts">
+<<<<<<< HEAD
 import { useSvgIcon } from '@/hooks/common/icon';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useAuthStore } from '@/store/modules/auth';
 import type { VNode } from 'vue';
 import { computed } from 'vue';
+=======
+import { computed } from 'vue';
+import type { VNode } from 'vue';
+import { $t } from '@/locales';
+import { useAuthStore } from '@/store/modules/auth';
+import { useSvgIcon } from '@/hooks/common/icon';
+import { useRouterPush } from '@/hooks/common/router';
+>>>>>>> 2bae6cd7 (style(projects): sort imports across src)
 
 defineOptions({
   name: 'UserAvatar',

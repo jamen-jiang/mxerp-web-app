@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 <script lang="tsx" setup>
 import { useThemeStore } from '@/store/modules/theme';
+=======
+<script lang="ts" setup>
+>>>>>>> 2bae6cd7 (style(projects): sort imports across src)
 import { $t } from '@/locales';
+import { useThemeStore } from '@/store/modules/theme';
 
 defineOptions({ name: 'SearchResult' });
 

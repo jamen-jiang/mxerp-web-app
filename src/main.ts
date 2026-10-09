@@ -1,11 +1,11 @@
-import { createApp } from 'vue';
-import './plugins/assets';
-import { setupAppVersionNotification, setupDayjs, setupIconifyOffline, setupLoading, setupNProgress, setupVMdEditor } from './plugins';
 import { setupVueRootValidator } from 'vite-plugin-vue-transition-root-validator/client';
-import { setupStore } from './store';
-import { setupRouter } from './router';
-import { getLocale, setupI18n } from './locales';
+import { createApp } from 'vue';
 import App from './App.vue';
+import { getLocale, setupI18n } from './locales';
+import { setupDayjs, setupIconifyOffline, setupLoading, setupNProgress, setupVMdEditor } from './plugins';
+import './plugins/assets';
+import { setupRouter } from './router';
+import { setupStore } from './store';
 // import 'default-passive-events';
 
 async function setupApp() {

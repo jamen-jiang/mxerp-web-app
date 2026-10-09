@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import type { WatermarkProps } from 'naive-ui';
 import { NConfigProvider, darkTheme } from 'naive-ui';
-import type { GlobalComponentConfig, WatermarkProps } from 'naive-ui';
-import { useAppStore, useRefStore, useThemeStore } from './store/modules';
+import { computed } from 'vue';
 import { naiveDateLocales, naiveLocales } from './locales/naive';
+import { useAppStore, useRefStore, useThemeStore } from './store/modules';
+import DownloadView from './views/common/download-view.vue';
 import LogView from './views/common/log-view.vue';
 import TextView from './views/common/text-view.vue';
-import DownloadView from './views/common/download-view.vue';
 defineOptions({
   name: 'App',
 });

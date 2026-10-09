@@ -1,11 +1,10 @@
 <script setup lang="ts">
 // import { computed } from 'vue';
 // import { useAppStore } from '@/store/modules/app';
-import HeaderBanner from './modules/header-banner.vue';
-import EveryOrderCountView from './modules/every-order-count-view.vue';
 import BulkOrderCountChart from './modules/bulk-order-count-chart.vue';
-import RetailOrderCountChart from './modules/retail-order-count-chart.vue';
 import EndProductStockChart from './modules/end-product-stock-chart.vue';
+import HeaderBanner from './modules/header-banner.vue';
+import RetailOrderCountChart from './modules/retail-order-count-chart.vue';
 import SemiProductStockChart from './modules/semi-product-stock-chart.vue';
 // import LineChart from './modules/line-chart.vue';
 // import PieChart from './modules/pie-chart.vue';
