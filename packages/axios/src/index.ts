@@ -1,10 +1,10 @@
-import { create, AxiosError } from 'axios';
-import type { AxiosResponse, CreateAxiosDefaults, InternalAxiosRequestConfig } from 'axios';
-import axiosRetry from 'axios-retry';
 import { nanoid } from '@sa/utils';
+import type { AxiosResponse, CreateAxiosDefaults, InternalAxiosRequestConfig } from 'axios';
+import { AxiosError, create } from 'axios';
+import axiosRetry from 'axios-retry';
+import { BACKEND_ERROR_CODE, REQUEST_ID_KEY } from './constant';
 import { createAxiosConfig, createDefaultOptions, createRetryOptions } from './options';
 import { transformResponse } from './shared';
-import { BACKEND_ERROR_CODE, REQUEST_ID_KEY } from './constant';
 import type { CustomAxiosRequestConfig, FlatRequestInstance, MappedType, RequestInstance, RequestOption, ResponseType } from './type';
 
 function createCommonRequest<ResponseData, ApiData = ResponseData, State extends Record<string, unknown> = Record<string, unknown>>(
@@ -148,6 +148,6 @@ export function createFlatRequest<ResponseData, ApiData, State extends Record<st
   return flatRequest;
 }
 
-export { BACKEND_ERROR_CODE, REQUEST_ID_KEY };
 export type * from './type';
-export type { CreateAxiosDefaults, AxiosError };
+export { BACKEND_ERROR_CODE, REQUEST_ID_KEY };
+export type { AxiosError, CreateAxiosDefaults };
