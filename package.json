@@ -26,10 +26,6 @@
     "ant-design-vue v4",
     "UnoCSS"
   ],
-  "engines": {
-    "node": ">=20.19.0",
-    "pnpm": ">=10.5.0"
-  },
   "scripts": {
     "build": "vp build --mode prod",
     "build:drawback": "vp build --mode drawback",
@@ -51,7 +47,7 @@
   "dependencies": {
     "@alova/adapter-axios": "^2.0.16",
     "@better-scroll/core": "2.5.1",
-    "@iconify/vue": "5.0.3",
+    "@iconify/vue": "5.0.5",
     "@kangc/v-md-editor": "^2.3.18",
     "@microsoft/signalr": "^8.0.7",
     "@protobi/exceljs": "4.4.0-protobi.10",
@@ -62,7 +58,7 @@
     "@sa/utils": "workspace:*",
     "@stomp/stompjs": "^7.3.0",
     "@types/file-saver": "^2.0.7",
-    "@vueuse/core": "15.0.0",
+    "@vueuse/core": "15.1.0",
     "alova": "3.5.1",
     "axios": "1.16.0",
     "clipboard": "2.0.11",
@@ -76,34 +72,34 @@
     "mitt": "^3.0.1",
     "naive-ui": "2.45.3",
     "nprogress": "0.2.0",
-    "pinia": "4.0.3",
+    "pinia": "4.1.0",
     "sockjs-client": "^1.6.1",
-    "tailwind-merge": "3.7.0",
+    "tailwind-merge": "3.7.1",
     "type-fest": "^4.37.0",
-    "vue": "3.5.43",
+    "vue": "3.5.46",
     "vue-draggable-plus": "0.6.1",
-    "vue-i18n": "11.4.13",
-    "vue-router": "5.4.0"
+    "vue-i18n": "11.4.23",
+    "vue-router": "5.5.1"
   },
   "devDependencies": {
     "@elegant-router/vue": "0.3.8",
-    "@iconify/json": "2.2.541",
+    "@iconify/json": "2.2.561",
     "@sa/scripts": "workspace:*",
     "@sa/uno-preset": "workspace:*",
     "@soybeanjs/eslint-config-vue": "^0.1.1",
-    "@soybeanjs/oxc-config": "^0.2.6",
-    "@types/node": "^26.6.4",
+    "@soybeanjs/oxc-config": "^0.2.7",
+    "@types/node": "^26.6.10",
     "@types/nprogress": "0.2.3",
     "@types/sockjs-client": "^1.5.4",
-    "@vitejs/plugin-vue": "^6.0.9",
+    "@vitejs/plugin-vue": "^6.0.11",
     "@vitejs/plugin-vue-jsx": "^5.1.6",
     "consola": "3.4.2",
-    "eslint": "^10.12.0",
+    "eslint": "^10.15.0",
     "kolorist": "1.8.0",
-    "sass": "1.105.1",
+    "sass": "1.108.2",
     "tsx": "^4.23.15",
     "typescript": "catalog:",
-    "unocss": "^66.10.5",
+    "unocss": "^66.13.0",
     "unplugin-auto-import": "^0.16.4",
     "unplugin-icons": "24.0.0",
     "unplugin-vue-components": "32.1.0",
@@ -111,7 +107,13 @@
     "vite-plugin-svg-icons": "2.0.1",
     "vite-plugin-vue-devtools": "8.2.1",
     "vite-plugin-vue-transition-root-validator": "^0.1.0",
+    "vite-plus": "catalog:",
     "vue-tsc": "3.2.8"
   },
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": ">=10.5.0"
+  },
+  "packageManager": "pnpm@12.23.0",
   "website": "http://8.134.57.25:8013"
 }
