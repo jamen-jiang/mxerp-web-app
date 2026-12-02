@@ -12,21 +12,21 @@ export default class LensApi {
   //镜种视图
   static query = (params: BasicData.LensRequest) => {
     let url = '/Lens/Query';
-    return Alova.Get<Base.PageResponse<BasicData.LensResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.LensDto>>(url, { params, showLoading: true });
   };
   //镜种详情
   static detail(id: Number) {
     let url = '/Lens/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.LensResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.LensDto>(url, { params, showLoading: true });
   }
   //镜种添加
-  static add(data: BasicData.LensResponse) {
+  static add(data: BasicData.LensDto) {
     let url = '/Lens/Add';
     return Alova.Post(url, data, { showLoading: true });
   }
   //镜种修改
-  static modify(data: BasicData.LensResponse) {
+  static modify(data: BasicData.LensDto) {
     let url = '/Lens/Modify';
     return Alova.Put(url, data, { showLoading: true });
   }

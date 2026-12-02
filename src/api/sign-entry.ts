@@ -11,13 +11,13 @@ export default class SignEntryApi {
    */
   static signIn = (data: SignEntry.SignInRequest) => {
     const url = '/SignEntry/SignIn';
-    return Alova.Post<SignEntry.SignInResponse>(url, data, { showLoading: true });
+    return Alova.Post<SignEntry.SignInDto>(url, data, { showLoading: true });
   };
 
   static refreshToken = (refreshToken: string) => {
     const url = '/SignEntry/RefreshToken';
     const data: SignEntry.RefreshTokenRequest = { refreshToken: refreshToken };
-    return Alova.Post<SignEntry.SignInResponse>(url, data);
+    return Alova.Post<SignEntry.SignInDto>(url, data);
   };
   /**
    * @description 登出

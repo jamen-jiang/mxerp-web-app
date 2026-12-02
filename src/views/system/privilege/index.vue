@@ -17,8 +17,8 @@ const initData = () => {
       height: 600,
     },
     form: {} as System.PrivilegeSetRequest,
-    apps: [] as Array<System.AppTreeResponse>,
-    privileges: [] as Array<System.PrivilegeResponse>,
+    apps: [] as Array<System.AppTreeDto>,
+    privileges: [] as Array<System.PrivilegeDto>,
   };
   return data;
 };
@@ -57,7 +57,7 @@ const initPrivileges = async (master: MasterEnum, id: number) => {
   });
 };
 const renderLabel = ({ option }: { option: TreeOption }): VNodeChild => {
-  const app = option as unknown as System.AppResponse;
+  const app = option as unknown as System.AppDto;
   return app.meta.title;
 };
 const save = async () => {

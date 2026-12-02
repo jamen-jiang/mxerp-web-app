@@ -11,7 +11,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<MessageCenter.EmailResponse, MessageCenter.EmailRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<MessageCenter.EmailDto, MessageCenter.EmailRequest>({
   api: EmailApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [

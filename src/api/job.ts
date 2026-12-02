@@ -7,21 +7,21 @@ export default class JobApi {
   //任务视图
   static query = (params: Job.JobRequest) => {
     let url = '/Job/Query';
-    return Alova.Get<Base.PageResponse<Job.JobResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Job.JobDto>>(url, { params, showLoading: true });
   };
   //任务详情
   static detail = (id: Number) => {
     let url = '/Job/Detail';
     let params = { id: id };
-    return Alova.Get<Job.JobResponse>(url, { params, showLoading: true });
+    return Alova.Get<Job.JobDto>(url, { params, showLoading: true });
   };
   //任务添加
-  static add = (data: Job.JobResponse) => {
+  static add = (data: Job.JobDto) => {
     let url = '/Job/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //任务修改
-  static modify = (data: Job.JobResponse) => {
+  static modify = (data: Job.JobDto) => {
     let url = '/Job/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

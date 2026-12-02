@@ -11,7 +11,7 @@ export const attributeFormProps = {
     type: Object as PropType<Record<string, any> | null>,
   },
   attributes: {
-    type: Array as PropType<Array<BasicData.AttributeResponse>>,
+    type: Array as PropType<Array<BasicData.AttributeDto>>,
   },
   disabled: {
     type: Boolean,

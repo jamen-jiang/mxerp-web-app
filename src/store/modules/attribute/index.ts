@@ -11,7 +11,7 @@ import { defineStore } from 'pinia';
 // 创建store，defineStore调用后返回函数，调用该函数获得Store实体
 export const useAttributeStore = defineStore(SetupStoreId.attribute, () => {
   const isInitAttributes = ref(false);
-  const attributes = ref<Array<BasicData.AttributeResponse>>([]);
+  const attributes = ref<Array<BasicData.AttributeDto>>([]);
   //保存comboBoxs
   async function init() {
     const { data, isSuccess } = await AttributeApi.getBasicAttributes();
@@ -20,7 +20,7 @@ export const useAttributeStore = defineStore(SetupStoreId.attribute, () => {
       isInitAttributes.value = true;
     }
   }
-  function get(code: string): BasicData.AttributeResponse | undefined {
+  function get(code: string): BasicData.AttributeDto | undefined {
     return attributes.value.find(x => x.code == code);
   }
   function getContent(scope: AttributeScopeEnum, productType: ProductTypeEnum, record?: Record<string, any>): string | undefined {

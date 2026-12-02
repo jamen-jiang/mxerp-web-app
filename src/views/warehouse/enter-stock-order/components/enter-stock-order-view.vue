@@ -30,8 +30,8 @@ const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    suppliers: [] as Array<BasicData.SupplierResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    suppliers: [] as Array<BasicData.SupplierDto>,
     enterStockOrderStatusDict: enumStore.getItems('EnterStockOrderStatusEnum'),
     enterStockBusinessTypeDict: dictionaryStore.getItems('EnterStockBusinessType'),
     relationTypeDict: enumStore.getItems('BusinessOrderTypeEnum')?.filter(x => x.value == BusinessOrderTypeEnum.PurchaseOrder || x.value == BusinessOrderTypeEnum.InventoryOrder),
@@ -39,13 +39,13 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.EnterStockOrderResponse, Warehouse.EnterStockOrderRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.EnterStockOrderDto, Warehouse.EnterStockOrderRequest>({
   api: EnterStockOrderApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -212,7 +212,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'finishedOn',
+      key: 'finishedTime',
       title: '完成时间',
       width: 160,
       align: 'center',
@@ -227,13 +227,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
@@ -320,7 +320,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -333,7 +333,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -346,7 +346,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -362,7 +362,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Warehouse.EnterStockOrderResponse> = pageData => {
+const summaryColumns: DataTableCreateSummary<Warehouse.EnterStockOrderDto> = pageData => {
   return {
     qty: {
       value: h(
@@ -406,7 +406,7 @@ const detail = (id?: number | null) => {
     routerPush({ name: 'warehouse_enter-stock-order-detail', query: { title: `入库单详情${row?.number ?? ''}`, id: row?.id, action: ActionEnum.DETAIL } });
   });
 };
-// const businessOrderDetail = (row: Warehouse.EnterStockOrderResponse) => {
+// const businessOrderDetail = (row: Warehouse.EnterStockOrderDto) => {
 //   if (row.businessOrderType == BusinessOrderTypeEnum.PurchaseOrder) {
 //     routerPush({ name: 'warehouse_purchase-order-detail', query: { title: `采购单详情${row.businessOrderNumber}`, id: row?.businessOrderId, action: ActionEnum.DETAIL } });
 //   } else if (row.businessOrderType == BusinessOrderTypeEnum.TransferOrder) {

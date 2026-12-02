@@ -5,7 +5,7 @@ import WorkStepApi from '@/api/work-step';
 import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
 defineOptions({ name: 'WorkStep' });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.WorkStepResponse, BasicData.WorkStepRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.WorkStepDto, BasicData.WorkStepRequest>({
   api: WorkStepApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -90,25 +90,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',

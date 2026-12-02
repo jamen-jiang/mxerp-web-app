@@ -12,8 +12,8 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: { isEnable: true } as BasicData.EmployeeResponse,
-    departments: [] as Array<System.DepartmentTreeResponse>,
+    form: { isEnable: true } as BasicData.EmployeeDto,
+    departments: [] as Array<System.DepartmentTreeDto>,
   };
   return data;
 };

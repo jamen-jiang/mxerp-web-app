@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import type { VNode } from 'vue';
-import { useAuthStore } from '@/store/modules/auth';
-import { useRouterPush } from '@/hooks/common/router';
 import { useSvgIcon } from '@/hooks/common/icon';
+import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
-import { useStompStore } from '@/store/modules';
+import { useAuthStore } from '@/store/modules/auth';
+import type { VNode } from 'vue';
+import { computed } from 'vue';
 
 defineOptions({
   name: 'UserAvatar',
 });
 
 const authStore = useAuthStore();
-const stompStore = useStompStore();
 const { routerPushByKey, toLogin } = useRouterPush();
 const { SvgIconVNode } = useSvgIcon();
 
@@ -53,7 +51,6 @@ function logout() {
     negativeText: $t('common.cancel'),
     onPositiveClick: async () => {
       await authStore.logOut();
-      stompStore.resetStore();
     },
   });
 }

@@ -1,6 +1,6 @@
 declare namespace Plan {
-  interface PlanResponse {
-    leaveStockPlan?: Warehouse.LeaveStockPlanResponse | null;
-    purchasePlan?: Purchase.PurchasePlanResponse | null;
+  interface PlanDto {
+    leaveStockPlan?: Warehouse.LeaveStockPlanDto | null;
+    purchasePlan?: Purchase.PurchasePlanDto | null;
   }
 }

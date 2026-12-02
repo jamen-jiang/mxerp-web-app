@@ -1,5 +1,5 @@
 declare namespace PMC {
-  interface ExternalLeaveStockOrderRequest extends Base.PageRequest {
+  interface ExternalLeaveStockOrderRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     customerOrderNumber: string | null;
@@ -21,7 +21,7 @@ declare namespace PMC {
     inputWorkStepId: number | null;
     createdByName: string | null;
   }
-  interface ExternalLeaveStockOrderResponse extends Base.Response, Base.Store, Base.Company, Base.SalesSpu, Base.Spu, Base.Supplier {
+  interface ExternalLeaveStockOrderDto extends Base.AuditedEntityDto, Base.Store, Base.Company, Base.SalesSpu, Base.Spu, Base.Supplier {
     productType?: string | null;
     number?: string | null;
     customerOrderNumber?: string | null;
@@ -47,12 +47,12 @@ declare namespace PMC {
     fengXiang?: boolean;
     remark?: string | null;
     isPrinted?: boolean;
-    finishedOn?: Date | null;
-    externalLeaveStockOrderTrackings?: Array<ExternalLeaveStockOrderTrackingResponse> | null;
-    currentExternalLeaveStockOrderTracking?: ExternalLeaveStockOrderTrackingResponse | null;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
+    finishedTime?: Date | null;
+    externalLeaveStockOrderTrackings?: Array<ExternalLeaveStockOrderTrackingDto> | null;
+    currentExternalLeaveStockOrderTracking?: ExternalLeaveStockOrderTrackingDto | null;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
   }
-  interface ExternalLeaveStockOrderTrackingResponse extends Base.Response {
+  interface ExternalLeaveStockOrderTrackingDto extends Base.CreationAuditedEntityDto {
     externalLeaveStockOrderId?: number | null;
     outDepartmentId?: number | null;
     outDepartmentName?: string | null;
@@ -70,7 +70,7 @@ declare namespace PMC {
     employeeId?: number;
     reason?: string | null;
   }
-  interface ExternalRetailOrderTrackingRequest extends Base.PageRequest {
+  interface ExternalRetailOrderTrackingRequest extends Base.PagedResultRequestDto {
     externalRetailOrderNumber: string | null;
     employeeId: number | null;
     outDepartmentId: number | null;
@@ -80,7 +80,7 @@ declare namespace PMC {
     createdOnStart: Date | null;
     createdOnEnd: Date | null;
   }
-  interface ExternalRetailOrderTrackingResponse extends Base.Response {
+  interface ExternalRetailOrderTrackingDto extends Base.CreationAuditedEntityDto {
     outDepartmentCode?: string | null;
     outDepartmentName?: string | null;
     inDepartmentCode?: string | null;

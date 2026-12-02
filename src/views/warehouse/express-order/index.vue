@@ -6,7 +6,7 @@ import { $t } from '@/locales';
 import { Columns } from '@/components/table/types';
 import { exportXlsx } from '@/utils/xlsx.js';
 defineOptions({ name: 'ExpressOrder' });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.ExpressOrderResponse, Warehouse.ExpressOrderRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.ExpressOrderDto, Warehouse.ExpressOrderRequest>({
   api: ExpressOrderApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -20,7 +20,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       width: 30,
       fixed: 'left',
       renderExpand: row => {
-        return <QTable flexHeight={false} data={row.expressOrderItems} rowKey={(row: Warehouse.ExpressOrderItemResponse) => row.id ?? 0} columns={itemColumns.value}></QTable>;
+        return <QTable flexHeight={false} data={row.expressOrderItems} rowKey={(row: Warehouse.ExpressOrderItemDto) => row.id ?? 0} columns={itemColumns.value}></QTable>;
       },
     },
     {
@@ -51,25 +51,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -89,7 +89,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
-const itemColumns = ref<Columns<Warehouse.ExpressOrderItemResponse>>([
+const itemColumns = ref<Columns<Warehouse.ExpressOrderItemDto>>([
   {
     key: 'key',
     title: () => $t('common.index'),

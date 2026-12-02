@@ -11,17 +11,17 @@ import { useRouterPush } from '@/hooks/common/router';
 import { useRefStore } from '..';
 
 export const useNotificationStore = defineStore(SetupStoreId.Notification, () => {
-  const data = ref<MessageCenter.TopFewNotificationResponse>({});
+  const data = ref<MessageCenter.TopFewNotificationDto>({});
   async function init() {
     await NotificationApi.queryTopFew().then(res => {
       data.value = res.data;
     });
   }
-  async function show(notification: MessageCenter.NotificationResponse) {
+  async function show(notification: MessageCenter.NotificationDto) {
     useRefStore().textViewRef.openDialog(notification.content, notification.subject);
     await read([notification.id ?? 0]);
   }
-  async function orderDetail(notification: MessageCenter.NotificationResponse) {
+  async function orderDetail(notification: MessageCenter.NotificationDto) {
     const { routerPush } = useRouterPush(false);
     if (notification.orderType == NotificationEventOrderTypeEnum.BulkOrder) {
       routerPush({

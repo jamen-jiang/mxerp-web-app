@@ -16,7 +16,7 @@ const initData = () => {
       height: 400,
     },
     form: { number: '', type: RetailOrdeBagPrintTypeEnum.RodenStock },
-    orders: [] as Array<Warehouse.LeaveStockOrderResponse>,
+    orders: [] as Array<Warehouse.LeaveStockOrderDto>,
     retailOrderRetailOrderBagPrintTypeDict: enumStore.getItems('RetailOrderBagPrintTypeEnum'),
   };
   return data;

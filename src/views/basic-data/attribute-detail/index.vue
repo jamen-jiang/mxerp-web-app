@@ -16,7 +16,7 @@ const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType } as BasicData.AttributeResponse,
+    form: { productType: route.query.productType } as BasicData.AttributeDto,
     attributeScopeDict: enumStore.getItems('AttributeScopeEnum'),
     dataTypeDict: enumStore.getItems('DataTypeEnum'),
     inputTypeDict: enumStore.getItems('InputTypeEnum'),
@@ -27,7 +27,7 @@ const initData = () => {
 };
 const state = reactive(initData());
 const itemTable = reactive(
-  useTable<BasicData.AttributeItemResponse, Base.PageRequest>({
+  useTable<BasicData.AttributeItemDto, Base.PagedResultRequestDto>({
     rowKey: row => row.value ?? '',
     tableColumns: [
       {
@@ -76,7 +76,7 @@ const itemTable = reactive(
   })
 );
 const validateRuleTable = reactive(
-  useTable<BasicData.AttributeValidateRuleResponse, Base.PageRequest>({
+  useTable<BasicData.AttributeValidateRuleDto, Base.PagedResultRequestDto>({
     rowKey: row => row.expression ?? '',
     tableColumns: [
       {
@@ -180,7 +180,7 @@ const showEditItemForm = () => {
   const row = state.form.attributeItems?.find(x => x.value == itemTable.form.uniqueValues[0]);
   itemFormRef.value.openDialog(row);
 };
-const handleSaveItem = async (model: BasicData.AttributeItemResponse) => {
+const handleSaveItem = async (model: BasicData.AttributeItemDto) => {
   if (!state.form.attributeItems) state.form.attributeItems = [];
   if (state.form.attributeItems.indexOf(model) == -1) {
     if (state.form.attributeItems.find(item => item.value == model.value)) {
@@ -219,7 +219,7 @@ const showEditValidateRuleForm = () => {
   const row = state.form.attributeValidateRules?.find(x => x.expression == validateRuleTable.form.uniqueValues[0]);
   validateRuleFormRef.value.openDialog(row);
 };
-const handleSaveValidateRule = async (model: BasicData.AttributeValidateRuleResponse) => {
+const handleSaveValidateRule = async (model: BasicData.AttributeValidateRuleDto) => {
   if (!state.form.attributeValidateRules) state.form.attributeValidateRules = [];
   if (state.form.attributeValidateRules.indexOf(model) == -1) {
     if (state.form.attributeValidateRules.find(item => item.expression == model.expression)) {

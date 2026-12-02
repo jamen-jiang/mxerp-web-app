@@ -16,9 +16,9 @@ const initData = () => {
     companyId: undefined as number | undefined | null,
     departmentId: undefined as number | undefined | null,
     postId: undefined as number | undefined | null,
-    posts: [] as Array<System.PostResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
-    departments: [] as Array<System.DepartmentResponse>,
+    posts: [] as Array<System.PostDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
+    departments: [] as Array<System.DepartmentDto>,
   };
   return data;
 };

@@ -15,9 +15,9 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: {} as BasicData.RetailOrderWorkStepResponse,
-    workSteps: [] as Array<BasicData.RetailOrderWorkStepResponse>,
-    departments: [] as Array<System.DepartmentTreeResponse>,
+    form: {} as BasicData.RetailOrderWorkStepDto,
+    workSteps: [] as Array<BasicData.RetailOrderWorkStepDto>,
+    departments: [] as Array<System.DepartmentTreeDto>,
   };
   return data;
 };
@@ -125,7 +125,7 @@ onMounted(() => {});
               v-model:value="state.form.prevSequence"
               label-field="name"
               value-field="sequence"
-              :render-label="(option: BasicData.RetailOrderWorkStepResponse) => `${option.sequence}.${option.name}`"
+              :render-label="(option: BasicData.RetailOrderWorkStepDto) => `${option.sequence}.${option.name}`"
             />
           </n-form-item>
         </n-gi>

@@ -6,26 +6,26 @@ import Alova from '@/alova';
 export default class AppApi {
   static getBasicApps = async () => {
     let url = '/App/GetBasicApps';
-    return Alova.Get<Array<System.AppResponse>>(url);
+    return Alova.Get<Array<System.AppDto>>(url);
   };
   //应用窗体
   static query = async () => {
     let url = '/App/Query';
-    return Alova.Get<Array<System.AppResponse>>(url, { showLoading: true });
+    return Alova.Get<Array<System.AppDto>>(url, { showLoading: true });
   };
   //应用详情
   static detail = async (id: Number) => {
     let url = '/App/Detail';
     let params = { id: id };
-    return Alova.Get<System.AppResponse>(url, { params, showLoading: true });
+    return Alova.Get<System.AppDto>(url, { params, showLoading: true });
   };
   //应用添加
-  static add = async (data: System.AppResponse) => {
+  static add = async (data: System.AppDto) => {
     let url = '/App/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //应用修改
-  static modify = async (data: System.AppResponse) => {
+  static modify = async (data: System.AppDto) => {
     let url = '/App/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };
@@ -37,6 +37,6 @@ export default class AppApi {
   };
   static getCurrentUserPermission() {
     let url = '/App/GetCurrentUserPermission';
-    return Alova.Get<System.CurrentUserPermissionResponse>(url);
+    return Alova.Get<System.CurrentUserPermissionDto>(url);
   }
 }

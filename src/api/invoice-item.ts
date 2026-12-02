@@ -7,6 +7,6 @@ export default class InvoiceItemApi {
   //发票项视图
   static query = (params: Finance.InvoiceItemRequest) => {
     let url = '/InvoiceItem/Query';
-    return Alova.Get<Base.PageResponse<Finance.InvoiceItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Finance.InvoiceItemDto>>(url, { params, showLoading: true });
   };
 }

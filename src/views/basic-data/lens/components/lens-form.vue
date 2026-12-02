@@ -16,7 +16,7 @@ const initData = () => {
       show: false,
       width: 1000,
     },
-    form: { isEnable: true, purchasePrice: 0, cost: 0 } as BasicData.LensResponse,
+    form: { isEnable: true, purchasePrice: 0, cost: 0 } as BasicData.LensDto,
     focuses: [] as Array<Base.ComboBoxItem> | undefined,
     refractions: [] as Array<Base.ComboBoxItem> | undefined,
     specialApplys: [] as Array<Base.ComboBoxItem> | undefined,
@@ -26,8 +26,8 @@ const initData = () => {
     lensTypes: [] as Array<Base.ComboBoxItem> | undefined,
     lensMaterials: [] as Array<Base.ComboBoxItem> | undefined,
     unitDict: dictionaryStore.getItems('Unit'),
-    suppliers: [] as Array<BasicData.SupplierResponse>,
-    currencys: [] as Array<BasicData.CurrencyResponse>,
+    suppliers: [] as Array<BasicData.SupplierDto>,
+    currencys: [] as Array<BasicData.CurrencyDto>,
   };
   return data;
 };
@@ -235,7 +235,7 @@ onMounted(() => {});
       <n-grid :x-gap="10">
         <n-gi :span="6">
           <n-form-item label="供应商" path="supplierCode">
-            <q-select :options="state.suppliers" v-model:value="state.form.supplierCode" value-field="code" :render-label="(option: BasicData.SupplierResponse) => `${option.code}(${option.name})`" />
+            <q-select :options="state.suppliers" v-model:value="state.form.supplierCode" value-field="code" :render-label="(option: BasicData.SupplierDto) => `${option.code}(${option.name})`" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -367,7 +367,7 @@ onMounted(() => {});
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="币种代码" path="currencyCode">
-            <q-select :options="state.currencys" v-model:value="state.form.currencyCode" value-field="code" :render-label="(option: BasicData.CurrencyResponse) => `${option.code}(${option.name})`" />
+            <q-select :options="state.currencys" v-model:value="state.form.currencyCode" value-field="code" :render-label="(option: BasicData.CurrencyDto) => `${option.code}(${option.name})`" />
           </n-form-item>
         </n-gi>
       </n-grid>

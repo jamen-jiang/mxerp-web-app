@@ -18,19 +18,19 @@ const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType } as BasicData.SkuResponse,
+    form: { productType: route.query.productType } as BasicData.SkuDto,
     id: route.query.id as unknown as number | undefined,
     attributes: attributeStore.attributes,
-    currencies: [] as Array<BasicData.CurrencyResponse>,
-    units: [] as Array<BasicData.UnitResponse>,
-    taxRates: [] as Array<BasicData.TaxRateResponse>,
-    brands: [] as Array<BasicData.BrandResponse>,
+    currencies: [] as Array<BasicData.CurrencyDto>,
+    units: [] as Array<BasicData.UnitDto>,
+    taxRates: [] as Array<BasicData.TaxRateDto>,
+    brands: [] as Array<BasicData.BrandDto>,
     action: route.query.action as ActionEnum,
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: state.form.productType ?? '', uniqueValues: [], code: null },
@@ -137,7 +137,7 @@ onMounted(async () => {
               v-model:value="state.form.spuId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.SpuResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.SpuDto) => `${option.code}(${option.name})`"
               @scroll="spuProps.scroll"
               @search="spuProps.search"
             />
@@ -160,7 +160,7 @@ onMounted(async () => {
               :options="state.currencies"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.CurrencyResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.CurrencyDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>
@@ -171,7 +171,7 @@ onMounted(async () => {
               :options="state.units"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.UnitResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.UnitDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>
@@ -182,7 +182,7 @@ onMounted(async () => {
               :options="state.taxRates"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.TaxRateResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.TaxRateDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>

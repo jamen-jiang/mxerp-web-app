@@ -6,7 +6,7 @@ export default class BasicApi {
   //获取SkuInfos
   static getSkuInfos = async (data: Basic.GetSkuInfosRequest) => {
     let url = '/Basic/GetSkuInfos';
-    return await Alova.Upload<Array<Base.SkuInfoResponse>>(url, data);
+    return await Alova.Upload<Array<Base.SkuInfoDto>>(url, data);
   };
   //导出范围Excel
   static exportRangeExcel = async (data: Basic.ExportRangeExcelRequest) => {
@@ -22,6 +22,6 @@ export default class BasicApi {
   static getSkus = (salesSpuId?: number | null, spuId?: number | null) => {
     let url = '/Basic/GetSkus';
     let params = { salesSpuId, spuId };
-    return Alova.Get<Array<Base.BasicSkuResponse>>(url, { params });
+    return Alova.Get<Array<Base.BasicSkuDto>>(url, { params });
   };
 }

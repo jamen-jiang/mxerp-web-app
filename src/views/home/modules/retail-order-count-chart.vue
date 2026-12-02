@@ -10,7 +10,7 @@ defineOptions({
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    orders: [] as Array<Statistics.EveryDayOrderQtyResponse>,
+    orders: [] as Array<Statistics.EveryDayOrderQtyDto>,
   };
   return data;
 };
@@ -57,7 +57,7 @@ const { chart, domRef, updateOptions } = useEcharts(() => ({
       labelLine: {
         show: false,
       },
-      data: [] as Array<Statistics.EveryDayOrderQtyResponse>,
+      data: [] as Array<Statistics.EveryDayOrderQtyDto>,
     },
   ],
 }));
@@ -73,7 +73,7 @@ const fetchData = async () => {
       return opts;
     });
     chart.value?.on('click', params => {
-      let data = params.data as Statistics.EveryDayOrderQtyResponse;
+      let data = params.data as Statistics.EveryDayOrderQtyDto;
       routerPush({
         name: 'sales_retail-order',
         query: { group: data.group ?? '', companyId: data.companyId, createdOnStart: startOfDay().toISOString(), createdOnEnd: endOfDay().toISOString() },

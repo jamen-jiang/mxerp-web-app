@@ -17,7 +17,7 @@ const initData = () => {
     number: '',
     isShow: false,
     productType: ProductTypeEnum.EndProduct,
-    leaveWarehouseOrderItems: [] as Array<Sales.LeaveWarehouseOrderItemResponse>,
+    leaveWarehouseOrderItems: [] as Array<Sales.LeaveWarehouseOrderItemDto>,
     companyId: undefined as number | null | undefined,
     noInKeys: [] as Array<string>,
   };
@@ -40,7 +40,7 @@ const openDialog = async (productType: ProductTypeEnum, companyId: number, noInK
 const closeDialog = () => {
   state.modal.show = false;
 };
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.LeaveWarehouseOrderItemResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.LeaveWarehouseOrderItemDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.leaveStockBatchId}|${row.salesSpuId ?? null}|${row.spuId}`,
   tableColumns: [
     {
@@ -201,7 +201,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Sales.LeaveWarehouseOrderItemResponse> = (pageData: Array<Sales.LeaveWarehouseOrderItemResponse>) => {
+const summaryColumns: DataTableCreateSummary<Sales.LeaveWarehouseOrderItemDto> = (pageData: Array<Sales.LeaveWarehouseOrderItemDto>) => {
   return {
     qty: {
       value: h(
@@ -212,9 +212,9 @@ const summaryColumns: DataTableCreateSummary<Sales.LeaveWarehouseOrderItemRespon
     },
   };
 };
-const setLeaveWarehouseItems = (leaveStockBatchBills: Array<Warehouse.LeaveStockBatchBillResponse>) => {
+const setLeaveWarehouseItems = (leaveStockBatchBills: Array<Warehouse.LeaveStockBatchBillDto>) => {
   for (let item of leaveStockBatchBills) {
-    let leaveWarehouseItem: Sales.LeaveWarehouseOrderItemResponse = {
+    let leaveWarehouseItem: Sales.LeaveWarehouseOrderItemDto = {
       leaveStockBatchId: item.id,
       leaveStockBatchNumber: item.number,
       relationType: item.relationType,

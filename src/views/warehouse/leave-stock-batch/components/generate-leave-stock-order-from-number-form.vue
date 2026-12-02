@@ -15,7 +15,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.LeaveStockBatchResponse, Base.PageRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.LeaveStockBatchDto, Base.PagedResultRequestDto>({
   rowKey: row => row.id ?? 0,
   tableColumns: [
     {

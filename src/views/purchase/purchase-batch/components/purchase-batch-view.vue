@@ -33,29 +33,29 @@ const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
     salesSpus: [] as Base.ComboBoxItem[],
-    suppliers: [] as Array<BasicData.SupplierResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
+    suppliers: [] as Array<BasicData.SupplierDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
     purchaseBatchStatusDict: enumStore.getItems('PurchaseBatchStatusEnum'),
     relationTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
   };
   return data;
 };
 const state = reactive(initData());
-const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
   form: { uniqueValues: [], code: null },
   isLoad: true,
 });
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Purchase.PurchaseBatchResponse, Purchase.PurchaseBatchRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Purchase.PurchaseBatchDto, Purchase.PurchaseBatchRequest>({
   api: PurchaseBatchApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -404,7 +404,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'finishedOn',
+      key: 'finishedTime',
       title: '完成时间',
       width: 160,
       align: 'center',
@@ -419,13 +419,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
@@ -530,7 +530,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: storeProps.scroll,
           onSearch: storeProps.search,
-          renderLabel: (option: BasicData.StoreResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.StoreDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -543,7 +543,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.companies,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -577,7 +577,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -590,7 +590,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -603,7 +603,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -619,7 +619,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Purchase.PurchaseBatchResponse> = pageData => {
+const summaryColumns: DataTableCreateSummary<Purchase.PurchaseBatchDto> = pageData => {
   return {
     qty: {
       value: h(
@@ -693,7 +693,7 @@ const detail = (id?: number | null) => {
     routerPush({ name: 'purchase_purchase-batch-detail', query: { title: `采购批次详情${row?.number ?? ''}`, id: row?.id, action: ActionEnum.DETAIL } });
   });
 };
-// const relationDetail = (row: Warehouse.EnterStockOrderResponse) => {
+// const relationDetail = (row: Warehouse.EnterStockOrderDto) => {
 //   if (row.relationType == BusinessOrderTypeEnum.PurchaseOrder) {
 //     routerPush({ name: 'warehouse_purchase-order-detail', query: { title: `采购单详情${row.relationNumber}`, id: row?.relationId, action: ActionEnum.DETAIL } });
 //   } else if (row.relationType == BusinessOrderTypeEnum.TransferOrder) {
@@ -745,7 +745,7 @@ const showGeneratePurchaseOrderForm = (id?: number) => {
     routerPush({ name: 'purchase_purchase-batch-generate-purchase-order', query: { productType: props.productType, ids: ids } });
   });
 };
-const showGenerateLeaveStockBatchForm = (row: Purchase.PurchaseBatchResponse) => {
+const showGenerateLeaveStockBatchForm = (row: Purchase.PurchaseBatchDto) => {
   generateLeaveStockBatchFormRef.value.openDialog(row.id);
 };
 const showSkuInfoView = (id: number, qtyType?: QtyTypeEnum) => {

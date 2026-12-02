@@ -10,7 +10,7 @@ defineOptions({
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    stocks: [] as Array<Statistics.EveryDayStockResponse>,
+    stocks: [] as Array<Statistics.EveryDayStockDto>,
   };
   return data;
 };
@@ -57,7 +57,7 @@ const { chart, domRef, updateOptions } = useEcharts(() => ({
       labelLine: {
         show: false,
       },
-      data: [] as Array<Statistics.EveryDayStockResponse>,
+      data: [] as Array<Statistics.EveryDayStockDto>,
     },
   ],
 }));
@@ -72,7 +72,7 @@ const fetchData = async () => {
       return opts;
     });
     chart.value?.on('click', params => {
-      let data = params.data as Statistics.EveryDayStockResponse;
+      let data = params.data as Statistics.EveryDayStockDto;
       routerPush({
         name: 'warehouse_spu-stock',
         query: { productType: ProductTypeEnum.EndProduct, group: data.group ?? '', warehouseId: data.warehouseId },

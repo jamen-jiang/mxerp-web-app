@@ -15,18 +15,18 @@ const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
   let data = {
-    form: {} as BasicData.CompanyResponse,
+    form: {} as BasicData.CompanyDto,
     companyRegionDict: enumStore.getItems('CompanyRegionEnum'),
     companyGroupDict: enumStore.getItems('CompanyGroupEnum'),
-    currencies: [] as Array<BasicData.CurrencyResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
+    currencies: [] as Array<BasicData.CurrencyDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
     id: route.query.id as unknown as number | undefined,
     action: route.query.action as ActionEnum,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.CompanyContactResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.CompanyContactDto, Base.PagedResultRequestDto>({
   rowKey: row => row.name ?? '',
   tableColumns: [
     {
@@ -145,7 +145,7 @@ const showEditContactForm = () => {
   const row = state.form.companyContacts?.find(x => x.name == form.value.uniqueValues[0]);
   companyContactFormRef.value.openDialog(row);
 };
-const handleSaveContact = async (model: BasicData.CompanyContactResponse) => {
+const handleSaveContact = async (model: BasicData.CompanyContactDto) => {
   if (!state.form.companyContacts) state.form.companyContacts = [];
   if (state.form.companyContacts.indexOf(model) == -1) {
     if (state.form.companyContacts.find(item => item.name == model.name)) {
@@ -229,7 +229,7 @@ onMounted(async () => {
             v-model:value="state.form.currencyId"
             value-field="id"
             label-field="code"
-            :render-label="(option: BasicData.CurrencyResponse) => `${option.code}(${option.name})`"
+            :render-label="(option: BasicData.CurrencyDto) => `${option.code}(${option.name})`"
           />
         </n-form-item-gi>
       </n-grid>

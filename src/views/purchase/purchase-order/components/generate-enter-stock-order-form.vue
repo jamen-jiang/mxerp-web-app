@@ -19,14 +19,14 @@ const initData = () => {
       height: 650,
     },
     productType: undefined as string | undefined,
-    purchaseOrder: {} as Purchase.PurchaseOrderResponse,
+    purchaseOrder: {} as Purchase.PurchaseOrderDto,
     key: undefined as number | undefined,
     view: 'matrix',
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.skuId}|${row.warehouseId}`,
   tableColumns: [
     {
@@ -156,7 +156,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Base.SkuInfoResponse> = (pageData: Array<Base.SkuInfoResponse>) => {
+const summaryColumns: DataTableCreateSummary<Base.SkuInfoDto> = (pageData: Array<Base.SkuInfoDto>) => {
   return {
     qty: {
       value: h(

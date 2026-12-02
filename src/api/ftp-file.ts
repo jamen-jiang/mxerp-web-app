@@ -7,7 +7,7 @@ export default class FtpFileApi {
   //Ftp文件视图
   static query = (params: File.FtpFileRequest) => {
     let url = '/FtpFile/Query';
-    return Alova.Get<Base.PageResponse<File.FtpFileResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<File.FtpFileDto>>(url, { params, showLoading: true });
   };
   //Ftp文件导入
   static import = (data: File.FtpFileImportRequest) => {

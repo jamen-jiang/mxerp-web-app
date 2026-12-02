@@ -18,18 +18,18 @@ const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType as string, leaveWarehouseOrderItems: [] } as Sales.LeaveWarehouseOrderResponse,
+    form: { productType: route.query.productType as string, leaveWarehouseOrderItems: [] } as Sales.LeaveWarehouseOrderDto,
     leaveWarehouseOrderTypeDict: enumStore.getItems('LeaveWarehouseOrderTypeEnum'),
     currentIds: [] as Array<number>,
     id: route.query.id as unknown as number,
     action: route.query.action as ActionEnum,
-    companies: [] as Array<BasicData.CompanyResponse>,
-    sendCompanyContacts: [] as Array<BasicData.CompanyContactResponse> | undefined,
-    deliveryCompanyContacts: [] as Array<BasicData.CompanyContactResponse> | undefined,
+    companies: [] as Array<BasicData.CompanyDto>,
+    sendCompanyContacts: [] as Array<BasicData.CompanyContactDto> | undefined,
+    deliveryCompanyContacts: [] as Array<BasicData.CompanyContactDto> | undefined,
   };
   return data;
 };
-const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
   form: { uniqueValues: [], code: null },
@@ -63,7 +63,7 @@ const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRe
   isLoad: true,
 });
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.LeaveWarehouseOrderItemResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.LeaveWarehouseOrderItemDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.leaveStockBatchId}|${row.salesSpuId ?? null}|${row.spuId}`,
   tableColumns: [
     {
@@ -236,13 +236,13 @@ const detail = async () => {
     });
   }
 };
-const leaveStockBatchDetail = (row: Sales.LeaveWarehouseOrderItemResponse) => {
+const leaveStockBatchDetail = (row: Sales.LeaveWarehouseOrderItemDto) => {
   routerPush({
     name: 'warehouse_leave-stock-batch-detail',
     query: { title: `出库批次详情${row?.leaveStockBatchNumber ?? ''}`, id: row?.leaveStockBatchId, action: ActionEnum.DETAIL },
   });
 };
-const businessOrderDetail = (row: Sales.LeaveWarehouseOrderItemResponse) => {
+const businessOrderDetail = (row: Sales.LeaveWarehouseOrderItemDto) => {
   // if (row.businessOrderType == BusinessOrderTypeEnum.BulkOrder) {
   //   routerPush({ name: 'sales_bulk-order-detail', query: { title: `批量订单详情${row?.businessOrderNumber ?? ''}`, id: row?.businessOrderId, action: ActionEnum.DETAIL } });
   // } else if (row.businessOrderType == BusinessOrderTypeEnum.CustomizedOrder) {
@@ -318,7 +318,7 @@ const showEditItemForm = () => {
   const row = state.form.leaveWarehouseOrderItems?.find(x => `${x.leaveStockBatchId}|${x.salesSpuId ?? null}|${x.spuId}` == form.value.uniqueValues[0]);
   itemFormRef.value.openDialog(state.form.productType, row);
 };
-const handleSaveItem = async (model: Sales.LeaveWarehouseOrderItemResponse) => {
+const handleSaveItem = async (model: Sales.LeaveWarehouseOrderItemDto) => {
   if (!state.form.leaveWarehouseOrderItems) state.form.leaveWarehouseOrderItems = [];
   if (state.form.leaveWarehouseOrderItems.indexOf(model) == -1) {
     if (state.form.leaveWarehouseOrderItems.find(item => item.leaveStockBatchId == model.leaveStockBatchId && item.salesSpuId == model.salesSpuId && item.spuId == model.spuId)) {
@@ -330,7 +330,7 @@ const handleSaveItem = async (model: Sales.LeaveWarehouseOrderItemResponse) => {
   form.value.uniqueValues = [];
   itemFormRef.value.closeDialog();
 };
-const handleSaveItems = async (items: Array<Sales.LeaveWarehouseOrderItemResponse>) => {
+const handleSaveItems = async (items: Array<Sales.LeaveWarehouseOrderItemDto>) => {
   let isFlag = true;
   for (let item of items) {
     if (state.form.leaveWarehouseOrderItems?.find(x => x.leaveStockBatchId == item.leaveStockBatchId && x.salesSpuId == item.salesSpuId && x.spuId == item.spuId)) {
@@ -442,7 +442,7 @@ onMounted(async () => {
               @scroll="storeProps.scroll"
               @search="storeProps.search"
               @update:value="storeProps.updateValue"
-              :render-label="(option: BasicData.StoreResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.StoreDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>
@@ -453,7 +453,7 @@ onMounted(async () => {
               v-model:value="state.form.companyId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.CompanyResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"
               disabled
             />
           </n-form-item>
@@ -516,12 +516,12 @@ onMounted(async () => {
       <n-grid :x-gap="10" :y-gap="10">
         <n-gi :span="6">
           <n-form-item label="开单人">
-            <n-input disabled :value="state.form.createdByName" placeholder="" />
+            <n-input disabled :value="state.form.creator" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="开单时间">
-            <n-input disabled :value="state.form.createdOn?.toString()" placeholder="" />
+            <n-input disabled :value="state.form.creationTime?.toString()" placeholder="" />
           </n-form-item>
         </n-gi>
       </n-grid>

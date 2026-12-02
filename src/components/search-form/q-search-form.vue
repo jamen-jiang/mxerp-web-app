@@ -11,9 +11,9 @@ const props = defineProps(searchFormProps);
 const defaultForm = ref<Recordable>(JSON.parse(JSON.stringify(props.form)));
 
 // 获取某个 schema 中需要展示的属性列表（带 isFilter 标识）
-const getAttributes = (schema: FormSchema): BasicData.AttributeResponse[] => {
+const getAttributes = (schema: FormSchema): BasicData.AttributeDto[] => {
   const componentProps = typeof schema.componentProps === 'function' ? schema.componentProps() : (schema.componentProps ?? {});
-  const attributes = (componentProps.attributes as BasicData.AttributeResponse[]) || [];
+  const attributes = (componentProps.attributes as BasicData.AttributeDto[]) || [];
   return attributes.filter(attr => attr.isFilter);
 };
 

@@ -1,5 +1,5 @@
 declare namespace Purchase {
-  interface PurchaseOrderRequest extends Base.PageRequest {
+  interface PurchaseOrderRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     serialNumber: string | null;
@@ -13,7 +13,7 @@ declare namespace Purchase {
     createdOnEnd: Date | null;
     status: string;
   }
-  interface PurchaseOrderResponse extends Base.Response, Base.Supplier {
+  interface PurchaseOrderDto extends Base.AuditedEntityDto, Base.Supplier {
     productType?: string | null;
     number?: string | null;
     serialNumber?: string | null;
@@ -40,16 +40,16 @@ declare namespace Purchase {
     status?: string;
     purpose?: string | null;
     remark?: string | null;
-    skuInfos: Array<PurchaseOrderItemResponse>;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
+    skuInfos: Array<PurchaseOrderItemDto>;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
   }
-  interface PurchaseOrderItemResponse extends Base.SkuInfoResponse {
+  interface PurchaseOrderItemDto extends Base.SkuInfoDto {
     id?: number | null;
     purchaseOrderId?: number | null;
     discount?: number | null;
     money?: number | null;
   }
-  interface PurchaseBatchRequest extends Base.PageRequest {
+  interface PurchaseBatchRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     purchaseOrderNumber: string | null;
@@ -71,7 +71,7 @@ declare namespace Purchase {
     createdOnEnd: Date | null;
     status: string;
   }
-  interface PurchaseBatchResponse extends Base.Response, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {
+  interface PurchaseBatchDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {
     productType?: string | null;
     number?: string | null;
     purchaseOrderNumber?: string | null;
@@ -87,17 +87,17 @@ declare namespace Purchase {
     canLeaveStockQty?: number | null;
     status?: string;
     remark?: string | null;
-    skuInfos: Array<PurchaseBatchItemResponse>;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
+    skuInfos: Array<PurchaseBatchItemDto>;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
   }
-  interface PurchaseBatchItemResponse extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoResponse {
+  interface PurchaseBatchItemDto extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoDto {
     id?: number | null;
     purchaseBatchId?: number | null;
   }
   interface GenerateLeaveStockBatchFromPurchaseBatch {
     purchaseBatchId?: number | null;
     remark?: string | null;
-    skuInfos: Array<Base.SkuInfoResponse>;
+    skuInfos: Array<Base.SkuInfoDto>;
   }
   interface GeneratePurchaseOrderFromBatchs {
     companyId?: number | null;
@@ -112,9 +112,9 @@ declare namespace Purchase {
   }
   interface GeneratePurchaseOrderFromBatch {
     purchaseBatchId?: number | null;
-    skuInfos?: Array<PurchaseOrderItemResponse>;
+    skuInfos?: Array<PurchaseOrderItemDto>;
   }
-  interface PurchasePlanResponse extends Base.Response, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {
+  interface PurchasePlanDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {
     productType?: string | null;
     departmentId?: number | null;
     departmentCode?: string | null;
@@ -124,9 +124,9 @@ declare namespace Purchase {
     purchaseQty?: number | null;
     status?: string;
     remark?: string | null;
-    skuInfos: Array<PurchasePlanItemResponse>;
+    skuInfos: Array<PurchasePlanItemDto>;
   }
-  interface PurchasePlanItemResponse extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoResponse {
+  interface PurchasePlanItemDto extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoDto {
     id?: number | null;
     purchasePlanId?: number | null;
   }

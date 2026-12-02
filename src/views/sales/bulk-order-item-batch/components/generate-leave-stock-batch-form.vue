@@ -18,10 +18,10 @@ const initData = () => {
       height: 600,
     },
     productType: undefined as string | undefined,
-    bulkOrderItem: {} as Sales.BulkOrderItemQueryResponse,
-    purchaseBatchs: [] as Array<Purchase.PurchaseBatchResponse>,
-    salesSpu: {} as BasicData.SalesSpuResponse,
-    skus: [] as Array<Base.BasicSkuResponse>,
+    bulkOrderItem: {} as Sales.BulkOrderItemQueryDto,
+    purchaseBatchs: [] as Array<Purchase.PurchaseBatchDto>,
+    salesSpu: {} as BasicData.SalesSpuDto,
+    skus: [] as Array<Base.BasicSkuDto>,
   };
   return data;
 };
@@ -33,7 +33,7 @@ const rules = reactive<FormRules>({
   remark: [{ required: true, message: '请输入备注', trigger: 'blur' }],
 });
 // 打开弹窗
-const openDialog = async (productType: string, bulkOrderItem: Sales.BulkOrderItemQueryResponse, purchaseBatchs: Array<Purchase.PurchaseBatchResponse>) => {
+const openDialog = async (productType: string, bulkOrderItem: Sales.BulkOrderItemQueryDto, purchaseBatchs: Array<Purchase.PurchaseBatchDto>) => {
   Object.assign(state, initData());
   state.modal.show = true;
   state.modal.title = '添加出库批次';
@@ -43,7 +43,7 @@ const openDialog = async (productType: string, bulkOrderItem: Sales.BulkOrderIte
   state.form.bulkOrderId = bulkOrderItem.bulkOrderId;
   state.form.bulkOrderItemId = bulkOrderItem.id;
   await init();
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
       let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
@@ -55,7 +55,7 @@ const openDialog = async (productType: string, bulkOrderItem: Sales.BulkOrderIte
         .reduce((sum, row) => sum + (row.qty ?? 0), 0);
       let alreadyQty = item.pendingLeaveStockQty ?? 0; //+ (item.pendingPurchaseQty ?? 0);
       let noAssignQty = (item.oweQty ?? 0) - otherQty - alreadyQty;
-      let skuInfo: Base.SkuInfoResponse = {
+      let skuInfo: Base.SkuInfoDto = {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,
@@ -83,7 +83,7 @@ const save = async () => {
 };
 const autoAssign = async () => {
   window.$loading?.show();
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
       let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
@@ -100,7 +100,7 @@ const autoAssign = async () => {
       //   .reduce((sum, row) => sum + (row.qty ?? 0), 0);
       let alreadyQty = item.pendingLeaveStockQty ?? 0; //+ (item.pendingPurchaseQty ?? 0);
       let noAssignQty = (item.oweQty ?? 0) - otherQty - alreadyQty;
-      let skuInfo: Base.SkuInfoResponse = {
+      let skuInfo: Base.SkuInfoDto = {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,
@@ -194,7 +194,7 @@ defineExpose({
               value-field="id"
               label-field="number"
               @update:value="purchaseBatchChange"
-              :render-label="(option: Purchase.PurchaseBatchResponse) => `${option.number}`"
+              :render-label="(option: Purchase.PurchaseBatchDto) => `${option.number}`"
             />
           </n-form-item>
         </n-gi>

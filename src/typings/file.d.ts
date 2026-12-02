@@ -1,5 +1,5 @@
 declare namespace File {
-  interface FtpFileRequest extends Base.PageRequest {
+  interface FtpFileRequest extends Base.PagedResultRequestDto {
     path?: string | null;
     fileName: string | null;
   }
@@ -7,7 +7,7 @@ declare namespace File {
     path?: string;
     files?: Array<File>;
   }
-  interface FtpFileResponse extends Base.Response {
+  interface FtpFileDto extends Base.AuditedEntityDto {
     fileName?: string | null;
     fileExtend?: string | null;
     fileSize?: number | null;

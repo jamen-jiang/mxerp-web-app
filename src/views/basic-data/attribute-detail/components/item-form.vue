@@ -6,7 +6,7 @@ defineOptions({ name: 'AttributeItemForm' });
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as BasicData.AttributeItemResponse,
+    form: {} as BasicData.AttributeItemDto,
     modal: {
       title: '',
       show: false,
@@ -29,7 +29,7 @@ const rules = reactive<FormRules>({
   ],
 });
 // 打开弹窗
-const openDialog = async (model?: BasicData.AttributeItemResponse) => {
+const openDialog = async (model?: BasicData.AttributeItemDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   if (model) {

@@ -10,7 +10,7 @@ defineOptions({ name: 'BulkOrderItemForm' });
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as Sales.BulkOrderItemResponse,
+    form: {} as Sales.BulkOrderItemDto,
     modal: {
       title: '',
       show: false,
@@ -20,9 +20,9 @@ const initData = () => {
     productType: undefined as ProductTypeEnum | undefined,
     storeId: undefined as number | undefined,
     companyId: undefined as number | undefined,
-    customerSpus: [] as Array<BasicData.CustomerSpuResponse>,
-    customerSpu: undefined as BasicData.CustomerSpuResponse | undefined,
-    attachments: [] as Array<Attachment.AttachmentResponse>,
+    customerSpus: [] as Array<BasicData.CustomerSpuDto>,
+    customerSpu: undefined as BasicData.CustomerSpuDto | undefined,
+    attachments: [] as Array<Attachment.AttachmentDto>,
   };
   return data;
 };
@@ -35,7 +35,7 @@ const customerSpuChange = (val?: number | null) => {
   state.form.brandName = state.customerSpu?.brandName ?? null;
 };
 const state = reactive(initData());
-const salesSpuProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicSalesSpusRequest>({
+const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
   form: { productType: state.productType ?? '', uniqueValues: [], companyId: null, code: null },
@@ -67,7 +67,7 @@ const rules = reactive<FormRules>({
   salesSpuId: [{ type: 'number', required: true, message: '请选择销售产品', trigger: 'change' }],
 });
 // 打开弹窗
-const openDialog = async (productType: ProductTypeEnum, storeId: number, companyId: number, model?: Sales.BulkOrderItemResponse) => {
+const openDialog = async (productType: ProductTypeEnum, storeId: number, companyId: number, model?: Sales.BulkOrderItemDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   state.storeId = storeId;
@@ -175,7 +175,7 @@ onMounted(() => {});
               value-field="id"
               label-field="code"
               @update:value="customerSpuChange"
-              :render-label="(option: BasicData.CustomerSpuResponse) => `${option.code}`"
+              :render-label="(option: BasicData.CustomerSpuDto) => `${option.code}`"
             />
           </n-form-item>
         </n-gi>

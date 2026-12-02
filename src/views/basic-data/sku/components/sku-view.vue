@@ -22,19 +22,19 @@ const { routerPush } = useRouterPush();
 const attributeStore = useAttributeStore();
 const initData = () => {
   let data = {
-    suppliers: [] as Array<BasicData.SupplierResponse>,
+    suppliers: [] as Array<BasicData.SupplierDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
 const getColumns = () => {
-  let columns: Columns<BasicData.SkuResponse> = [];
+  let columns: Columns<BasicData.SkuDto> = [];
   columns.push(
     {
       type: 'selection',
@@ -220,25 +220,25 @@ const getColumns = () => {
     });
   columns.push(
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -246,7 +246,7 @@ const getColumns = () => {
   );
   return columns;
 };
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SkuResponse, BasicData.SkuRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SkuDto, BasicData.SkuRequest>({
   api: SkuApi.query,
   rowKey: row => row.id ?? 0,
   immediate: false,
@@ -271,7 +271,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -289,7 +289,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },

@@ -24,16 +24,16 @@ const initData = () => {
     form: {
       status: PurchaseRequisitionOrderStatusEnum.Pending,
       purchaseRequisitionOrderItems: [],
-    } as PurchaseRequisition.PurchaseRequisitionOrderResponse,
+    } as PurchaseRequisition.PurchaseRequisitionOrderDto,
     id: route.query.id as unknown as number | undefined,
     action: route.query.action as ActionEnum,
-    companies: [] as Array<BasicData.CompanyResponse>,
-    departments: [] as Array<System.DepartmentResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
+    departments: [] as Array<System.DepartmentDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<PurchaseRequisition.PurchaseRequisitionOrderItemResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<PurchaseRequisition.PurchaseRequisitionOrderItemDto, Base.PagedResultRequestDto>({
   rowKey: row => row.skuId ?? 0,
   tableColumns: [
     {
@@ -172,7 +172,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<PurchaseRequisition.PurchaseRequisitionOrderItemResponse> = (pageData: Array<PurchaseRequisition.PurchaseRequisitionOrderItemResponse>) => {
+const summaryColumns: DataTableCreateSummary<PurchaseRequisition.PurchaseRequisitionOrderItemDto> = (pageData: Array<PurchaseRequisition.PurchaseRequisitionOrderItemDto>) => {
   return {
     qty: {
       value: h(
@@ -264,7 +264,7 @@ const showEditItemForm = () => {
   const row = state.form.purchaseRequisitionOrderItems.find(x => x.skuId == form.value.uniqueValues[0]);
   detailFormRef.value.openDialog(row);
 };
-const handleSaveItem = async (model: PurchaseRequisition.PurchaseRequisitionOrderItemResponse) => {
+const handleSaveItem = async (model: PurchaseRequisition.PurchaseRequisitionOrderItemDto) => {
   if (!state.form.purchaseRequisitionOrderItems) state.form.purchaseRequisitionOrderItems = [];
   if (state.form.purchaseRequisitionOrderItems.indexOf(model) == -1) {
     if (state.form.purchaseRequisitionOrderItems.find(item => item.skuId == model.skuId)) {
@@ -362,12 +362,12 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建人">
-            <n-input disabled :value="state.form.createdByName" placeholder="" />
+            <n-input disabled :value="state.form.creator" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建时间">
-            <n-input disabled :value="state.form.createdOn?.toString()" placeholder="" />
+            <n-input disabled :value="state.form.creationTime?.toString()" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="24">

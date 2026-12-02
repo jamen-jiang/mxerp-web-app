@@ -1,25 +1,25 @@
 declare namespace Statistics {
-  interface EveryOrderCountResponse {
+  interface EveryOrderCountDto {
     type?: string;
     totalCount?: number;
     todayCount?: number;
   }
-  interface EveryOrderEveryStatusCountResponse {
+  interface EveryOrderEveryStatusCountDto {
     type?: string;
     qty?: number;
-    details?: Array<EveryOrderEveryStatusCountDetailResponse>;
+    details?: Array<EveryOrderEveryStatusCountDetailDto>;
   }
-  interface EveryOrderEveryStatusCountDetailResponse {
+  interface EveryOrderEveryStatusCountDetailDto {
     status?: string;
     qty?: number;
   }
-  interface EveryDayStockResponse {
+  interface EveryDayStockDto {
     name?: string;
     warehouseId?: number;
     group?: string;
     value?: number;
   }
-  interface EveryDayOrderQtyResponse {
+  interface EveryDayOrderQtyDto {
     name?: string;
     companyId?: number;
     group?: string;

@@ -16,9 +16,9 @@ const initData = () => {
       height: 400,
     },
     action: ActionEnum.ADD,
-    form: {} as Event.OrderEventItemResponse,
-    departments: [] as Array<System.DepartmentTreeResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
+    form: {} as Event.OrderEventItemDto,
+    departments: [] as Array<System.DepartmentTreeDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
@@ -29,7 +29,7 @@ const rules = reactive<FormRules>({
   companyIds: [{ type: 'array', required: true, message: '请选择公司', trigger: 'change' }],
 });
 // 打开弹窗
-const openDialog = async (model?: Event.OrderEventItemResponse) => {
+const openDialog = async (model?: Event.OrderEventItemDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   if (model) {
@@ -92,7 +92,7 @@ onMounted(() => {});
               v-model:value="state.form.companyIds"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.CompanyResponse) => `${option.code}`"
+              :render-label="(option: BasicData.CompanyDto) => `${option.code}`"
             />
           </n-form-item>
         </n-gi>

@@ -26,34 +26,34 @@ const initData = () => {
     },
     salesSpus: [] as Base.ComboBoxItem[],
     retailOrderStatusDict: enumStore.getItems('RetailOrderStatusEnum'),
-    suppliers: [] as BasicData.SupplierResponse[],
-    warehouses: [] as BasicData.WarehouseResponse[],
-    companies: [] as Array<BasicData.CompanyResponse>,
-    retailOrderWorkSteps: [] as Array<BasicData.RetailOrderWorkStepResponse>,
+    suppliers: [] as BasicData.SupplierDto[],
+    warehouses: [] as BasicData.WarehouseDto[],
+    companies: [] as Array<BasicData.CompanyDto>,
+    retailOrderWorkSteps: [] as Array<BasicData.RetailOrderWorkStepDto>,
     orderTrackingScanReasonDict: dictionaryStore.getItems('OrderTrackingScanReason'),
   };
   return data;
 };
 const state = reactive(initData());
-const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
   form: { uniqueValues: [], code: null },
   isLoad: false,
 });
-const spuRProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuRProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
   isLoad: true,
 });
-const spuLProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuLProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.RetailOrderResponse, Sales.RetailOrderRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.RetailOrderDto, Sales.RetailOrderRequest>({
   api: RetailOrderApi.query,
   rowKey: row => row.id ?? 0,
   immediate: false,
@@ -198,7 +198,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '操作时间',
       width: 160,
       align: 'center',
-      render: row => (!row.currentRetailOrderTracking?.createdOn ? '' : dayjs(row.currentRetailOrderTracking?.createdOn).format('YYYY-MM-DD HH:mm:ss:SSS')),
+      render: row => (!row.currentRetailOrderTracking?.creationTime ? '' : dayjs(row.currentRetailOrderTracking?.creationTime).format('YYYY-MM-DD HH:mm:ss:SSS')),
     },
     {
       key: 'outGood',
@@ -931,7 +931,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'finishedOn',
+      key: 'finishedTime',
       title: '完成时间',
       width: 160,
       align: 'center',
@@ -946,13 +946,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
@@ -1032,7 +1032,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: storeProps.scroll,
           onSearch: storeProps.search,
-          renderLabel: (option: BasicData.StoreResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.StoreDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1045,7 +1045,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.companies,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1089,7 +1089,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuRProps.scroll,
           onSearch: spuRProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1102,7 +1102,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1115,7 +1115,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1159,7 +1159,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuLProps.scroll,
           onSearch: spuLProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1172,7 +1172,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1185,7 +1185,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1198,7 +1198,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.retailOrderWorkSteps,
           valueField: 'id',
           labelField: 'name',
-          renderLabel: (option: BasicData.RetailOrderWorkStepResponse) => `${option.sequence}(${option.name})`,
+          renderLabel: (option: BasicData.RetailOrderWorkStepDto) => `${option.sequence}(${option.name})`,
         };
       },
     },
@@ -1211,7 +1211,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.retailOrderWorkSteps,
           valueField: 'id',
           labelField: 'name',
-          renderLabel: (option: BasicData.RetailOrderWorkStepResponse) => `${option.sequence}(${option.name})`,
+          renderLabel: (option: BasicData.RetailOrderWorkStepDto) => `${option.sequence}(${option.name})`,
         };
       },
     },

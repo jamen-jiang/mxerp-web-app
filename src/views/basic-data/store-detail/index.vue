@@ -16,16 +16,16 @@ const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
   let data = {
-    form: {} as BasicData.StoreResponse,
-    currencies: [] as Array<BasicData.CurrencyResponse>,
-    companies: [] as Array<BasicData.StoreResponse>,
+    form: {} as BasicData.StoreDto,
+    currencies: [] as Array<BasicData.CurrencyDto>,
+    companies: [] as Array<BasicData.StoreDto>,
     id: route.query.id as unknown as number | undefined,
     action: route.query.action as ActionEnum,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.StoreContactResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.StoreContactDto, Base.PagedResultRequestDto>({
   rowKey: row => row.name ?? '',
   tableColumns: [
     {
@@ -161,7 +161,7 @@ const showEditContactForm = () => {
   const row = state.form.storeContacts?.find(x => x.name == form.value.uniqueValues[0]);
   storeContactFormRef.value.openDialog(row);
 };
-const handleSaveContact = async (model: BasicData.StoreContactResponse) => {
+const handleSaveContact = async (model: BasicData.StoreContactDto) => {
   if (!state.form.storeContacts) state.form.storeContacts = [];
   if (state.form.storeContacts.indexOf(model) == -1) {
     if (state.form.storeContacts.find(item => item.name == model.name)) {
@@ -213,7 +213,7 @@ onMounted(async () => {
               v-model:value="state.form.companyId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.CompanyResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>

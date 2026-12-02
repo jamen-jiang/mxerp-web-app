@@ -19,19 +19,19 @@ const authStore = useAuthStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType as ProductTypeEnum, status: PurchaseOrderStatusEnum.Pending, skuInfos: [] } as Purchase.PurchaseOrderResponse,
+    form: { productType: route.query.productType as ProductTypeEnum, status: PurchaseOrderStatusEnum.Pending, skuInfos: [] } as Purchase.PurchaseOrderDto,
     id: route.query.id as unknown as number | undefined,
     action: route.query.action as ActionEnum,
-    companies: [] as Array<BasicData.CompanyResponse>,
-    companyContacts: [] as Array<BasicData.CompanyContactResponse> | undefined,
-    positions: [] as Array<BasicData.PositionResponse>,
-    suppliers: [] as BasicData.SupplierResponse[],
+    companies: [] as Array<BasicData.CompanyDto>,
+    companyContacts: [] as Array<BasicData.CompanyContactDto> | undefined,
+    positions: [] as Array<BasicData.PositionDto>,
+    suppliers: [] as BasicData.SupplierDto[],
     view: route.query.productType == ProductTypeEnum.Accessory ? 'list' : 'matrix',
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Purchase.PurchaseOrderItemResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Purchase.PurchaseOrderItemDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.skuId}|${row.warehouseId}`,
   tableColumns: [
     {
@@ -203,7 +203,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Purchase.PurchaseOrderItemResponse> = (pageData: Array<Purchase.PurchaseOrderItemResponse>) => {
+const summaryColumns: DataTableCreateSummary<Purchase.PurchaseOrderItemDto> = (pageData: Array<Purchase.PurchaseOrderItemDto>) => {
   return {
     qty: {
       value: h(
@@ -307,7 +307,7 @@ const showEditItemForm = () => {
   const row = state.form.skuInfos.find(x => `${x.skuId}|${x.warehouseId}` == form.value.uniqueValues[0]);
   detailFormRef.value.openDialog(state.form.productType, row);
 };
-const handleSaveItem = async (model: Purchase.PurchaseOrderItemResponse) => {
+const handleSaveItem = async (model: Purchase.PurchaseOrderItemDto) => {
   if (!state.form.skuInfos) state.form.skuInfos = [];
   if (state.form.skuInfos.indexOf(model) == -1) {
     if (state.form.skuInfos.find(item => item.skuId == model.skuId && item.warehouseId == model.warehouseId)) {
@@ -347,7 +347,7 @@ const supplierChange = (val?: number | null) => {
   state.form.payMode = supplier?.payMode ?? null;
   state.form.deliveryMode = supplier?.deliveryMode ?? null;
 };
-// const departmentChange = (_val?: number | null, option?: System.DepartmentResponse | null) => {
+// const departmentChange = (_val?: number | null, option?: System.DepartmentDto | null) => {
 //   state.form.parentDepartmentName = option?.parentName;
 //   state.form.deliveryAddress = option?.address;
 // };
@@ -481,12 +481,12 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建人">
-            <n-input readonly :value="state.form.createdByName" placeholder="" />
+            <n-input readonly :value="state.form.creator" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建时间">
-            <n-input readonly :value="state.form.createdOn?.toString()" placeholder="" />
+            <n-input readonly :value="state.form.creationTime?.toString()" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="24">

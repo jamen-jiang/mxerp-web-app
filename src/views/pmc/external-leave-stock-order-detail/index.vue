@@ -18,7 +18,7 @@ const dictionaryStore = useDictionaryStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType as ProductTypeEnum, status: ExternalLeaveStockOrderStatusEnum.Pending } as PMC.ExternalLeaveStockOrderResponse,
+    form: { productType: route.query.productType as ProductTypeEnum, status: ExternalLeaveStockOrderStatusEnum.Pending } as PMC.ExternalLeaveStockOrderDto,
     currentIds: [] as Array<number>,
     id: route.query.id as unknown as number,
     action: route.query.action as ActionEnum,
@@ -26,7 +26,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: state.form.productType ?? '', uniqueValues: [], code: null },
@@ -41,7 +41,7 @@ const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>
   },
   isLoad: false,
 });
-const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
   form: { uniqueValues: [], code: null },
@@ -68,7 +68,7 @@ const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRe
   },
   isLoad: false,
 });
-const salesSpuProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicSalesSpusRequest>({
+const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
   form: { productType: state.form.productType ?? '', uniqueValues: [], companyId: null, code: null },
@@ -220,7 +220,7 @@ onMounted(async () => {
               @scroll="storeProps.scroll"
               @search="storeProps.search"
               @update:value="storeProps.updateValue"
-              :render-label="(option: BasicData.StoreResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.StoreDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>
@@ -234,7 +234,7 @@ onMounted(async () => {
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
               @update-value="salesSpuProps.updateValue"
-              :render-label="(option: BasicData.SalesSpuResponse) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
             />
           </n-form-item>
         </n-gi>
@@ -246,7 +246,7 @@ onMounted(async () => {
               v-model:value="state.form.spuId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.SpuResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.SpuDto) => `${option.code}(${option.name})`"
               @scroll="spuProps.scroll"
               @search="spuProps.search"
               @update:value="spuProps.updateValue"

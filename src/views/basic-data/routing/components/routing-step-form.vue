@@ -10,7 +10,7 @@ const initData = () => {
       show: false,
       width: 400,
     },
-    workSteps: [] as Array<BasicData.WorkStepResponse>,
+    workSteps: [] as Array<BasicData.WorkStepDto>,
     existsIds: [] as Array<number>,
     isEdit: false,
   };
@@ -23,7 +23,7 @@ const rules = reactive<FormRules>({
 });
 const options = computed(() => state.workSteps.filter(x => !state.existsIds.includes(x.id ?? 0)));
 // 打开弹窗
-const openDialog = async (model: BasicData.RoutingStepPayload | undefined, workSteps: Array<BasicData.WorkStepResponse>, existsIds: Array<number>) => {
+const openDialog = async (model: BasicData.RoutingStepPayload | undefined, workSteps: Array<BasicData.WorkStepDto>, existsIds: Array<number>) => {
   Object.assign(state, initData());
   state.modal.show = true;
   state.workSteps = workSteps;
@@ -72,7 +72,7 @@ onMounted(() => {});
             label-field="code"
             value-field="id"
             filterable
-            :render-label="(option: BasicData.WorkStepResponse) => `${option.code}(${option.name})`"
+            :render-label="(option: BasicData.WorkStepDto) => `${option.code}(${option.name})`"
           />
         </n-form-item-gi>
         <n-form-item-gi :span="24" label="必做" path="isMust">

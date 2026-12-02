@@ -1,5 +1,5 @@
 declare namespace Finance {
-  interface InvoiceRequest extends Base.PageRequest {
+  interface InvoiceRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     leaveWarehouseOrderNumber: string | null;
@@ -13,7 +13,7 @@ declare namespace Finance {
     createdOnEnd: Date | null;
     isPrinted: boolean | null;
   }
-  interface InvoiceResponse extends Base.Response, Base.Customer, Base.ParentCustomer, Base.CustomerAddress {
+  interface InvoiceDto extends Base.AuditedEntityDto, Base.Customer, Base.ParentCustomer, Base.CustomerAddress {
     productType?: string | null;
     number?: string | null;
     statementNumber?: string | null;
@@ -22,12 +22,12 @@ declare namespace Finance {
     qty?: number | null;
     money?: number | null;
     isPrinted?: boolean;
-    printedBy?: number | null;
-    printedByName?: string | null;
-    printedOn?: Date | null;
-    invoiceItems?: Array<InvoiceItemResponse>;
+    printerId?: number | null;
+    printer?: string | null;
+    printedTime?: Date | null;
+    invoiceItems?: Array<InvoiceItemDto>;
   }
-  interface InvoiceItemResponse extends InvoiceResponse, Base.BusinessOrder, Base.Currency {
+  interface InvoiceItemDto extends InvoiceDto, Base.BusinessOrder, Base.Currency {
     invoiceId?: number | null;
     leaveWarehouseOrderItemId?: number | null;
     leaveStockOrderId?: number | null;
@@ -38,7 +38,7 @@ declare namespace Finance {
     productName?: string | null;
     price?: number | null;
   }
-  interface InvoiceItemRequest extends Base.PageRequest {
+  interface InvoiceItemRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     leaveWarehouseOrderNumber: string | null;

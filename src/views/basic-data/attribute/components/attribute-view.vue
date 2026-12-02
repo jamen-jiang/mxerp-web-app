@@ -25,7 +25,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.AttributeResponse, BasicData.AttributeRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.AttributeDto, BasicData.AttributeRequest>({
   api: AttributeApi.query,
   rowKey: row => row.id ?? 0,
   immediate: false,
@@ -42,7 +42,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     //   renderExpand: row => {
     //     return h(NDataTable, {
     //       data: row.semiProductLensItems,
-    //       rowKey: (row: BasicData.SemiProductLensItemResponse) => row.id ?? 0,
+    //       rowKey: (row: BasicData.SemiProductLensItemDto) => row.id ?? 0,
     //       columns: itemColumns.value,
     //     });
     //   },
@@ -166,25 +166,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -217,7 +217,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     //       options: state.suppliers,
     //       labelField: 'code',
     //       valueField: 'code',
-    //       renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+    //       renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
     //     };
     //   },
     // },
@@ -233,7 +233,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     // },
   ],
 });
-// const itemColumns = ref<Columns<BasicData.SemiProductLensItemResponse>>([
+// const itemColumns = ref<Columns<BasicData.SemiProductLensItemDto>>([
 //   {
 //     key: 'key',
 //     title: () => $t('common.index'),

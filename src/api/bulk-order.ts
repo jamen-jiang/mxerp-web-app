@@ -6,35 +6,35 @@ export default class BulkOrderApi {
   //批量订单视图
   static query = (params: Sales.BulkOrderRequest) => {
     let url = '/BulkOrder/Query';
-    return Alova.Get<Base.PageResponse<Sales.BulkOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Sales.BulkOrderDto>>(url, { params, showLoading: true });
   };
   //批量订单项列表
   static getItems = (id: Number) => {
     let url = '/BulkOrder/GetItems';
     let params = { id: id };
-    return Alova.Get<Array<Sales.BulkOrderItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Sales.BulkOrderItemDto>>(url, { params, showLoading: true });
   };
   //批量订单项Sku列表
   static getSkuInfos = (id: Number) => {
     let url = '/BulkOrder/GetSkuInfos';
     let params = { id: id };
-    return Alova.Get<Array<Sales.BulkOrderItemSkuInfoResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Sales.BulkOrderItemSkuInfoDto>>(url, { params, showLoading: true });
   };
   //批量订单详情
   static detail = (id?: Number, number?: string) => {
     let url = '/BulkOrder/Detail';
     let params = { id, number };
-    return Alova.Get<Sales.BulkOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<Sales.BulkOrderDto>(url, { params, showLoading: true });
   };
   //批量订单添加
-  static add = (data: Sales.BulkOrderResponse) => {
+  static add = (data: Sales.BulkOrderDto) => {
     let url = '/BulkOrder/Add';
-    return Alova.Post<Sales.BulkOrderResponse>(url, data, { showLoading: true });
+    return Alova.Post<Sales.BulkOrderDto>(url, data, { showLoading: true });
   };
   //批量订单修改
-  static modify = (data: Sales.BulkOrderResponse) => {
+  static modify = (data: Sales.BulkOrderDto) => {
     let url = '/BulkOrder/Modify';
-    return Alova.Put<Sales.BulkOrderResponse>(url, data, { showLoading: true });
+    return Alova.Put<Sales.BulkOrderDto>(url, data, { showLoading: true });
   };
   //批量订单取消
   static cancel = (ids: Array<number>, remark: string) => {

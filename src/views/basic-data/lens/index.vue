@@ -9,12 +9,12 @@ defineOptions({ name: 'Lens' });
 const authStore = useAuthStore();
 const initData = () => {
   let data = {
-    suppliers: [] as Array<BasicData.SupplierResponse>,
+    suppliers: [] as Array<BasicData.SupplierDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.LensResponse, BasicData.LensRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.LensDto, BasicData.LensRequest>({
   api: LensApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -296,25 +296,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -340,7 +340,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         return {
           options: state.suppliers,
           valueField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },

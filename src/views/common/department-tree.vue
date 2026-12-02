@@ -5,14 +5,14 @@ import { OrganizationTypeEnum } from '@/enums';
 defineOptions({ name: 'DepartmentTree' });
 const initData = () => {
   let data = {
-    companies: [] as Array<BasicData.CompanyResponse>,
-    departments: [] as Array<System.DepartmentResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
+    departments: [] as Array<System.DepartmentDto>,
   };
   return data;
 };
 const state = reactive(initData());
 const emits = defineEmits(['node-click']);
-const nodeProps = ({ option }: { option: Base.TreeSelectOptionResponse }) => {
+const nodeProps = ({ option }: { option: Base.TreeSelectOptionDto }) => {
   return {
     onClick() {
       if (option.type == OrganizationTypeEnum.Company) {
@@ -36,9 +36,9 @@ onMounted(async () => {
   });
 });
 const treeSelectOptions = computed<any>(() => {
-  const options = [] as Array<Base.TreeSelectOptionResponse>;
+  const options = [] as Array<Base.TreeSelectOptionDto>;
   state.companies.forEach(item => {
-    let option: Base.TreeSelectOptionResponse = {
+    let option: Base.TreeSelectOptionDto = {
       type: OrganizationTypeEnum.Company,
       key: `company-${item.id}`,
       id: item.id,
@@ -50,11 +50,11 @@ const treeSelectOptions = computed<any>(() => {
   return options;
 });
 const generateTreeSelectOptions = (organizationType?: OrganizationTypeEnum | null, pKey?: number | null) => {
-  let options: Array<Base.TreeSelectOptionResponse> = [];
+  let options: Array<Base.TreeSelectOptionDto> = [];
   state.departments
     .filter(x => (organizationType == OrganizationTypeEnum.Department ? x.parentId == pKey : x.companyId == pKey && x.parentId == null))
     .forEach(item => {
-      let option: Base.TreeSelectOptionResponse = {
+      let option: Base.TreeSelectOptionDto = {
         type: OrganizationTypeEnum.Department,
         pKey: pKey,
         key: `dept-${item.id}`,

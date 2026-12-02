@@ -7,21 +7,21 @@ export default class UserApi {
   //用户视图
   static query = (params: System.UserRequest) => {
     let url = '/User/Query';
-    return Alova.Get<Base.PageResponse<System.UserResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<System.UserDto>>(url, { params, showLoading: true });
   };
   //用户详情
   static detail = (id: Number) => {
     let url = '/User/Detail';
     let params = { id: id };
-    return Alova.Get<System.UserResponse>(url, { params, showLoading: true });
+    return Alova.Get<System.UserDto>(url, { params, showLoading: true });
   };
   //用户添加
-  static add = (data: System.UserResponse) => {
+  static add = (data: System.UserDto) => {
     let url = '/User/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //用户修改
-  static modify = (data: System.UserResponse) => {
+  static modify = (data: System.UserDto) => {
     let url = '/User/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };
@@ -34,6 +34,6 @@ export default class UserApi {
   //获取当前登录用户详情
   static getCurrentUser = () => {
     let url = '/User/GetCurrentUser';
-    return Alova.Get<System.UserResponse>(url);
+    return Alova.Get<System.UserDto>(url);
   };
 }

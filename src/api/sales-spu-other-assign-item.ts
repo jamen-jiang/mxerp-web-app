@@ -7,21 +7,21 @@ export default class SalesSpuOtherAssignItemApi {
   //销售产品其他分配项视图
   static query = (params: BasicData.SalesSpuOtherAssignItemRequest) => {
     let url = '/SalesSpuOtherAssignItem/Query';
-    return Alova.Get<Base.PageResponse<BasicData.SalesSpuOtherAssignItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.SalesSpuOtherAssignItemDto>>(url, { params, showLoading: true });
   };
   //销售产品其他分配项详情
   static detail = (id: Number) => {
     let url = '/SalesSpuOtherAssignItem/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.SalesSpuOtherAssignItemResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.SalesSpuOtherAssignItemDto>(url, { params, showLoading: true });
   };
   //销售产品其他分配项添加
-  static add = (data: BasicData.SalesSpuOtherAssignItemResponse) => {
+  static add = (data: BasicData.SalesSpuOtherAssignItemDto) => {
     let url = '/SalesSpuOtherAssignItem/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //销售产品其他分配项修改
-  static modify = (data: BasicData.SalesSpuOtherAssignItemResponse) => {
+  static modify = (data: BasicData.SalesSpuOtherAssignItemDto) => {
     let url = '/SalesSpuOtherAssignItem/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

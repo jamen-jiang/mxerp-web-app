@@ -10,7 +10,7 @@ const initData = () => {
       show: false,
       width: 400,
     },
-    form: {} as System.RoleResponse,
+    form: {} as System.RoleDto,
   };
   return data;
 };

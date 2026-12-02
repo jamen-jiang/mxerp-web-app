@@ -12,7 +12,7 @@ export default class SpuStockActionLogStatisticstApi {
   //获取Ranges
   static getSkuInfos = (params: Report.SpuStockActionLogStatisticsRequest) => {
     let url = '/SpuStockActionLogStatistics/GetSkuInfos';
-    return Alova.Get<Array<Base.SkuInfoResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Base.SkuInfoDto>>(url, { params, showLoading: true });
   };
   //导出明细
   static exportDetail = (data: Report.SpuStockActionLogStatisticsRequest) => {

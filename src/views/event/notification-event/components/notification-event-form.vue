@@ -16,8 +16,8 @@ const initData = () => {
       width: 800,
       height: 700,
     },
-    form: {} as Event.NotificationEventResponse,
-    departments: [] as Array<System.DepartmentTreeResponse>,
+    form: {} as Event.NotificationEventDto,
+    departments: [] as Array<System.DepartmentTreeDto>,
     notificationEventOrderTypeDict: dictionaryStore.getItems('NotificationEventOrderTypeEnum'),
     orderStatusDict: [] as Array<Base.ComboBoxItem> | undefined,
   };

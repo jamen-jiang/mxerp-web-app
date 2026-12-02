@@ -6,7 +6,7 @@ defineOptions({ name: 'DictionaryItemForm' });
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as BasicData.DictionaryItemResponse,
+    form: {} as BasicData.DictionaryItemDto,
     modal: {
       title: '',
       show: false,
@@ -29,7 +29,7 @@ const rules = reactive<FormRules>({
   ],
 });
 // 打开弹窗
-const openDialog = async (model?: BasicData.DictionaryItemResponse) => {
+const openDialog = async (model?: BasicData.DictionaryItemDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   if (model) {

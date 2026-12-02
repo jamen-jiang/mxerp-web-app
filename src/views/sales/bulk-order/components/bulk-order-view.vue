@@ -39,22 +39,22 @@ const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
     salesSpus: [] as Base.ComboBoxItem[],
-    suppliers: [] as BasicData.SupplierResponse[],
-    warehouses: [] as BasicData.WarehouseResponse[],
+    suppliers: [] as BasicData.SupplierDto[],
+    warehouses: [] as BasicData.WarehouseDto[],
     productTypeDict: enumStore.getItems('ProductTypeEnum'),
     bulkOrderStatusDict: enumStore.getItems('BulkOrderStatusEnum'),
-    companies: [] as Array<BasicData.CompanyResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
   form: { uniqueValues: [], code: null },
   isLoad: true,
 });
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
@@ -66,7 +66,7 @@ const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>
 //   form: { uniqueValues: [], productType: props.productType, storeId: null, code: null },
 //   isLoad: true,
 // });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.BulkOrderResponse, Sales.BulkOrderRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.BulkOrderDto, Sales.BulkOrderRequest>({
   api: BulkOrderApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -83,7 +83,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         if ((!row.bulkOrderItems || row.bulkOrderItems.length <= 0) && (row.qty ?? 0) > 0) {
           bulkOrderItems(row);
         }
-        return <QTable flexHeight={false} data={row.bulkOrderItems} rowKey={(row: Sales.BulkOrderItemResponse) => row.id ?? 0} columns={itemColumns.value}></QTable>;
+        return <QTable flexHeight={false} data={row.bulkOrderItems} rowKey={(row: Sales.BulkOrderItemDto) => row.id ?? 0} columns={itemColumns.value}></QTable>;
       },
     },
     {
@@ -217,7 +217,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => '接单时间',
       width: 160,
       align: 'center',
@@ -349,7 +349,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     //   align: 'center',
     // },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
@@ -422,7 +422,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: storeProps.scroll,
           onSearch: storeProps.search,
-          renderLabel: (option: BasicData.StoreResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.StoreDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -435,7 +435,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.companies,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -479,7 +479,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -492,7 +492,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -505,7 +505,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -526,7 +526,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Sales.BulkOrderResponse> = pageData => {
+const summaryColumns: DataTableCreateSummary<Sales.BulkOrderDto> = pageData => {
   return {
     qty: {
       value: h(
@@ -565,7 +565,7 @@ const summaryColumns: DataTableCreateSummary<Sales.BulkOrderResponse> = pageData
     },
   };
 };
-const itemColumns = ref<Columns<Sales.BulkOrderItemResponse>>([
+const itemColumns = ref<Columns<Sales.BulkOrderItemDto>>([
   {
     key: 'key',
     title: () => $t('common.index'),
@@ -854,7 +854,7 @@ const init = async () => {
     state.companies = res.data;
   });
 };
-const bulkOrderItems = (row: Sales.BulkOrderResponse) => {
+const bulkOrderItems = (row: Sales.BulkOrderDto) => {
   BulkOrderApi.getItems(row.id ?? 0).then(res => {
     row.bulkOrderItems = res.data;
   });
@@ -922,12 +922,12 @@ const allCustomized = (id?: number) => {
 //       window.$message?.error('只能选择一个批量订单!');
 //       return;
 //     }
-//     const row = state.response.list.find(x => x.id == ids[0]);
+//     const row = state.response.items.find(x => x.id == ids[0]);
 //     routerPush({ name: routeName('sales_leave-stock-order-generate'), query: { title: '生成出库单' + row?.number ?? '', id: row?.id } });
 //   });
 // };
-// const finish = (row?: BulkOrderResponse) => {
-//   action(row, (rows: Array<BulkOrderResponse>) => {
+// const finish = (row?: BulkOrderDto) => {
+//   action(row, (rows: Array<BulkOrderDto>) => {
 //     BulkOrderApi.finish(
 //       rows.map(item => {
 //         return item.id ?? 0;
@@ -997,7 +997,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   }
   callBack(ids);
 };
-const showSkuInfoView = async (row: Sales.BulkOrderItemResponse, type?: QtyTypeEnum) => {
+const showSkuInfoView = async (row: Sales.BulkOrderItemDto, type?: QtyTypeEnum) => {
   const request: Base.SkuInfoViewRequest = { isSales: true, qtyType: type, productType: props.productType, skuInfos: row.skuInfos };
   skuInfoViewRef.value.openDialog(request);
 };
@@ -1024,10 +1024,10 @@ const exportYjjdkExcel = (id: number | undefined, type: string) => {
     BulkOrderApi.exportYjjdk(ids, type);
   });
 };
-const showBatch = (row: Sales.BulkOrderItemResponse) => {
+const showBatch = (row: Sales.BulkOrderItemDto) => {
   routerPush({ name: 'sales_bulk-order-item-batch', query: { productType: props.productType, bulkOrderItemId: row.id } });
 };
-const showPlan = (row: Sales.BulkOrderItemResponse) => {
+const showPlan = (row: Sales.BulkOrderItemDto) => {
   routerPush({ name: 'sales_bulk-order-item-plan', query: { productType: props.productType, bulkOrderItemId: row.id } });
 };
 const exportPickingBill = async (id?: number) => {

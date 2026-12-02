@@ -18,7 +18,7 @@ const props = defineProps({
 const dictionaryStore = useDictionaryStore();
 const initData = () => {
   let data = {
-    warehouses: [] as BasicData.WarehouseResponse[],
+    warehouses: [] as BasicData.WarehouseDto[],
     enterStockBusinessTypeDict: dictionaryStore.getItems('EnterStockBusinessType'),
     leaveStockBusinessTypeDict: dictionaryStore.getItems('LeaveStockBusinessType'),
     statisticsReportCustomerConfigDict:
@@ -29,13 +29,13 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Report.SpuStockActionLogStatisticsResponse, Report.SpuStockActionLogStatisticsRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Report.SpuStockActionLogStatisticsDto, Report.SpuStockActionLogStatisticsRequest>({
   api: SpuStockActionLogStatisticsApi.query,
   rowKey: row => `${row.spuId}|${row.warehouseId}`,
   tableColumns: [
@@ -166,7 +166,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -179,7 +179,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },

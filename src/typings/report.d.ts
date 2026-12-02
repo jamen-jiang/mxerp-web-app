@@ -6,7 +6,7 @@ declare namespace Report {
     month: string | null;
     types: Array<string> | null;
   }
-  interface SpuStockActionLogStatisticsRequest extends Base.PageRequest {
+  interface SpuStockActionLogStatisticsRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     type: string | null;
     spuId: number | null;
@@ -14,7 +14,7 @@ declare namespace Report {
     createdOnStart: Date | null;
     createdOnEnd: Date | null;
   }
-  interface SpuStockActionLogStatisticsResponse {
+  interface SpuStockActionLogStatisticsDto {
     /** 产品Id */
     spuId: number | null;
 
@@ -45,7 +45,7 @@ declare namespace Report {
     /** 动态列：业务类型/客户代码 -> 数量 */
     dynamics: Record<string, number> | null;
   }
-  interface EndProductStockActionLogStatisticsRequest extends Base.PageRequest {
+  interface EndProductStockActionLogStatisticsRequest extends Base.PagedResultRequestDto {
     createdOnStart: Date | null;
     createdOnEnd: Date | null;
     spuId: number | null;
@@ -53,7 +53,7 @@ declare namespace Report {
     degreesType: string | null;
   }
   /** 镜种出入库记录统计响应 */
-  interface EndProductStockActionLogStatisticsResponse {
+  interface EndProductStockActionLogStatisticsDto {
     /** 镜种Id */
     spuId: number | null;
 

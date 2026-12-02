@@ -1,13 +1,13 @@
 declare namespace BasicData {
-  interface StoreRequest extends Base.PageRequest {
+  interface StoreRequest extends Base.PagedResultRequestDto {
     companyId: number | null;
     code: string | null;
     name: string | null;
   }
-  interface GetBasicStoresRequest extends Base.PageRequest {
+  interface GetBasicStoresRequest extends Base.PagedResultRequestDto {
     code: string | null;
   }
-  interface StoreResponse extends Base.Response {
+  interface StoreDto extends Base.AuditedEntityDto {
     companyId?: number | null;
     companyCode?: string | null;
     companyName?: string | null;
@@ -29,9 +29,9 @@ declare namespace BasicData {
     billingAddress?: string | null;
     signer?: string | null;
     convertCode?: string | null;
-    storeContacts?: Array<StoreContactResponse>;
+    storeContacts?: Array<StoreContactDto>;
   }
-  interface StoreContactResponse extends Base.Response {
+  interface StoreContactDto extends Base.AuditedEntityDto {
     storeId?: number | null;
     name?: string | null;
     companyId?: number | null;
@@ -41,11 +41,11 @@ declare namespace BasicData {
     area?: string | null;
     address?: string | null;
   }
-  interface CurrencyRequest extends Base.PageRequest {
+  interface CurrencyRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface CurrencyResponse extends Base.Response {
+  interface CurrencyDto extends Base.AuditedEntityDto {
     code?: string | null;
     name?: string | null;
     symbol?: string | null;
@@ -54,19 +54,19 @@ declare namespace BasicData {
     standard?: boolean;
     isEnable?: boolean;
   }
-  interface SalesSpuRequest extends Base.PageRequest {
+  interface SalesSpuRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     companyId: number | null;
     code: string | null;
     spuId: number | null;
     warehouseId: number | null;
   }
-  interface GetBasicSalesSpusRequest extends Base.PageRequest {
+  interface GetBasicSalesSpusRequest extends Base.PagedResultRequestDto {
     productType: string;
     companyId: number | null;
     code: string | null;
   }
-  interface SalesSpuResponse extends Base.Response {
+  interface SalesSpuDto extends Base.AuditedEntityDto {
     productType?: string;
     companyId?: number | null;
     companyCode?: string | null;
@@ -78,15 +78,15 @@ declare namespace BasicData {
     retailOrderPacketInfo?: string | null;
     price?: number | null;
     currencyCode?: string | null;
-    salesSpuAssignItems?: Array<SalesSpuAssignItemResponse>;
-    salesSpuWorkSteps?: Array<SalesSpuWorkStepResponse>;
-    salesSpuRoutings?: Array<SalesSpuRoutingResponse>;
+    salesSpuAssignItems?: Array<SalesSpuAssignItemDto>;
+    salesSpuWorkSteps?: Array<SalesSpuWorkStepDto>;
+    salesSpuRoutings?: Array<SalesSpuRoutingDto>;
     workStepIds?: Array<number> | null;
     attachmentIds?: Array<number> | null;
     markingAttachmentIds?: Array<number> | null;
     attributes?: Record<string, any>;
   }
-  interface SalesSpuAssignItemResponse {
+  interface SalesSpuAssignItemDto {
     id?: number | null;
     salesSpuId?: number | null;
     sequence?: number | null;
@@ -102,7 +102,7 @@ declare namespace BasicData {
     warehouseName?: string | null;
     isPriorityCustomized?: boolean;
   }
-  interface SalesSpuWorkStepResponse {
+  interface SalesSpuWorkStepDto {
     id?: number | null;
     salesSpuId?: number | null;
     workStepId?: number | null;
@@ -110,7 +110,7 @@ declare namespace BasicData {
     workStepCode?: string | null;
     workStepName?: string | null;
   }
-  interface SalesSpuRoutingResponse {
+  interface SalesSpuRoutingDto {
     id?: number | null;
     salesSpuId?: number | null;
     spuId?: number | null;
@@ -124,14 +124,14 @@ declare namespace BasicData {
     spuId: number;
     routingId: number;
   }
-  interface CustomerSpuRequest extends Base.PageRequest {
+  interface CustomerSpuRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     companyId: number | null;
     salesSpuCode: string | null;
     code: string | null;
     name: string | null;
   }
-  interface CustomerSpuResponse extends Base.Response {
+  interface CustomerSpuDto extends Base.AuditedEntityDto {
     productType?: string;
     code?: string | null;
     name?: string | null;
@@ -147,14 +147,14 @@ declare namespace BasicData {
     brandName?: string | null;
     attachmentIds?: Array<number> | null;
   }
-  // interface GetBasicCustomerLensesRequest extends Base.PageRequest {
+  // interface GetBasicCustomerLensesRequest extends Base.PagedResultRequestDto {
   //   salesLensId: number | null;
   //   code: string | null;
   // }
-  interface DiameterRequest extends Base.PageRequest {
+  interface DiameterRequest extends Base.PagedResultRequestDto {
     size: number | null;
   }
-  interface DiameterResponse extends Base.Response {
+  interface DiameterDto extends Base.AuditedEntityDto {
     size?: number | null;
     color?: string | null;
     r?: number | null;
@@ -163,14 +163,14 @@ declare namespace BasicData {
     isDefault?: boolean;
     remark?: string | null;
   }
-  interface EmployeeRequest extends Base.PageRequest {
+  interface EmployeeRequest extends Base.PagedResultRequestDto {
     number: string | null;
     barCode: string | null;
     name: string | null;
     departmentId: number | null;
     isEnable: boolean | null;
   }
-  interface EmployeeResponse extends Base.Response {
+  interface EmployeeDto extends Base.AuditedEntityDto {
     number?: string | null;
     barCode?: string | null;
     name?: string | null;
@@ -182,11 +182,11 @@ declare namespace BasicData {
     remark?: string | null;
     disabled: boolean;
   }
-  interface SupplierRequest extends Base.PageRequest {
+  interface SupplierRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface SupplierResponse extends Base.Response {
+  interface SupplierDto extends Base.AuditedEntityDto {
     code?: string | null;
     oldCode?: string | null;
     name?: string | null;
@@ -204,31 +204,31 @@ declare namespace BasicData {
     deliveryMode?: string | null;
     remark?: string | null;
   }
-  interface DictionaryRequest extends Base.PageRequest {
+  interface DictionaryRequest extends Base.PagedResultRequestDto {
     name: string | null;
     category: string | null;
   }
-  interface DictionaryResponse extends Base.Response {
+  interface DictionaryDto extends Base.AuditedEntityDto {
     name?: string | null;
     category?: string | null;
     remark?: string | null;
-    dictionaryItems?: Array<DictionaryItemResponse>;
+    dictionaryItems?: Array<DictionaryItemDto>;
   }
-  interface DictionaryItemRequest extends Base.PageRequest {
+  interface DictionaryItemRequest extends Base.PagedResultRequestDto {
     dictionaryId: number;
     label: string | null;
     value: string | null;
   }
-  interface DictionaryItemResponse extends Base.Response {
+  interface DictionaryItemDto extends Base.EntityDto {
     dictionaryId?: number | null;
     label?: string | null;
     enLabel?: string | null;
     value?: string | null;
     sort?: number | null;
     remark?: string | null;
-    i18ns?: Array<I18nResponse> | null;
+    i18ns?: Array<I18nDto> | null;
   }
-  interface LensRequest extends Base.PageRequest {
+  interface LensRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
     createdByName: string | null;
@@ -237,7 +237,7 @@ declare namespace BasicData {
     supplierCode: string | null;
   }
 
-  interface LensResponse extends Base.Response {
+  interface LensDto extends Base.AuditedEntityDto {
     code?: string | null;
     name?: string | null;
     description?: string | null;
@@ -266,12 +266,12 @@ declare namespace BasicData {
     supplierNumber?: string | null;
     currencyCode?: string | null;
   }
-  interface ProcessRequest extends Base.PageRequest {
+  interface ProcessRequest extends Base.PagedResultRequestDto {
     type: string | null;
     code: string | null;
     name: string | null;
   }
-  interface ProcessResponse extends Base.Response {
+  interface ProcessDto extends Base.AuditedEntityDto {
     type?: string | null;
     code?: string | null;
     name?: string | null;
@@ -281,11 +281,11 @@ declare namespace BasicData {
     isKCUsable?: boolean;
     remark?: string | null;
   }
-  export interface WarehouseRequest extends Base.PageRequest {
+  export interface WarehouseRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  export interface WarehouseResponse extends Base.Response {
+  export interface WarehouseDto extends Base.AuditedEntityDto {
     code?: string | null;
     name?: string | null;
     address?: string | null;
@@ -294,11 +294,11 @@ declare namespace BasicData {
     isDefault?: boolean;
     remark?: string | null;
   }
-  interface WorkStepRequest extends Base.PageRequest {
+  interface WorkStepRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface WorkStepResponse extends Base.Response {
+  interface WorkStepDto extends Base.AuditedEntityDto {
     prevSequence?: number | null;
     prevName?: string | null;
     nextSequence?: number | null;
@@ -312,32 +312,32 @@ declare namespace BasicData {
     isMust?: boolean;
     remark?: string | null;
   }
-  interface BrandRequest extends Base.PageRequest {
+  interface BrandRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface BrandResponse extends Base.Response {
+  interface BrandDto extends Base.AuditedEntityDto {
     code?: string | null;
     name?: string | null;
     remark?: string | null;
   }
-  interface RoutingRequest extends Base.PageRequest {
+  interface RoutingRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
     disabled?: boolean | null;
   }
-  interface RoutingResponse extends Base.Response {
+  interface RoutingDto extends Base.AuditedEntityDto {
     code?: string | null;
     name?: string | null;
     disabled?: boolean;
     remark?: string | null;
-    routingSteps?: Array<RoutingStepResponse>;
+    routingSteps?: Array<RoutingStepDto>;
     /** 工序Id集合（后端计算属性） */
     workStepIds?: Array<number>;
     /** 工序行数量（后端计算属性） */
     stepCount?: number;
   }
-  interface RoutingStepResponse {
+  interface RoutingStepDto {
     id?: number | null;
     routingId?: number | null;
     sequence?: number | null;
@@ -367,11 +367,11 @@ declare namespace BasicData {
     remark?: string | null;
     steps?: Array<RoutingStepPayload>;
   }
-  interface RetailOrderWorkStepRequest extends Base.PageRequest {
+  interface RetailOrderWorkStepRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface RetailOrderWorkStepResponse extends Base.Response {
+  interface RetailOrderWorkStepDto extends Base.AuditedEntityDto {
     sequence?: number | null;
     departmentId?: number | null;
     departmentCode?: string | null;
@@ -384,7 +384,7 @@ declare namespace BasicData {
     nextName?: string | null;
     remark?: string | null;
   }
-  interface SemiProductLensRequest extends Base.PageRequest {
+  interface SemiProductLensRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
     supplierCode: string | null;
@@ -393,7 +393,7 @@ declare namespace BasicData {
     createdOnEnd: Date | null;
   }
 
-  interface SemiProductLensResponse extends Base.Response {
+  interface SemiProductLensDto extends Base.AuditedEntityDto {
     code?: string | null;
     name?: string | null;
     description?: string | null;
@@ -406,10 +406,10 @@ declare namespace BasicData {
     lensStyle?: string | null;
     coating?: string | null;
     unit?: string | null;
-    semiProductLensItems?: Array<SemiProductLensItemResponse>;
+    semiProductLensItems?: Array<SemiProductLensItemDto>;
   }
 
-  interface SemiProductLensItemResponse extends SemiProductLensResponse {
+  interface SemiProductLensItemDto extends SemiProductLensDto {
     semiProductLensId?: number | null;
     diameter?: number | null;
     base?: number | null;
@@ -420,16 +420,16 @@ declare namespace BasicData {
     eThk?: number | null;
     sag?: number | null;
   }
-  interface I18nResponse extends Base.Response {
+  interface I18nDto extends Base.EntityDto {
     type?: string | null;
     relationId?: number | null;
     language?: string | null;
     value?: string | null;
   }
-  interface SMDCustomerRequest extends Base.PageRequest {
+  interface SMDCustomerRequest extends Base.PagedResultRequestDto {
     code?: string | null;
   }
-  interface SMDCustomerResponse extends Base.Response {
+  interface SMDCustomerDto extends Base.AuditedEntityDto {
     parentCustomerCode?: string | null;
     code?: string | null;
     sender?: string | null;
@@ -487,13 +487,13 @@ declare namespace BasicData {
     extendedField3?: string | null;
     extendedField4?: string | null;
   }
-  interface AttributeRequest extends Base.PageRequest {
+  interface AttributeRequest extends Base.PagedResultRequestDto {
     productType: string;
     scope: string;
     code: string | null;
     name: string | null;
   }
-  interface AttributeResponse extends Base.Response {
+  interface AttributeDto extends Base.AuditedEntityDto {
     productType?: string | null;
     scope?: string | null;
     code?: string | null;
@@ -505,34 +505,34 @@ declare namespace BasicData {
     isFilter?: boolean;
     sort?: number | null;
     remark?: string | null;
-    attributeItems?: Array<AttributeItemResponse>;
-    attributeValidateRules?: Array<AttributeValidateRuleResponse>;
+    attributeItems?: Array<AttributeItemDto>;
+    attributeValidateRules?: Array<AttributeValidateRuleDto>;
   }
-  interface AttributeItemResponse extends Base.Response {
+  interface AttributeItemDto extends Base.EntityDto {
     attributeId?: number | null;
     value?: string | null;
     name?: string | null;
     isDefault?: boolean;
     sort?: number | null;
   }
-  interface AttributeValidateRuleResponse extends Base.Response {
+  interface AttributeValidateRuleDto extends Base.EntityDto {
     attributeId?: number | null;
     expression?: string | null;
     errorMessage?: string | null;
     sort?: number | null;
   }
-  interface SpuRequest extends Base.PageRequest {
+  interface SpuRequest extends Base.PagedResultRequestDto {
     productType: string;
     supplierId: number | null;
     code: string | null;
     name: string | null;
     attributes: Record<string, any> | null;
   }
-  interface GetBasicSpusRequest extends Base.PageRequest {
+  interface GetBasicSpusRequest extends Base.PagedResultRequestDto {
     productType: string;
     code: string | null;
   }
-  interface SpuResponse extends Base.Response {
+  interface SpuDto extends Base.AuditedEntityDto {
     productType?: string | null;
     group?: string | null;
     supplierId?: number | null;
@@ -559,16 +559,16 @@ declare namespace BasicData {
     remark?: string | null;
     attributes?: Record<string, any>;
     companyIds?: Array<number>;
-    companies?: Array<BasicData.CompanyResponse>;
+    companies?: Array<BasicData.CompanyDto>;
   }
-  interface SkuRequest extends Base.PageRequest {
+  interface SkuRequest extends Base.PagedResultRequestDto {
     productType: string;
     spuId: number | null;
     opc: string | null;
     supplierId: number | null;
     keyAttributes: Record<string, any> | null;
   }
-  interface SkuResponse extends Base.Response {
+  interface SkuDto extends Base.AuditedEntityDto {
     productType?: string | null;
     supplierId?: number | null;
     supplierCode?: string | null;
@@ -599,13 +599,13 @@ declare namespace BasicData {
     otherAttributes?: Record<string, any>;
     attributes?: Record<string, any>;
   }
-  interface SalesSkuRequest extends Base.PageRequest {
+  interface SalesSkuRequest extends Base.PagedResultRequestDto {
     productType: string;
     companyId: number | null;
     salesSpuCode: string | null;
     keyAttributes: Record<string, any> | null;
   }
-  interface SalesSkuResponse extends Base.Response {
+  interface SalesSkuDto extends Base.AuditedEntityDto {
     productType?: string | null;
     companyId?: number | null;
     companyCode?: string | null;
@@ -621,32 +621,32 @@ declare namespace BasicData {
     otherAttributes?: Record<string, any>;
     attributes?: Record<string, any>;
   }
-  interface TaxRateRequest extends Base.PageRequest {
+  interface TaxRateRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface TaxRateResponse extends Base.Response {
+  interface TaxRateDto extends Base.AuditedEntityDto {
     code?: string | null;
     name?: string | null;
     rate?: number | null;
     sort?: number | null;
     remark?: string | null;
   }
-  interface UnitRequest extends Base.PageRequest {
+  interface UnitRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface UnitResponse extends Base.Response {
+  interface UnitDto extends Base.AuditedEntityDto {
     code?: string | null;
     name?: string | null;
     sort?: number | null;
     remark?: string | null;
   }
-  interface PositionRequest extends Base.PageRequest {
+  interface PositionRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface PositionResponse extends Base.Response {
+  interface PositionDto extends Base.AuditedEntityDto {
     category?: string | null;
     code?: string | null;
     name?: string | null;
@@ -656,20 +656,20 @@ declare namespace BasicData {
     sort?: number | null;
     remark?: string | null;
   }
-  interface SpuBrandRequest extends Base.PageRequest {
+  interface SpuBrandRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface SpuBrandResponse extends Base.Response {
+  interface SpuBrandDto extends Base.AuditedEntityDto {
     code?: string | null;
     name?: string | null;
     remark?: string | null;
   }
-  interface CompanyRequest extends Base.PageRequest {
+  interface CompanyRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
   }
-  interface CompanyResponse extends Base.Response {
+  interface CompanyDto extends Base.AuditedEntityDto {
     region?: string | null;
     group?: string | null;
     code?: string | null;
@@ -688,34 +688,34 @@ declare namespace BasicData {
     billingAddress?: string | null;
     sort?: number | null;
     remark?: string | null;
-    companyContacts?: Array<CompanyContactResponse>;
+    companyContacts?: Array<CompanyContactDto>;
   }
-  interface CompanyContactResponse extends Base.Response {
+  interface CompanyContactDto extends Base.AuditedEntityDto {
     companyId?: number | null;
     name?: string | null;
     telephone?: string | null;
     area?: string | null;
     address?: string | null;
   }
-  interface SalesSpuOtherAssignItemRequest extends Base.PageRequest {
+  interface SalesSpuOtherAssignItemRequest extends Base.PagedResultRequestDto {
     companyId: number | null;
     salesSpuCode: string | null;
     coating: string | null;
     spuId: number | null;
     warehouseId: number | null;
   }
-  interface SalesSpuOtherAssignItemResponse extends Base.Response, Base.Company, Base.SalesSpu, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface SalesSpuOtherAssignItemDto extends Base.AuditedEntityDto, Base.Company, Base.SalesSpu, Base.Spu, Base.Supplier, Base.Warehouse {
     coating?: string | null;
   }
   /** 成品代码配置分页请求 */
-  interface EndProductCodeConfigRequest extends Base.PageRequest {
+  interface EndProductCodeConfigRequest extends Base.PagedResultRequestDto {
     category: string | null;
     code: string | null;
     degreesType: string | null;
   }
 
   /** 成品代码配置响应 */
-  interface EndProductCodeConfigResponse extends Base.Response {
+  interface EndProductCodeConfigDto extends Base.AuditedEntityDto {
     category?: string | null;
     spuId?: number | null;
     spuCode?: string | null;

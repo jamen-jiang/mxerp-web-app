@@ -7,26 +7,26 @@ export default class StoreApi {
   //获取门店列表基础数据
   static getBasicStores = (params: BasicData.GetBasicStoresRequest) => {
     let url = '/Store/GetBasicStores';
-    return Alova.Get<Array<BasicData.StoreResponse>>(url, { params });
+    return Alova.Get<Array<BasicData.StoreDto>>(url, { params });
   };
   //门店视图
   static query = (params: BasicData.StoreRequest) => {
     let url = '/Store/Query';
-    return Alova.Get<Base.PageResponse<BasicData.StoreResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.StoreDto>>(url, { params, showLoading: true });
   };
   //门店详情
   static detail = (id: Number) => {
     let url = '/Store/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.StoreResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.StoreDto>(url, { params, showLoading: true });
   };
   //门店保存
-  static add = (data: BasicData.StoreResponse) => {
+  static add = (data: BasicData.StoreDto) => {
     let url = '/Store/Add';
     return Alova.Put(url, data, { showLoading: true });
   };
   //门店保存
-  static modify = (data: BasicData.StoreResponse) => {
+  static modify = (data: BasicData.StoreDto) => {
     let url = '/Store/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

@@ -7,26 +7,26 @@ export default class SpuBrandApi {
   //获取产品品牌列表基础数据
   static getBasicSpuBrands = () => {
     let url = '/SpuBrand/GetBasicSpuBrands';
-    return Alova.Get<Array<BasicData.SpuBrandResponse>>(url);
+    return Alova.Get<Array<BasicData.SpuBrandDto>>(url);
   };
   //产品品牌视图
   static query = (params: BasicData.SpuBrandRequest) => {
     let url = '/SpuBrand/Query';
-    return Alova.Get<Base.PageResponse<BasicData.SpuBrandResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.SpuBrandDto>>(url, { params, showLoading: true });
   };
   //产品品牌详情
   static detail = (id: Number) => {
     let url = '/SpuBrand/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.SpuBrandResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.SpuBrandDto>(url, { params, showLoading: true });
   };
   //产品品牌添加
-  static add = (data: BasicData.SpuBrandResponse) => {
+  static add = (data: BasicData.SpuBrandDto) => {
     let url = '/SpuBrand/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //产品品牌修改
-  static modify = (data: BasicData.SpuBrandResponse) => {
+  static modify = (data: BasicData.SpuBrandDto) => {
     let url = '/SpuBrand/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

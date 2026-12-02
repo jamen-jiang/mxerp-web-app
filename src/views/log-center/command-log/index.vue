@@ -7,12 +7,12 @@ import { $t } from '@/locales';
 defineOptions({ name: 'CommandLog' });
 const initData = () => {
   let data = {
-    current: {} as LogCenter.CommandLogResponse,
+    current: {} as LogCenter.CommandLogDto,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.CommandLogResponse, LogCenter.CommandLogRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.CommandLogDto, LogCenter.CommandLogRequest>({
   api: CommandLogApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [

@@ -5,23 +5,23 @@ import Alova from '@/alova';
  */
 export default class ErrorEventApi {
   //错误事件配置视图
-  static query = (params: Base.PageRequest) => {
+  static query = (params: Base.PagedResultRequestDto) => {
     let url = '/ErrorEvent/Query';
-    return Alova.Get<Base.PageResponse<Event.ErrorEventResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Event.ErrorEventDto>>(url, { params, showLoading: true });
   };
   //错误事件配置详情
   static detail = (id: Number) => {
     let url = '/ErrorEvent/Detail';
     let params = { id: id };
-    return Alova.Get<Event.ErrorEventResponse>(url, { params, showLoading: true });
+    return Alova.Get<Event.ErrorEventDto>(url, { params, showLoading: true });
   };
   //错误事件配置添加
-  static add = (data: Event.ErrorEventResponse) => {
+  static add = (data: Event.ErrorEventDto) => {
     let url = '/ErrorEvent/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //错误事件配置修改
-  static modify = (data: Event.ErrorEventResponse) => {
+  static modify = (data: Event.ErrorEventDto) => {
     let url = '/ErrorEvent/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

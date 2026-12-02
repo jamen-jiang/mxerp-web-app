@@ -12,20 +12,20 @@ import WarehouseApi from '@/api/warehouse.js';
 defineOptions({ name: 'SalesSpuOtherAssignItem' });
 const initData = () => {
   let data = {
-    companies: [] as Array<BasicData.CompanyResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
     salesSpus: [] as Array<Base.ComboBoxItem>,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SalesSpuOtherAssignItemResponse, BasicData.SalesSpuOtherAssignItemRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SalesSpuOtherAssignItemDto, BasicData.SalesSpuOtherAssignItemRequest>({
   api: SalesSpuOtherAssignItemApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -163,25 +163,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => row.warehouseName,
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -205,7 +205,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.companies,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -235,7 +235,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -248,7 +248,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },

@@ -6,7 +6,7 @@ import { MasterEnum } from '@/enums';
 import RoleApi from '@/api/role';
 import { $t } from '@/locales';
 defineOptions({ name: 'Role' });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<System.RoleResponse, System.RoleRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<System.RoleDto, System.RoleRequest>({
   api: RoleApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -43,25 +43,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',

@@ -24,9 +24,9 @@ const initData = () => {
       height: 600,
     },
     key: 0,
-    purchaseRequisitionOrder: {} as PurchaseRequisition.PurchaseRequisitionOrderResponse,
-    leaveStockBatchs: [] as Array<Warehouse.LeaveStockBatchResponse>,
-    purchaseBatchs: [] as Array<Purchase.PurchaseBatchResponse>,
+    purchaseRequisitionOrder: {} as PurchaseRequisition.PurchaseRequisitionOrderDto,
+    leaveStockBatchs: [] as Array<Warehouse.LeaveStockBatchDto>,
+    purchaseBatchs: [] as Array<Purchase.PurchaseBatchDto>,
   };
   return data;
 };
@@ -37,7 +37,7 @@ const purchaseBatchCancelFormRef = ref();
 const generateLeaveStockBatchFormRef = ref();
 const generatePurchaseBatchFormRef = ref();
 const leaveStockBatchTable = reactive(
-  useTable<Warehouse.LeaveStockBatchResponse, Warehouse.LeaveStockBatchRequest>({
+  useTable<Warehouse.LeaveStockBatchDto, Warehouse.LeaveStockBatchRequest>({
     rowKey: row => row.id ?? 0,
     tableColumns: [
       {
@@ -115,7 +115,7 @@ const leaveStockBatchTable = reactive(
         },
       },
       {
-        key: 'finishedOn',
+        key: 'finishedTime',
         title: '完成时间',
         width: 160,
         align: 'center',
@@ -130,13 +130,13 @@ const leaveStockBatchTable = reactive(
         },
       },
       {
-        key: 'createdByName',
+        key: 'creator',
         title: () => $t('Common.CreatedByName'),
         width: 100,
         align: 'center',
       },
       {
-        key: 'createdOn',
+        key: 'creationTime',
         title: () => $t('Common.CreatedOn'),
         width: 160,
         align: 'center',
@@ -164,7 +164,7 @@ const leaveStockBatchTable = reactive(
   })
 );
 const purchaseBatchTable = reactive(
-  useTable<Purchase.PurchaseBatchResponse, Purchase.PurchaseBatchRequest>({
+  useTable<Purchase.PurchaseBatchDto, Purchase.PurchaseBatchRequest>({
     rowKey: row => row.id ?? 0,
     tableColumns: [
       {
@@ -242,7 +242,7 @@ const purchaseBatchTable = reactive(
         },
       },
       {
-        key: 'finishedOn',
+        key: 'finishedTime',
         title: '完成时间',
         width: 160,
         align: 'center',
@@ -257,13 +257,13 @@ const purchaseBatchTable = reactive(
         },
       },
       {
-        key: 'createdByName',
+        key: 'creator',
         title: () => $t('Common.CreatedByName'),
         width: 100,
         align: 'center',
       },
       {
-        key: 'createdOn',
+        key: 'creationTime',
         title: () => $t('Common.CreatedOn'),
         width: 160,
         align: 'center',
@@ -305,10 +305,10 @@ const initPurchaseBatchs = async () => {
     state.purchaseBatchs = res.data;
   });
 };
-const leaveStockBatchDetail = (row: Warehouse.LeaveStockBatchResponse) => {
+const leaveStockBatchDetail = (row: Warehouse.LeaveStockBatchDto) => {
   routerPush({ name: 'warehouse_leave-stock-batch-detail', query: { title: `出库批次详情${row?.number ?? ''}`, id: row?.id, action: ActionEnum.DETAIL } });
 };
-const purchaseBatchDetail = (row: Purchase.PurchaseBatchResponse) => {
+const purchaseBatchDetail = (row: Purchase.PurchaseBatchDto) => {
   routerPush({ name: 'purchase_purchase-batch-detail', query: { title: `采购批次详情${row?.number ?? ''}`, id: row?.id, action: ActionEnum.DETAIL } });
 };
 const cancelLeaveStockBatch = (id: number) => {

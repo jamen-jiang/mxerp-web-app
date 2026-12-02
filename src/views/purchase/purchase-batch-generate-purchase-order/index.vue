@@ -28,17 +28,17 @@ const initData = () => {
       .map(Number)
       .filter(n => !isNaN(n)),
     productType: route.query.productType as string,
-    purchaseBatchs: [] as Array<Purchase.PurchaseBatchResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
-    companyContacts: [] as Array<BasicData.CompanyContactResponse> | undefined,
-    positions: [] as Array<BasicData.PositionResponse>,
+    purchaseBatchs: [] as Array<Purchase.PurchaseBatchDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
+    companyContacts: [] as Array<BasicData.CompanyContactDto> | undefined,
+    positions: [] as Array<BasicData.PositionDto>,
     key: undefined as number | undefined,
     view: route.query.productType == ProductTypeEnum.Accessory ? 'list' : 'matrix',
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Purchase.PurchaseOrderItemResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Purchase.PurchaseOrderItemDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.skuId}|${row.warehouseId}`,
   tableColumns: [
     {
@@ -190,7 +190,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Base.SkuInfoResponse> = (pageData: Array<Base.SkuInfoResponse>) => {
+const summaryColumns: DataTableCreateSummary<Base.SkuInfoDto> = (pageData: Array<Base.SkuInfoDto>) => {
   return {
     qty: {
       value: h(
@@ -260,7 +260,7 @@ const currentSkuInfos = computed({
 });
 const currentPurchaseBatch = computed(() => {
   let purchaseBatch = state.purchaseBatchs.find(x => x.id == state.key);
-  return purchaseBatch ?? ({} as Purchase.PurchaseBatchResponse);
+  return purchaseBatch ?? ({} as Purchase.PurchaseBatchDto);
 });
 watch(
   () => currentSkuInfos,
@@ -348,7 +348,7 @@ onMounted(async () => {
               v-model:value="state.form.companyId"
               label-field="code"
               value-field="id"
-              :render-label="(option: BasicData.CompanyResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"
               @update:value="companyChange"
             />
           </n-form-item>

@@ -3,7 +3,7 @@ import CompanyApi from '@/api/company';
 import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
 defineOptions({ name: 'Quotation' });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.CompanyResponse, BasicData.CompanyRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.CompanyDto, BasicData.CompanyRequest>({
   api: CompanyApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [

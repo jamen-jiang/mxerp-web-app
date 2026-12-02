@@ -6,12 +6,12 @@ import { $t } from '@/locales';
 defineOptions({ name: 'OperationLog' });
 const initData = () => {
   let data = {
-    current: {} as LogCenter.OperationLogResponse,
+    current: {} as LogCenter.OperationLogDto,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.OperationLogResponse, LogCenter.OperationLogRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.OperationLogDto, LogCenter.OperationLogRequest>({
   api: OperationLogApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [

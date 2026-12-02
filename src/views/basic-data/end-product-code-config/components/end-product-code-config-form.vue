@@ -14,14 +14,14 @@ const initData = () => {
       show: false,
       width: 400,
     },
-    form: {} as BasicData.EndProductCodeConfigResponse,
+    form: {} as BasicData.EndProductCodeConfigDto,
     categoryDict: enumStore.getItems('EndProductCodeCategoryEnum'),
     degreesTypeDict: enumStore.getItems('DegreesTypeEnum'),
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
@@ -105,7 +105,7 @@ onMounted(() => {});
             v-model:value="state.form.spuId"
             value-field="id"
             label-field="code"
-            :render-label="(option: BasicData.SpuResponse) => `${option.code}(${option.name})`"
+            :render-label="(option: BasicData.SpuDto) => `${option.code}(${option.name})`"
             @scroll="spuProps.scroll"
             @search="spuProps.search"
             @update:value="spuProps.updateValue"

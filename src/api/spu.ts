@@ -12,21 +12,21 @@ export default class SpuApi {
   //产品视图
   static query = (params: BasicData.SpuRequest) => {
     let url = '/Spu/Query';
-    return Alova.Get<Base.PageResponse<BasicData.SpuResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.SpuDto>>(url, { params, showLoading: true });
   };
   //产品详情
   static detail = (id: Number) => {
     let url = '/Spu/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.SpuResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.SpuDto>(url, { params, showLoading: true });
   };
   //产品添加
-  static add = (data: BasicData.SpuResponse) => {
+  static add = (data: BasicData.SpuDto) => {
     let url = '/Spu/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //产品修改
-  static modify = (data: BasicData.SpuResponse) => {
+  static modify = (data: BasicData.SpuDto) => {
     let url = '/Spu/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

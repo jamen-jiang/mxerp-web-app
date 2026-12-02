@@ -25,10 +25,10 @@ const props = defineProps({
     type: Number as PropType<number | null | undefined>,
   },
   skuInfos: {
-    type: Array as PropType<Array<Base.SkuInfoResponse> | null | undefined>,
+    type: Array as PropType<Array<Base.SkuInfoDto> | null | undefined>,
   },
   copySkuInfos: {
-    type: Array as PropType<Array<Base.SkuInfoResponse> | null | undefined>,
+    type: Array as PropType<Array<Base.SkuInfoDto> | null | undefined>,
   },
   isEdit: {
     type: Boolean,
@@ -58,27 +58,27 @@ const initData = () => {
     salesSpuId: null as number | undefined | null,
     spuId: null as number | undefined | null,
     warehouseId: null as number | undefined | null,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    diameters: [] as Array<BasicData.DiameterResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    diameters: [] as Array<BasicData.DiameterDto>,
     isShow: false,
     title: '',
     files: undefined as UploadFileInfo[] | undefined,
     showDropdown: false,
     x: 0,
     y: 0,
-    transformSkuInfos: [] as Array<Base.SkuInfoResponse>,
+    transformSkuInfos: [] as Array<Base.SkuInfoDto>,
     action: undefined as SkuInfoActionEnum | undefined,
   };
   return data;
 };
 const state = reactive(initData());
-const salesSpuProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicSalesSpusRequest>({
+const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
   form: { productType: props.productType ?? '', companyId: props.companyId ?? null, uniqueValues: [], code: null },
   isLoad: false,
 });
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType ?? '', uniqueValues: [], code: null },
@@ -141,7 +141,7 @@ const currentSkuInfos = computed({
       return;
     }
     // 1. 按 key 分组（一次遍历）
-    const grouped = new Map<string, Base.SkuInfoResponse[]>();
+    const grouped = new Map<string, Base.SkuInfoDto[]>();
     for (const item of skuInfos.value ?? []) {
       const key = getKey(item.salesSpuId, item.spuId, item.warehouseId);
       if (!grouped.has(key)) grouped.set(key, []);
@@ -201,7 +201,7 @@ const warehouseId = computed(() => {
     return getNumber(currentKey.value.split('|')[2]);
   }
 });
-const skus = ref<Array<Base.BasicSkuResponse>>();
+const skus = ref<Array<Base.BasicSkuDto>>();
 watch(
   () => props.skuInfos,
   () => {
@@ -264,7 +264,7 @@ watch(
     if (state.action) {
       state.action = undefined;
       state.title = '';
-      let old: Array<Base.SkuInfoResponse> = JSON.parse(JSON.stringify(currentSkuInfos.value));
+      let old: Array<Base.SkuInfoDto> = JSON.parse(JSON.stringify(currentSkuInfos.value));
       if (old.length > 0) {
         for (let i = old.length - 1; i >= 0; i--) {
           let skuInfo = old[i];
@@ -304,7 +304,7 @@ const handleUpload = async (fileList: UploadFileInfo[]) => {
   };
   await BasicApi.getSkuInfos(request).then(res => {
     const warehouse = state.warehouses.find(x => x.id == warehouseId.value);
-    let list: Array<Base.SkuInfoResponse> = res.data;
+    let list: Array<Base.SkuInfoDto> = res.data;
     list.forEach(x => {
       let id = currentSkuInfos.value?.find(p => JSON.stringify(p.skuAttributes) == JSON.stringify(x.skuAttributes) && p.warehouseId == warehouse?.id)?.id;
       x.id = id;
@@ -406,7 +406,7 @@ const addKey = () => {
       window.$message?.error(`产品已存在!`);
       return;
     }
-    let newSkuInfos: Array<Base.SkuInfoResponse> = [];
+    let newSkuInfos: Array<Base.SkuInfoDto> = [];
     if (state.transformSkuInfos.length > 0) {
       state.transformSkuInfos.forEach(x => {
         let item = skuInfos.value?.find(a => a.salesSkuId == x.salesSkuId && a.skuId == x.skuId && a.warehouseId == x.warehouseId);
@@ -518,7 +518,7 @@ const handleModify = () => {
   state.action = SkuInfoActionEnum.EDIT;
   state.title = '修改';
 };
-const handleTransform = (skuInfos: Array<Base.SkuInfoResponse>) => {
+const handleTransform = (skuInfos: Array<Base.SkuInfoDto>) => {
   state.salesSpuId = null;
   state.spuId = null;
   state.warehouseId = null;
@@ -537,7 +537,7 @@ const getNumber = (num?: string | null) => {
   }
   return null;
 };
-const getKeys = (list: Base.SkuInfoResponse[] | undefined | null) => {
+const getKeys = (list: Base.SkuInfoDto[] | undefined | null) => {
   if (!list) return [];
   const keys = list.map(x => getKey(x.salesSpuId, x.spuId, x.warehouseId));
   return [...new Set(keys)]; // 去重
@@ -620,7 +620,7 @@ defineExpose({ salesSpuId: salesSpuId, spuId: spuId, warehouseId: warehouseId, c
               label-field="code"
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
-              :render-label="(option: BasicData.SalesSpuResponse) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
             />
           </n-form-item>
         </n-gi>
@@ -637,7 +637,7 @@ defineExpose({ salesSpuId: salesSpuId, spuId: spuId, warehouseId: warehouseId, c
                 v-model:value="state.warehouseId"
                 label-field="code"
                 value-field="id"
-                :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+                :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
                 @update:value="warehouseChange"
               />
             </n-form-item>

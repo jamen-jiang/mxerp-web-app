@@ -7,26 +7,26 @@ export default class BrandApi {
   //获取品牌列表基础数据
   static getBasicBrands = () => {
     let url = '/Brand/GetBasicBrands';
-    return Alova.Get<Array<BasicData.BrandResponse>>(url);
+    return Alova.Get<Array<BasicData.BrandDto>>(url);
   };
   //品牌视图
   static query = (params: BasicData.BrandRequest) => {
     let url = '/Brand/Query';
-    return Alova.Get<Base.PageResponse<BasicData.BrandResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.BrandDto>>(url, { params, showLoading: true });
   };
   //品牌详情
   static detail = (id: Number) => {
     let url = '/Brand/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.BrandResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.BrandDto>(url, { params, showLoading: true });
   };
   //品牌添加
-  static add = (data: BasicData.BrandResponse) => {
+  static add = (data: BasicData.BrandDto) => {
     let url = '/Brand/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //品牌修改
-  static modify = (data: BasicData.BrandResponse) => {
+  static modify = (data: BasicData.BrandDto) => {
     let url = '/Brand/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

@@ -7,7 +7,7 @@ export default class SMDCustomerApi {
   //苏明达客户视图
   static query = (params: BasicData.SMDCustomerRequest) => {
     let url = '/SMDCustomer/Query';
-    return Alova.Get<Base.PageResponse<BasicData.SMDCustomerResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.SMDCustomerDto>>(url, { params, showLoading: true });
   };
   //导出
   static export = (data: BasicData.SMDCustomerRequest) => {

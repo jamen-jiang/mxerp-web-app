@@ -1,5 +1,5 @@
 declare namespace LogCenter {
-  interface OperationLogRequest extends Base.PageRequest {
+  interface OperationLogRequest extends Base.PagedResultRequestDto {
     traceId: string | null;
     userName: string | null;
     apiModule: string | null;
@@ -8,7 +8,7 @@ declare namespace LogCenter {
     endedOn: Date | null;
     isSuccess: boolean | null;
   }
-  interface OperationLogResponse {
+  interface OperationLogDto {
     id: number | null;
     traceId: string | null;
     userName: string | null;
@@ -34,7 +34,7 @@ declare namespace LogCenter {
     exception?: string | null;
     hasException?: boolean;
   }
-  interface CommandLogRequest extends Base.PageRequest {
+  interface CommandLogRequest extends Base.PagedResultRequestDto {
     traceId: string | null;
     userName: string | null;
     apiModule: string | null;
@@ -45,7 +45,7 @@ declare namespace LogCenter {
     endedOn: Date | null;
     isSuccess: boolean | null;
   }
-  interface CommandLogResponse {
+  interface CommandLogDto {
     id: number | null;
     traceId: string | null;
     userName: string | null;
@@ -67,7 +67,7 @@ declare namespace LogCenter {
     exception?: string | null;
     hasException?: boolean;
   }
-  interface SignInLogRequest extends Base.PageRequest {
+  interface SignInLogRequest extends Base.PagedResultRequestDto {
     type: string | null;
     userCode: string | null;
     userName: string | null;
@@ -75,7 +75,7 @@ declare namespace LogCenter {
     endedOn: Date | null;
     isSuccess: boolean | null;
   }
-  interface SignInLogResponse {
+  interface SignInLogDto {
     id: number | null;
     type: string | null;
     userCode: string | null;
@@ -94,12 +94,12 @@ declare namespace LogCenter {
     errorMessage?: string | null;
     exception?: string | null;
   }
-  interface SystemLogRequest extends Base.PageRequest {
+  interface SystemLogRequest extends Base.PagedResultRequestDto {
     level: string | null;
     timeStampStart: Date | null;
     timeStampEnd: Date | null;
   }
-  interface SystemLogResponse {
+  interface SystemLogDto {
     id: number | null;
     level: string | null;
     message: string | null;
@@ -108,7 +108,7 @@ declare namespace LogCenter {
     properties?: string | null;
     timeStamp?: Date | null;
   }
-  interface ExternalOrderLogRequest extends Base.PageRequest {
+  interface ExternalOrderLogRequest extends Base.PagedResultRequestDto {
     type: string | null;
     userName: string | null;
     hkNumber: string | null;
@@ -121,7 +121,7 @@ declare namespace LogCenter {
     endedOn: Date | null;
     isSuccess: boolean | null;
   }
-  interface ExternalOrderLogResponse {
+  interface ExternalOrderLogDto {
     id: number | null;
     type: string | null;
     userName: string | null;
@@ -147,7 +147,7 @@ declare namespace LogCenter {
     errorMessage?: string | null;
     exception?: string | null;
   }
-  interface AuditLogResponse extends Base.Response {
+  interface AuditLogDto extends Base.CreationAuditedEntityDto {
     id: number | null;
     entityType: string | null;
     entityId: number | null;

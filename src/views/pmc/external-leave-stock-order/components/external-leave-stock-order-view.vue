@@ -28,13 +28,13 @@ const initData = () => {
   let data = {
     salesSpus: [] as Base.ComboBoxItem[],
     externalLeaveStockOrderStatusDict: enumStore.getItems('ExternalLeaveStockOrderStatusEnum'),
-    workSteps: [] as Array<BasicData.WorkStepResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
+    workSteps: [] as Array<BasicData.WorkStepDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
   form: { uniqueValues: [], code: null },
@@ -46,13 +46,13 @@ const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRe
 //   form: { uniqueValues: [], productType: ProductTypeEnum.EndProduct, customerId: null, code: null },
 //   isLoad: true,
 // });
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<PMC.ExternalLeaveStockOrderResponse, PMC.ExternalLeaveStockOrderRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<PMC.ExternalLeaveStockOrderDto, PMC.ExternalLeaveStockOrderRequest>({
   api: ExternalLeaveStockOrderApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -316,7 +316,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '操作时间',
       width: 160,
       align: 'center',
-      render: row => (!row.currentExternalLeaveStockOrderTracking?.createdOn ? '' : dayjs(row.currentExternalLeaveStockOrderTracking?.createdOn).format('YYYY-MM-DD HH:mm:ss:SSS')),
+      render: row => (!row.currentExternalLeaveStockOrderTracking?.creationTime ? '' : dayjs(row.currentExternalLeaveStockOrderTracking?.creationTime).format('YYYY-MM-DD HH:mm:ss:SSS')),
     },
     {
       key: 'songCangKu',
@@ -529,7 +529,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'finishedOn',
+      key: 'finishedTime',
       title: '完成时间',
       width: 160,
       align: 'center',
@@ -544,13 +544,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
@@ -606,7 +606,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: storeProps.scroll,
           onSearch: storeProps.search,
-          renderLabel: (option: BasicData.StoreResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.StoreDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -619,7 +619,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.companies,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -653,7 +653,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -666,7 +666,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.workSteps,
           valueField: 'id',
           labelField: 'name',
-          renderLabel: (option: BasicData.WorkStepResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WorkStepDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -679,7 +679,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.workSteps,
           valueField: 'id',
           labelField: 'name',
-          renderLabel: (option: BasicData.WorkStepResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WorkStepDto) => `${option.code}(${option.name})`,
         };
       },
     },

@@ -7,13 +7,13 @@ export default class BulkOrderItemApi {
   //批量订单视图
   static query = (params: Sales.BulkOrderItemQueryRequest) => {
     let url = '/BulkOrderItem/Query';
-    return Alova.Get<Base.PageResponse<Sales.BulkOrderItemQueryResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Sales.BulkOrderItemQueryDto>>(url, { params, showLoading: true });
   };
   //批量订单详情
   static detail = (id?: Number) => {
     let url = '/BulkOrderItem/Detail';
     let params = { id };
-    return Alova.Get<Sales.BulkOrderItemQueryResponse>(url, { params, showLoading: true });
+    return Alova.Get<Sales.BulkOrderItemQueryDto>(url, { params, showLoading: true });
   };
   //批量订单项自动分配
   static automaticAssign = (ids: Array<number>) => {
@@ -48,7 +48,7 @@ export default class BulkOrderItemApi {
   static getSkuInfos = (id: Number) => {
     let url = '/BulkOrderItem/GetSkuInfos';
     let params = { id: id };
-    return Alova.Get<Array<Sales.BulkOrderItemSkuInfoResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Sales.BulkOrderItemSkuInfoDto>>(url, { params, showLoading: true });
   };
   //导出明细
   static exportDetail = (ids: Array<Number>) => {
@@ -60,6 +60,6 @@ export default class BulkOrderItemApi {
   static getPlan = (id?: Number) => {
     let url = '/BulkOrderItem/GetPlan';
     let params = { id };
-    return Alova.Get<Plan.PlanResponse>(url, { params, showLoading: true });
+    return Alova.Get<Plan.PlanDto>(url, { params, showLoading: true });
   };
 }

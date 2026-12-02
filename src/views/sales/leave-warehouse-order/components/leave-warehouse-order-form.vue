@@ -18,9 +18,9 @@ const initData = () => {
     form: {
       type: LeaveWarehouseOrderTypeEnum.Normal,
       leaveWarehouseOrderItems: [],
-    } as Sales.LeaveWarehouseOrderResponse,
+    } as Sales.LeaveWarehouseOrderDto,
     leaveWarehouseOrderTypeDict: enumStore.getItems('LeaveWarehouseOrderTypeEnum'),
-    leaveStockOrders: (history.state.leaveStockOrders ? JSON.parse(history.state.leaveStockOrders as string) : []) as unknown as Array<Warehouse.LeaveStockOrderResponse>,
+    leaveStockOrders: (history.state.leaveStockOrders ? JSON.parse(history.state.leaveStockOrders as string) : []) as unknown as Array<Warehouse.LeaveStockOrderDto>,
     customerAddresses: [] as Array<BasicData.CustomerAddressResponse>,
     mode: import.meta.env.MODE,
   };

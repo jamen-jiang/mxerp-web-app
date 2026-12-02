@@ -13,26 +13,26 @@ export default class SalesSpuApi {
   //获取销售产品列表基础数据
   static getBasicSalesSpus = (params: BasicData.GetBasicSalesSpusRequest) => {
     const url = '/SalesSpu/GetBasicSalesSpus';
-    return Alova.Get<Array<BasicData.SalesSpuResponse>>(url, { params });
+    return Alova.Get<Array<BasicData.SalesSpuDto>>(url, { params });
   };
   //销售产品视图
   static query = (params: BasicData.SalesSpuRequest) => {
     const url = '/SalesSpu/Query';
-    return Alova.Get<Base.PageResponse<BasicData.SalesSpuResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.SalesSpuDto>>(url, { params, showLoading: true });
   };
   //销售产品详情
   static detail = (id: Number) => {
     const url = '/SalesSpu/Detail';
     const params = { id: id };
-    return Alova.Get<BasicData.SalesSpuResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.SalesSpuDto>(url, { params, showLoading: true });
   };
   //销售产品添加
-  static add = (data: BasicData.SalesSpuResponse) => {
+  static add = (data: BasicData.SalesSpuDto) => {
     const url = '/SalesSpu/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //销售产品修改
-  static modify = (data: BasicData.SalesSpuResponse) => {
+  static modify = (data: BasicData.SalesSpuDto) => {
     const url = '/SalesSpu/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };
@@ -51,8 +51,8 @@ export default class SalesSpuApi {
   //销售产品导入模版导出
   static exportTemplate = (productType: string) => {
     const url = '/SalesSpu/ExportTemplate';
-    const data = { productType };
-    return Alova.Download(url, data);
+    const params = { productType };
+    return Alova.Download(url, undefined, { params });
   };
   //销售产品的镜种导入模版导出
   static exportSalesSpuPriceTemplate = () => {

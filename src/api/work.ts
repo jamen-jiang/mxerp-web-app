@@ -7,7 +7,7 @@ export default class WorkApi {
   //分页查询
   static query = (params: Work.WorkRequest) => {
     let url = '/Work/Query';
-    return Alova.Get<Base.PageResponse<Work.WorkResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Work.WorkDto>>(url, { params, showLoading: true });
   };
   //处理
   static handle = (workflowId: string, status: string, remark?: string) => {
@@ -19,6 +19,6 @@ export default class WorkApi {
   static terminate = (id: number) => {
     let url = '/Work/Terminate';
     const params = { id };
-    return Alova.Put<Base.PageResponse<Work.WorkResponse>>(url, undefined, { params, showLoading: true });
+    return Alova.Put<Base.PagedResultDto<Work.WorkDto>>(url, undefined, { params, showLoading: true });
   };
 }

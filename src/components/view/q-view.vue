@@ -26,11 +26,11 @@ import { $t } from '@/locales';
                 <template #header>
                   <div style="font-size: x-small">
                     <n-text type="error">{{ $t(`AuditActionEnum.${item.action}`) }}</n-text>
-                    <n-text>({{ item.createdByName }})</n-text>
+                    <n-text>({{ item.creator }})</n-text>
                   </div>
                 </template>
                 <n-performant-ellipsis style="font-size: x-small; max-width: 150px">备注: {{ item.remark }}</n-performant-ellipsis>
-                <template #footer>{{ item.createdOn }}</template>
+                <template #footer>{{ item.creationTime }}</template>
               </n-timeline-item>
             </n-timeline>
           </div>
@@ -60,14 +60,14 @@ import { $t } from '@/locales';
                 <template #header>
                   <div style="font-size: x-small">
                     <n-text type="error">{{ $t(`TaskEnum.${item.taskName}`) }}</n-text>
-                    <n-text>({{ item.handlerName }})</n-text>
+                    <n-text>({{ item.handler }})</n-text>
                   </div>
                 </template>
                 <n-flex vertical>
                   <n-performant-ellipsis style="font-size: x-small; max-width: 150px">审批结果: {{ $t(`UserTaskStatusEnum.${item.status}`) }}</n-performant-ellipsis>
                   <n-performant-ellipsis style="font-size: x-small; max-width: 150px">备注: {{ item.remark }}</n-performant-ellipsis>
                 </n-flex>
-                <template #footer>{{ item.handledOn }}</template>
+                <template #footer>{{ item.handledTime }}</template>
               </n-timeline-item>
             </n-timeline>
           </div>

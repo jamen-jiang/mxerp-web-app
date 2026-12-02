@@ -12,7 +12,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<MessageCenter.NotificationResponse, MessageCenter.OrderNotificationRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<MessageCenter.NotificationDto, MessageCenter.OrderNotificationRequest>({
   api: NotificationApi.orderQuery,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -65,7 +65,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: '推送时间',
       width: 160,
       align: 'center',
@@ -124,7 +124,7 @@ const action = (id: number | undefined, callBack: Function) => {
   }
   callBack(ids);
 };
-const orderDetail = (notification: MessageCenter.NotificationResponse) => {
+const orderDetail = (notification: MessageCenter.NotificationDto) => {
   notification.isRead = true;
   notificationStore.orderDetail(notification);
 };

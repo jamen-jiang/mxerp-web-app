@@ -10,7 +10,7 @@ const initData = () => {
       show: false,
       width: 800,
     },
-    attachments: [] as Array<Attachment.AttachmentResponse> | undefined,
+    attachments: [] as Array<Attachment.AttachmentDto> | undefined,
   };
   return data;
 };

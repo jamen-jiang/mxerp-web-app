@@ -15,7 +15,7 @@ const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
   let data = {
-    form: {} as BasicData.DictionaryResponse,
+    form: {} as BasicData.DictionaryDto,
     id: route.query.id as unknown as number | undefined,
     action: route.query.action as ActionEnum,
   };
@@ -23,7 +23,7 @@ const initData = () => {
 };
 const state = reactive(initData());
 const itemTable = reactive(
-  useTable<BasicData.DictionaryItemResponse, Base.PageRequest>({
+  useTable<BasicData.DictionaryItemDto, Base.PagedResultRequestDto>({
     rowKey: row => row.value ?? '',
     tableColumns: [
       {
@@ -132,7 +132,7 @@ const showEditItemForm = () => {
   const row = state.form.dictionaryItems?.find(x => x.value == itemTable.form.uniqueValues[0]);
   itemFormRef.value.openDialog(row);
 };
-const handleSaveItem = async (model: BasicData.DictionaryItemResponse) => {
+const handleSaveItem = async (model: BasicData.DictionaryItemDto) => {
   if (!state.form.dictionaryItems) state.form.dictionaryItems = [];
   if (state.form.dictionaryItems.indexOf(model) == -1) {
     if (state.form.dictionaryItems.find(item => item.value == model.value)) {

@@ -4,11 +4,11 @@ export const viewProps = {
     default: false,
   },
   auditLogs: {
-    type: Array<LogCenter.AuditLogResponse>,
+    type: Array<LogCenter.AuditLogDto>,
     default: undefined,
   },
   work: {
-    type: Object as PropType<Work.WorkResponse>,
+    type: Object as PropType<Work.WorkDto>,
     default: undefined,
   },
 } as const;

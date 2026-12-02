@@ -16,14 +16,14 @@ const initData = () => {
       width: 700,
       height: 450,
     },
-    form: {} as BasicData.CustomerSpuResponse,
-    brands: [] as Array<BasicData.BrandResponse>,
-    attachments: [] as Array<Attachment.AttachmentResponse> | undefined,
+    form: {} as BasicData.CustomerSpuDto,
+    brands: [] as Array<BasicData.BrandDto>,
+    attachments: [] as Array<Attachment.AttachmentDto> | undefined,
   };
   return data;
 };
 const state = reactive(initData());
-const salesSpuProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicSalesSpusRequest>({
+const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
   form: { productType: state.form.productType ?? '', uniqueValues: [], companyId: null, code: null },
@@ -159,7 +159,7 @@ onMounted(() => {});
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
               @update-value="salesSpuProps.updateValue"
-              :render-label="(option: BasicData.SalesSpuResponse) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
             />
           </n-form-item>
         </n-gi>

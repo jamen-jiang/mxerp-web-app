@@ -35,8 +35,8 @@ const props = defineProps({
 });
 const initData = () => {
   let data = {
-    suppliers: [] as Array<BasicData.SupplierResponse>,
-    warehouses: [] as BasicData.WarehouseResponse[],
+    suppliers: [] as Array<BasicData.SupplierDto>,
+    warehouses: [] as BasicData.WarehouseDto[],
     leaveStockOrderStatusDict: enumStore.getItems('LeaveStockOrderStatusEnum'),
     leaveStockBusinessTypeDict: dictionaryStore.getItems('LeaveStockBusinessType'),
     relationTypeDict: enumStore.getItems('BusinessOrderTypeEnum')?.filter(x => x.value == BusinessOrderTypeEnum.LeaveStockBatch || x.value == BusinessOrderTypeEnum.InventoryOrder),
@@ -44,14 +44,14 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
 const getColumns = () => {
-  let columns: Columns<Warehouse.LeaveStockOrderResponse> = [];
+  let columns: Columns<Warehouse.LeaveStockOrderDto> = [];
   columns.push(
     {
       type: 'selection',
@@ -206,13 +206,13 @@ const getColumns = () => {
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
@@ -280,7 +280,7 @@ const getColumns = () => {
   // );
   return columns;
 };
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.LeaveStockOrderResponse, Warehouse.LeaveStockOrderRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.LeaveStockOrderDto, Warehouse.LeaveStockOrderRequest>({
   api: LeaveStockOrderApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: getColumns(),
@@ -342,7 +342,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -355,7 +355,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -368,7 +368,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -389,7 +389,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Warehouse.LeaveStockOrderResponse> = pageData => {
+const summaryColumns: DataTableCreateSummary<Warehouse.LeaveStockOrderDto> = pageData => {
   return {
     qty: {
       value: h(
@@ -434,7 +434,7 @@ const detail = (id?: number | null) => {
     routerPush({ name: 'warehouse_leave-stock-order-detail', query: { title: `出库单详情${row?.number ?? ''}`, id: row?.id, action: ActionEnum.DETAIL } });
   });
 };
-// const businessOrderDetail = (row: Warehouse.LeaveStockOrderResponse) => {
+// const businessOrderDetail = (row: Warehouse.LeaveStockOrderDto) => {
 //   if (row.businessOrderType == BusinessOrderTypeEnum.BulkOrder) {
 //     routerPush({ name: 'sales_bulk-order-detail', query: { title: `批量订单详情${row?.businessOrderNumber ?? ''}`, id: row?.businessOrderId, action: ActionEnum.DETAIL } });
 //   } else if (row.businessOrderType == BusinessOrderTypeEnum.TransferOrder) {

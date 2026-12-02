@@ -7,14 +7,14 @@ defineOptions({ name: 'StoreContactForm' });
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as BasicData.StoreContactResponse,
+    form: {} as BasicData.StoreContactDto,
     modal: {
       title: '',
       show: false,
       width: 400,
     },
     action: ActionEnum.ADD,
-    companies: [] as Array<BasicData.CompanyResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
@@ -28,7 +28,7 @@ const rules = reactive<FormRules>({
   companyId: [{ type: 'number', required: true, message: '请选择公司', trigger: 'change' }],
 });
 // 打开弹窗
-const openDialog = async (model?: BasicData.StoreContactResponse) => {
+const openDialog = async (model?: BasicData.StoreContactDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   if (model) {
@@ -88,7 +88,7 @@ onMounted(() => {});
               v-model:value="state.form.companyId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.CompanyResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"
               @update-value="companyChange"
             />
           </n-form-item>

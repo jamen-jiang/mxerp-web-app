@@ -7,24 +7,24 @@ export default class RoutingApi {
   //工艺路线基础资料列表（下拉框用，只返回未停用的）
   static getBasicRoutings = () => {
     let url = '/Routing/GetBasicRoutings';
-    return Alova.Get<Array<BasicData.RoutingResponse>>(url);
+    return Alova.Get<Array<BasicData.RoutingDto>>(url);
   };
   //工艺路线视图
   static query = (params: BasicData.RoutingRequest) => {
     let url = '/Routing/Query';
-    return Alova.Get<Base.PageResponse<BasicData.RoutingResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.RoutingDto>>(url, { params, showLoading: true });
   };
   //工艺路线详情
   static detail = (id: Number) => {
     let url = '/Routing/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.RoutingResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.RoutingDto>(url, { params, showLoading: true });
   };
   //工艺路线工序行列表
   static getSteps = (routingId: Number) => {
     let url = '/Routing/GetSteps';
     let params = { routingId: routingId };
-    return Alova.Get<Array<BasicData.RoutingStepResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<BasicData.RoutingStepDto>>(url, { params, showLoading: true });
   };
   //工艺路线添加
   static add = (data: BasicData.RoutingPayload) => {

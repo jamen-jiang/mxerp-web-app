@@ -12,21 +12,21 @@ export default class AttributeApi {
   //属性视图
   static query = (params: BasicData.AttributeRequest) => {
     let url = '/Attribute/Query';
-    return Alova.Get<Base.PageResponse<BasicData.AttributeResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.AttributeDto>>(url, { params, showLoading: true });
   };
   //属性详情
   static detail = (id: Number) => {
     let url = '/Attribute/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.AttributeResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.AttributeDto>(url, { params, showLoading: true });
   };
   //属性添加
-  static add = (data: BasicData.AttributeResponse) => {
+  static add = (data: BasicData.AttributeDto) => {
     let url = '/Attribute/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //属性修改
-  static modify = (data: BasicData.AttributeResponse) => {
+  static modify = (data: BasicData.AttributeDto) => {
     let url = '/Attribute/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

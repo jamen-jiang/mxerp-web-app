@@ -1,9 +1,9 @@
 declare namespace Quotation {
-  interface QuotationRequest extends Base.PageRequest {
+  interface QuotationRequest extends Base.PagedResultRequestDto {
     customerCode: string | null;
     productCode: string | null;
   }
-  interface QuotationResponse {
+  interface QuotationDto {
     customerCode?: string | null;
     customerName?: string | null;
     productCode?: string | null;

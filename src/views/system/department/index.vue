@@ -10,12 +10,12 @@ import { exportXlsx } from '@/utils/xlsx.js';
 defineOptions({ name: 'Department' });
 const initData = () => {
   let data = {
-    companies: [] as Array<BasicData.CompanyResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, updateForm } = useTable<System.DepartmentResponse, System.DepartmentRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, updateForm } = useTable<System.DepartmentDto, System.DepartmentRequest>({
   api: DepartmentApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -115,25 +115,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       align: 'center',
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',

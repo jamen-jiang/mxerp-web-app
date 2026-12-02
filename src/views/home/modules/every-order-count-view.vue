@@ -8,7 +8,7 @@ defineOptions({
 
 const initData = () => {
   let data = {
-    everyOrderCounts: {} as Array<Statistics.EveryOrderCountResponse>,
+    everyOrderCounts: {} as Array<Statistics.EveryOrderCountDto>,
   };
   return data;
 };

@@ -5,27 +5,27 @@ export default class PurchaseRequisitionOrderApi {
   // 申购单视图
   static query = async (params: PurchaseRequisition.PurchaseRequisitionOrderRequest) => {
     const url = '/PurchaseRequisitionOrder/Query';
-    return Alova.Get<Base.PageResponse<PurchaseRequisition.PurchaseRequisitionOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<PurchaseRequisition.PurchaseRequisitionOrderDto>>(url, { params, showLoading: true });
   };
   //申购单项列表
   static purchaseRequisitionOrderItems = (id: Number) => {
     let url = '/PurchaseRequisitionOrder/PurchaseRequisitionOrderItems';
     let params = { id: id };
-    return Alova.Get<Array<PurchaseRequisition.PurchaseRequisitionOrderItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<PurchaseRequisition.PurchaseRequisitionOrderItemDto>>(url, { params, showLoading: true });
   };
   // 申购单详情
   static detail = async (id: number) => {
     const url = '/PurchaseRequisitionOrder/Detail';
     const params = { id };
-    return Alova.Get<PurchaseRequisition.PurchaseRequisitionOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<PurchaseRequisition.PurchaseRequisitionOrderDto>(url, { params, showLoading: true });
   };
   // 申购单添加
-  static add = async (data: PurchaseRequisition.PurchaseRequisitionOrderResponse) => {
+  static add = async (data: PurchaseRequisition.PurchaseRequisitionOrderDto) => {
     const url = '/PurchaseRequisitionOrder/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   // 申购单修改
-  static modify = async (data: PurchaseRequisition.PurchaseRequisitionOrderResponse) => {
+  static modify = async (data: PurchaseRequisition.PurchaseRequisitionOrderDto) => {
     const url = '/PurchaseRequisitionOrder/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };
@@ -78,7 +78,7 @@ export default class PurchaseRequisitionOrderApi {
   static getPlan = (id?: Number) => {
     let url = '/PurchaseRequisitionOrder/GetPlan';
     let params = { id };
-    return Alova.Get<Plan.PlanResponse>(url, { params, showLoading: true });
+    return Alova.Get<Plan.PlanDto>(url, { params, showLoading: true });
   };
   //导出申购单
   static exportBill = async (ids: Array<Number>) => {

@@ -6,7 +6,7 @@ defineOptions({ name: 'AttributeValidateRuleForm' });
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as BasicData.AttributeValidateRuleResponse,
+    form: {} as BasicData.AttributeValidateRuleDto,
     modal: {
       title: '',
       show: false,
@@ -29,7 +29,7 @@ const rules = reactive<FormRules>({
   ],
 });
 // 打开弹窗
-const openDialog = async (model?: BasicData.AttributeValidateRuleResponse) => {
+const openDialog = async (model?: BasicData.AttributeValidateRuleDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   if (model) {

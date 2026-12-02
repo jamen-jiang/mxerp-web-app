@@ -15,22 +15,22 @@ const props = defineProps({
     default: QtyTypeEnum.Qty,
   },
   salesSpu: {
-    type: Object as PropType<BasicData.SalesSpuResponse | null | undefined>,
+    type: Object as PropType<BasicData.SalesSpuDto | null | undefined>,
   },
   spu: {
-    type: Object as PropType<BasicData.SpuResponse | null | undefined>,
+    type: Object as PropType<BasicData.SpuDto | null | undefined>,
   },
   warehouse: {
-    type: Object as PropType<BasicData.WarehouseResponse | null | undefined>,
+    type: Object as PropType<BasicData.WarehouseDto | null | undefined>,
   },
   skus: {
-    type: Array as PropType<Array<Base.BasicSkuResponse> | null | undefined>,
+    type: Array as PropType<Array<Base.BasicSkuDto> | null | undefined>,
   },
   skuInfos: {
-    type: Array as PropType<Array<Base.SkuInfoResponse> | null | undefined>,
+    type: Array as PropType<Array<Base.SkuInfoDto> | null | undefined>,
   },
   diameters: {
-    type: Array as PropType<Array<BasicData.DiameterResponse> | null | undefined>,
+    type: Array as PropType<Array<BasicData.DiameterDto> | null | undefined>,
   },
   isEdit: {
     type: Boolean,
@@ -285,7 +285,7 @@ const updateEndProductStockInfos = (sph: number, cyl: number, row: any, v: numbe
   const key = `${sph}_${cyl}`;
 
   // 构建查找 Map
-  const skuInfoMap = new Map<string, Base.SkuInfoResponse>();
+  const skuInfoMap = new Map<string, Base.SkuInfoDto>();
   for (const item of skuInfos) {
     const isph = item.skuAttributes?.['SPH'];
     const icyl = item.skuAttributes?.['CYL'];

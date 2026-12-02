@@ -17,9 +17,9 @@ const initData = () => {
       width: 800,
       height: 600,
     },
-    purchaseBatch: {} as Purchase.PurchaseBatchResponse,
-    salesSpu: {} as BasicData.SalesSpuResponse,
-    skus: [] as Array<Base.BasicSkuResponse>,
+    purchaseBatch: {} as Purchase.PurchaseBatchDto,
+    salesSpu: {} as BasicData.SalesSpuDto,
+    skus: [] as Array<Base.BasicSkuDto>,
   };
   return data;
 };
@@ -40,7 +40,7 @@ const openDialog = async (id: number) => {
     state.form.remark = res.data.purchaseOrderNumber;
   });
   await init();
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems ?? []) {
     for (let item of state.purchaseBatch.skuInfos ?? []) {
       let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
@@ -52,7 +52,7 @@ const openDialog = async (id: number) => {
         .reduce((sum, row) => sum + (row.qty ?? 0), 0);
       let alreadyQty = item.pendingLeaveStockQty ?? 0; //+ (item.pendingPurchaseQty ?? 0);
       let noAssignQty = (item.oweQty ?? 0) - otherQty - alreadyQty;
-      let skuInfo: Base.SkuInfoResponse = {
+      let skuInfo: Base.SkuInfoDto = {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,
@@ -81,7 +81,7 @@ const openDialog = async (id: number) => {
           .reduce((sum, row) => sum + (row.qty ?? 0), 0);
         let alreadyQty = item.pendingLeaveStockQty ?? 0; //+ (item.pendingPurchaseQty ?? 0);
         let noAssignQty = (item.oweQty ?? 0) - otherQty - alreadyQty;
-        let skuInfo: Base.SkuInfoResponse = {
+        let skuInfo: Base.SkuInfoDto = {
           spuId: sku.spuId,
           skuId: sku.skuId,
           warehouseId: salesSpuAssignItem.warehouseId,
@@ -125,7 +125,7 @@ const changeKey = (val: string) => {
   }, 0); // 初始值 0
   const otherGroups = state.form.skuInfos
     .filter(x => x.spuId != spuId || x.warehouseId != warehouseId)
-    .reduce<{ spuId?: number | null; warehouseId?: number | null; items: Array<Base.SkuInfoResponse> }[]>((acc, item) => {
+    .reduce<{ spuId?: number | null; warehouseId?: number | null; items: Array<Base.SkuInfoDto> }[]>((acc, item) => {
       //                       ↑ 这里指定 acc 的类型
       let group = acc.find(g => g.spuId === item.spuId && g.warehouseId === item.warehouseId);
       if (!group) {

@@ -1,5 +1,5 @@
 declare namespace PurchaseRequisition {
-  interface PurchaseRequisitionOrderRequest extends Base.PageRequest {
+  interface PurchaseRequisitionOrderRequest extends Base.PagedResultRequestDto {
     number: string | null;
     serialNumber: string | null;
     departmentId: number | null;
@@ -10,7 +10,7 @@ declare namespace PurchaseRequisition {
     createdOnEnd: Date | null;
     status: string;
   }
-  interface PurchaseRequisitionOrderResponse extends Base.Response {
+  interface PurchaseRequisitionOrderDto extends Base.AuditedEntityDto {
     isAssign?: boolean;
     number?: string | null;
     serialNumber?: string | null;
@@ -29,11 +29,11 @@ declare namespace PurchaseRequisition {
     pendingLeaveStockQty?: number | null;
     status?: string;
     remark?: string | null;
-    purchaseRequisitionOrderItems: Array<PurchaseRequisitionOrderItemResponse>;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
-    work?: Work.WorkResponse;
+    purchaseRequisitionOrderItems: Array<PurchaseRequisitionOrderItemDto>;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
+    work?: Work.WorkDto;
   }
-  interface PurchaseRequisitionOrderItemResponse extends Base.SkuInfoResponse {
+  interface PurchaseRequisitionOrderItemDto extends Base.SkuInfoDto {
     id?: number | null;
     purchaseRequisitionOrderId?: number | null;
     pendingPurchaseQty?: number | null;
@@ -48,11 +48,11 @@ declare namespace PurchaseRequisition {
   }
   interface GenerateBatch {
     purchaseRequisitionOrderId?: number | null;
-    skuInfos: Array<Base.SkuInfoResponse>;
+    skuInfos: Array<Base.SkuInfoDto>;
   }
   interface AssignPurchaseRequisitionOrder {
     purchaseRequisitionOrderId?: number | null;
-    leaveStockPlanSkuInfos: Array<Base.SkuInfoResponse>;
-    purchasePlanSkuInfos: Array<Base.SkuInfoResponse>;
+    leaveStockPlanSkuInfos: Array<Base.SkuInfoDto>;
+    purchasePlanSkuInfos: Array<Base.SkuInfoDto>;
   }
 }

@@ -15,14 +15,14 @@ const initData = () => {
       show: false,
       width: 400,
     },
-    form: {} as BasicData.SalesSpuOtherAssignItemResponse,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    processes: [] as Array<BasicData.ProcessResponse>,
+    form: {} as BasicData.SalesSpuOtherAssignItemDto,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    processes: [] as Array<BasicData.ProcessDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const salesSpuProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicSalesSpusRequest>({
+const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], companyId: null, code: null },
@@ -36,7 +36,7 @@ const salesSpuProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicSa
   },
   isLoad: false,
 });
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
@@ -144,7 +144,7 @@ onMounted(() => {});
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
               @update-value="salesSpuProps.updateValue"
-              :render-label="(option: BasicData.SalesSpuResponse) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
             />
           </n-form-item>
         </n-gi>
@@ -170,7 +170,7 @@ onMounted(() => {});
               :options="state.warehouses"
               v-model:value="state.form.warehouseId"
               value-field="id"
-              :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
               @update:value="warehouseChange"
             />
           </n-form-item>

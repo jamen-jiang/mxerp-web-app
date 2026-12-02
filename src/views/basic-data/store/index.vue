@@ -14,12 +14,12 @@ defineOptions({ name: 'Store' });
 useEventBus('store-change', () => refresh());
 const initData = () => {
   let data = {
-    companies: [] as Array<BasicData.CompanyResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.StoreResponse, BasicData.StoreRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.StoreDto, BasicData.StoreRequest>({
   api: StoreApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -243,25 +243,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => row.billingAddress,
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -283,7 +283,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.companies,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },

@@ -15,14 +15,14 @@ const initData = () => {
   let data = {};
   return data;
 };
-const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
   form: { uniqueValues: [], code: null },
   isLoad: true,
 });
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.PackingSlipResponse, Sales.PackingSlipRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.PackingSlipDto, Sales.PackingSlipRequest>({
   api: PackingSlipApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -989,25 +989,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       align: 'center',
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -1050,7 +1050,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: storeProps.scroll,
           onSearch: storeProps.search,
-          renderLabel: (option: BasicData.StoreResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.StoreDto) => `${option.code}(${option.name})`,
         };
       },
     },

@@ -7,21 +7,21 @@ export default class ExpressOrderApi {
   //快递单视图
   static query = (params: Warehouse.ExpressOrderRequest) => {
     let url = '/ExpressOrder/Query';
-    return Alova.Get<Base.PageResponse<Warehouse.ExpressOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Warehouse.ExpressOrderDto>>(url, { params, showLoading: true });
   };
   //快递单详情
   static detail = (id: Number) => {
     let url = '/ExpressOrder/Detail';
     let params = { id: id };
-    return Alova.Get<Warehouse.ExpressOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<Warehouse.ExpressOrderDto>(url, { params, showLoading: true });
   };
   //快递单添加
-  static add = (data: Warehouse.ExpressOrderResponse) => {
+  static add = (data: Warehouse.ExpressOrderDto) => {
     let url = '/ExpressOrder/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //快递单修改
-  static modify = (data: Warehouse.ExpressOrderResponse) => {
+  static modify = (data: Warehouse.ExpressOrderDto) => {
     let url = '/ExpressOrder/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

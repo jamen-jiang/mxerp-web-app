@@ -5,28 +5,28 @@ export default class RetailOrderApi {
   //出库单视图
   static getBasicRetailOrders = (params: Sales.RetailOrderRequest) => {
     let url = '/RetailOrder/GetBasicRetailOrders';
-    return Alova.Get<Base.PageResponse<Sales.RetailOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Sales.RetailOrderDto>>(url, { params, showLoading: true });
   };
   // 散镜订单视图
   static query = (params: Sales.RetailOrderRequest) => {
     const url = '/RetailOrder/Query';
-    return Alova.Get<Base.PageResponse<Sales.RetailOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Sales.RetailOrderDto>>(url, { params, showLoading: true });
   };
   // 散镜订单详情
   static detail = (id?: number, number?: string) => {
     const url = '/RetailOrder/Detail';
     const params = { id, number };
-    return Alova.Get<Sales.RetailOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<Sales.RetailOrderDto>(url, { params, showLoading: true });
   };
   // 散镜订单添加
-  static add = (data: Sales.RetailOrderResponse) => {
+  static add = (data: Sales.RetailOrderDto) => {
     const url = '/RetailOrder/Add';
-    return Alova.Post<Sales.RetailOrderResponse>(url, data, { showLoading: true });
+    return Alova.Post<Sales.RetailOrderDto>(url, data, { showLoading: true });
   };
   // 散镜订单修改
-  static modify = (data: Sales.RetailOrderResponse) => {
+  static modify = (data: Sales.RetailOrderDto) => {
     const url = '/RetailOrder/Modify';
-    return Alova.Put<Sales.RetailOrderResponse>(url, data, { showLoading: true });
+    return Alova.Put<Sales.RetailOrderDto>(url, data, { showLoading: true });
   };
   // 散镜订单审核
   static check = (ids: Array<number>) => {
@@ -84,7 +84,7 @@ export default class RetailOrderApi {
   static getCanLeaveStockByNumber = (number: string) => {
     const url = '/RetailOrder/GetCanLeaveStockByNumber';
     const params = { number };
-    return Alova.Get<Sales.RetailOrderResponse>(url, { params });
+    return Alova.Get<Sales.RetailOrderDto>(url, { params });
   };
   // 导出条码贴纸
   static exportBarCode = async (type: string, number: string) => {
@@ -126,7 +126,7 @@ export default class RetailOrderApi {
   static getByNumber = (number: string) => {
     const url = '/RetailOrder/GetByNumber';
     const params = { number };
-    return Alova.Get<Sales.RetailOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<Sales.RetailOrderDto>(url, { params, showLoading: true });
   };
   // 批量更新销售镜种
   static batchModifySalesLens = (ids: Array<number>) => {

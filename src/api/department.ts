@@ -7,26 +7,26 @@ export default class DepartmentApi {
   //获取部门基础数据
   static getBasicDepartments = () => {
     let url = '/Department/GetBasicDepartments';
-    return Alova.Get<Array<System.DepartmentResponse>>(url);
+    return Alova.Get<Array<System.DepartmentDto>>(url);
   };
   //部门视图
   static query = (params: System.DepartmentRequest) => {
     let url = '/Department/Query';
-    return Alova.Get<Array<System.DepartmentResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<System.DepartmentDto>>(url, { params, showLoading: true });
   };
   //部门详情
   static detail = (id: Number) => {
     let url = '/Department/Detail';
     let params = { id: id };
-    return Alova.Get<System.DepartmentResponse>(url, { params, showLoading: true });
+    return Alova.Get<System.DepartmentDto>(url, { params, showLoading: true });
   };
   //部门添加
-  static add = (data: System.DepartmentResponse) => {
+  static add = (data: System.DepartmentDto) => {
     let url = '/Department/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //部门修改
-  static modify = (data: System.DepartmentResponse) => {
+  static modify = (data: System.DepartmentDto) => {
     let url = '/Department/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

@@ -10,14 +10,14 @@ const attributeStore = useAttributeStore();
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as Warehouse.InventoryOrderItemResponse,
+    form: {} as Warehouse.InventoryOrderItemDto,
     modal: {
       title: '',
       show: false,
       width: 800,
     },
     action: ActionEnum.ADD,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
     productType: undefined as ProductTypeEnum | undefined,
   };
   return data;
@@ -31,7 +31,7 @@ const rules = reactive<FormRules>({
   qty: [{ type: 'number', required: true, message: '请输入数量', trigger: 'blur' }],
 });
 // 打开弹窗
-const openDialog = async (productType: ProductTypeEnum, model?: Warehouse.EnterStockOrderItemResponse) => {
+const openDialog = async (productType: ProductTypeEnum, model?: Warehouse.EnterStockOrderItemDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   if (model) {
@@ -93,7 +93,7 @@ const save = async () => {
 const showSkus = () => {
   skuViewRef.value.openDialog(state.productType);
 };
-const choose = (sku: BasicData.SkuResponse) => {
+const choose = (sku: BasicData.SkuDto) => {
   state.form.skuId = sku.id;
   state.form.spuId = sku.spuId;
   state.form.spuCode = sku.spuCode;
@@ -148,7 +148,7 @@ onMounted(() => {});
               v-model:value="state.form.warehouseId"
               label-field="code"
               value-field="id"
-              :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
               @update:value="warehouseChange"
             />
           </n-form-item>

@@ -10,7 +10,7 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: {} as MessageCenter.EmailResponse,
+    form: {} as MessageCenter.EmailDto,
   };
   return data;
 };

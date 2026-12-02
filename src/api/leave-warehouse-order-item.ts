@@ -7,6 +7,6 @@ export default class LeaveWarehouseOrderItemApi {
   //出仓单项视图
   static query = (params: Sales.LeaveWarehouseOrderItemQueryRequest) => {
     let url = '/LeaveWarehouseOrderItem/Query';
-    return Alova.Get<Base.PageResponse<Sales.LeaveWarehouseOrderItemQueryResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Sales.LeaveWarehouseOrderItemQueryDto>>(url, { params, showLoading: true });
   };
 }

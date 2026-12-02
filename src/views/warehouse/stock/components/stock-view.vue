@@ -19,21 +19,21 @@ const enumStore = useEnumStore();
 const attributeStore = useAttributeStore();
 const initData = () => {
   let data = {
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    suppliers: [] as BasicData.SupplierResponse[],
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    suppliers: [] as BasicData.SupplierDto[],
     eyeTypeDict: enumStore.getItems('EyeTypeEnum'),
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
 const getColumns = () => {
-  let columns: Columns<Warehouse.StockResponse> = [];
+  let columns: Columns<Warehouse.StockDto> = [];
   columns.push(
     {
       type: 'selection',
@@ -178,7 +178,7 @@ const getColumns = () => {
   );
   return columns;
 };
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.StockResponse, Warehouse.StockRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.StockDto, Warehouse.StockRequest>({
   api: StockApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: getColumns(),
@@ -204,7 +204,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -217,7 +217,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -230,7 +230,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },

@@ -15,8 +15,8 @@ const initData = () => {
       width: 800,
       height: 700,
     },
-    form: {} as Event.ErrorEventResponse,
-    departments: [] as Array<System.DepartmentTreeResponse>,
+    form: {} as Event.ErrorEventDto,
+    departments: [] as Array<System.DepartmentTreeDto>,
     errorEventTypeDict: enumStore.getItems('ErrorEventTypeEnum'),
   };
   return data;

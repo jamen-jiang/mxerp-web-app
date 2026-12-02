@@ -7,7 +7,7 @@ export default class ExternalRetailOrderTrackingApi {
   //订单跟踪页面
   static query = (params: PMC.ExternalRetailOrderTrackingRequest) => {
     let url = '/ExternalRetailOrderTracking/Query';
-    return Alova.Get<Base.PageResponse<PMC.ExternalRetailOrderTrackingResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<PMC.ExternalRetailOrderTrackingDto>>(url, { params, showLoading: true });
   };
   static input = (data: PMC.AddExternalRetailOrderTrackingRequest) => {
     let url = '/ExternalRetailOrderTracking/Add';

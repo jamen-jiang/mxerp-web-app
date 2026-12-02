@@ -7,22 +7,22 @@ export default class InvoiceApi {
   //发票视图
   static query = (params: Finance.InvoiceRequest) => {
     let url = '/Invoice/Query';
-    return Alova.Get<Base.PageResponse<Finance.InvoiceResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Finance.InvoiceDto>>(url, { params, showLoading: true });
   };
   //发票项列表
   static invoiceItems = (id: Number) => {
     let url = '/Invoice/InvoiceItems';
     let params = { id: id };
-    return Alova.Get<Array<Finance.InvoiceItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Finance.InvoiceItemDto>>(url, { params, showLoading: true });
   };
   //发票详情
   static detail = (id: Number) => {
     let url = '/Invoice/Detail';
     let params = { id: id };
-    return Alova.Get<Finance.InvoiceResponse>(url, { params, showLoading: true });
+    return Alova.Get<Finance.InvoiceDto>(url, { params, showLoading: true });
   };
   //发票修改
-  static modify = (data: Finance.InvoiceResponse) => {
+  static modify = (data: Finance.InvoiceDto) => {
     let url = '/Invoice/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

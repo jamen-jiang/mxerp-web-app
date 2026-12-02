@@ -1,12 +1,12 @@
-import { Alova, createAlova, RequestBody } from 'alova';
-import VueHook, { VueHookType } from 'alova/vue';
-import { errorHandle, getAuthorization, openDownloadDialog } from './shared';
-import { useAuthStore, useRefStore, useStompStore } from '@/store/modules';
-import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
+import { useAuthStore, useRefStore } from '@/store/modules';
 import { toFormData } from '@/utils/array';
-import { AlovaGenericsType, CustomMethodCreateConfig, CustomRequestAdapter, CustomRequestOptions } from './type';
+import { Alova, createAlova, RequestBody } from 'alova';
 import { createServerTokenAuthentication } from 'alova/client';
+import VueHook, { VueHookType } from 'alova/vue';
+import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { customRequestAdapter } from './requestAdapter';
+import { errorHandle, getAuthorization, openDownloadDialog } from './shared';
+import { AlovaGenericsType, CustomMethodCreateConfig, CustomRequestAdapter, CustomRequestOptions } from './type';
 
 class Request {
   // alova 实例
@@ -20,6 +20,7 @@ class Request {
       axiosConfig: config,
       //关闭缓存
       cacheFor: null,
+      /*
       tokenRefresher: {
         async isExpired(response) {
           return response.status === 401;
@@ -40,13 +41,12 @@ class Request {
           }
         },
       },
+      */
       // 请求拦截器
       onRequest: async method => {
         const Authorization = getAuthorization();
         method.config.headers.Authorization = Authorization;
         this.addLoading(method.config.showLoading);
-        const stompStore = useStompStore();
-        await stompStore.reconnect();
       },
       onSuccess: async (response, _method) => {
         const data = response.data;
@@ -54,33 +54,37 @@ class Request {
           return response;
         }
         if (data.constructor.name == 'Blob') {
+          // 下载接口: 正常响应是 xlsx/zip/pdf 等二进制文件, 直接放行;
+          // 只有错误响应会被后端写成 JSON, 这时才解析出 message。
+          if (!/(json|text)/i.test(data.type)) {
+            return response;
+          }
           const reader = new FileReader();
-          reader.readAsText(data);
           return new Promise((_resolve, reject) => {
             // 处理load事件。该事件在读取操作完成时触发
             reader.onload = (e: any) => {
-              const result = JSON.parse(e.target.result);
-              //errorHandle(result.status, result.message);
-              //debugger;
-              // switch (result.status) {
-              //   case 100: {
-              //     const refStore = useRefStore();
-              //     refStore.logViewRef.appendLog(result.message);
-              //     return;
-              //   }
-              // }
-              return reject(new AxiosError(result.message, result.status));
-              //return reject(new AxiosError(result.message, result.status));
+              try {
+                const result = JSON.parse(e.target.result);
+                return reject(new AxiosError(result.message, result.status));
+              } catch {
+                return reject(new AxiosError('下载失败', '500'));
+              }
             };
+            reader.readAsText(data);
           });
         } else {
+          const results = data.results as Base.OperationResultDto[] | undefined;
+
+          if (results?.length) {
+            const refStore = useRefStore();
+            results.forEach(item => {
+              refStore.logViewRef.appendLog(item.message, item.isSuccess);
+            });
+            data.isSuccess = results.every(item => item.isSuccess);
+          }
+
           switch (data.status) {
             case 200: {
-              return data;
-            }
-            case 100: {
-              const refStore = useRefStore();
-              refStore.logViewRef.appendLog(data.message);
               return data;
             }
             default: {
@@ -100,9 +104,12 @@ class Request {
             case 400:
               message = '错误请求(400)';
               break;
-            case 401:
+            case 401: {
               message = '登录已失效，请重新登录(401)';
+              // 登录态失效: 清空本地登录信息并回到登录页, 避免停在启动页
+              await useAuthStore().resetStore();
               break;
+            }
             case 403:
               message = '拒绝访问(403)';
               break;
@@ -156,19 +163,19 @@ class Request {
       },
     });
   }
-  Get<T = any>(url: string, config?: CustomMethodCreateConfig<Base.ApiResponse<T>>) {
+  Get<T = any>(url: string, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
     return this.instance.Get(url, config);
   }
-  Post<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiResponse<T>>) {
+  Post<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
     return this.instance.Post(url, data, config);
   }
-  Put<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiResponse<T>>) {
+  Put<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
     return this.instance.Put(url, data, config);
   }
-  Delete<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiResponse<T>>) {
+  Delete<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
     return this.instance.Delete(url, data, config);
   }
-  Upload<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiResponse<T>>) {
+  Upload<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
     if (!config) {
       config = {};
     }
@@ -189,12 +196,7 @@ class Request {
           resolve(response.data);
         })
         .catch((err: AxiosError) => {
-          if (err.code?.toString() == '100') {
-            const refStore = useRefStore();
-            refStore.logViewRef.appendLog(err.message);
-          } else {
-            errorHandle(parseInt(err.code ?? ''), err.message);
-          }
+          errorHandle(parseInt(err.code ?? ''), err.message);
           reject(err);
         });
     });

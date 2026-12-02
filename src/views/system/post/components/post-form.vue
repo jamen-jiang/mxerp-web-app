@@ -16,11 +16,11 @@ const initData = () => {
       show: false,
       width: 500,
     },
-    form: { roleIds: [] } as System.PostResponse,
-    companies: [] as Array<BasicData.CompanyResponse>,
-    departments: [] as Array<System.DepartmentResponse>,
-    ranks: [] as Array<System.RankTreeResponse>,
-    roles: [] as Array<System.RoleResponse>,
+    form: { roleIds: [] } as System.PostDto,
+    companies: [] as Array<BasicData.CompanyDto>,
+    departments: [] as Array<System.DepartmentDto>,
+    ranks: [] as Array<System.RankTreeDto>,
+    roles: [] as Array<System.RoleDto>,
   };
   return data;
 };

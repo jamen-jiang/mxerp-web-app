@@ -6,7 +6,7 @@ declare namespace Basic {
   }
   interface ExportRangeExcelRequest {
     productType?: string | null;
-    skuInfos?: Array<Base.SkuInfoResponse> | null;
+    skuInfos?: Array<Base.SkuInfoDto> | null;
   }
   // interface LensRangeResponse {
   //   sph: number;

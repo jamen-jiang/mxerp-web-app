@@ -12,15 +12,15 @@ defineOptions({ name: 'ExternalRetailOrderTracking' });
 const dictionaryStore = useDictionaryStore();
 const initData = () => {
   let data = {
-    departments: [] as System.DepartmentResponse[],
-    employees: [] as BasicData.EmployeeResponse[],
-    retailOrderWorkSteps: [] as Array<BasicData.RetailOrderWorkStepResponse>,
+    departments: [] as System.DepartmentDto[],
+    employees: [] as BasicData.EmployeeDto[],
+    retailOrderWorkSteps: [] as Array<BasicData.RetailOrderWorkStepDto>,
     orderTrackingScanReasonDict: dictionaryStore.getItems('OrderTrackingScanReason'),
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<PMC.ExternalRetailOrderTrackingResponse, PMC.ExternalRetailOrderTrackingRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<PMC.ExternalRetailOrderTrackingDto, PMC.ExternalRetailOrderTrackingRequest>({
   api: ExternalRetailOrderTrackingApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -83,7 +83,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => row.reason,
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: '操作时间',
       width: 160,
       align: 'center',
@@ -158,7 +158,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.retailOrderWorkSteps,
           valueField: 'id',
           labelField: 'name',
-          renderLabel: (option: BasicData.RetailOrderWorkStepResponse) => `${option.sequence}(${option.name})`,
+          renderLabel: (option: BasicData.RetailOrderWorkStepDto) => `${option.sequence}(${option.name})`,
         };
       },
     },

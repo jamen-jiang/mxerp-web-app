@@ -6,14 +6,14 @@ defineOptions({ name: 'SalesSpuRoutingForm' });
 const emits = defineEmits(['saveRouting']);
 const initData = () => {
   let data = {
-    form: {} as BasicData.SalesSpuRoutingResponse,
+    form: {} as BasicData.SalesSpuRoutingDto,
     modal: {
       title: '',
       show: false,
       width: 500,
     },
     spus: [] as Array<{ id: number; code: string; name: string }>,
-    routings: [] as Array<BasicData.RoutingResponse>,
+    routings: [] as Array<BasicData.RoutingDto>,
   };
   return data;
 };
@@ -24,7 +24,7 @@ const rules = reactive<FormRules>({
   routingId: [{ type: 'number', required: true, message: '请选择工艺路线', trigger: 'change' }],
 });
 // 打开弹窗
-const openDialog = async (spus: Array<{ id: number; code: string; name: string }>, model?: BasicData.SalesSpuRoutingResponse) => {
+const openDialog = async (spus: Array<{ id: number; code: string; name: string }>, model?: BasicData.SalesSpuRoutingDto) => {
   Object.assign(state, initData());
   state.spus = spus;
   state.modal.show = true;
@@ -92,7 +92,7 @@ defineExpose({
               :options="state.routings"
               v-model:value="state.form.routingId"
               value-field="id"
-              :render-label="(option: BasicData.RoutingResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.RoutingDto) => `${option.code}(${option.name})`"
               @update:value="routingChange"
             />
           </n-form-item>

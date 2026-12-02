@@ -18,8 +18,8 @@ const initData = () => {
       width: 500,
     },
     form: {} as Sales.AddRetailOrderTrackingRequest,
-    employees: [] as Array<BasicData.EmployeeResponse>,
-    workSteps: [] as Array<BasicData.RetailOrderWorkStepResponse>,
+    employees: [] as Array<BasicData.EmployeeDto>,
+    workSteps: [] as Array<BasicData.RetailOrderWorkStepDto>,
     lastRetailOrderNumber: null as string | undefined | null,
     orderTrackingScanReasonDict: dictionaryStore.getItems('OrderTrackingScanReason'),
     scanQty: 0,
@@ -106,7 +106,7 @@ onMounted(() => {});
               v-model:value="state.form.employeeId"
               label-field="number"
               value-field="id"
-              :render-label="(option: BasicData.EmployeeResponse) => `${option.number}(${option.name})`"
+              :render-label="(option: BasicData.EmployeeDto) => `${option.number}(${option.name})`"
             />
           </n-form-item>
         </n-gi>
@@ -119,7 +119,7 @@ onMounted(() => {});
               v-model:value="state.form.retailOrderWorkStepId"
               label-field="name"
               value-field="id"
-              :render-label="(option: BasicData.RetailOrderWorkStepResponse) => `${option.sequence}.${option.name}`"
+              :render-label="(option: BasicData.RetailOrderWorkStepDto) => `${option.sequence}.${option.name}`"
             />
           </n-form-item>
         </n-gi>

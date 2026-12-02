@@ -20,21 +20,21 @@ const initData = () => {
       height: 600,
     },
     productType: ProductTypeEnum.EndProduct,
-    suppliers: [] as Array<BasicData.SupplierResponse>,
+    suppliers: [] as Array<BasicData.SupplierDto>,
     productTypeDict: enumStore.getItems('ProductTypeEnum'),
     eyeTypeDict: enumStore.getItems('EyeTypeEnum'),
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: state.productType, uniqueValues: [], code: null },
   isLoad: false,
 });
 const getColumns = () => {
-  let columns: Columns<BasicData.SkuResponse> = [];
+  let columns: Columns<BasicData.SkuDto> = [];
   columns.push(
     {
       type: 'selection',
@@ -223,25 +223,25 @@ const getColumns = () => {
     });
   columns.push(
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -249,7 +249,7 @@ const getColumns = () => {
   );
   return columns;
 };
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SkuResponse, BasicData.SkuRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SkuDto, BasicData.SkuRequest>({
   api: SkuApi.getBasicSkus,
   immediate: false,
   rowKey: row => row.id ?? 0,
@@ -274,7 +274,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -292,7 +292,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -331,7 +331,7 @@ const init = async () => {
     state.suppliers = res.data;
   });
 };
-// const handleShowPrivileges = (row: RoleResponse) => {
+// const handleShowPrivileges = (row: RoleDto) => {
 //   //const params: Param = { master: MasterEnum.Role, id: row.id, isView: true };
 //   //useStore.window.windowSingleAdd('查看权限（' + row.name + '）', 'Privilege', '', params, undefined, 300, 600);
 // };

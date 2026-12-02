@@ -25,20 +25,20 @@ const attributeStore = useAttributeStore();
 const authStore = useAuthStore();
 const initData = () => {
   let data = {
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
 const getColumns = () => {
-  let columns: Columns<BasicData.SalesSpuResponse> = [];
+  let columns: Columns<BasicData.SalesSpuDto> = [];
   columns.push(
     {
       type: 'selection',
@@ -50,7 +50,7 @@ const getColumns = () => {
       width: 30,
       fixed: 'left',
       renderExpand: row => {
-        return <QTable flexHeight={false} data={row.salesSpuAssignItems} rowKey={(row: BasicData.SalesSpuAssignItemResponse) => row.id ?? 0} columns={detailColumns.value}></QTable>;
+        return <QTable flexHeight={false} data={row.salesSpuAssignItems} rowKey={(row: BasicData.SalesSpuAssignItemDto) => row.id ?? 0} columns={detailColumns.value}></QTable>;
       },
     },
     {
@@ -182,25 +182,25 @@ const getColumns = () => {
     });
   columns.push(
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -224,7 +224,7 @@ const getColumns = () => {
   );
   return columns;
 };
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SalesSpuResponse, BasicData.SalesSpuRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SalesSpuDto, BasicData.SalesSpuRequest>({
   api: SalesSpuApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: getColumns(),
@@ -239,7 +239,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.companies,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -259,7 +259,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -272,13 +272,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },
   ],
 });
-const detailColumns = ref<Columns<BasicData.SalesSpuAssignItemResponse>>([
+const detailColumns = ref<Columns<BasicData.SalesSpuAssignItemDto>>([
   {
     key: 'sequence',
     title: '序列',

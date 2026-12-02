@@ -60,7 +60,7 @@ export const attributeSearchFormItemProps = {
     default: {},
   },
   attribute: {
-    type: Object as PropType<BasicData.AttributeResponse>,
+    type: Object as PropType<BasicData.AttributeDto>,
     default: {},
   },
 } as const;

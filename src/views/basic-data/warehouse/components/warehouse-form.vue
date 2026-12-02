@@ -10,7 +10,7 @@ const initData = () => {
       show: false,
       width: 500,
     },
-    form: {} as BasicData.WarehouseResponse,
+    form: {} as BasicData.WarehouseDto,
   };
   return data;
 };

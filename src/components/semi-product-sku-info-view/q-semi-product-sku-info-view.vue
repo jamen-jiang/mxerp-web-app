@@ -14,19 +14,19 @@ const props = defineProps({
     default: QtyTypeEnum.Qty,
   },
   salesSpu: {
-    type: Object as PropType<BasicData.SalesSpuResponse | null | undefined>,
+    type: Object as PropType<BasicData.SalesSpuDto | null | undefined>,
   },
   spu: {
-    type: Object as PropType<BasicData.SpuResponse | null | undefined>,
+    type: Object as PropType<BasicData.SpuDto | null | undefined>,
   },
   warehouse: {
-    type: Object as PropType<BasicData.WarehouseResponse | null | undefined>,
+    type: Object as PropType<BasicData.WarehouseDto | null | undefined>,
   },
   skus: {
-    type: Array as PropType<Array<BasicData.SkuResponse> | null | undefined>,
+    type: Array as PropType<Array<BasicData.SkuDto> | null | undefined>,
   },
   skuInfos: {
-    type: Array as PropType<Array<Base.SkuInfoResponse> | null | undefined>,
+    type: Array as PropType<Array<Base.SkuInfoDto> | null | undefined>,
   },
   isEdit: {
     type: Boolean,

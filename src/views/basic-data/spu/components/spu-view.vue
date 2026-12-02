@@ -21,13 +21,13 @@ const { routerPush } = useRouterPush();
 const attributeStore = useAttributeStore();
 const initData = () => {
   let data = {
-    suppliers: [] as Array<BasicData.SupplierResponse>,
+    suppliers: [] as Array<BasicData.SupplierDto>,
   };
   return data;
 };
 const state = reactive(initData());
 const getColumns = () => {
-  let columns: Columns<BasicData.SpuResponse> = [];
+  let columns: Columns<BasicData.SpuDto> = [];
   columns.push(
     {
       type: 'selection',
@@ -235,25 +235,25 @@ const getColumns = () => {
     });
   columns.push(
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -261,7 +261,7 @@ const getColumns = () => {
   );
   return columns;
 };
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SpuResponse, BasicData.SpuRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SpuDto, BasicData.SpuRequest>({
   api: SpuApi.query,
   rowKey: row => row.id ?? 0,
   immediate: false,
@@ -294,7 +294,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },

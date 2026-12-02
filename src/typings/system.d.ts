@@ -1,5 +1,5 @@
 declare namespace System {
-  interface AppResponse extends Base.Response {
+  interface AppDto extends Base.AuditedEntityDto {
     level?: string | null;
     parentId?: number | null;
     type?: string | null;
@@ -9,9 +9,9 @@ declare namespace System {
     redirect?: string | null;
     license?: string | null;
     remark?: string | null;
-    meta: MetaResponse;
+    meta: MetaDto;
   }
-  interface MetaResponse {
+  interface MetaDto {
     title?: string | null;
     i18nKey?: string | null;
     icon?: string | null;
@@ -25,13 +25,13 @@ declare namespace System {
     hideInMenu?: boolean;
     order?: number | null;
   }
-  interface CurrentUserPermissionResponse {
-    apps: Array<AppResponse>;
+  interface CurrentUserPermissionDto {
+    apps: Array<AppDto>;
     licenses: Array<string>;
   }
-  interface AppTreeResponse extends Omit<AppResponse, 'id' | 'parentId'>, Base.Tree<AppTreeResponse> {}
+  interface AppTreeDto extends Omit<AppDto, 'id' | 'parentId'>, Base.Tree<AppTreeDto> {}
 
-  interface UserRequest extends Base.PageRequest {
+  interface UserRequest extends Base.PagedResultRequestDto {
     companyId: number | null;
     departmentId: number | null;
     postId: number | null;
@@ -40,7 +40,7 @@ declare namespace System {
     userName: string | null;
     email: string | null;
   }
-  interface UserResponse extends Base.Response {
+  interface UserDto extends Base.AuditedEntityDto {
     name?: string | null;
     userName?: string | null;
     email?: string | null;
@@ -50,22 +50,22 @@ declare namespace System {
     departmentIds?: Array<number> | null;
     postIds?: Array<number> | null;
     roleIds?: Array<number> | null;
-    posts?: Array<PostResponse> | null;
-    roles?: Array<RoleResponse> | null;
+    posts?: Array<PostDto> | null;
+    roles?: Array<RoleDto> | null;
   }
-  interface RoleRequest extends Base.PageRequest {
+  interface RoleRequest extends Base.PagedResultRequestDto {
     name: string | null;
   }
-  interface RoleResponse extends Base.Response {
+  interface RoleDto extends Base.AuditedEntityDto {
     name?: string | null;
     disabled: boolean;
     remark?: string | null;
   }
-  interface DepartmentRequest extends Base.PageRequest {
+  interface DepartmentRequest extends Base.PagedResultRequestDto {
     parentId?: number | null;
     companyId?: number | null;
   }
-  interface DepartmentResponse extends Base.Response {
+  interface DepartmentDto extends Base.AuditedEntityDto {
     level?: string | null;
     companyId?: number | null;
     companyCode?: string | null;
@@ -81,17 +81,17 @@ declare namespace System {
     sort?: number | null;
     address?: string | null;
     remark?: string | null;
-    posts?: Array<PostResponse> | null;
+    posts?: Array<PostDto> | null;
     childrenIds?: Array<number> | null;
     disabled?: boolean;
   }
-  interface DepartmentTreeResponse extends Omit<DepartmentResponse, 'id' | 'parentId'>, Base.Tree<DepartmentTreeResponse> {}
+  interface DepartmentTreeDto extends Omit<DepartmentDto, 'id' | 'parentId'>, Base.Tree<DepartmentTreeDto> {}
 
-  interface CacheResponse {
+  interface CacheDto {
     key?: string | null;
     value?: any | null;
   }
-  interface PrivilegeResponse {
+  interface PrivilegeDto {
     master?: string | null;
     masterValue?: number | null;
     access?: string | null;
@@ -103,10 +103,10 @@ declare namespace System {
     master?: string | null;
     appIds?: Array<number>;
   }
-  interface SerialNumberRequest extends Base.PageRequest {
+  interface SerialNumberRequest extends Base.PagedResultRequestDto {
     type: string | null;
   }
-  interface SerialNumberResponse extends Base.Response {
+  interface SerialNumberDto extends Base.AuditedEntityDto {
     type?: string | null;
     number?: number | null;
     prefix?: string | null;
@@ -121,13 +121,13 @@ declare namespace System {
     rule?: string | null;
     nextSerialNumber?: string | null;
   }
-  interface PostRequest extends Base.PageRequest {
+  interface PostRequest extends Base.PagedResultRequestDto {
     companyId: number | null;
     departmentId: number | null;
     rankId: number;
     name: string | null;
   }
-  interface PostResponse extends Base.Response {
+  interface PostDto extends Base.AuditedEntityDto {
     name?: string | null;
     companyId?: number | null;
     companyCode?: string | null;
@@ -139,14 +139,14 @@ declare namespace System {
     rankName?: string | null;
     remark?: string | null;
     roleIds?: Array<number> | null;
-    roles?: Array<RoleResponse> | null;
+    roles?: Array<RoleDto> | null;
   }
-  interface RankResponse extends Base.Response {
+  interface RankDto extends Base.AuditedEntityDto {
     level?: string | null;
     parentId?: number | null;
     name?: string | null;
     sort?: number | null;
     remark?: string | null;
   }
-  interface RankTreeResponse extends Omit<RankResponse, 'id' | 'parentId'>, Base.Tree<RankTreeResponse> {}
+  interface RankTreeDto extends Omit<RankDto, 'id' | 'parentId'>, Base.Tree<RankTreeDto> {}
 }

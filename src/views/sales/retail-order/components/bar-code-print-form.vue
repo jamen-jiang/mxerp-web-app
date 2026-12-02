@@ -16,7 +16,7 @@ const initData = () => {
       height: 400,
     },
     form: { number: '', type: RetailOrderBarCodePrintTypeEnum.KTASAHIS },
-    orders: [] as Array<Warehouse.LeaveStockOrderResponse>,
+    orders: [] as Array<Warehouse.LeaveStockOrderDto>,
     retailOrderBarCodePrintTypeDict: enumStore.getItems('RetailOrderBarCodePrintTypeEnum'),
   };
   return data;

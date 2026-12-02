@@ -13,7 +13,7 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: { isSplit: false } as System.SerialNumberResponse,
+    form: { isSplit: false } as System.SerialNumberDto,
     serialNumberTypeDict: enumStore.getItems('SerialNumberTypeEnum'),
     dateTypeDict: enumStore.getItems('DateTypeEnum'),
   };

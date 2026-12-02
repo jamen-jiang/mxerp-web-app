@@ -16,11 +16,11 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: { postIds: [], roleIds: [] } as System.UserResponse,
-    roles: [] as Array<System.RoleResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
-    departments: [] as Array<System.DepartmentResponse>,
-    posts: [] as Array<System.PostResponse>,
+    form: { postIds: [], roleIds: [] } as System.UserDto,
+    roles: [] as Array<System.RoleDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
+    departments: [] as Array<System.DepartmentDto>,
+    posts: [] as Array<System.PostDto>,
   };
   return data;
 };
@@ -166,7 +166,7 @@ onMounted(() => {});
               value-field="id"
               multiple
               @click="showSetPostForm"
-              :render-label="(option: System.PostResponse) => `${option.companyName}-${option.departmentName}-${option.name}`"
+              :render-label="(option: System.PostDto) => `${option.companyName}-${option.departmentName}-${option.name}`"
             ></q-select>
           </n-form-item>
         </n-gi>

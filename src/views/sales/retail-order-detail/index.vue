@@ -22,17 +22,17 @@ const dictionaryStore = useDictionaryStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    form: { outGood: 20, status: RetailOrderStatusEnum.Pending } as Sales.RetailOrderResponse,
+    form: { outGood: 20, status: RetailOrderStatusEnum.Pending } as Sales.RetailOrderDto,
     currentIds: [] as Array<number>,
     id: route.query.id as unknown as number,
     number: route.query.number as unknown as string | undefined,
     action: route.query.action as ActionEnum,
-    customerSpuR: undefined as BasicData.CustomerSpuResponse | undefined,
-    customerSpuL: undefined as BasicData.CustomerSpuResponse | undefined,
-    spuR: undefined as BasicData.SpuResponse | undefined,
-    spuL: undefined as BasicData.SpuResponse | undefined,
-    customerSpus: [] as Array<BasicData.CustomerSpuResponse>,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
+    customerSpuR: undefined as BasicData.CustomerSpuDto | undefined,
+    customerSpuL: undefined as BasicData.CustomerSpuDto | undefined,
+    spuR: undefined as BasicData.SpuDto | undefined,
+    spuL: undefined as BasicData.SpuDto | undefined,
+    customerSpus: [] as Array<BasicData.CustomerSpuDto>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
     baseTypeDict: [],
     prism1Dict: [
       { label: 'UP', value: 'UP' },
@@ -45,14 +45,14 @@ const initData = () => {
       { label: 'LENGTH', value: 'LENGTH' },
     ],
     lensMaterialDict: dictionaryStore.getItems('LensMaterial'),
-    processes: [] as Array<BasicData.ProcessResponse>,
-    diameters: [] as Array<BasicData.DiameterResponse>,
-    brands: [] as Array<BasicData.BrandResponse>,
+    processes: [] as Array<BasicData.ProcessDto>,
+    diameters: [] as Array<BasicData.DiameterDto>,
+    brands: [] as Array<BasicData.BrandDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const spuRProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuRProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
@@ -67,7 +67,7 @@ const spuRProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest
   },
   isLoad: false,
 });
-const spuLProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuLProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
@@ -82,7 +82,7 @@ const spuLProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest
   },
   isLoad: false,
 });
-const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
   form: { uniqueValues: [], code: null },
@@ -141,7 +141,7 @@ const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRe
   isLoad: false,
 });
 
-const salesSpuRProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicSalesSpusRequest>({
+const salesSpuRProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], companyId: null, code: null },
@@ -180,7 +180,7 @@ const salesSpuRProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicS
   isLoad: false,
 });
 
-const salesSpuLProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicSalesSpusRequest>({
+const salesSpuLProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], companyId: null, code: null },
@@ -622,7 +622,7 @@ onMounted(async () => {
                   @scroll="storeProps.scroll"
                   @search="storeProps.search"
                   @update:value="storeProps.updateValue"
-                  :render-label="(option: BasicData.StoreResponse) => `${option.code}(${option.name})`"
+                  :render-label="(option: BasicData.StoreDto) => `${option.code}(${option.name})`"
                 />
               </n-form-item>
             </n-gi>
@@ -662,7 +662,7 @@ onMounted(async () => {
                   @scroll="salesSpuRProps.scroll"
                   @search="salesSpuRProps.search"
                   @update-value="salesSpuRProps.updateValue"
-                  :render-label="(option: BasicData.SalesSpuResponse) => `${option.code}(${option.companyCode})`"
+                  :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
                 />
               </n-form-item>
             </n-gi>
@@ -680,7 +680,7 @@ onMounted(async () => {
                   value-field="id"
                   label-field="code"
                   @update:value="customerSpuRChange"
-                  :render-label="(option: BasicData.CustomerSpuResponse) => `${option.code}`"
+                  :render-label="(option: BasicData.CustomerSpuDto) => `${option.code}`"
                 />
               </n-form-item>
             </n-gi>
@@ -703,7 +703,7 @@ onMounted(async () => {
                   v-model:value="state.form.spuIdR"
                   value-field="id"
                   label-field="code"
-                  :render-label="(option: BasicData.SpuResponse) => `${option.code}(${option.name})`"
+                  :render-label="(option: BasicData.SpuDto) => `${option.code}(${option.name})`"
                   @scroll="spuRProps.scroll"
                   @search="spuRProps.search"
                   @update:value="spuRProps.updateValue"
@@ -722,7 +722,7 @@ onMounted(async () => {
                   @scroll="salesSpuLProps.scroll"
                   @search="salesSpuLProps.search"
                   @update-value="salesSpuLProps.updateValue"
-                  :render-label="(option: BasicData.SalesSpuResponse) => `${option.code}(${option.companyCode})`"
+                  :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
                 />
               </n-form-item>
             </n-gi>
@@ -740,7 +740,7 @@ onMounted(async () => {
                   value-field="id"
                   label-field="code"
                   @update:value="customerSpuLChange"
-                  :render-label="(option: BasicData.CustomerSpuResponse) => `${option.code}`"
+                  :render-label="(option: BasicData.CustomerSpuDto) => `${option.code}`"
                 />
               </n-form-item>
             </n-gi>
@@ -763,7 +763,7 @@ onMounted(async () => {
                   v-model:value="state.form.spuIdL"
                   value-field="id"
                   label-field="code"
-                  :render-label="(option: BasicData.SpuResponse) => `${option.code}(${option.name})`"
+                  :render-label="(option: BasicData.SpuDto) => `${option.code}(${option.name})`"
                   @scroll="spuLProps.scroll"
                   @search="spuLProps.search"
                   @update:value="spuLProps.updateValue"
@@ -785,7 +785,7 @@ onMounted(async () => {
                   disabled
                   label-field="code"
                   value-field="id"
-                  :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+                  :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
                 />
               </n-form-item>
             </n-gi>
@@ -831,7 +831,7 @@ onMounted(async () => {
                   disabled
                   label-field="code"
                   value-field="code"
-                  :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+                  :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
                 />
               </n-form-item>
             </n-gi>

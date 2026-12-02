@@ -7,26 +7,26 @@ export default class CompanyApi {
   //获取公司列表基础数据
   static getBasicCompanies = () => {
     let url = '/Company/GetBasicCompanies';
-    return Alova.Get<Array<BasicData.CompanyResponse>>(url);
+    return Alova.Get<Array<BasicData.CompanyDto>>(url);
   };
   //公司视图
   static query = (params: BasicData.CompanyRequest) => {
     let url = '/Company/Query';
-    return Alova.Get<Base.PageResponse<BasicData.CompanyResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.CompanyDto>>(url, { params, showLoading: true });
   };
   //公司详情
   static detail = (id: Number) => {
     let url = '/Company/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.CompanyResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.CompanyDto>(url, { params, showLoading: true });
   };
   //公司添加
-  static add = (data: BasicData.CompanyResponse) => {
+  static add = (data: BasicData.CompanyDto) => {
     let url = '/Company/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //公司修改
-  static modify = (data: BasicData.CompanyResponse) => {
+  static modify = (data: BasicData.CompanyDto) => {
     let url = '/Company/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

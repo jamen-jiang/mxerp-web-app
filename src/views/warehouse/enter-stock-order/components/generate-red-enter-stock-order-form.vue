@@ -19,7 +19,7 @@ const initData = () => {
       height: 600,
     },
     productType: undefined as string | undefined,
-    enterStockOrder: {} as Warehouse.EnterStockOrderResponse,
+    enterStockOrder: {} as Warehouse.EnterStockOrderDto,
     key: undefined as number | undefined,
     view: 'matrix',
   };
@@ -27,7 +27,7 @@ const initData = () => {
 };
 const state = reactive(initData());
 const skuInfoViewRef = ref();
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.skuId}|${row.warehouseId}`,
   tableColumns: [
     {
@@ -160,7 +160,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Base.SkuInfoResponse> = (pageData: Array<Base.SkuInfoResponse>) => {
+const summaryColumns: DataTableCreateSummary<Base.SkuInfoDto> = (pageData: Array<Base.SkuInfoDto>) => {
   return {
     qty: {
       value: h(

@@ -7,29 +7,29 @@ export default class EnterStockOrderApi {
   //入库单视图
   static query = (params: Warehouse.EnterStockOrderRequest) => {
     let url = '/EnterStockOrder/Query';
-    return Alova.Get<Base.PageResponse<Warehouse.EnterStockOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Warehouse.EnterStockOrderDto>>(url, { params, showLoading: true });
   };
   //入库单详情
   static detail = (id?: Number, number?: string) => {
     let url = '/EnterStockOrder/Detail';
     let params = { id, number };
-    return Alova.Get<Warehouse.EnterStockOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<Warehouse.EnterStockOrderDto>(url, { params, showLoading: true });
   };
   //入库单项列表
   static getSkuInfos = (id: Number) => {
     let url = '/EnterStockOrder/GetSkuInfos';
     let params = { id: id };
-    return Alova.Get<Array<Warehouse.EnterStockOrderItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Warehouse.EnterStockOrderItemDto>>(url, { params, showLoading: true });
   };
   //入库单添加
-  static add = (data: Warehouse.EnterStockOrderResponse) => {
+  static add = (data: Warehouse.EnterStockOrderDto) => {
     let url = '/EnterStockOrder/Add';
     return Alova.Post<string>(url, data, { showLoading: true });
   };
   //入库单修改
-  static modify = (data: Warehouse.EnterStockOrderResponse) => {
+  static modify = (data: Warehouse.EnterStockOrderDto) => {
     let url = '/EnterStockOrder/Modify';
-    return Alova.Put<Warehouse.EnterStockOrderResponse>(url, data, { showLoading: true });
+    return Alova.Put<Warehouse.EnterStockOrderDto>(url, data, { showLoading: true });
   };
   //入库单审核
   static check = (ids: Array<Number>) => {

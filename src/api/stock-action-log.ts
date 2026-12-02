@@ -5,6 +5,6 @@ export default class StockActionLogApi {
   // 出入库记录视图
   static query = (params: Warehouse.StockActionLogRequest) => {
     const url = '/StockActionLog/Query';
-    return Alova.Get<Base.PageResponse<Warehouse.StockActionLogResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Warehouse.StockActionLogDto>>(url, { params, showLoading: true });
   };
 }

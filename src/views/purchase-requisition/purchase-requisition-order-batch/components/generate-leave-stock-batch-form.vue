@@ -18,16 +18,16 @@ const initData = () => {
       width: 800,
       height: 500,
     },
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    purchaseRequisitionOrder: {} as PurchaseRequisition.PurchaseRequisitionOrderResponse,
-    stocks: [] as Array<Warehouse.StockResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    purchaseRequisitionOrder: {} as PurchaseRequisition.PurchaseRequisitionOrderDto,
+    stocks: [] as Array<Warehouse.StockDto>,
     warehouseId: 15,
   };
   return data;
 };
 const state = reactive(initData());
 // 打开弹窗
-const openDialog = async (model: PurchaseRequisition.PurchaseRequisitionOrderResponse) => {
+const openDialog = async (model: PurchaseRequisition.PurchaseRequisitionOrderDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   state.modal.title = '生成出库批次';
@@ -40,7 +40,7 @@ const openDialog = async (model: PurchaseRequisition.PurchaseRequisitionOrderRes
   });
   await init();
 };
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.skuId}`,
   tableColumns: [
     {
@@ -86,7 +86,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
             options={state.warehouses}
             valueField="id"
             labelField="code"
-            renderLabel={(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`}
+            renderLabel={(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`}
             //onUpdateValue={v => warehouseChange(row, v)}
           ></QSelect>
         );
@@ -130,7 +130,7 @@ const save = async () => {
     emits('refresh');
   });
 };
-// const warehouseChange = async (row: Base.SkuInfoResponse, v?: number | null) => {
+// const warehouseChange = async (row: Base.SkuInfoDto, v?: number | null) => {
 //   let skuInfo = state.form.skuInfos.find(x => x.skuId == row.skuId);
 //   if (skuInfo) {
 //     skuInfo.warehouseId = v;
@@ -141,7 +141,7 @@ const save = async () => {
 //     });
 //   }
 // };
-const qtyChange = (row: Base.SkuInfoResponse, v?: number | null) => {
+const qtyChange = (row: Base.SkuInfoDto, v?: number | null) => {
   let skuInfo = state.form.skuInfos.find(x => x.skuId == row.skuId);
   if (skuInfo) {
     skuInfo.qty = v;

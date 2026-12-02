@@ -19,7 +19,7 @@ const initData = () => {
       height: 600,
     },
     productType: undefined as string | undefined,
-    leaveStockBatchs: [] as Array<Warehouse.LeaveStockBatchResponse>,
+    leaveStockBatchs: [] as Array<Warehouse.LeaveStockBatchDto>,
     key: undefined as number | undefined,
     view: 'matrix',
   };
@@ -27,7 +27,7 @@ const initData = () => {
 };
 const state = reactive(initData());
 const skuInfoViewRefs = ref<Array<any>>([]);
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.skuId}|${row.warehouseId}`,
   tableColumns: [
     {
@@ -152,7 +152,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Base.SkuInfoResponse> = (pageData: Array<Base.SkuInfoResponse>) => {
+const summaryColumns: DataTableCreateSummary<Base.SkuInfoDto> = (pageData: Array<Base.SkuInfoDto>) => {
   return {
     qty: {
       value: h(
@@ -172,9 +172,9 @@ const openDialog = async (productType: string, ids: Array<number>) => {
   state.view = state.productType == ProductTypeEnum.Accessory ? 'list' : 'matrix';
   for (let id of ids) {
     await LeaveStockBatchApi.detail(id).then(res => {
-      let skuInfos: Array<Base.SkuInfoResponse> = [];
+      let skuInfos: Array<Base.SkuInfoDto> = [];
       res.data.skuInfos.forEach(item => {
-        let skuInfo: Base.SkuInfoResponse = {
+        let skuInfo: Base.SkuInfoDto = {
           id: item.id,
           spuId: item.spuId,
           skuId: item.skuId,
@@ -219,7 +219,7 @@ const currentSkuInfos = computed({
 });
 const currentLeaveStockBatch = computed(() => {
   let leaveStockBatch = state.leaveStockBatchs.find(x => x.id == state.key);
-  return leaveStockBatch ?? ({} as Warehouse.LeaveStockBatchResponse);
+  return leaveStockBatch ?? ({} as Warehouse.LeaveStockBatchDto);
 });
 watch(
   () => currentSkuInfos,

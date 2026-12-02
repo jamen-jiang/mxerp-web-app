@@ -12,7 +12,7 @@ const initData = () => {
       width: 400,
     },
     roleId: undefined as number | undefined | null,
-    roles: [] as Array<System.RoleResponse>,
+    roles: [] as Array<System.RoleDto>,
   };
   return data;
 };

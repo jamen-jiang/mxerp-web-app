@@ -17,13 +17,13 @@ const initData = () => {
       width: 400,
     },
     form: { year: parseInt(dayjs(new Date()).format('YYYY')) } as Warehouse.ExportSpuUsageDetailsRequest,
-    warehouses: [] as BasicData.WarehouseResponse[],
+    warehouses: [] as BasicData.WarehouseDto[],
     businessTypeDict: dictionaryStore.getItems('LeaveStockBusinessType'),
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: state.form.productType ?? '', uniqueValues: [], code: null },
@@ -97,7 +97,7 @@ defineExpose({
               v-model:value="state.form.spuId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.SpuResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.SpuDto) => `${option.code}(${option.name})`"
               @scroll="spuProps.scroll"
               @search="spuProps.search"
             />
@@ -110,7 +110,7 @@ defineExpose({
               v-model:value="state.form.warehouseId"
               label-field="code"
               value-field="id"
-              :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>

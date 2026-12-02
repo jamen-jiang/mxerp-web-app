@@ -16,17 +16,17 @@ const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
   let data = {
-    form: {} as Event.OrderEventResponse,
+    form: {} as Event.OrderEventDto,
     id: route.query.id as unknown as number,
     action: route.query.action as ActionEnum,
-    departments: [] as Array<System.DepartmentTreeResponse>,
+    departments: [] as Array<System.DepartmentTreeDto>,
     orderEventOrderTypeDict: enumStore.getItems('OrderEventOrderTypeEnum'),
     orderStatusDict: [] as Array<Base.ComboBoxItem> | undefined,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Event.OrderEventItemResponse, Base.PageRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Event.OrderEventItemDto, Base.PagedResultRequestDto>({
   rowKey: row => row.id ?? 0,
   tableColumns: [
     {
@@ -83,25 +83,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -194,7 +194,7 @@ const showEditItemForm = () => {
   const row = state.form.orderEventItems?.find(x => x.id == form.value.uniqueValues[0]);
   detailFormRef.value.openDialog(row);
 };
-const handleSaveItem = async (model: Event.OrderEventItemResponse) => {
+const handleSaveItem = async (model: Event.OrderEventItemDto) => {
   if (!state.form.orderEventItems) state.form.orderEventItems = [];
   if (state.form.orderEventItems.indexOf(model) == -1) {
     state.form.orderEventItems.push(model);

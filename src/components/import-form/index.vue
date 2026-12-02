@@ -36,7 +36,7 @@ const save = async () => {
   }
   if (props.import) {
     await props.import(state.files[0].file!).then(() => {
-      window.$message?.success('导入成功!');
+      //window.$message?.success('导入成功!');
       emits('refresh');
       closeDialog();
     });

@@ -38,7 +38,7 @@ declare namespace StorageType {
       siderCollapse: boolean;
     };
     /** The user info */
-    userInfo: System.UserResponse;
+    userInfo: System.UserDto;
     userName: string;
     password: string;
     rememberMe: boolean;

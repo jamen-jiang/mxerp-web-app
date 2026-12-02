@@ -12,7 +12,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.SignInLogResponse, LogCenter.SignInLogRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.SignInLogDto, LogCenter.SignInLogRequest>({
   api: SignInLogApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [

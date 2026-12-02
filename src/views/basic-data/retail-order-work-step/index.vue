@@ -7,7 +7,7 @@ import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx.js';
 defineOptions({ name: 'RetailOrderWorkStep' });
 const dictionaryStore = useDictionaryStore();
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.RetailOrderWorkStepResponse, BasicData.RetailOrderWorkStepRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.RetailOrderWorkStepDto, BasicData.RetailOrderWorkStepRequest>({
   api: RetailOrderWorkStepApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -80,25 +80,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',

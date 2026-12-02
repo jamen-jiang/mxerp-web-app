@@ -7,32 +7,32 @@ export default class PurchaseBatchApi {
   //采购批次视图
   static query = (params: Purchase.PurchaseBatchRequest) => {
     let url = '/PurchaseBatch/Query';
-    return Alova.Get<Base.PageResponse<Purchase.PurchaseBatchResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Purchase.PurchaseBatchDto>>(url, { params, showLoading: true });
   };
   //采购批次详情
   static detail = (id: Number) => {
     let url = '/PurchaseBatch/Detail';
     let params = { id: id };
-    return Alova.Get<Purchase.PurchaseBatchResponse>(url, { params, showLoading: true });
+    return Alova.Get<Purchase.PurchaseBatchDto>(url, { params, showLoading: true });
   };
   static getByRelation = (relationType: string, relationId: number, relationItemId?: number | null) => {
     let url = '/PurchaseBatch/GetByRelation';
     let params = { relationType, relationId, relationItemId };
-    return Alova.Get<Array<Purchase.PurchaseBatchResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Purchase.PurchaseBatchDto>>(url, { params, showLoading: true });
   };
   //采购批次项列表
   static getSkuInfos = (id: Number) => {
     let url = '/PurchaseBatch/GetSkuInfos';
     let params = { id: id };
-    return Alova.Get<Array<Purchase.PurchaseBatchItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Purchase.PurchaseBatchItemDto>>(url, { params, showLoading: true });
   };
   // 采购批次添加
-  static add = async (data: Purchase.PurchaseBatchResponse) => {
+  static add = async (data: Purchase.PurchaseBatchDto) => {
     const url = '/PurchaseBatch/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   // 采购批次修改
-  static modify = async (data: Purchase.PurchaseBatchResponse) => {
+  static modify = async (data: Purchase.PurchaseBatchDto) => {
     const url = '/PurchaseBatch/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

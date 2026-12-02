@@ -7,13 +7,13 @@ export default class PackingSlipApi {
   //装箱单视图
   static query = (params: Sales.PackingSlipRequest) => {
     let url = '/PackingSlip/Query';
-    return Alova.Get<Base.PageResponse<Sales.PackingSlipResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Sales.PackingSlipDto>>(url, { params, showLoading: true });
   };
   //装箱单详情
   static detail = (id: Number) => {
     let url = '/PackingSlip/Detail';
     let params = { id: id };
-    return Alova.Get<Sales.PackingSlipResponse>(url, { params, showLoading: true });
+    return Alova.Get<Sales.PackingSlipDto>(url, { params, showLoading: true });
   };
   //装箱单添加
   static add = (number: string) => {

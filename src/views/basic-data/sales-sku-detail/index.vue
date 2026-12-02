@@ -14,7 +14,7 @@ const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType } as BasicData.SalesSkuResponse,
+    form: { productType: route.query.productType } as BasicData.SalesSkuDto,
     id: route.query.id as unknown as number | undefined,
     attributes: attributeStore.attributes,
     action: route.query.action as ActionEnum,
@@ -22,7 +22,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const salesSpuProps = useSelect<BasicData.SalesSpuResponse, BasicData.GetBasicSalesSpusRequest>({
+const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
   form: { productType: state.form.productType ?? '', uniqueValues: [], companyId: null, code: null },
@@ -77,7 +77,7 @@ const save = async () => {
     }
   });
 };
-const renderSalesSpuLabel = (option: BasicData.SalesSpuResponse) => {
+const renderSalesSpuLabel = (option: BasicData.SalesSpuDto) => {
   return `${option.code}(${option.companyCode})`;
 };
 onMounted(async () => {
@@ -116,7 +116,7 @@ onMounted(async () => {
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
               @update-value="salesSpuProps.updateValue"
-              :render-label="(option: BasicData.SalesSpuResponse) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
             />
           </n-form-item>
         </n-gi>

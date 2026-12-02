@@ -7,26 +7,26 @@ export default class SkuApi {
   //获取产品列表基础数据
   static getBasicSkus = (params: BasicData.SkuRequest) => {
     let url = '/Sku/GetBasicSkus';
-    return Alova.Get<Base.PageResponse<BasicData.SkuResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.SkuDto>>(url, { params, showLoading: true });
   };
   //Sku视图
   static query = (params: BasicData.SkuRequest) => {
     let url = '/Sku/Query';
-    return Alova.Get<Base.PageResponse<BasicData.SkuResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.SkuDto>>(url, { params, showLoading: true });
   };
   //Sku详情
   static detail = (id: Number) => {
     let url = '/Sku/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.SkuResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.SkuDto>(url, { params, showLoading: true });
   };
   //Sku添加
-  static add = (data: BasicData.SkuResponse) => {
+  static add = (data: BasicData.SkuDto) => {
     let url = '/Sku/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //Sku修改
-  static modify = (data: BasicData.SkuResponse) => {
+  static modify = (data: BasicData.SkuDto) => {
     let url = '/Sku/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

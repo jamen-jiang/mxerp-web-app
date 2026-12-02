@@ -13,9 +13,9 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: {} as System.DepartmentResponse,
-    companies: [] as Array<BasicData.CompanyResponse>,
-    departments: [] as Array<System.DepartmentResponse>,
+    form: {} as System.DepartmentDto,
+    companies: [] as Array<BasicData.CompanyDto>,
+    departments: [] as Array<System.DepartmentDto>,
   };
   return data;
 };

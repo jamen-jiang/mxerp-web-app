@@ -5,7 +5,7 @@ import TaxRateApi from '@/api/tax-rate';
 import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
 defineOptions({ name: 'TaxRate' });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.TaxRateResponse, BasicData.TaxRateRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.TaxRateDto, BasicData.TaxRateRequest>({
   api: TaxRateApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -60,25 +60,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -99,6 +99,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   ],
 });
 const taxRateFormRef = ref();
+const importFormRef = ref();
 const remove = async (id?: number) => {
   action(id, (ids: Array<number>) => {
     TaxRateApi.remove(ids).then(() => {
@@ -136,7 +137,7 @@ const exportExcel = () => {
   exportXlsx({ fileName: '税率列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
 };
 const importExcel = async () => {
-  taxRateFormRef.value.openDialog();
+  importFormRef.value.openDialog();
 };
 </script>
 
@@ -157,6 +158,7 @@ const importExcel = async () => {
       </template>
     </q-table>
     <tax-rate-form ref="taxRateFormRef" @refresh="refresh"></tax-rate-form>
+    <import-form ref="importFormRef" title="税率导入" :export="TaxRateApi.exportTemplate" :import="TaxRateApi.import" @refresh="refresh"></import-form>
   </q-view>
 </template>
 

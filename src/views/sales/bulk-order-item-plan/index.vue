@@ -23,12 +23,12 @@ const initData = () => {
     key: 0,
     productType: route.query.productType as string,
     bulkOrderItemId: route.query.bulkOrderItemId as unknown as number,
-    bulkOrderItem: {} as Sales.BulkOrderItemQueryResponse,
-    bulkOrderItemPlan: {} as Plan.PlanResponse,
+    bulkOrderItem: {} as Sales.BulkOrderItemQueryDto,
+    bulkOrderItemPlan: {} as Plan.PlanDto,
     form: { leaveStockPlanSkuInfos: [], purchasePlanSkuInfos: [] } as Sales.AssignBulkOrderItem,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    salesSpu: {} as BasicData.SalesSpuResponse,
-    skus: [] as Array<Base.BasicSkuResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    salesSpu: {} as BasicData.SalesSpuDto,
+    skus: [] as Array<Base.BasicSkuDto>,
   };
   return data;
 };
@@ -56,7 +56,7 @@ const detail = async () => {
   });
 };
 const initLeaveStockPlanSkuInfos = () => {
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems?.sort((a, b) => (a.sequence || 0) - (b.sequence || 0)) ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
       let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
@@ -64,7 +64,7 @@ const initLeaveStockPlanSkuInfos = () => {
         continue;
       }
       let qty = state.bulkOrderItemPlan.leaveStockPlan?.skuInfos.find(x => x.skuId == sku.skuId && x.warehouseId == salesSpuAssignItem.warehouseId)?.qty;
-      let skuInfo: Base.SkuInfoResponse = {
+      let skuInfo: Base.SkuInfoDto = {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,
@@ -78,14 +78,14 @@ const initLeaveStockPlanSkuInfos = () => {
   state.form.leaveStockPlanSkuInfos = skuInfos;
 };
 const initPurchasePlanSkuInfos = () => {
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems?.sort((a, b) => Number(b.isPriorityCustomized) - Number(a.isPriorityCustomized) || (a.sequence ?? 0) - (b.sequence ?? 0)) ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
       let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
       if (!sku) {
         continue;
       }
-      let skuInfo: Base.SkuInfoResponse = {
+      let skuInfo: Base.SkuInfoDto = {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,
@@ -108,7 +108,7 @@ const initPurchasePlanSkuInfos = () => {
 };
 const autoAssign = async () => {
   window.$loading?.show();
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems?.sort((a, b) => (a.sequence || 0) - (b.sequence || 0)) ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
       let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
@@ -125,7 +125,7 @@ const autoAssign = async () => {
       //   .reduce((sum, row) => sum + (row.qty ?? 0), 0);
       let currentQty = state.bulkOrderItemPlan.leaveStockPlan?.skuInfos.find(x => x.skuId == sku.skuId && x.warehouseId == salesSpuAssignItem.warehouseId)?.qty;
       let noAssignQty = (item.qty ?? 0) - otherQty;
-      let skuInfo: Base.SkuInfoResponse = {
+      let skuInfo: Base.SkuInfoDto = {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,
@@ -189,7 +189,7 @@ function syncQuantities(type: 'purchase' | 'leave') {
   const targetList = isPurchase ? state.form.leaveStockPlanSkuInfos : state.form.purchasePlanSkuInfos;
 
   // 订单 SKU 按属性建一次索引，替代每个匹配项都 find 一遍（find 取第一条，这里同样只留第一条）
-  const bulkItemByAttributes = new Map<string, Sales.BulkOrderItemSkuInfoResponse>();
+  const bulkItemByAttributes = new Map<string, Sales.BulkOrderItemSkuInfoDto>();
   for (const x of state.bulkOrderItem.skuInfos ?? []) {
     const key = skuAttributesKey(x);
     if (!bulkItemByAttributes.has(key)) bulkItemByAttributes.set(key, x);
@@ -264,9 +264,9 @@ function syncQuantities(type: 'purchase' | 'leave') {
 }
 
 // 原 allocateRemaining 函数保持不变（未改动）
-function allocateRemaining(crossMatches: Array<Base.SkuInfoResponse>, remaining: number) {
+function allocateRemaining(crossMatches: Array<Base.SkuInfoDto>, remaining: number) {
   let total = crossMatches.reduce((sum, i) => sum + (i.qty ?? 0), 0);
-  const processItem = (item: Base.SkuInfoResponse, curRemaining: number): number => {
+  const processItem = (item: Base.SkuInfoDto, curRemaining: number): number => {
     const itemQty = item.qty ?? 0;
     if (itemQty >= curRemaining) {
       total = total - itemQty + curRemaining;

@@ -1,15 +1,24 @@
 declare namespace Base {
-  interface Response {
+  /** 对应 Snow.Application.Dtos.EntityDto */
+  interface EntityDto {
     id?: number | null;
-    createdBy?: number | null;
-    createdByName?: string | null;
-    createdOn?: Date | null;
-    updatedBy?: number | null;
-    updatedByName?: string | null;
-    updatedOn?: Date | null;
   }
-  /** 统一请求分页对象 */
-  interface PageRequest {
+
+  /** 对应 Snow.Application.Dtos.CreationAuditedEntityDto */
+  interface CreationAuditedEntityDto extends EntityDto {
+    creatorId?: number | null;
+    creator?: string | null;
+    creationTime?: Date | null;
+  }
+
+  /** 对应 Snow.Application.Dtos.AuditedEntityDto */
+  interface AuditedEntityDto extends CreationAuditedEntityDto {
+    lastModifierId?: number | null;
+    lastModifier?: string | null;
+    lastModificationTime?: Date | null;
+  }
+  /** 对应 Snow.Application.Dtos.PagedResultRequestDto */
+  interface PagedResultRequestDto {
     uniqueValues: Array<number | string>;
     /** 每页大小 */
     pageSize?: number;
@@ -18,30 +27,40 @@ declare namespace Base {
     /** 查询对象 */
   }
   /**
+   * @description 统一返回列表
+   */
+  interface ListResultDto<T = any> {
+    /**
+     * @description 列表
+     */
+    items: T[];
+  }
+  /**
    * @description 统一返回分页列表
    */
-  interface PageResponse<T = any> {
+  interface PagedResultDto<T = any> extends ListResultDto<T> {
     /**
      * @description 数据总数
      */
     totalCount: number;
+  }
+  /**
+   * @description 操作结果明细
+   */
+  interface OperationResultDto {
     /**
-     * @description 每页大小
+     * @description 是否成功
      */
-    pageSize: number;
+    isSuccess: boolean;
     /**
-     * @description 当前页码
+     * @description 提示消息
      */
-    pageIndex: number;
-    /**
-     * @description 列表
-     */
-    list: T[];
+    message: string;
   }
   /**
    * @description 统一返回对象
    */
-  interface ApiResponse<T = any> {
+  interface ApiDto<T = any> {
     /**
      * 状态码
      */
@@ -54,6 +73,10 @@ declare namespace Base {
      * 返回的数据
      */
     data: T;
+    /**
+     * @description 操作结果明细
+     */
+    results?: Array<OperationResultDto>;
     /**
      * 是否成功
      */
@@ -68,15 +91,15 @@ declare namespace Base {
     value: string;
     disabled?: boolean;
     license?: string;
-    i18ns?: Array<BasicData.I18nResponse>;
+    i18ns?: Array<BasicData.I18nDto>;
   }
-  interface SelectOptionResponse {
+  interface SelectOptionDto {
     type?: string;
     value?: any;
     label?: string;
     disabled?: boolean;
   }
-  interface TreeSelectOptionResponse {
+  interface TreeSelectOptionDto {
     type?: string;
     pKey?: any;
     key?: any;
@@ -84,7 +107,7 @@ declare namespace Base {
     id?: any;
     label?: string;
     disabled?: boolean;
-    children?: Array<TreeSelectOptionResponse>;
+    children?: Array<TreeSelectOptionDto>;
   }
   interface Tree<T> {
     id: number;
@@ -95,7 +118,7 @@ declare namespace Base {
     productType?: string | null;
     qtyType?: string | null;
     isSales?: boolean | null;
-    skuInfos?: Array<SkuInfoResponse> | null;
+    skuInfos?: Array<SkuInfoDto> | null;
   }
   interface Relation {
     relationType?: string | null;
@@ -230,7 +253,7 @@ declare namespace Base {
     supplierNameL?: string | null;
     supplierNumberL?: string | null;
   }
-  interface SkuInfoResponse extends QtyResponse {
+  interface SkuInfoDto extends QtyDto {
     id?: number | null;
     salesSkuId?: number | null;
     salesSpuId?: number | null;
@@ -255,7 +278,7 @@ declare namespace Base {
     skuAttributes?: Record<string, any>;
     otherAttributes?: Record<string, any>;
   }
-  interface QtyResponse {
+  interface QtyDto {
     qty?: number | null;
     freezeQty?: number | null;
     upperLimitQty?: number | null;
@@ -280,7 +303,7 @@ declare namespace Base {
   interface TipResult {
     tips: Array<Tip>;
   }
-  interface BasicSkuResponse {
+  interface BasicSkuDto {
     salesSkuId?: number | null;
     salesSpuId?: number | null;
     skuId?: number | null;

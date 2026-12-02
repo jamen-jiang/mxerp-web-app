@@ -12,7 +12,7 @@ defineOptions({ name: 'EndProductStockActionLogStatistics' });
 const dictionaryStore = useDictionaryStore();
 const initData = () => {
   let data = {
-    warehouses: [] as BasicData.WarehouseResponse[],
+    warehouses: [] as BasicData.WarehouseDto[],
     enterStockBusinessTypeDict: dictionaryStore.getItems('EnterStockBusinessType'),
     leaveStockBusinessTypeDict: dictionaryStore.getItems('LeaveStockBusinessType'),
     businessTypeDict: [] as Array<Base.ComboBoxItem> | undefined,
@@ -21,13 +21,13 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Report.EndProductStockActionLogStatisticsResponse, Report.EndProductStockActionLogStatisticsRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Report.EndProductStockActionLogStatisticsDto, Report.EndProductStockActionLogStatisticsRequest>({
   api: EndProductStockActionLogStatisticsApi.query,
   rowKey: row => `${row.spuId}|${row.degreesType}`,
   tableColumns: [
@@ -122,7 +122,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -140,7 +140,7 @@ const init = async () => {
     state.warehouses = res.data;
   });
 };
-const showSkuInfoView = (row: Report.EndProductStockActionLogStatisticsResponse, type: string) => {
+const showSkuInfoView = (row: Report.EndProductStockActionLogStatisticsDto, type: string) => {
   let request: Report.EndProductStockActionLogStatisticsRequest = JSON.parse(JSON.stringify(form.value));
   request.type = type;
   request.spuId = row.spuId;

@@ -1,14 +1,14 @@
 import { BASIC_DATA_PAGESIZE } from '@/constants/basic';
 import { ValueAtom } from 'naive-ui/es/select/src/interface';
 import { IsAny, Paths } from 'type-fest';
-type SelectConfig<Response, Request extends Base.PageRequest> = {
-  api: ((request: Request) => Promise<Base.ApiResponse<any[]>>) | (() => Promise<Base.ApiResponse<any[]>>);
+type SelectConfig<Response, Request extends Base.PagedResultRequestDto> = {
+  api: ((request: Request) => Promise<Base.ApiDto<any[]>>) | (() => Promise<Base.ApiDto<any[]>>);
   searchValue: IsAny<Request> extends true ? string | [string, string] : Paths<Request> | [Paths<Request>, Paths<Request>];
   form: Request;
   updateValue?: (value: any) => void;
   isLoad: boolean;
 };
-export const useSelect = <Response, Request extends Base.PageRequest>(config: SelectConfig<Response, Request>) => {
+export const useSelect = <Response, Request extends Base.PagedResultRequestDto>(config: SelectConfig<Response, Request>) => {
   config.form = config.form ?? ({} as Request);
   config.form.pageIndex = config.form.pageIndex ??= 1;
   config.form.pageSize = config.form.pageSize ?? BASIC_DATA_PAGESIZE;
@@ -42,7 +42,7 @@ export const useSelect = <Response, Request extends Base.PageRequest>(config: Se
   const updateForm = (params: Partial<Request>) => {
     Object.assign(config.form, params);
   };
-  const updatePageRequest = (params: Partial<Base.PageRequest>) => {
+  const updatePageRequest = (params: Partial<Base.PagedResultRequestDto>) => {
     Object.assign(config.form, params);
   };
   const updateValue = async (

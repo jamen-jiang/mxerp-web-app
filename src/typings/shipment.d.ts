@@ -7,7 +7,7 @@ declare namespace Shipment {
     createdOnStart: Date | null;
     createdOnEnd: Date | null;
   }
-  interface ShipmentResponse extends Base.Response {
+  interface ShipmentDto extends Base.AuditedEntityDto {
     leaveStockOrderNumber?: string;
     expressCompanyName?: string;
     expressNumber?: string;

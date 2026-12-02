@@ -3,7 +3,7 @@ declare namespace SignEntry {
     userName: string;
     password: string;
   }
-  export interface SignInResponse {
+  export interface SignInDto {
     token: string;
     refreshToken: string;
   }

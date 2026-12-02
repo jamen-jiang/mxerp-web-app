@@ -10,7 +10,7 @@ const attributeStore = useAttributeStore();
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as Purchase.PurchaseOrderItemResponse,
+    form: {} as Purchase.PurchaseOrderItemDto,
     modal: {
       title: '',
       show: false,
@@ -18,7 +18,7 @@ const initData = () => {
     },
     action: ActionEnum.ADD,
     attributes: attributeStore.attributes,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
     productType: undefined as ProductTypeEnum | undefined | null,
   };
   return data;
@@ -60,7 +60,7 @@ const skuAttributes = computed(() => {
   return content.join('\n');
 });
 // 打开弹窗
-const openDialog = async (productType: ProductTypeEnum, model?: Purchase.PurchaseOrderItemResponse) => {
+const openDialog = async (productType: ProductTypeEnum, model?: Purchase.PurchaseOrderItemDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   state.productType = productType;
@@ -98,7 +98,7 @@ const save = async () => {
 const showSkus = () => {
   skuViewRef.value.openDialog(state.productType);
 };
-const choose = (sku: BasicData.SkuResponse) => {
+const choose = (sku: BasicData.SkuDto) => {
   state.form.skuId = sku.id;
   state.form.spuId = sku.spuId;
   state.form.spuCode = sku.spuCode;
@@ -154,7 +154,7 @@ onMounted(() => {});
               label-field="code"
               value-field="id"
               disabled
-              :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
               @update:value="warehouseChange"
             />
           </n-form-item>

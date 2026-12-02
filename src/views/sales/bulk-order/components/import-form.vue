@@ -35,11 +35,12 @@ const save = async () => {
     window.$message?.error('请选择文件!');
     return;
   }
-  let files: Array<File> = [];
-  state.files.forEach(item => {
-    files.push(item.file!);
-  });
-  BulkOrderApi.import(state.productType, files).then(() => {
+  const file = state.files[0]?.file;
+  if (!file) {
+    window.$message?.error('请选择文件!');
+    return;
+  }
+  BulkOrderApi.import(state.productType, file).then(() => {
     window.$message?.success('导入成功!');
     emits('refresh');
   });
@@ -85,7 +86,7 @@ onMounted(() => {});
       <n-grid :x-gap="10">
         <n-gi :span="24">
           <n-form-item label="选择文件">
-            <n-upload multiple directory-dnd :default-upload="false" accept=".xls,.xlsx" v-model:file-list="state.files" @before-upload="beforeUpload">
+            <n-upload directory-dnd :default-upload="false" accept=".xls,.xlsx" v-model:file-list="state.files" @before-upload="beforeUpload">
               <n-upload-dragger>
                 <n-text style="font-size: 16px">点击或者拖动文件到该区域来上传</n-text>
               </n-upload-dragger>

@@ -10,7 +10,7 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: {} as Warehouse.ExpressOrderResponse,
+    form: {} as Warehouse.ExpressOrderDto,
   };
   return data;
 };

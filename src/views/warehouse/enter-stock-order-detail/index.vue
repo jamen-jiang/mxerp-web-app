@@ -18,7 +18,7 @@ const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType as ProductTypeEnum, skuInfos: [], status: EnterStockOrderStatusEnum.Pending } as Warehouse.EnterStockOrderResponse,
+    form: { productType: route.query.productType as ProductTypeEnum, skuInfos: [], status: EnterStockOrderStatusEnum.Pending } as Warehouse.EnterStockOrderDto,
     id: route.query.id as unknown as number,
     number: route.query.number as unknown as string | undefined,
     action: route.query.action as ActionEnum,
@@ -29,7 +29,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.EnterStockOrderItemResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.EnterStockOrderItemDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.skuId}|${row.warehouseId}`,
   tableColumns: [
     {
@@ -180,7 +180,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Warehouse.EnterStockOrderItemResponse> = (pageData: Array<Warehouse.EnterStockOrderItemResponse>) => {
+const summaryColumns: DataTableCreateSummary<Warehouse.EnterStockOrderItemDto> = (pageData: Array<Warehouse.EnterStockOrderItemDto>) => {
   return {
     qty: {
       value: h(
@@ -260,7 +260,7 @@ const showEditItemForm = () => {
   const row = state.form.skuInfos.find(x => `${x.skuId}|${x.warehouseId}` == form.value.uniqueValues[0]);
   detailFormRef.value.openDialog(state.form.productType, row);
 };
-const handleSaveItem = async (model: Warehouse.EnterStockOrderItemResponse) => {
+const handleSaveItem = async (model: Warehouse.EnterStockOrderItemDto) => {
   if (!state.form.skuInfos) state.form.skuInfos = [];
   if (state.form.skuInfos.indexOf(model) == -1) {
     if (state.form.skuInfos.find(item => item.skuId == model.skuId && item.warehouseId == model.warehouseId)) {
@@ -348,12 +348,12 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建人">
-            <n-input disabled :value="state.form.createdByName" placeholder="" />
+            <n-input disabled :value="state.form.creator" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建时间">
-            <n-input disabled :value="state.form.createdOn?.toString()" placeholder="" />
+            <n-input disabled :value="state.form.creationTime?.toString()" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="24">

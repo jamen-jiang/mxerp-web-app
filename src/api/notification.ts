@@ -7,19 +7,19 @@ export default class NotificationApi {
   //通知视图
   static orderQuery = (params: MessageCenter.OrderNotificationRequest) => {
     let url = '/Notification/OrderQuery';
-    return Alova.Get<Base.PageResponse<MessageCenter.NotificationResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<MessageCenter.NotificationDto>>(url, { params, showLoading: true });
   };
   //前10条通知
   static queryTopFew = (number: number = 10) => {
     let url = '/Notification/QueryTopFew';
     let params = { number: number };
-    return Alova.Get<MessageCenter.TopFewNotificationResponse>(url, { params, showLoading: true });
+    return Alova.Get<MessageCenter.TopFewNotificationDto>(url, { params, showLoading: true });
   };
   //通知详情
   static detail = (id: Number) => {
     let url = '/Notification/Detail';
     let params = { id: id };
-    return Alova.Get<MessageCenter.NotificationResponse>(url, { params, showLoading: true });
+    return Alova.Get<MessageCenter.NotificationDto>(url, { params, showLoading: true });
   };
   //设置已读
   static read = (ids: Array<Number>) => {

@@ -10,7 +10,7 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: {} as Job.JobResponse,
+    form: {} as Job.JobDto,
   };
   return data;
 };

@@ -22,20 +22,20 @@ const tabStore = useTabStore();
 const authStore = useAuthStore();
 const initData = () => {
   let data = {
-    form: { price: 0, productType: route.query.productType as ProductTypeEnum } as BasicData.SalesSpuResponse,
-    currencys: [] as Array<BasicData.CurrencyResponse>,
-    attachments: [] as Array<Attachment.AttachmentResponse> | undefined,
-    markingAttachments: [] as Array<Attachment.AttachmentResponse> | undefined,
+    form: { price: 0, productType: route.query.productType as ProductTypeEnum } as BasicData.SalesSpuDto,
+    currencys: [] as Array<BasicData.CurrencyDto>,
+    attachments: [] as Array<Attachment.AttachmentDto> | undefined,
+    markingAttachments: [] as Array<Attachment.AttachmentDto> | undefined,
     id: route.query.id as unknown as number | undefined,
     action: route.query.action as ActionEnum,
     attributes: attributeStore.attributes,
-    workSteps: [] as Array<BasicData.WorkStepResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
+    workSteps: [] as Array<BasicData.WorkStepDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SalesSpuAssignItemResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SalesSpuAssignItemDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.spuId}|${row.warehouseId}`,
   tableColumns: [
     {
@@ -136,7 +136,7 @@ const routingFormRef = ref();
 /** 路线表格的勾选状态（分配项表格用的是 useTable 的 form） */
 const routingSelection = reactive({ uniqueValues: [] as Array<number | string> });
 /** 路线表格列 */
-const routingColumns: Columns<BasicData.SalesSpuRoutingResponse> = [
+const routingColumns: Columns<BasicData.SalesSpuRoutingDto> = [
   {
     type: 'selection',
     width: 30,
@@ -262,7 +262,7 @@ const showEditDetailForm = () => {
   const row = state.form.salesSpuAssignItems?.find(x => `${x.spuId}|${x.warehouseId}` == form.value.uniqueValues[0]);
   detailFormRef.value.openDialog(state.form.productType, row);
 };
-const handleSaveDetail = async (model: BasicData.SalesSpuAssignItemResponse) => {
+const handleSaveDetail = async (model: BasicData.SalesSpuAssignItemDto) => {
   if (!state.form.salesSpuAssignItems) state.form.salesSpuAssignItems = [];
   if (state.form.salesSpuAssignItems.indexOf(model) == -1) {
     if (state.form.salesSpuAssignItems.find(item => item.spuId == model.spuId && item.warehouseId == model.warehouseId)) {
@@ -311,7 +311,7 @@ const showEditRoutingForm = () => {
   const row = state.form.salesSpuRoutings?.find(x => x.id == routingSelection.uniqueValues[0]);
   routingFormRef.value.openDialog(routingSpus.value, row);
 };
-const handleSaveRouting = async (model: BasicData.SalesSpuRoutingResponse) => {
+const handleSaveRouting = async (model: BasicData.SalesSpuRoutingDto) => {
   if (!state.form.salesSpuRoutings) state.form.salesSpuRoutings = [];
   if (state.form.salesSpuRoutings.indexOf(model) == -1) {
     if (state.form.salesSpuRoutings.find(item => item.spuId == model.spuId)) {
@@ -404,7 +404,7 @@ onMounted(async () => {
               v-model:value="state.form.companyId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.CompanyResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"
               :disabled="state.form.id ? true : false"
             />
           </n-form-item>

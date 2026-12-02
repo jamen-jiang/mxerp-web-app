@@ -7,7 +7,7 @@ import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
 import { getContrastColor } from '@/utils/common.js';
 defineOptions({ name: 'Diameter' });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.DiameterResponse, BasicData.DiameterRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.DiameterDto, BasicData.DiameterRequest>({
   api: DiameterApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -95,25 +95,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       align: 'center',
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',

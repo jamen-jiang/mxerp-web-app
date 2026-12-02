@@ -21,7 +21,7 @@ const initData = () => {
     },
     productType: undefined as string | undefined,
     enterStockBusinessTypeDict: dictionaryStore.getItems('EnterStockBusinessType')?.filter(x => x.value != EnterStockBusinessTypeEnum.ReversalEnterStock),
-    leaveStockBatch: {} as Warehouse.LeaveStockBatchResponse,
+    leaveStockBatch: {} as Warehouse.LeaveStockBatchDto,
     view: 'matrix',
   };
   return data;
@@ -33,7 +33,7 @@ const rules = reactive<FormRules>({
   businessType: [{ required: true, message: '请选择业务类型', trigger: 'change' }],
   remark: [{ required: true, message: '请输入备注', trigger: 'blur' }],
 });
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Base.SkuInfoDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.skuId}|${row.warehouseId}`,
   tableColumns: [
     {
@@ -166,7 +166,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Base.SkuInfoResponse> = (pageData: Array<Base.SkuInfoResponse>) => {
+const summaryColumns: DataTableCreateSummary<Base.SkuInfoDto> = (pageData: Array<Base.SkuInfoDto>) => {
   return {
     qty: {
       value: h(
@@ -185,9 +185,9 @@ const openDialog = async (productType: string, id: number) => {
   state.productType = productType;
   state.view = state.productType == ProductTypeEnum.Accessory ? 'list' : 'matrix';
   await LeaveStockBatchApi.detail(id).then(res => {
-    let skuInfos: Array<Base.SkuInfoResponse> = [];
+    let skuInfos: Array<Base.SkuInfoDto> = [];
     res.data.skuInfos.forEach(item => {
-      let skuInfo: Base.SkuInfoResponse = {
+      let skuInfo: Base.SkuInfoDto = {
         spuId: item.spuId,
         skuId: item.skuId,
         warehouseId: item.warehouseId,

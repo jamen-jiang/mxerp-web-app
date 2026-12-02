@@ -1,31 +1,28 @@
+import SignEntryApi from '@/api/sign-entry';
+import UserApi from '@/api/user';
+import { SetupStoreId } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
+import { $t } from '@/locales';
+import { Lock } from '@/models/base';
+import { localStg } from '@/utils/storage';
+import { useLoading } from '@sa/hooks';
+import { defineStore } from 'pinia';
 import { computed, reactive, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import { defineStore } from 'pinia';
-import { useLoading } from '@sa/hooks';
-import { fetchGetUserInfo, fetchLogin } from '@/service/api';
-import { useRouterPush } from '@/hooks/common/router';
-import { localStg } from '@/utils/storage';
-import { SetupStoreId } from '@/enums';
-import { $t } from '@/locales';
 import { useRouteStore } from '../route';
 import { useTabStore } from '../tab';
 import { clearAuthStorage, getToken, getUserInfo } from './shared';
-import { Lock } from '@/models/base';
-import UserApi from '@/api/user';
-import SignEntryApi from '@/api/sign-entry';
-import { useStompStore } from '../stomp';
 export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
   const route = useRoute();
   const authStore = useAuthStore();
   const routeStore = useRouteStore();
   const tabStore = useTabStore();
-  const stompStore = useStompStore();
   const { toLogin, redirectFromLogin } = useRouterPush(false);
   const { loading: loginLoading, startLoading, endLoading } = useLoading();
 
   const token = ref('');
 
-  const userInfo: System.UserResponse = reactive(getUserInfo());
+  const userInfo: System.UserDto = reactive(getUserInfo());
 
   /** is super role in static route */
   // const isStaticSuper = computed(() => {
@@ -120,7 +117,6 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
           }
           await redirectFromLogin(needRedirect);
           if (routeStore.isInitAuthRoute) {
-            await stompStore.init();
             window.$notification?.success({
               title: $t('page.login.common.loginSuccess'),
               content: $t('page.login.common.welcomeBack', {

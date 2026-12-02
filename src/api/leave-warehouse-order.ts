@@ -7,29 +7,29 @@ export default class LeaveWarehouseOrderApi {
   //出仓单视图
   static query = (params: Sales.LeaveWarehouseOrderRequest) => {
     let url = '/LeaveWarehouseOrder/Query';
-    return Alova.Get<Base.PageResponse<Sales.LeaveWarehouseOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Sales.LeaveWarehouseOrderDto>>(url, { params, showLoading: true });
   };
   //出仓单项列表
   static leaveWarehouseOrderItems = (id: Number) => {
     let url = '/LeaveWarehouseOrder/LeaveWarehouseOrderItems';
     let params = { id: id };
-    return Alova.Get<Array<Sales.LeaveWarehouseOrderItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Sales.LeaveWarehouseOrderItemDto>>(url, { params, showLoading: true });
   };
   //出仓单详情
   static detail = (id: Number) => {
     let url = '/LeaveWarehouseOrder/Detail';
     let params = { id: id };
-    return Alova.Get<Sales.LeaveWarehouseOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<Sales.LeaveWarehouseOrderDto>(url, { params, showLoading: true });
   };
   //添加
-  static add = (data: Sales.LeaveWarehouseOrderResponse) => {
+  static add = (data: Sales.LeaveWarehouseOrderDto) => {
     let url = '/LeaveWarehouseOrder/Add';
-    return Alova.Post<Sales.LeaveWarehouseOrderResponse>(url, data, { showLoading: true });
+    return Alova.Post<Sales.LeaveWarehouseOrderDto>(url, data, { showLoading: true });
   };
   //修改
-  static modify = (data: Sales.LeaveWarehouseOrderResponse) => {
+  static modify = (data: Sales.LeaveWarehouseOrderDto) => {
     let url = '/LeaveWarehouseOrder/Modify';
-    return Alova.Put<Sales.LeaveWarehouseOrderResponse>(url, data, { showLoading: true });
+    return Alova.Put<Sales.LeaveWarehouseOrderDto>(url, data, { showLoading: true });
   };
   //出仓单删除
   static remove = (ids: Array<Number>) => {

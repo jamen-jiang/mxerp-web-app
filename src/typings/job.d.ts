@@ -1,8 +1,8 @@
 declare namespace Job {
-  interface JobRequest extends Base.PageRequest {
+  interface JobRequest extends Base.PagedResultRequestDto {
     name: string | null;
   }
-  interface JobResponse extends Base.Response {
+  interface JobDto extends Base.AuditedEntityDto {
     name?: string | null;
     beanName?: string | null;
     methodName?: string | null;

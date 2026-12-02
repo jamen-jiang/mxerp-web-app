@@ -42,7 +42,7 @@ const openDialog = async (form: Base.SkuInfoViewRequest) => {
   state.form = form;
 };
 const exportMaterialExcel = async () => {
-  let stockInfos = !skuInfoViewRef.value.currentSkuInfos ? undefined : (JSON.parse(JSON.stringify(skuInfoViewRef.value.currentSkuInfos)) as Array<Base.SkuInfoResponse>);
+  let stockInfos = !skuInfoViewRef.value.currentSkuInfos ? undefined : (JSON.parse(JSON.stringify(skuInfoViewRef.value.currentSkuInfos)) as Array<Base.SkuInfoDto>);
   stockInfos?.forEach(item => {
     item.qty = item[field.value];
   });

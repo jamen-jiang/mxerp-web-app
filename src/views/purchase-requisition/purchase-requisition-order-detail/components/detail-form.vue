@@ -9,7 +9,7 @@ const attributeStore = useAttributeStore();
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as PurchaseRequisition.PurchaseRequisitionOrderItemResponse,
+    form: {} as PurchaseRequisition.PurchaseRequisitionOrderItemDto,
     modal: {
       title: '',
       show: false,
@@ -46,7 +46,7 @@ const spuAttributes = computed(() => {
   return content.join('\n');
 });
 // 打开弹窗
-const openDialog = async (model?: PurchaseRequisition.PurchaseRequisitionOrderItemResponse) => {
+const openDialog = async (model?: PurchaseRequisition.PurchaseRequisitionOrderItemDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   if (model) {
@@ -79,7 +79,7 @@ const save = async () => {
 const showSkus = () => {
   skuViewRef.value.openDialog(ProductTypeEnum.Accessory);
 };
-const choose = (sku: BasicData.SkuResponse) => {
+const choose = (sku: BasicData.SkuDto) => {
   state.form.skuId = sku.id;
   state.form.spuId = sku.spuId;
   state.form.spuCode = sku.spuCode;

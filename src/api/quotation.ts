@@ -7,7 +7,7 @@ export default class QuotationApi {
   //报价视图
   static query = (params: Quotation.QuotationRequest) => {
     let url = '/Quotation/Query';
-    return Alova.Get<Base.PageResponse<Quotation.QuotationResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Quotation.QuotationDto>>(url, { params, showLoading: true });
   };
   //导出
   static export = (data: Quotation.QuotationRequest) => {

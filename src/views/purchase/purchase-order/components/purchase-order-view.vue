@@ -26,22 +26,22 @@ const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    companies: [] as Array<BasicData.CompanyResponse>,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    suppliers: [] as Array<BasicData.SupplierResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    suppliers: [] as Array<BasicData.SupplierDto>,
     purchaseOrderStatusDict: enumStore.getItems('PurchaseOrderStatusEnum'),
     relationTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Purchase.PurchaseOrderResponse, Purchase.PurchaseOrderRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Purchase.PurchaseOrderDto, Purchase.PurchaseOrderRequest>({
   api: PurchaseOrderApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -364,13 +364,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
@@ -445,7 +445,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.companies,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -458,7 +458,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.suppliers,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -473,7 +473,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -486,7 +486,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.warehouses,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -531,7 +531,7 @@ const detail = (id?: number | null) => {
     routerPush({ name: 'purchase_purchase-order-detail', query: { title: `采购单详情${row?.number ?? ''}`, id: row?.id, action: ActionEnum.DETAIL } });
   });
 };
-// const businessOrderDetail = (row: Purchase.PurchaseOrderResponse) => {
+// const businessOrderDetail = (row: Purchase.PurchaseOrderDto) => {
 //   if (row.businessOrderType == BusinessOrderTypeEnum.BulkOrder) {
 //     routerPush({ name: 'sales_bulk-order-detail', query: { title: `批量订单详情${row.businessOrderNumber}`, id: row?.businessOrderId, action: ActionEnum.DETAIL } });
 //   } else if (row.businessOrderType == BusinessOrderTypeEnum.PurchaseRequisitionOrder) {

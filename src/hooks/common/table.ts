@@ -3,8 +3,8 @@ import { Columns } from '@/components/table/types';
 import { BASIC_PAGESIZE, BASIC_PAGESIZES } from '@/constants/basic';
 import { PaginationProps } from 'naive-ui';
 import { CreateRowKey } from 'naive-ui/es/data-table/src/interface';
-type TableConfig<Response, Request extends Base.PageRequest> = {
-  api?: ((request: Request) => Promise<Base.ApiResponse<Base.PageResponse<Response> | Response[]>>) | (() => Promise<Base.ApiResponse<Base.PageResponse<Response> | Response[]>>);
+type TableConfig<Response, Request extends Base.PagedResultRequestDto> = {
+  api?: ((request: Request) => Promise<Base.ApiDto<Base.PagedResultDto<Response> | Response[]>>) | (() => Promise<Base.ApiDto<Base.PagedResultDto<Response> | Response[]>>);
   rowKey: CreateRowKey<Response>;
   tableColumns: Columns<Response>;
   form?: Request;
@@ -12,7 +12,7 @@ type TableConfig<Response, Request extends Base.PageRequest> = {
   immediate?: boolean;
 };
 
-export const useTable = <Response, Request extends Base.PageRequest>(config: TableConfig<Response, Request>) => {
+export const useTable = <Response, Request extends Base.PagedResultRequestDto>(config: TableConfig<Response, Request>) => {
   config.immediate = config.immediate ?? true;
   if (config.form) {
     config.form.pageIndex = config.form.pageIndex ?? 1;
@@ -25,9 +25,9 @@ export const useTable = <Response, Request extends Base.PageRequest>(config: Tab
     updatePageRequest({ uniqueValues: [], pageIndex: form.value.pageIndex ?? 1, pageSize: form.value.pageSize ?? BASIC_PAGESIZE });
     if (config.api) {
       const res = await config.api(form.value);
-      if ((res.data as Base.PageResponse).list) {
-        pagination.itemCount = (res.data as Base.PageResponse).totalCount;
-        data.value = (res.data as Base.PageResponse).list;
+      if ((res.data as Base.PagedResultDto).items) {
+        pagination.itemCount = (res.data as Base.PagedResultDto).totalCount;
+        data.value = (res.data as Base.PagedResultDto).items;
       } else {
         data.value = res.data as Response[];
       }
@@ -75,7 +75,7 @@ export const useTable = <Response, Request extends Base.PageRequest>(config: Tab
   const updateForm = (params: Partial<Request>) => {
     Object.assign(form.value, params);
   };
-  const updatePageRequest = (params: Partial<Base.PageRequest>) => {
+  const updatePageRequest = (params: Partial<Base.PagedResultRequestDto>) => {
     Object.assign(form.value, params);
   };
   if (config.immediate) {

@@ -17,7 +17,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.CompanyResponse, BasicData.CompanyRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.CompanyDto, BasicData.CompanyRequest>({
   api: CompanyApi.query,
   rowKey: row => row.id ?? 0,
   immediate: false,
@@ -32,7 +32,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       width: 30,
       fixed: 'left',
       renderExpand: row => {
-        return <QTable flexHeight={false} data={row.companyContacts} rowKey={(row: BasicData.CompanyContactResponse) => row.id ?? 0} columns={companyContactColumns.value}></QTable>;
+        return <QTable flexHeight={false} data={row.companyContacts} rowKey={(row: BasicData.CompanyContactDto) => row.id ?? 0} columns={companyContactColumns.value}></QTable>;
       },
     },
     {
@@ -201,25 +201,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -243,7 +243,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
-const companyContactColumns = ref<Columns<BasicData.CompanyContactResponse>>([
+const companyContactColumns = ref<Columns<BasicData.CompanyContactDto>>([
   {
     key: 'key',
     title: () => $t('common.index'),

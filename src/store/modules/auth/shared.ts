@@ -7,7 +7,7 @@ export function getToken() {
 
 /** Get user info */
 export function getUserInfo() {
-  const emptyInfo: System.UserResponse = {};
+  const emptyInfo: System.UserDto = {};
   const userInfo = localStg.get('userInfo') || emptyInfo;
   return userInfo;
 }

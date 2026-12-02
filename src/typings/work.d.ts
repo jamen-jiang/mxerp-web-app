@@ -1,5 +1,5 @@
 declare namespace Work {
-  interface WorkResponse extends Base.Response {
+  interface WorkDto extends Base.AuditedEntityDto {
     businessOrderNumber: any;
     businessOrderId: any;
     workflowId?: string | null;
@@ -10,20 +10,20 @@ declare namespace Work {
     currentTask?: string | null;
     currentTaskAssigner?: string | null;
     status?: string | null;
-    finishedOn?: Date | null;
-    workLogs: Array<WorkLogResponse>;
+    finishedTime?: Date | null;
+    workLogs: Array<WorkLogDto>;
   }
-  interface WorkLogResponse {
+  interface WorkLogDto {
     id?: number | null;
     workId?: number | null;
     taskName?: string | null;
     handlerId?: string | null;
-    handlerName?: string | null;
+    handler?: string | null;
     status?: string | null;
     remark?: string | null;
-    handledOn?: Date | null;
+    handledTime?: Date | null;
   }
-  interface WorkRequest extends Base.PageRequest {
+  interface WorkRequest extends Base.PagedResultRequestDto {
     type: string;
     status: string;
     name: string | null;

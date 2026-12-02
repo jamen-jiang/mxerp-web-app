@@ -26,7 +26,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Work.WorkResponse, Work.WorkRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Work.WorkDto, Work.WorkRequest>({
   api: WorkApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -115,13 +115,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     //   align: 'center',
     // },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: '申请人',
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: '申请时间',
       width: 160,
       align: 'center',
@@ -210,7 +210,7 @@ const terminate = (id?: number) => {
     });
   });
 };
-const businessDetail = (row: Work.WorkResponse) => {
+const businessDetail = (row: Work.WorkDto) => {
   if (row.businessType == WorkBusinessTypeEnum.PurchaseRequisitionOrder) {
     routerPush({ name: 'purchase-requisition_purchase-requisition-order-detail', query: { title: `申购单详情${row.businessNumber}`, id: row?.businessId, action: ActionEnum.DETAIL } });
   }

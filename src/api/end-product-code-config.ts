@@ -7,7 +7,7 @@ export default class EndProductCodeConfigApi {
   //成品代码配置视图
   static query = (params: BasicData.EndProductCodeConfigRequest) => {
     let url = '/EndProductCodeConfig/Query';
-    return Alova.Get<Base.PageResponse<BasicData.EndProductCodeConfigResponse>>(url, {
+    return Alova.Get<Base.PagedResultDto<BasicData.EndProductCodeConfigDto>>(url, {
       params,
       showLoading: true,
     });
@@ -16,15 +16,15 @@ export default class EndProductCodeConfigApi {
   static detail = (id: Number) => {
     let url = '/EndProductCodeConfig/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.EndProductCodeConfigResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.EndProductCodeConfigDto>(url, { params, showLoading: true });
   };
   //成品代码配置添加
-  static add = (data: BasicData.EndProductCodeConfigResponse) => {
+  static add = (data: BasicData.EndProductCodeConfigDto) => {
     let url = '/EndProductCodeConfig/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //成品代码配置修改
-  static modify = (data: BasicData.EndProductCodeConfigResponse) => {
+  static modify = (data: BasicData.EndProductCodeConfigDto) => {
     let url = '/EndProductCodeConfig/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

@@ -16,16 +16,16 @@ const initData = () => {
       height: 600,
     },
     productType: undefined as string | undefined,
-    bulkOrderItem: {} as Sales.BulkOrderItemQueryResponse,
-    salesSpu: {} as BasicData.SalesSpuResponse,
-    skus: [] as Array<Base.BasicSkuResponse>,
+    bulkOrderItem: {} as Sales.BulkOrderItemQueryDto,
+    salesSpu: {} as BasicData.SalesSpuDto,
+    skus: [] as Array<Base.BasicSkuDto>,
   };
   return data;
 };
 const state = reactive(initData());
 const skuInfoViewRef = ref();
 // 打开弹窗
-const openDialog = async (productType: string, bulkOrderItem: Sales.BulkOrderItemQueryResponse) => {
+const openDialog = async (productType: string, bulkOrderItem: Sales.BulkOrderItemQueryDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   state.modal.title = '添加采购批次';
@@ -34,7 +34,7 @@ const openDialog = async (productType: string, bulkOrderItem: Sales.BulkOrderIte
   state.form.bulkOrderId = bulkOrderItem.bulkOrderId;
   state.form.bulkOrderItemId = bulkOrderItem.id;
   await init();
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
       let sku = state.skus.find(x => JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
@@ -46,7 +46,7 @@ const openDialog = async (productType: string, bulkOrderItem: Sales.BulkOrderIte
         .reduce((sum, row) => sum + (row.qty ?? 0), 0);
       let alreadyQty = (item.pendingLeaveStockQty ?? 0) + (item.pendingPurchaseQty ?? 0) + (item.purchaseQty ?? 0);
       let noAssignQty = (item.oweQty ?? 0) - otherQty - alreadyQty;
-      let skuInfo: Base.SkuInfoResponse = {
+      let skuInfo: Base.SkuInfoDto = {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,

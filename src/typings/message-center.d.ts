@@ -1,5 +1,5 @@
 declare namespace MessageCenter {
-  interface EmailRequest extends Base.PageRequest {
+  interface EmailRequest extends Base.PagedResultRequestDto {
     to: string | null;
     cc: string | null;
     subject: string | null;
@@ -9,7 +9,7 @@ declare namespace MessageCenter {
     sendedOnEnd: Date | null;
     isSuccess: boolean | null;
   }
-  interface EmailResponse extends Base.Response {
+  interface EmailDto extends Base.AuditedEntityDto {
     to?: string | null;
     cc?: string | null;
     subject?: string | null;
@@ -21,14 +21,14 @@ declare namespace MessageCenter {
     exception?: string | null;
     sendedOn?: Date | null;
 
-    emailAttachments?: Array<EmailAttachmentResponse> | null;
+    emailAttachments?: Array<EmailAttachmentDto> | null;
   }
-  interface EmailAttachmentResponse {
+  interface EmailAttachmentDto {
     id?: number | null;
     emailId?: number | null;
     fileName?: string | null;
   }
-  interface OrderNotificationRequest extends Base.PageRequest {
+  interface OrderNotificationRequest extends Base.PagedResultRequestDto {
     orderType: string | null;
     orderNumber: string | null;
     subject: string | null;
@@ -36,7 +36,7 @@ declare namespace MessageCenter {
     createdOnEnd: Date | null;
     isRead: boolean | null;
   }
-  interface NotificationResponse extends Base.Response {
+  interface NotificationDto extends Base.AuditedEntityDto {
     type?: string | null;
     orderType?: string | null;
     orderNumber?: string | null;
@@ -45,8 +45,8 @@ declare namespace MessageCenter {
     content?: string | null;
     isRead?: boolean;
   }
-  interface TopFewNotificationResponse {
-    orderNotification?: Base.PageResponse<NotificationResponse>;
+  interface TopFewNotificationDto {
+    orderNotification?: Base.PagedResultDto<NotificationDto>;
     totalCount?: number | null;
   }
 }

@@ -22,21 +22,21 @@ const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    companies: [] as Array<BasicData.CompanyResponse>,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
     statusDict: enumStore.getItems('PurchaseRequisitionOrderStatusEnum'),
     cancelFormShow: false,
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.Accessory, uniqueValues: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<PurchaseRequisition.PurchaseRequisitionOrderResponse, PurchaseRequisition.PurchaseRequisitionOrderRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<PurchaseRequisition.PurchaseRequisitionOrderDto, PurchaseRequisition.PurchaseRequisitionOrderRequest>({
   api: PurchaseRequisitionOrderApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -51,7 +51,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       fixed: 'left',
       renderExpand: row => {
         if ((!row.purchaseRequisitionOrderItems || row.purchaseRequisitionOrderItems.length <= 0) && (row.qty ?? 0) > 0) purchaseRequisitionOrderItems(row);
-        return <QTable flexHeight={false} data={row.purchaseRequisitionOrderItems} rowKey={(row: Sales.LeaveWarehouseOrderItemResponse) => row.id ?? 0} columns={itemColumns.value}></QTable>;
+        return <QTable flexHeight={false} data={row.purchaseRequisitionOrderItems} rowKey={(row: Sales.LeaveWarehouseOrderItemDto) => row.id ?? 0} columns={itemColumns.value}></QTable>;
       },
     },
     {
@@ -221,13 +221,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
@@ -292,7 +292,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           valueField: 'id',
           labelField: 'code',
 
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -307,7 +307,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           labelField: 'code',
           onScroll: spuProps.scroll,
           onSearch: spuProps.search,
-          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -323,7 +323,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
-const itemColumns = ref<Columns<PurchaseRequisition.PurchaseRequisitionOrderItemResponse>>([
+const itemColumns = ref<Columns<PurchaseRequisition.PurchaseRequisitionOrderItemDto>>([
   {
     key: 'key',
     title: () => $t('common.index'),
@@ -460,7 +460,7 @@ const init = async () => {
 const add = () => {
   routerPush({ name: 'purchase-requisition_purchase-requisition-order-detail', query: { title: '添加申购单', action: ActionEnum.ADD } });
 };
-const purchaseRequisitionOrderItems = (row: PurchaseRequisition.PurchaseRequisitionOrderResponse) => {
+const purchaseRequisitionOrderItems = (row: PurchaseRequisition.PurchaseRequisitionOrderDto) => {
   PurchaseRequisitionOrderApi.purchaseRequisitionOrderItems(row.id ?? 0).then(res => {
     row.purchaseRequisitionOrderItems = res.data;
   });
@@ -525,10 +525,10 @@ const allCustomized = (id?: number) => {
     });
   });
 };
-const showBatch = (row: PurchaseRequisition.PurchaseRequisitionOrderResponse) => {
+const showBatch = (row: PurchaseRequisition.PurchaseRequisitionOrderDto) => {
   routerPush({ name: 'purchase-requisition_purchase-requisition-order-batch', query: { purchaseRequisitionOrderId: row.id } });
 };
-const showPlan = (row: PurchaseRequisition.PurchaseRequisitionOrderResponse) => {
+const showPlan = (row: PurchaseRequisition.PurchaseRequisitionOrderDto) => {
   routerPush({ name: 'purchase-requisition_purchase-requisition-order-plan', query: { purchaseRequisitionOrderId: row.id } });
 };
 const exportExcel = async () => {

@@ -3,7 +3,7 @@ import { license } from '@/constants/license';
 import SMDCustomerApi from '@/api/smd-customer';
 import { $t } from '@/locales';
 defineOptions({ name: 'SMDCustomer' });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SMDCustomerResponse, BasicData.SMDCustomerRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SMDCustomerDto, BasicData.SMDCustomerRequest>({
   api: SMDCustomerApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -526,25 +526,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',

@@ -15,7 +15,7 @@ const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType as ProductTypeEnum, skuInfos: [] } as Warehouse.LeaveStockBatchResponse,
+    form: { productType: route.query.productType as ProductTypeEnum, skuInfos: [] } as Warehouse.LeaveStockBatchDto,
     id: route.query.id as unknown as number,
     action: route.query.action as ActionEnum,
     relationTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
@@ -24,7 +24,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.LeaveStockBatchItemResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.LeaveStockBatchItemDto, Base.PagedResultRequestDto>({
   rowKey: row => `${row.skuId}|${row.warehouseId}`,
   tableColumns: [
     {
@@ -175,7 +175,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
     },
   ],
 });
-const summaryColumns: DataTableCreateSummary<Warehouse.LeaveStockBatchItemResponse> = (pageData: Array<Warehouse.LeaveStockBatchItemResponse>) => {
+const summaryColumns: DataTableCreateSummary<Warehouse.LeaveStockBatchItemDto> = (pageData: Array<Warehouse.LeaveStockBatchItemDto>) => {
   return {
     qty: {
       value: h(
@@ -229,12 +229,12 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建人">
-            <n-input disabled :value="state.form.createdByName" placeholder="" />
+            <n-input disabled :value="state.form.creator" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建时间">
-            <n-input disabled :value="state.form.createdOn?.toString()" placeholder="" />
+            <n-input disabled :value="state.form.creationTime?.toString()" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="24">

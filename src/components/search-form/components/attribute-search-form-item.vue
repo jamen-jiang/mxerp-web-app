@@ -6,7 +6,7 @@ const emits = defineEmits(['update:formItem']);
 const updateValue = (field: any, value: any) => {
   emits('update:formItem', field, value);
 };
-const toOptions = (attribute: BasicData.AttributeResponse) => {
+const toOptions = (attribute: BasicData.AttributeDto) => {
   return attribute.attributeItems
     ?.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .map(item => ({

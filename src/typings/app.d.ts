@@ -677,7 +677,7 @@ declare namespace App {
     };
 
     /** The demo backend service response data */
-    type DemoResponse<T = unknown> = {
+    type DemoDto<T = unknown> = {
       /** The backend service response code */
       status: string;
       /** The backend service response message */

@@ -15,19 +15,19 @@ const initData = () => {
       width: 800,
     },
     number: '',
-    form: {} as Sales.RetailOrderResponse,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
+    form: {} as Sales.RetailOrderDto,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const spuRProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuRProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
   isLoad: true,
 });
-const spuLProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuLProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
@@ -115,7 +115,7 @@ defineExpose({
               v-model:value="state.form.spuIdR"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.SpuResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.SpuDto) => `${option.code}(${option.name})`"
               @scroll="spuRProps.scroll"
               @search="spuRProps.search"
               :disabled="state.form.number ? false : true"
@@ -129,7 +129,7 @@ defineExpose({
               v-model:value="state.form.warehouseIdR"
               label-field="code"
               value-field="id"
-              :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
               :disabled="state.form.number ? false : true"
             />
           </n-form-item>
@@ -159,7 +159,7 @@ defineExpose({
               v-model:value="state.form.spuIdL"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.SpuResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.SpuDto) => `${option.code}(${option.name})`"
               @scroll="spuLProps.scroll"
               @search="spuLProps.search"
               :disabled="state.form.number ? false : true"
@@ -173,7 +173,7 @@ defineExpose({
               v-model:value="state.form.warehouseIdL"
               label-field="code"
               value-field="id"
-              :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
               :disabled="state.form.number ? false : true"
             />
           </n-form-item>

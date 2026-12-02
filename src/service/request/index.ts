@@ -132,7 +132,7 @@ export const demoRequest = createRequest(
     baseURL: otherBaseURL.demo
   },
   {
-    transform(response: AxiosResponse<App.Service.DemoResponse>) {
+    transform(response: AxiosResponse<App.Service.DemoDto>) {
       return response.data.result;
     },
     async onRequest(config) {

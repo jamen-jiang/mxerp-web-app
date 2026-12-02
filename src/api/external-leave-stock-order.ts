@@ -7,23 +7,23 @@ export default class ExternalLeaveStockOrderApi {
   //外部出库单视图
   static query = (params: PMC.ExternalLeaveStockOrderRequest) => {
     let url = '/ExternalLeaveStockOrder/Query';
-    return Alova.Get<Base.PageResponse<PMC.ExternalLeaveStockOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<PMC.ExternalLeaveStockOrderDto>>(url, { params, showLoading: true });
   };
   //外部出库单详情
   static detail = (id: Number) => {
     let url = '/ExternalLeaveStockOrder/Detail';
     let params = { id: id };
-    return Alova.Get<PMC.ExternalLeaveStockOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<PMC.ExternalLeaveStockOrderDto>(url, { params, showLoading: true });
   };
   //外部出库单添加
-  static add = (data: PMC.ExternalLeaveStockOrderResponse) => {
+  static add = (data: PMC.ExternalLeaveStockOrderDto) => {
     let url = '/ExternalLeaveStockOrder/Add';
-    return Alova.Post<PMC.ExternalLeaveStockOrderResponse>(url, data, { showLoading: true });
+    return Alova.Post<PMC.ExternalLeaveStockOrderDto>(url, data, { showLoading: true });
   };
   //外部出库单修改
-  static modify = (data: PMC.ExternalLeaveStockOrderResponse) => {
+  static modify = (data: PMC.ExternalLeaveStockOrderDto) => {
     let url = '/ExternalLeaveStockOrder/Modify';
-    return Alova.Put<PMC.ExternalLeaveStockOrderResponse>(url, data, { showLoading: true });
+    return Alova.Put<PMC.ExternalLeaveStockOrderDto>(url, data, { showLoading: true });
   };
   //外部出库单取消
   static cancel = (ids: Array<number>, remark?: string) => {

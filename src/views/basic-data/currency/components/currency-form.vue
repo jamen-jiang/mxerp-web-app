@@ -10,7 +10,7 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: {} as BasicData.CurrencyResponse,
+    form: {} as BasicData.CurrencyDto,
   };
   return data;
 };

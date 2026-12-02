@@ -6,14 +6,14 @@ defineOptions({ name: 'CompanyContactForm' });
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as BasicData.CompanyContactResponse,
+    form: {} as BasicData.CompanyContactDto,
     modal: {
       title: '',
       show: false,
       width: 400,
     },
     action: ActionEnum.ADD,
-    companies: [] as Array<BasicData.CompanyResponse>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
@@ -39,7 +39,7 @@ const rules = reactive<FormRules>({
   // ],
 });
 // 打开弹窗
-const openDialog = async (model?: BasicData.CompanyContactResponse) => {
+const openDialog = async (model?: BasicData.CompanyContactDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   if (model) {

@@ -24,14 +24,14 @@ const attributeStore = useAttributeStore();
 const initData = () => {
   let data = {
     salesSpus: [] as Array<Base.ComboBoxItem>,
-    suppliers: [] as Array<BasicData.SupplierResponse>,
-    companies: [] as Array<BasicData.CompanyResponse>,
+    suppliers: [] as Array<BasicData.SupplierDto>,
+    companies: [] as Array<BasicData.CompanyDto>,
   };
   return data;
 };
 const state = reactive(initData());
 const getColumns = () => {
-  let columns: Columns<BasicData.SalesSkuResponse> = [];
+  let columns: Columns<BasicData.SalesSkuDto> = [];
   columns.push(
     {
       type: 'selection',
@@ -137,25 +137,25 @@ const getColumns = () => {
     });
   columns.push(
     {
-      key: 'createdByName',
+      key: 'creator',
       title: () => $t('Common.CreatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'createdOn',
+      key: 'creationTime',
       title: () => $t('Common.CreatedOn'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'updatedByName',
+      key: 'lastModifier',
       title: () => $t('Common.UpdatedByName'),
       width: 100,
       align: 'center',
     },
     {
-      key: 'updatedOn',
+      key: 'lastModificationTime',
       title: () => $t('Common.UpdatedOn'),
       width: 160,
       align: 'center',
@@ -163,7 +163,7 @@ const getColumns = () => {
   );
   return columns;
 };
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SalesSkuResponse, BasicData.SalesSkuRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SalesSkuDto, BasicData.SalesSkuRequest>({
   api: SalesSkuApi.query,
   rowKey: row => row.id ?? 0,
   immediate: false,
@@ -185,7 +185,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           options: state.companies,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
         };
       },
     },

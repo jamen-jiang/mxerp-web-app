@@ -17,8 +17,8 @@ const initData = () => {
       width: 600,
       height: 600,
     },
-    form: { type: AppTypeEnum.App, meta: {} } as System.AppResponse,
-    appCatalogs: [] as Array<System.AppTreeResponse>,
+    form: { type: AppTypeEnum.App, meta: {} } as System.AppDto,
+    appCatalogs: [] as Array<System.AppTreeDto>,
     appTypes: [] as Array<Base.ComboBoxItem> | undefined,
   };
   return data;

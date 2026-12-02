@@ -12,21 +12,21 @@ export default class WarehouseApi {
   //仓库视图
   static query = (params: BasicData.WarehouseRequest) => {
     let url = '/Warehouse/Query';
-    return Alova.Get<Base.PageResponse<BasicData.WarehouseResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.WarehouseDto>>(url, { params, showLoading: true });
   };
   //仓库详情
   static detail = (id: Number) => {
     let url = '/Warehouse/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.WarehouseResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.WarehouseDto>(url, { params, showLoading: true });
   };
   //仓库添加
-  static add = (data: BasicData.WarehouseResponse) => {
+  static add = (data: BasicData.WarehouseDto) => {
     let url = '/Warehouse/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //仓库修改
-  static modify = (data: BasicData.WarehouseResponse) => {
+  static modify = (data: BasicData.WarehouseDto) => {
     let url = '/Warehouse/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

@@ -7,29 +7,29 @@ export default class LeaveStockOrderApi {
   //出库单视图
   static query = (params: Warehouse.LeaveStockOrderRequest) => {
     let url = '/LeaveStockOrder/Query';
-    return Alova.Get<Base.PageResponse<Warehouse.LeaveStockOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Warehouse.LeaveStockOrderDto>>(url, { params, showLoading: true });
   };
   //出库单详情
   static detail = (id?: Number, number?: string) => {
     let url = '/LeaveStockOrder/Detail';
     let params = { id, number };
-    return Alova.Get<Warehouse.LeaveStockOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<Warehouse.LeaveStockOrderDto>(url, { params, showLoading: true });
   };
   //获取库存范围列表
   static getSkuInfos = (id: Number) => {
     let url = '/LeaveStockOrder/GetSkuInfos';
     let params = { id };
-    return Alova.Get<Array<Base.SkuInfoResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Base.SkuInfoDto>>(url, { params, showLoading: true });
   };
   //出库单添加
-  static add = (data: Warehouse.LeaveStockOrderResponse) => {
+  static add = (data: Warehouse.LeaveStockOrderDto) => {
     let url = '/LeaveStockOrder/Add';
     return Alova.Post<string>(url, data, { showLoading: true });
   };
   //出库单修改
-  static modify = (data: Warehouse.LeaveStockOrderResponse) => {
+  static modify = (data: Warehouse.LeaveStockOrderDto) => {
     let url = '/LeaveStockOrder/Modify';
-    return Alova.Put<Warehouse.LeaveStockOrderResponse>(url, data, { showLoading: true });
+    return Alova.Put<Warehouse.LeaveStockOrderDto>(url, data, { showLoading: true });
   };
   //出库单审核
   static check = (ids: Array<Number>) => {

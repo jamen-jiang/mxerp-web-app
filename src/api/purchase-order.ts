@@ -5,27 +5,27 @@ export default class PurchaseOrderApi {
   // 采购单视图
   static query = async (params: Purchase.PurchaseOrderRequest) => {
     const url = '/PurchaseOrder/Query';
-    return Alova.Get<Base.PageResponse<Purchase.PurchaseOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Purchase.PurchaseOrderDto>>(url, { params, showLoading: true });
   };
   // 采购单详情
   static detail = async (id: number) => {
     const url = '/PurchaseOrder/Detail';
     const params = { id };
-    return Alova.Get<Purchase.PurchaseOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<Purchase.PurchaseOrderDto>(url, { params, showLoading: true });
   };
   //产品列表
   static getSkuInfos = (id: Number) => {
     let url = '/PurchaseOrder/GetSkuInfos';
     let params = { id: id };
-    return Alova.Get<Array<Purchase.PurchaseOrderItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Purchase.PurchaseOrderItemDto>>(url, { params, showLoading: true });
   };
   // 采购单添加
-  static add = async (data: Purchase.PurchaseOrderResponse) => {
+  static add = async (data: Purchase.PurchaseOrderDto) => {
     const url = '/PurchaseOrder/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   // 采购单修改
-  static modify = async (data: Purchase.PurchaseOrderResponse) => {
+  static modify = async (data: Purchase.PurchaseOrderDto) => {
     const url = '/PurchaseOrder/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

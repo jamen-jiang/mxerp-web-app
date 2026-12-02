@@ -27,7 +27,7 @@ const initData = () => {
       attachments: [],
       status: BulkOrderStatusEnum.Pending,
       productType: route.query.productType as ProductTypeEnum,
-    } as Sales.BulkOrderResponse,
+    } as Sales.BulkOrderDto,
     transportWayDict: dictionaryStore.getItems('TransportWay'),
     id: route.query.id as unknown as number | undefined,
     number: route.query.number as unknown as string | undefined,
@@ -36,7 +36,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
   form: { uniqueValues: [], code: null },
@@ -50,7 +50,7 @@ const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRe
   },
   isLoad: false,
 });
-const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.BulkOrderItemResponse, Base.PageRequest>({
+const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.BulkOrderItemDto, Base.PagedResultRequestDto>({
   rowKey: row => row.salesSpuId ?? 0,
   tableColumns: [
     {
@@ -234,7 +234,7 @@ const modify = async () => {
   state.action = ActionEnum.DETAIL;
   await detail();
 };
-const showSkuInfoView = async (row: Sales.BulkOrderItemResponse) => {
+const showSkuInfoView = async (row: Sales.BulkOrderItemDto) => {
   let request: Base.SkuInfoViewRequest = { productType: state.form.productType, isSales: true, skuInfos: row.skuInfos };
   skuInfoViewRef.value.openDialog(request);
 };
@@ -261,7 +261,7 @@ const showEditItemForm = () => {
     window.$message?.error('请选择门店!');
   }
 };
-const handleSaveItem = async (model: Sales.BulkOrderItemResponse) => {
+const handleSaveItem = async (model: Sales.BulkOrderItemDto) => {
   if (!state.form.bulkOrderItems) state.form.bulkOrderItems = [];
   if (state.form.bulkOrderItems.indexOf(model) == -1) {
     if (state.form.bulkOrderItems.find(item => item.salesSpuId == model.salesSpuId)) {
@@ -292,9 +292,9 @@ const remake = () => {
   state.form.number = undefined;
   state.form.status = BulkOrderStatusEnum.Pending;
   state.form.deliveryOn = new Date(new Date().setDate(new Date().getDate() + 2));
-  state.form.createdBy = undefined;
-  state.form.createdByName = undefined;
-  state.form.createdOn = undefined;
+  state.form.creatorId = undefined;
+  state.form.creator = undefined;
+  state.form.creationTime = undefined;
 };
 const showImage = (attachmentIds: Array<number>) => {
   imageViewRef.value.openDialog(attachmentIds);
@@ -387,7 +387,7 @@ onMounted(async () => {
               @scroll="storeProps.scroll"
               @search="storeProps.search"
               @update:value="storeProps.updateValue"
-              :render-label="(option: BasicData.StoreResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.StoreDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>
@@ -408,12 +408,12 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建人">
-            <n-input disabled :value="state.form.createdByName ?? ''" placeholder="" />
+            <n-input disabled :value="state.form.creator ?? ''" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="创建时间">
-            <n-input disabled :value="state.form.createdOn?.toString() ?? ''" placeholder="" />
+            <n-input disabled :value="state.form.creationTime?.toString() ?? ''" placeholder="" />
           </n-form-item>
         </n-gi>
         <n-gi :span="24">

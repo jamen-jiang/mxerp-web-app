@@ -13,7 +13,7 @@ const initData = () => {
       show: false,
       width: 400,
     },
-    form: {} as BasicData.PositionResponse,
+    form: {} as BasicData.PositionDto,
     positionCategoryDict: enumStore.getItems('PositionCategoryEnum'),
   };
   return data;

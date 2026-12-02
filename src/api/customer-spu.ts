@@ -12,21 +12,21 @@ export default class CustomerSpuApi {
   //客人镜种视图
   static query = (params: BasicData.CustomerSpuRequest) => {
     let url = '/CustomerSpu/Query';
-    return Alova.Get<Base.PageResponse<BasicData.CustomerSpuResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.CustomerSpuDto>>(url, { params, showLoading: true });
   };
   //客人镜种详情
   static detail = (id: Number) => {
     let url = '/CustomerSpu/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.CustomerSpuResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.CustomerSpuDto>(url, { params, showLoading: true });
   };
   //客人镜种添加
-  static add = (data: BasicData.CustomerSpuResponse) => {
+  static add = (data: BasicData.CustomerSpuDto) => {
     let url = '/CustomerSpu/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //客人镜种修改
-  static modify = (data: BasicData.CustomerSpuResponse) => {
+  static modify = (data: BasicData.CustomerSpuDto) => {
     let url = '/CustomerSpu/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

@@ -9,20 +9,20 @@ defineOptions({ name: 'SalesSpuAssignItemForm' });
 const emits = defineEmits(['saveDetail']);
 const initData = () => {
   let data = {
-    form: {} as BasicData.SalesSpuAssignItemResponse,
+    form: {} as BasicData.SalesSpuAssignItemDto,
     modal: {
       title: '',
       show: false,
       width: 500,
     },
     productType: ProductTypeEnum.EndProduct,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    workSteps: [] as Array<BasicData.WorkStepResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    workSteps: [] as Array<BasicData.WorkStepDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
   form: { productType: state.productType, uniqueValues: [], code: null },
@@ -44,7 +44,7 @@ const rules = reactive<FormRules>({
   // workStepIds: [{ type: 'array', required: true, message: '请选择工序', trigger: 'change' }],
 });
 // 打开弹窗
-const openDialog = async (productType: ProductTypeEnum, model?: BasicData.SalesSpuAssignItemResponse) => {
+const openDialog = async (productType: ProductTypeEnum, model?: BasicData.SalesSpuAssignItemDto) => {
   Object.assign(state, initData());
   state.productType = productType;
   state.modal.show = true;
@@ -118,7 +118,7 @@ onMounted(() => {});
               v-model:value="state.form.spuId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.SpuResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.SpuDto) => `${option.code}(${option.name})`"
               @scroll="spuProps.scroll"
               @search="spuProps.search"
               @update:value="spuProps.updateValue"
@@ -131,7 +131,7 @@ onMounted(() => {});
               :options="state.warehouses"
               v-model:value="state.form.warehouseId"
               value-field="id"
-              :render-label="(option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.WarehouseDto) => `${option.code}(${option.name})`"
               @update:value="warehouseChange"
             />
           </n-form-item>

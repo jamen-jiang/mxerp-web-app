@@ -118,7 +118,7 @@ const validate = async () => {
   return await formRef.value?.validate();
 };
 defineExpose({ validate });
-const toOptions = (attribute: BasicData.AttributeResponse) => {
+const toOptions = (attribute: BasicData.AttributeDto) => {
   return attribute.attributeItems
     ?.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .map(item => ({

@@ -1,5 +1,5 @@
 declare namespace Sales {
-  interface BulkOrderRequest extends Base.PageRequest {
+  interface BulkOrderRequest extends Base.PagedResultRequestDto {
     productType: string;
     group: string | null;
     number: string | null;
@@ -23,7 +23,7 @@ declare namespace Sales {
     supplierId: number | null;
     warehouseId: number | null;
   }
-  interface BulkOrderResponse extends Base.Response, Base.Store, Base.Company {
+  interface BulkOrderDto extends Base.AuditedEntityDto, Base.Store, Base.Company {
     productType?: string | null;
     isAssign?: boolean;
     number?: string | null;
@@ -39,13 +39,13 @@ declare namespace Sales {
     leaveStockQty?: number | null;
     oweQty?: number | null;
     status?: string;
-    finishedOn?: Date | null;
+    finishedTime?: Date | null;
     remark?: string | null;
 
-    bulkOrderItems: Array<BulkOrderItemResponse>;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
+    bulkOrderItems: Array<BulkOrderItemDto>;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
   }
-  interface BulkOrderItemResponse extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface BulkOrderItemDto extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.Spu, Base.Supplier, Base.Warehouse {
     id?: number | null;
     bulkOrderId?: number | null;
     isAssign?: boolean;
@@ -58,15 +58,15 @@ declare namespace Sales {
     leaveStockQty?: number | null;
     oweQty?: number | null;
     pendingLeaveStockQty?: number | null;
-    skuInfos?: Array<BulkOrderItemSkuInfoResponse> | null;
+    skuInfos?: Array<BulkOrderItemSkuInfoDto> | null;
     attachmentIds?: Array<number> | null;
   }
-  interface BulkOrderItemSkuInfoResponse extends Base.SkuInfoResponse {
+  interface BulkOrderItemSkuInfoDto extends Base.SkuInfoDto {
     bulkOrderId?: number | null;
     bulkOrderItemId?: number | null;
     pendingPurchaseQty?: number | null;
   }
-  interface BulkOrderItemQueryRequest extends Base.PageRequest {
+  interface BulkOrderItemQueryRequest extends Base.PagedResultRequestDto {
     id: number | null;
     productType: string | null;
     number: string | null;
@@ -90,7 +90,7 @@ declare namespace Sales {
     supplierId: number | null;
     warehouseId: number | null;
   }
-  interface BulkOrderItemQueryResponse extends Base.Response, Base.Store, Base.Company, Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface BulkOrderItemQueryDto extends Base.AuditedEntityDto, Base.Store, Base.Company, Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.Spu, Base.Supplier, Base.Warehouse {
     isAssign?: boolean;
     isConfirm?: boolean;
     bulkOrderId?: number | null;
@@ -112,7 +112,7 @@ declare namespace Sales {
     leaveStockQty?: number | null;
     oweQty?: number | null;
     pendingLeaveStockQty?: number | null;
-    skuInfos?: Array<BulkOrderItemSkuInfoResponse> | null;
+    skuInfos?: Array<BulkOrderItemSkuInfoDto> | null;
     attachmentIds?: Array<number> | null;
   }
   interface GenerateBatchFromBulkOrder {
@@ -120,19 +120,19 @@ declare namespace Sales {
     bulkOrderItemId?: number | null;
     purchaseBatchId?: number | null;
     remark?: string | null;
-    skuInfos: Array<Base.SkuInfoResponse>;
+    skuInfos: Array<Base.SkuInfoDto>;
   }
   interface AssignBulkOrderItem {
     id?: number | null;
-    leaveStockPlanSkuInfos: Array<Base.SkuInfoResponse>;
-    purchasePlanSkuInfos: Array<Base.SkuInfoResponse>;
+    leaveStockPlanSkuInfos: Array<Base.SkuInfoDto>;
+    purchasePlanSkuInfos: Array<Base.SkuInfoDto>;
   }
   interface BatchModifyBulkOrder {
     ids?: Array<number>;
     transportWay?: string | null;
     deliveryOn?: Date | null;
   }
-  interface LeaveWarehouseOrderRequest extends Base.PageRequest {
+  interface LeaveWarehouseOrderRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     type: string | null;
     number: string | null;
@@ -147,7 +147,7 @@ declare namespace Sales {
     createdOnEnd: Date | null;
     isPrinted: boolean | null;
   }
-  interface LeaveWarehouseOrderResponse extends Base.Response, Base.Company {
+  interface LeaveWarehouseOrderDto extends Base.AuditedEntityDto, Base.Company {
     productType?: string | null;
     type?: string | null;
     statementNumber?: string | null;
@@ -169,12 +169,12 @@ declare namespace Sales {
     qty?: number | null;
     money?: number | null;
     isPrinted?: boolean;
-    printedBy?: number | null;
-    printedByName?: string | null;
-    printedOn?: Date | null;
-    leaveWarehouseOrderItems?: Array<LeaveWarehouseOrderItemResponse>;
+    printerId?: number | null;
+    printer?: string | null;
+    printedTime?: Date | null;
+    leaveWarehouseOrderItems?: Array<LeaveWarehouseOrderItemDto>;
   }
-  interface LeaveWarehouseOrderItemResponse extends Base.SalesSpu, Base.Spu {
+  interface LeaveWarehouseOrderItemDto extends Base.SalesSpu, Base.Spu {
     id?: number | null;
     leaveWarehouseOrderId?: number | null;
     leaveStockBatchId?: number | null;
@@ -189,7 +189,7 @@ declare namespace Sales {
     currencyCode?: string | null;
     remark?: string | null;
   }
-  interface LeaveWarehouseOrderItemQueryRequest extends Base.PageRequest {
+  interface LeaveWarehouseOrderItemQueryRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     type: string | null;
     number: string | null;
@@ -204,7 +204,7 @@ declare namespace Sales {
     createdOnEnd: Date | null;
     isPrinted: boolean | null;
   }
-  interface LeaveWarehouseOrderItemQueryResponse extends Base.Response, Base.Company, Base.SalesSpu, Base.Spu {
+  interface LeaveWarehouseOrderItemQueryDto extends Base.AuditedEntityDto, Base.Company, Base.SalesSpu, Base.Spu {
     leaveWarehouseOrderId?: number | null;
     leaveStockBatchId?: number | null;
     leaveStockBatchNumber?: string | null;
@@ -238,11 +238,11 @@ declare namespace Sales {
     deliveryArea?: string | null;
     deliveryAddress?: string | null;
     isPrinted?: boolean;
-    printedBy?: number | null;
-    printedByName?: string | null;
-    printedOn?: Date | null;
+    printerId?: number | null;
+    printer?: string | null;
+    printedTime?: Date | null;
   }
-  interface RetailOrderRequest extends Base.PageRequest {
+  interface RetailOrderRequest extends Base.PagedResultRequestDto {
     number: string | null;
     group: string | null;
     outArea: string | null;
@@ -279,8 +279,8 @@ declare namespace Sales {
     coating: string | null;
     notInIds: Array<number>;
   }
-  interface RetailOrderResponse
-    extends Base.Response,
+  interface RetailOrderDto
+    extends Base.AuditedEntityDto,
       Base.Store,
       Base.Company,
       Base.SalesSpuR,
@@ -353,18 +353,18 @@ declare namespace Sales {
     zuanKong?: string | null;
     frame?: string | null;
     status?: string;
-    finishedOn?: Date | null;
+    finishedTime?: Date | null;
     remark?: string | null;
     isPrinted?: boolean;
     //workStepCode?: string | null;
     //workStepName?: string | null;
     //reason?: string | null;
     //workStepCreatedOn?: Date | null;
-    retailOrderTrackings?: Array<RetailOrderTrackingResponse> | null;
-    currentRetailOrderTracking?: RetailOrderTrackingResponse | null;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
+    retailOrderTrackings?: Array<RetailOrderTrackingDto> | null;
+    currentRetailOrderTracking?: RetailOrderTrackingDto | null;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
   }
-  interface RetailOrderTrackingResponse extends Base.Response {
+  interface RetailOrderTrackingDto extends Base.CreationAuditedEntityDto {
     outDepartmentId?: number | null;
     //outDepartmentCode?: string | null;
     outDepartmentName?: string | null;
@@ -383,7 +383,7 @@ declare namespace Sales {
     employeeId?: number | null;
     reason?: string | null;
   }
-  interface PackingSlipRequest extends Base.PageRequest {
+  interface PackingSlipRequest extends Base.PagedResultRequestDto {
     orderNumber: string | null;
     customerOrderNumber: string | null;
     storeId: number | null;
@@ -392,7 +392,7 @@ declare namespace Sales {
     createdOnStart: Date | null;
     createdOnEnd: Date | null;
   }
-  interface PackingSlipResponse extends Base.Response, Base.Store {
+  interface PackingSlipDto extends Base.AuditedEntityDto, Base.Store {
     qrCode?: string | null;
     cartonNo?: number | null;
     orderNumber?: string | null;

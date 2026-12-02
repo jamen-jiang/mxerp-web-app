@@ -1,6 +1,7 @@
 import type { LocationQueryRaw, NavigationGuardNext, RouteLocationNormalized, RouteLocationRaw, Router } from 'vue-router';
 import type { RouteKey, RoutePath } from '@elegant-router/types';
 import { useAuthStore } from '@/store/modules/auth';
+import { clearAuthStorage } from '@/store/modules/auth/shared';
 import { useRouteStore } from '@/store/modules/route';
 import { localStg } from '@/utils/storage';
 import { getRouteName } from '@/router/elegant/transform';
@@ -107,7 +108,16 @@ async function initRoute(to: RouteLocationNormalized): Promise<RouteLocationRaw 
   }
   if (!routeStore.isInitAuthRoute) {
     // initialize the auth route
-    await routeStore.initAuthRoute();
+    try {
+      await routeStore.initAuthRoute();
+    } catch {
+      // 初始化接口异常(例如登录态失效返回 401): 清空本地登录信息并回到登录页, 避免停在启动页
+      clearAuthStorage();
+
+      const loginRoute: RouteKey = 'login';
+
+      return { name: loginRoute, query: { redirect: to.fullPath } };
+    }
 
     // the route is captured by the "not-found" route because the auth route is not initialized
     // after the auth route is initialized, redirect to the original route

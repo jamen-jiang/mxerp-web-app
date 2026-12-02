@@ -26,7 +26,7 @@ export function toTree<T>(nodes: any[], id = 'id', parentId = 'parentId', childr
   }
   return tree;
 }
-export function toEndProductSkuInfos(degreesType: string, skus: Array<Base.BasicSkuResponse> | undefined | null, skuInfos: Array<Base.SkuInfoResponse> | undefined | null, qtyField: any) {
+export function toEndProductSkuInfos(degreesType: string, skus: Array<Base.BasicSkuDto> | undefined | null, skuInfos: Array<Base.SkuInfoDto> | undefined | null, qtyField: any) {
   if (!skus || skus.length === 0) return [];
   // 1. 提取 CYL（去重、排序）
   const cylSet = new Set<number>();
@@ -55,7 +55,7 @@ export function toEndProductSkuInfos(degreesType: string, skus: Array<Base.Basic
   }
 
   // 3. 构建查找 Map（skuInfos）
-  const skuInfoMap = new Map<string, Base.SkuInfoResponse>();
+  const skuInfoMap = new Map<string, Base.SkuInfoDto>();
   if (skuInfos) {
     for (const item of skuInfos) {
       const sph = item.skuAttributes?.['SPH'];
@@ -67,7 +67,7 @@ export function toEndProductSkuInfos(degreesType: string, skus: Array<Base.Basic
   }
 
   // 4. 构建 sku Map
-  const skuMap = new Map<string, Base.BasicSkuResponse>();
+  const skuMap = new Map<string, Base.BasicSkuDto>();
   for (const sku of skus) {
     const sph = sku.keyAttributes?.['SPH'];
     const cyl = sku.keyAttributes?.['CYL'];
@@ -101,7 +101,7 @@ export function toEndProductSkuInfos(degreesType: string, skus: Array<Base.Basic
   }
   return result;
 }
-export function toSemiProductSkuInfos(skus: Array<Base.BasicSkuResponse> | undefined | null, skuInfos: Array<Base.SkuInfoResponse> | undefined | null, qtyType: any) {
+export function toSemiProductSkuInfos(skus: Array<Base.BasicSkuDto> | undefined | null, skuInfos: Array<Base.SkuInfoDto> | undefined | null, qtyType: any) {
   if (!skus) return undefined;
   const eyeTypes = ['RL', 'R', 'L'];
   // 三个尺寸属性解析后任意一个是 NaN，就维持原逻辑：既不并行，也匹配不到任何 sku/skuInfo（NaN == NaN 恒为 false）
@@ -112,14 +112,14 @@ export function toSemiProductSkuInfos(skus: Array<Base.BasicSkuResponse> | undef
     return { diameter, base, add, rowKey: `${diameter}|${base}|${add}`, usable: !Number.isNaN(diameter) && !Number.isNaN(base) && !Number.isNaN(add) };
   };
   // 原来每个格子都要在 skus / skuInfos 里 find 一遍，行数一多就是 O(n²)；这里先按 尺寸+眼别 建一次索引
-  const skuIndex = new Map<string, Base.BasicSkuResponse>();
+  const skuIndex = new Map<string, Base.BasicSkuDto>();
   for (const sku of skus) {
     const dims = parseDims(sku.keyAttributes);
     if (!dims.usable) continue;
     const key = `${dims.rowKey}|${sku.keyAttributes ? sku.keyAttributes['EyeType'] : null}`;
     if (!skuIndex.has(key)) skuIndex.set(key, sku);
   }
-  const skuInfoIndex = new Map<string, Base.SkuInfoResponse>();
+  const skuInfoIndex = new Map<string, Base.SkuInfoDto>();
   for (const item of skuInfos ?? []) {
     const dims = parseDims(item.skuAttributes);
     if (!dims.usable) continue;

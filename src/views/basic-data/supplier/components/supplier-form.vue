@@ -15,9 +15,9 @@ const initData = () => {
       show: false,
       width: 700,
     },
-    form: {} as BasicData.SupplierResponse,
+    form: {} as BasicData.SupplierDto,
     productTypeDict: enumStore.getItems('ProductTypeEnum'),
-    taxRates: [] as Array<BasicData.TaxRateResponse>,
+    taxRates: [] as Array<BasicData.TaxRateDto>,
   };
   return data;
 };
@@ -149,7 +149,7 @@ onMounted(() => {});
               :options="state.taxRates"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.TaxRateResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.TaxRateDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>

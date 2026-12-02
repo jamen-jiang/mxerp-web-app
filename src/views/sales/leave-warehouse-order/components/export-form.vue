@@ -17,7 +17,7 @@ const initData = () => {
     },
     month: dayjs(new Date()).format('YYYY-MM'),
     companyId: undefined as number | undefined,
-    companies: [] as BasicData.CompanyResponse[],
+    companies: [] as BasicData.CompanyDto[],
   };
   return data;
 };
@@ -100,7 +100,7 @@ defineExpose({
               value-field="id"
               label-field="code"
               placeholder="请选择公司"
-              :render-label="(option: BasicData.CompanyResponse) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>

@@ -1,5 +1,5 @@
 declare namespace Warehouse {
-  interface InventoryOrderRequest extends Base.PageRequest {
+  interface InventoryOrderRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     createdByName: string | null;
@@ -10,7 +10,7 @@ declare namespace Warehouse {
     supplierId: string | null;
     warehouseId: number | null;
   }
-  interface InventoryOrderResponse extends Base.Response {
+  interface InventoryOrderDto extends Base.AuditedEntityDto {
     productType?: string | null;
     number?: string | null;
     skuItems?: string | null;
@@ -18,16 +18,16 @@ declare namespace Warehouse {
     profitQty?: number | null;
     lossQty?: number | null;
     status?: string;
-    finishedOn?: Date | null;
+    finishedTime?: Date | null;
     remark?: string | null;
-    skuInfos: Array<InventoryOrderItemResponse>;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
+    skuInfos: Array<InventoryOrderItemDto>;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
   }
-  interface InventoryOrderItemResponse extends Base.SkuInfoResponse {
+  interface InventoryOrderItemDto extends Base.SkuInfoDto {
     id?: number | null;
     inventoryOrderId?: number | null;
   }
-  interface SpuStockRequest extends Base.PageRequest {
+  interface SpuStockRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     group: string | null;
     spuId: number | null;
@@ -37,7 +37,7 @@ declare namespace Warehouse {
     isFreezeQtyGreaterThanZero: boolean | null;
     qtyType?: string | null;
   }
-  interface SpuStockResponse extends Base.Spu, Base.Supplier, Base.Warehouse {
+  interface SpuStockDto extends Base.Spu, Base.Supplier, Base.Warehouse {
     productType?: string | null;
     qty?: number | null;
     freezeQty?: number | null;
@@ -46,7 +46,7 @@ declare namespace Warehouse {
     lowerLimitQty?: number | null;
     unitCode?: string | null;
   }
-  interface StockRequest extends Base.PageRequest {
+  interface StockRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     spuId: number | null;
     supplierId: number | null;
@@ -55,7 +55,7 @@ declare namespace Warehouse {
     isGreaterThanZero: boolean | null;
     isFreezeQtyGreaterThanZero: boolean | null;
   }
-  interface StockResponse extends Base.Response, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface StockDto extends Base.AuditedEntityDto, Base.Spu, Base.Supplier, Base.Warehouse {
     productType?: string | null;
     spuId?: number | null;
     skuId?: number | null;
@@ -69,7 +69,7 @@ declare namespace Warehouse {
     spuAttributes?: Record<string, any>;
     skuAttributes?: Record<string, any>;
   }
-  interface EnterStockOrderRequest extends Base.PageRequest {
+  interface EnterStockOrderRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     relationType: string | null;
@@ -83,7 +83,7 @@ declare namespace Warehouse {
     createdOnEnd: Date | null;
     status: string;
   }
-  interface EnterStockOrderResponse extends Base.Response {
+  interface EnterStockOrderDto extends Base.AuditedEntityDto {
     productType?: string | null;
     number?: string | null;
     relationType?: string | null;
@@ -94,25 +94,25 @@ declare namespace Warehouse {
     reversalQty?: number | null;
     //originalQty?: number | null;
     status?: string;
-    //finishedOn?: Date | null;
+    //finishedTime?: Date | null;
     remark?: string | null;
-    skuInfos: Array<EnterStockOrderItemResponse>;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
+    skuInfos: Array<EnterStockOrderItemDto>;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
   }
-  interface EnterStockOrderItemResponse extends Base.SkuInfoResponse {
+  interface EnterStockOrderItemDto extends Base.SkuInfoDto {
     id?: number | null;
     enterStockOrderId?: number | null;
   }
   interface GenerateEnterStockOrderFromPurchaseOrder {
     purchaseOrderId?: number | null;
-    skuInfos?: Array<Base.SkuInfoResponse>;
+    skuInfos?: Array<Base.SkuInfoDto>;
   }
   interface GenerateRedEnterStockOrder {
     enterStockOrderId?: number | null;
     remark?: string | null;
-    skuInfos?: Array<Base.SkuInfoResponse>;
+    skuInfos?: Array<Base.SkuInfoDto>;
   }
-  interface LeaveStockOrderRequest extends Base.PageRequest {
+  interface LeaveStockOrderRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     relationType: string | null;
@@ -128,7 +128,7 @@ declare namespace Warehouse {
     finishedOnEnd: Date | null;
     status: string;
   }
-  interface LeaveStockOrderResponse extends Base.Response {
+  interface LeaveStockOrderDto extends Base.AuditedEntityDto {
     productType?: string | null;
     number?: string | null;
     relationType?: string | null;
@@ -138,29 +138,29 @@ declare namespace Warehouse {
     qty?: number | null;
     reversalQty?: number | null;
     status?: string;
-    //finishedOn?: Date | null;
+    //finishedTime?: Date | null;
     remark?: string | null;
-    skuInfos: Array<LeaveStockOrderItemResponse>;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
+    skuInfos: Array<LeaveStockOrderItemDto>;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
   }
-  interface LeaveStockOrderItemResponse extends Base.SkuInfoResponse {
+  interface LeaveStockOrderItemDto extends Base.SkuInfoDto {
     id?: number | null;
     leaveStockOrderId?: number | null;
   }
   interface GenerateLeaveStockOrderFromBatch {
     leaveStockBatchId?: number | null;
-    skuInfos?: Array<Base.SkuInfoResponse>;
+    skuInfos?: Array<Base.SkuInfoDto>;
   }
   interface GenerateEnterStockOrderFromBatch {
     leaveStockBatchId?: number | null;
     businessType?: string | null;
     remark?: string | null;
-    skuInfos?: Array<Base.SkuInfoResponse>;
+    skuInfos?: Array<Base.SkuInfoDto>;
   }
   interface GenerateRedLeaveStockOrder {
     leaveStockOrderId?: number | null;
     remark?: string | null;
-    skuInfos?: Array<Base.SkuInfoResponse>;
+    skuInfos?: Array<Base.SkuInfoDto>;
   }
   interface ExportSpuUsageDetailsRequest {
     productType: string | null;
@@ -180,7 +180,7 @@ declare namespace Warehouse {
     businessOrderRef?: string | null;
     warehouseCode?: string | null;
   }
-  interface SpuStockActionLogRequest extends Base.PageRequest {
+  interface SpuStockActionLogRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     stockActionOrderType: string | null;
     stockActionOrderNumber: string | null;
@@ -195,7 +195,7 @@ declare namespace Warehouse {
     createdOnStart: Date | null;
     createdOnEnd: Date | null;
   }
-  interface SpuStockActionLogResponse extends Base.Response, Base.Store, Base.Company, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface SpuStockActionLogDto extends Base.EntityDto, Base.Store, Base.Company, Base.Spu, Base.Supplier, Base.Warehouse {
     productType?: string | null;
     stockActionOrderType?: string | null;
     stockActionOrderId?: number | null;
@@ -204,12 +204,12 @@ declare namespace Warehouse {
     businessType?: string | null;
     qty?: number | null;
     remark?: string | null;
-    finishedBy?: number | null;
-    finishedByName?: string | null;
-    finishedOn?: Date | null;
+    finisherId?: number | null;
+    finisher?: string | null;
+    finishedTime?: Date | null;
     spuAttributes?: Record<string, any>;
   }
-  interface StockActionLogRequest extends Base.PageRequest {
+  interface StockActionLogRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     stockActionOrderType: string | null;
     stockActionOrderNumber: string | null;
@@ -225,7 +225,7 @@ declare namespace Warehouse {
     createdOnStart: Date | null;
     createdOnEnd: Date | null;
   }
-  interface StockActionLogResponse extends Base.Response, Base.Store, Base.Company, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface StockActionLogDto extends Base.AuditedEntityDto, Base.Store, Base.Company, Base.Spu, Base.Supplier, Base.Warehouse {
     productType?: string | null;
     stockActionOrderType?: string | null;
     stockActionOrderId?: number | null;
@@ -235,22 +235,22 @@ declare namespace Warehouse {
     skuId?: number | null;
     qty?: number | null;
     remark?: string | null;
-    finishedBy?: number | null;
-    finishedByName?: string | null;
-    finishedOn?: Date | null;
+    finisherId?: number | null;
+    finisher?: string | null;
+    finishedTime?: Date | null;
     spuAttributes?: Record<string, any>;
     skuAttributes?: Record<string, any>;
   }
-  interface ExpressOrderRequest extends Base.PageRequest {
+  interface ExpressOrderRequest extends Base.PagedResultRequestDto {
     number: string | null;
     customerCode: string | null;
   }
-  interface ExpressOrderResponse extends Base.Response {
+  interface ExpressOrderDto extends Base.AuditedEntityDto {
     number?: string | null;
     customerCode?: string | null;
-    expressOrderItems?: Array<ExpressOrderItemResponse>;
+    expressOrderItems?: Array<ExpressOrderItemDto>;
   }
-  interface ExpressOrderItemResponse extends ExpressOrderResponse {
+  interface ExpressOrderItemDto extends ExpressOrderDto {
     expressOrderId?: number | null;
     grid?: string | null;
     orderNumber?: string | null;
@@ -258,7 +258,7 @@ declare namespace Warehouse {
     lensName?: string | null;
     qty?: number | null;
   }
-  interface ExpressOrderItemRequest extends Base.PageRequest {
+  interface ExpressOrderItemRequest extends Base.PagedResultRequestDto {
     number: string | null;
     customerCode: string | null;
     grid: string | null;
@@ -266,7 +266,7 @@ declare namespace Warehouse {
     customerPONumber: string | null;
     lensName: string | null;
   }
-  interface LeaveStockBatchRequest extends Base.PageRequest {
+  interface LeaveStockBatchRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     purchaseBatchNumber: string | null;
@@ -295,7 +295,7 @@ declare namespace Warehouse {
     isPrinted: boolean | null;
     status: string;
   }
-  interface LeaveStockBatchResponse extends Base.Response, Base.Relation, Base.Store, Base.Company, Base.SalesSpu, Base.CustomerSpu {
+  interface LeaveStockBatchDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu, Base.CustomerSpu {
     productType?: string | null;
     leaveStockPlanId?: number | null;
     number?: string | null;
@@ -312,18 +312,18 @@ declare namespace Warehouse {
     isPrinted?: boolean;
     status?: string;
     remark?: string | null;
-    skuInfos: Array<LeaveStockBatchItemResponse>;
-    leaveStockBatchWorkSteps?: Array<LeaveStockBatchWorkStepResponse>;
+    skuInfos: Array<LeaveStockBatchItemDto>;
+    leaveStockBatchWorkSteps?: Array<LeaveStockBatchWorkStepDto>;
     workStepIds?: Array<number> | null;
-    leaveStockBatchTrackings?: Array<LeaveStockBatchTrackingResponse>;
-    currentLeaveStockBatchTracking?: LeaveStockBatchTrackingResponse;
-    auditLogs?: Array<LogCenter.AuditLogResponse>;
+    leaveStockBatchTrackings?: Array<LeaveStockBatchTrackingDto>;
+    currentLeaveStockBatchTracking?: LeaveStockBatchTrackingDto;
+    auditLogs?: Array<LogCenter.AuditLogDto>;
   }
-  interface LeaveStockBatchItemResponse extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoResponse {
+  interface LeaveStockBatchItemDto extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoDto {
     leaveStockBatchId?: number | null;
     relationItemId?: number | null;
   }
-  interface LeaveStockBatchWorkStepResponse {
+  interface LeaveStockBatchWorkStepDto {
     id?: number | null;
     salesSpuId?: number | null;
     workStepId?: number | null;
@@ -331,7 +331,7 @@ declare namespace Warehouse {
     workStepCode?: string | null;
     workStepName?: string | null;
   }
-  interface LeaveStockBatchTrackingResponse extends Base.Response {
+  interface LeaveStockBatchTrackingDto extends Base.AuditedEntityDto {
     leaveStockBatchId?: number | null;
     outDepartmentId?: number | null;
     outDepartmentName?: string | null;
@@ -343,7 +343,7 @@ declare namespace Warehouse {
     employeeId?: number | null;
     employeeName?: string | null;
   }
-  interface LeaveStockBatchBillRequest extends Base.PageRequest {
+  interface LeaveStockBatchBillRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
     relationType: string | null;
@@ -363,7 +363,7 @@ declare namespace Warehouse {
     finishedOnEnd: Date | null;
     notInKeys: Array<string>;
   }
-  interface LeaveStockBatchBillResponse extends Base.Response, Base.Relation, Base.Store, Base.Company, Base.SalesSpu, Base.CustomerSpu, Base.Spu {
+  interface LeaveStockBatchBillDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu, Base.CustomerSpu, Base.Spu {
     key?: string | null;
     productType?: string | null;
     number?: string | null;
@@ -385,7 +385,7 @@ declare namespace Warehouse {
     id?: number | null;
     workStepIds?: Array<number> | null;
   }
-  interface LeaveStockPlanResponse extends Base.Response, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {
+  interface LeaveStockPlanDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {
     productType?: string | null;
     departmentId?: number | null;
     departmentCode?: string | null;
@@ -394,9 +394,9 @@ declare namespace Warehouse {
     qty?: number | null;
     status?: string;
     remark?: string | null;
-    skuInfos: Array<LeaveStockPlanItemResponse>;
+    skuInfos: Array<LeaveStockPlanItemDto>;
   }
-  interface LeaveStockPlanItemResponse extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoResponse {
+  interface LeaveStockPlanItemDto extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoDto {
     id?: number | null;
     leaveStockPlanId?: number | null;
   }

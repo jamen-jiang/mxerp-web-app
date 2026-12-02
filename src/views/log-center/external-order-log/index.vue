@@ -13,7 +13,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.ExternalOrderLogResponse, LogCenter.ExternalOrderLogRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.ExternalOrderLogDto, LogCenter.ExternalOrderLogRequest>({
   api: ExternalOrderLogApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -341,7 +341,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
-const show = async (row: LogCenter.ExternalOrderLogResponse, key: string) => {
+const show = async (row: LogCenter.ExternalOrderLogDto, key: string) => {
   useRefStore().textViewRef.openDialog(row[key as keyof typeof row]);
 };
 const exportExcel = async () => {

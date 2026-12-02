@@ -19,7 +19,7 @@ const initData = () => {
     form: {} as BasicData.RoutingPayload,
     steps: [] as Array<StepRow>,
     checkedSteps: [] as Array<number | string>,
-    workSteps: [] as Array<BasicData.WorkStepResponse>,
+    workSteps: [] as Array<BasicData.WorkStepDto>,
     editIndex: -1,
   };
   return data;

@@ -5,7 +5,7 @@ declare namespace Attachment {
     ownerId?: number;
   }
 
-  interface AttachmentResponse extends Base.Response {
+  interface AttachmentDto extends Base.AuditedEntityDto {
     ownerId?: string | null;
     ownerType?: string | null;
     fileName?: string | null;

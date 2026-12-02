@@ -7,26 +7,26 @@ export default class DiameterApi {
   //获取直径列表基础数据
   static getBasicDiameters = () => {
     let url = '/Diameter/GetBasicDiameters';
-    return Alova.Get<Array<BasicData.DiameterResponse>>(url);
+    return Alova.Get<Array<BasicData.DiameterDto>>(url);
   };
   //直径视图
   static query = (params: BasicData.DiameterRequest) => {
     let url = '/Diameter/Query';
-    return Alova.Get<Base.PageResponse<BasicData.DiameterResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.DiameterDto>>(url, { params, showLoading: true });
   };
   //直径详情
   static detail = (id: Number) => {
     let url = '/Diameter/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.DiameterResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.DiameterDto>(url, { params, showLoading: true });
   };
   //直径添加
-  static add = (data: BasicData.DiameterResponse) => {
+  static add = (data: BasicData.DiameterDto) => {
     let url = '/Diameter/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //直径修改
-  static modify = (data: BasicData.DiameterResponse) => {
+  static modify = (data: BasicData.DiameterDto) => {
     let url = '/Diameter/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

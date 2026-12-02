@@ -7,31 +7,31 @@ export default class SemiProductLensApi {
   //获取半成品镜种列表基础数据
   static getBasicSemiProductLenses() {
     let url = '/SemiProductLens/GetBasicSemiProductLenses';
-    return Alova.Get<Array<BasicData.SemiProductLensResponse>>(url);
+    return Alova.Get<Array<BasicData.SemiProductLensDto>>(url);
   }
   //半成品镜种视图
   static query = (params: BasicData.SemiProductLensRequest) => {
     let url = '/SemiProductLens/Query';
-    return Alova.Get<Base.PageResponse<BasicData.SemiProductLensResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.SemiProductLensDto>>(url, { params, showLoading: true });
   };
   //半成品镜种详情
   static detail(id: Number) {
     let url = '/SemiProductLens/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.SemiProductLensResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.SemiProductLensDto>(url, { params, showLoading: true });
   }
   //半成品镜种添加
-  static add(data: BasicData.SemiProductLensResponse) {
+  static add(data: BasicData.SemiProductLensDto) {
     let url = '/SemiProductLens/Add';
     return Alova.Post(url, data, { showLoading: true });
   }
   //半成品镜种修改
-  static modify(data: BasicData.SemiProductLensResponse) {
+  static modify(data: BasicData.SemiProductLensDto) {
     let url = '/SemiProductLens/Modify';
     return Alova.Put(url, data, { showLoading: true });
   }
   //半成品镜种项添加或修改
-  static addOrModifyItem = (data: BasicData.SemiProductLensItemResponse) => {
+  static addOrModifyItem = (data: BasicData.SemiProductLensItemDto) => {
     let url = '/SemiProductLens/AddOrModifyItem';
     return Alova.Put(url, data, { showLoading: true });
   };

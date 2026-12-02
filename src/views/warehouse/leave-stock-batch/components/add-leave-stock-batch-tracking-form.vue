@@ -17,8 +17,8 @@ const initData = () => {
       width: 500,
     },
     form: {} as Warehouse.AddLeaveStockBatchTrackingRequest,
-    employees: [] as Array<BasicData.EmployeeResponse>,
-    workSteps: [] as Array<BasicData.WorkStepResponse>,
+    employees: [] as Array<BasicData.EmployeeDto>,
+    workSteps: [] as Array<BasicData.WorkStepDto>,
     lastLeaveStockBatchNumber: null as string | undefined | null,
     orderTrackingScanReasonDict: dictionaryStore.getItems('OrderTrackingScanReason'),
     scanQty: 0,
@@ -105,7 +105,7 @@ onMounted(() => {});
               v-model:value="state.form.employeeId"
               label-field="number"
               value-field="id"
-              :render-label="(option: BasicData.EmployeeResponse) => `${option.number}(${option.name})`"
+              :render-label="(option: BasicData.EmployeeDto) => `${option.number}(${option.name})`"
             />
           </n-form-item>
         </n-gi>
@@ -118,7 +118,7 @@ onMounted(() => {});
               v-model:value="state.form.workStepId"
               label-field="name"
               value-field="id"
-              :render-label="(option: BasicData.WorkStepResponse) => `${option.sequence}.${option.name}`"
+              :render-label="(option: BasicData.WorkStepDto) => `${option.sequence}.${option.name}`"
             />
           </n-form-item>
         </n-gi>

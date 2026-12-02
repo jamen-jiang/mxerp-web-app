@@ -4,7 +4,7 @@ import SystemLogApi from '@/api/system-log';
 import { useRefStore } from '@/store/modules';
 import { $t } from '@/locales';
 defineOptions({ name: 'SystemLog' });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.SystemLogResponse, LogCenter.SystemLogRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<LogCenter.SystemLogDto, LogCenter.SystemLogRequest>({
   api: SystemLogApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -91,7 +91,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
-const show = (row: LogCenter.SystemLogResponse) => {
+const show = (row: LogCenter.SystemLogDto) => {
   let str = '';
   if (row.message) {
     str += `错误信息:<br>${row.message}<br><br>`;

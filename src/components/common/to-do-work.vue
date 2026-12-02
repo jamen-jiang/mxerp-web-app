@@ -16,11 +16,11 @@ const initData = () => ({
 });
 const state = reactive(initData());
 const notificationStore = useNotificationStore();
-// const show = (notification: MessageCenter.Notification.NotificationResponse) => {
+// const show = (notification: MessageCenter.Notification.NotificationDto) => {
 //   popoverRef.value.setShow(false);
 //   notificationStore.show(notification);
 // };
-const orderDetail = (notification: MessageCenter.NotificationResponse) => {
+const orderDetail = (notification: MessageCenter.NotificationDto) => {
   popoverRef.value.setShow(false);
   notificationStore.orderDetail(notification);
 };

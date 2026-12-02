@@ -5,27 +5,27 @@ export default class InventoryOrderApi {
   // 盘点单视图
   static query = async (params: Warehouse.InventoryOrderRequest) => {
     const url = '/InventoryOrder/Query';
-    return Alova.Get<Base.PageResponse<Warehouse.InventoryOrderResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Warehouse.InventoryOrderDto>>(url, { params, showLoading: true });
   };
   // 盘点单详情
   static detail = async (id: number) => {
     const url = '/InventoryOrder/Detail';
     const params = { id };
-    return Alova.Get<Warehouse.InventoryOrderResponse>(url, { params, showLoading: true });
+    return Alova.Get<Warehouse.InventoryOrderDto>(url, { params, showLoading: true });
   };
   //获取产品列表
   static getSkuInfos = (id: Number) => {
     let url = '/InventoryOrder/GetSkuInfos';
     let params = { id: id };
-    return Alova.Get<Array<Base.SkuInfoResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Base.SkuInfoDto>>(url, { params, showLoading: true });
   };
   // 盘点单添加
-  static add = async (data: Warehouse.InventoryOrderResponse) => {
+  static add = async (data: Warehouse.InventoryOrderDto) => {
     const url = '/InventoryOrder/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   // 盘点单修改
-  static modify = async (data: Warehouse.InventoryOrderResponse) => {
+  static modify = async (data: Warehouse.InventoryOrderDto) => {
     const url = '/InventoryOrder/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

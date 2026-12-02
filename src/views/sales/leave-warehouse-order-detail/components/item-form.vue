@@ -6,7 +6,7 @@ defineOptions({ name: 'LeaveWarehouseItemForm' });
 const emits = defineEmits(['save']);
 const initData = () => {
   let data = {
-    form: {} as Sales.LeaveWarehouseOrderItemResponse,
+    form: {} as Sales.LeaveWarehouseOrderItemDto,
     modal: {
       title: '',
       show: false,
@@ -23,7 +23,7 @@ const rules = reactive<FormRules>({
   qty: [{ type: 'number', required: true, message: '请输入数量', trigger: 'blur' }],
 });
 // 打开弹窗
-const openDialog = async (productType: ProductTypeEnum, model: Sales.LeaveWarehouseOrderItemResponse) => {
+const openDialog = async (productType: ProductTypeEnum, model: Sales.LeaveWarehouseOrderItemDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   state.modal.title = '修改出仓单项';

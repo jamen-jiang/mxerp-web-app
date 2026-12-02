@@ -12,21 +12,21 @@ export default class TaxRateApi {
   //税率视图
   static query = (params: BasicData.TaxRateRequest) => {
     let url = '/TaxRate/Query';
-    return Alova.Get<Base.PageResponse<BasicData.TaxRateResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<BasicData.TaxRateDto>>(url, { params, showLoading: true });
   };
   //税率详情
   static detail = (id: Number) => {
     let url = '/TaxRate/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.TaxRateResponse>(url, { params, showLoading: true });
+    return Alova.Get<BasicData.TaxRateDto>(url, { params, showLoading: true });
   };
   //税率添加
-  static add = (data: BasicData.TaxRateResponse) => {
+  static add = (data: BasicData.TaxRateDto) => {
     let url = '/TaxRate/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   //税率修改
-  static modify = (data: BasicData.TaxRateResponse) => {
+  static modify = (data: BasicData.TaxRateDto) => {
     let url = '/TaxRate/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };
@@ -35,5 +35,16 @@ export default class TaxRateApi {
     let url = '/TaxRate/Remove';
     const params = { ids };
     return Alova.Delete(url, undefined, { params, showLoading: true });
+  };
+  //税率导入
+  static import = (file: File) => {
+    let url = '/TaxRate/Import';
+    let data = { file };
+    return Alova.Upload(url, data, { showLoading: true });
+  };
+  //税率导入模版导出
+  static exportTemplate = () => {
+    let url = '/TaxRate/ExportTemplate';
+    return Alova.Download(url, undefined);
   };
 }

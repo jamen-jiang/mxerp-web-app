@@ -7,16 +7,16 @@ export default class EmailApi {
   //邮件视图
   static query = (params: MessageCenter.EmailRequest) => {
     let url = '/Email/Query';
-    return Alova.Get<Base.PageResponse<MessageCenter.EmailResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<MessageCenter.EmailDto>>(url, { params, showLoading: true });
   };
   //邮件详情
   static detail = (id: Number) => {
     let url = '/Email/Detail';
     let params = { id: id };
-    return Alova.Get<MessageCenter.EmailResponse>(url, { params, showLoading: true });
+    return Alova.Get<MessageCenter.EmailDto>(url, { params, showLoading: true });
   };
   //邮件保存
-  static save = (data: MessageCenter.EmailResponse) => {
+  static save = (data: MessageCenter.EmailDto) => {
     let url = '/Email/Save';
     return Alova.Put(url, data, { showLoading: true });
   };

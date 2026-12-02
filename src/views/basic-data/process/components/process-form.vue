@@ -12,7 +12,7 @@ const initData = () => {
       show: false,
       width: 600,
     },
-    form: {} as BasicData.ProcessResponse,
+    form: {} as BasicData.ProcessDto,
     processTypeDict: enumStore.getItems('ProcessTypeEnum'),
   };
   return data;

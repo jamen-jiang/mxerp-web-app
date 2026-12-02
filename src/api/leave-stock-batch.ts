@@ -7,24 +7,24 @@ export default class LeaveStockBatchApi {
   //出库批次视图
   static query = (params: Warehouse.LeaveStockBatchRequest) => {
     let url = '/LeaveStockBatch/Query';
-    return Alova.Get<Base.PageResponse<Warehouse.LeaveStockBatchResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Warehouse.LeaveStockBatchDto>>(url, { params, showLoading: true });
   };
   //出库批次详情
   static detail = (id: Number) => {
     let url = '/LeaveStockBatch/Detail';
     let params = { id: id };
-    return Alova.Get<Warehouse.LeaveStockBatchResponse>(url, { params, showLoading: true });
+    return Alova.Get<Warehouse.LeaveStockBatchDto>(url, { params, showLoading: true });
   };
   static getByRelation = (relationType: string, relationId: number, relationItemId?: number | null) => {
     let url = '/LeaveStockBatch/GetByRelation';
     let params = { relationType, relationId, relationItemId };
-    return Alova.Get<Array<Warehouse.LeaveStockBatchResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Warehouse.LeaveStockBatchDto>>(url, { params, showLoading: true });
   };
   //出库批次项列表
   static getSkuInfos = (id: Number) => {
     let url = '/LeaveStockBatch/GetSkuInfos';
     let params = { id: id };
-    return Alova.Get<Array<Warehouse.LeaveStockBatchItemResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Warehouse.LeaveStockBatchItemDto>>(url, { params, showLoading: true });
   };
   //出库批次取消
   static cancel = (ids: Array<Number>, remark: string) => {
@@ -69,10 +69,10 @@ export default class LeaveStockBatchApi {
   static generateLeaveStockOrderFromNumber = (number: string) => {
     let url = '/LeaveStockBatch/GenerateLeaveStockOrderFromNumber';
     const params = { number };
-    return Alova.Get<Warehouse.LeaveStockBatchResponse>(url, { params, showLoading: true });
+    return Alova.Get<Warehouse.LeaveStockBatchDto>(url, { params, showLoading: true });
   };
   //散镜订单出库批次生成出库单
-  static generateLeaveStockOrderFromRetailOrder = (data: Sales.RetailOrderResponse) => {
+  static generateLeaveStockOrderFromRetailOrder = (data: Sales.RetailOrderDto) => {
     let url = '/LeaveStockBatch/GenerateLeaveStockOrderFromRetailOrder';
     return Alova.Put(url, data);
   };
@@ -85,12 +85,12 @@ export default class LeaveStockBatchApi {
   //出库单视图
   static getBills = (data: Warehouse.LeaveStockBatchBillRequest) => {
     let url = '/LeaveStockBatch/GetBills';
-    return Alova.Post<Base.PageResponse<Warehouse.LeaveStockBatchBillResponse>>(url, data, { showLoading: true });
+    return Alova.Post<Base.PagedResultDto<Warehouse.LeaveStockBatchBillDto>>(url, data, { showLoading: true });
   };
   //出库单视图
   static getBillsByNumber = (number: string) => {
     let url = '/LeaveStockBatch/GetBillsByNumber';
     const params = { number };
-    return Alova.Get<Array<Warehouse.LeaveStockBatchBillResponse>>(url, { params, showLoading: true });
+    return Alova.Get<Array<Warehouse.LeaveStockBatchBillDto>>(url, { params, showLoading: true });
   };
 }

@@ -14,8 +14,8 @@ const initData = () => {
       show: false,
       width: 400,
     },
-    form: {} as System.RankResponse,
-    ranks: [] as Array<System.RankTreeResponse>,
+    form: {} as System.RankDto,
+    ranks: [] as Array<System.RankTreeDto>,
   };
   return data;
 };

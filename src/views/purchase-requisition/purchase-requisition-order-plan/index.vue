@@ -21,20 +21,20 @@ const initData = () => {
     },
     key: 0,
     purchaseRequisitionOrderId: route.query.purchaseRequisitionOrderId as unknown as number,
-    purchaseRequisitionOrder: {} as PurchaseRequisition.PurchaseRequisitionOrderResponse,
-    plan: {} as Plan.PlanResponse,
+    purchaseRequisitionOrder: {} as PurchaseRequisition.PurchaseRequisitionOrderDto,
+    plan: {} as Plan.PlanDto,
     form: { leaveStockPlanSkuInfos: [], purchasePlanSkuInfos: [] } as PurchaseRequisition.AssignPurchaseRequisitionOrder,
-    warehouses: [] as Array<BasicData.WarehouseResponse>,
-    salesSpu: {} as BasicData.SalesSpuResponse,
-    skus: [] as Array<Base.BasicSkuResponse>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    salesSpu: {} as BasicData.SalesSpuDto,
+    skus: [] as Array<Base.BasicSkuDto>,
     warehouseId: 15,
-    stocks: [] as Array<Warehouse.StockResponse>,
+    stocks: [] as Array<Warehouse.StockDto>,
   };
   return data;
 };
 const state = reactive(initData());
 const leaveStockPlanTable = reactive(
-  useTable<Base.SkuInfoResponse, Base.PageRequest>({
+  useTable<Base.SkuInfoDto, Base.PagedResultRequestDto>({
     rowKey: row => `${row.skuId}`,
     tableColumns: [
       {
@@ -128,7 +128,7 @@ const leaveStockPlanTable = reactive(
   })
 );
 const purchasePlanTable = reactive(
-  useTable<Base.SkuInfoResponse, Base.PageRequest>({
+  useTable<Base.SkuInfoDto, Base.PagedResultRequestDto>({
     rowKey: row => `${row.skuId}`,
     tableColumns: [
       {
@@ -211,7 +211,7 @@ const purchasePlanTable = reactive(
     ],
   })
 );
-const qtyChange = (row: Base.SkuInfoResponse, v?: number | null) => {
+const qtyChange = (row: Base.SkuInfoDto, v?: number | null) => {
   let skuInfo = state.form.leaveStockPlanSkuInfos.find(x => x.skuId == row.skuId);
   if (skuInfo) {
     skuInfo.qty = v;
@@ -237,10 +237,10 @@ const detail = async () => {
   });
 };
 const initLeaveStockPlanSkuInfos = () => {
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let item of state.purchaseRequisitionOrder.purchaseRequisitionOrderItems ?? []) {
     let qty = state.plan.leaveStockPlan?.skuInfos.find(x => x.skuId == item.skuId && x.warehouseId == state.warehouseId)?.qty;
-    let skuInfo: Base.SkuInfoResponse = {
+    let skuInfo: Base.SkuInfoDto = {
       skuId: item.skuId,
       spuId: item.spuId,
       spuCode: item.spuCode,
@@ -253,10 +253,10 @@ const initLeaveStockPlanSkuInfos = () => {
   state.form.leaveStockPlanSkuInfos = skuInfos;
 };
 const initPurchasePlanSkuInfos = () => {
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let item of state.purchaseRequisitionOrder.purchaseRequisitionOrderItems ?? []) {
     let qty = state.plan.purchasePlan?.skuInfos.find(x => x.skuId == item.skuId && x.warehouseId == state.warehouseId)?.qty;
-    let skuInfo: Base.SkuInfoResponse = {
+    let skuInfo: Base.SkuInfoDto = {
       skuId: item.skuId,
       spuId: item.spuId,
       spuCode: item.spuCode,
@@ -270,11 +270,11 @@ const initPurchasePlanSkuInfos = () => {
 };
 const autoAssign = async () => {
   window.$loading?.show();
-  let skuInfos: Array<Base.SkuInfoResponse> = [];
+  let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let item of state.purchaseRequisitionOrder.purchaseRequisitionOrderItems ?? []) {
     var stock = state.stocks.find(x => x.skuId == item.skuId && x.warehouseId == state.warehouseId);
     let noAssignQty = item.qty ?? 0;
-    let skuInfo: Base.SkuInfoResponse = {
+    let skuInfo: Base.SkuInfoDto = {
       skuId: item.skuId,
       spuId: item.spuId,
       spuCode: item.spuCode,
