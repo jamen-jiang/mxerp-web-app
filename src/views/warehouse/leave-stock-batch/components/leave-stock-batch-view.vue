@@ -1,0 +1,987 @@
+<script lang="tsx" setup>
+import { license } from '@/constants/license';
+import SkuInfoView from '@/views/common/sku-info-view.vue';
+import WarehouseApi from '@/api/warehouse';
+import { ActionEnum, BusinessOrderTypeEnum, LeaveStockBatchStatusEnum, ProductTypeEnum, QtyTypeEnum } from '@/enums';
+import LeaveStockBatchApi from '@/api/leave-stock-batch';
+import { useDictionaryStore, useEnumStore } from '@/store/modules';
+import { useRouterPush } from '@/hooks/common/router';
+import { endOfDay, prevMonthDate } from '@/utils/date';
+import SupplierApi from '@/api/supplier';
+import { $t } from '@/locales';
+import SpuApi from '@/api/spu';
+import StoreApi from '@/api/store';
+import GenerateLeaveStockOrderForm from './generate-leave-stock-order-form.vue';
+import GenerateLeaveStockOrderFromNumberForm from './generate-leave-stock-order-from-number-form.vue';
+import GenerateLeaveStockOrderFromRetailOrderForm from './generate-leave-stock-order-from-retail-order-form.vue';
+import GenerateEnterStockOrderForm from './generate-enter-stock-order-form.vue';
+import { print } from '@/utils/print';
+import { exportXlsx } from '@/utils/xlsx';
+import { CSSProperties } from 'vue';
+import { Columns } from '@/components/table/types';
+import AddLeaveStockBatchTrackingForm from './add-leave-stock-batch-tracking-form.vue';
+import WorkStepApi from '@/api/work-step';
+import dayjs from 'dayjs';
+import CompanyApi from '@/api/company';
+import SalesSpuApi from '@/api/sales-spu.js';
+import ExportDetailForm from './export-detail-form.vue';
+import { DataTableCreateSummary } from 'naive-ui';
+defineOptions({ name: 'LeaveStockBatch' });
+const props = defineProps({
+  productType: {
+    type: String,
+    default: null,
+  },
+});
+const dictionaryStore = useDictionaryStore();
+const enumStore = useEnumStore();
+const { routerPush } = useRouterPush();
+const initData = () => {
+  let data = {
+    warehouses: [] as Array<BasicData.WarehouseResponse>,
+    salesSpus: [] as Base.ComboBoxItem[],
+    suppliers: [] as Array<BasicData.SupplierResponse>,
+    workSteps: [] as Array<BasicData.WorkStepResponse>,
+    companies: [] as Array<BasicData.CompanyResponse>,
+    leaveStockBatchStatusDict: enumStore.getItems('LeaveStockBatchStatusEnum'),
+    relationTypeDict:
+      props.productType == ProductTypeEnum.EndProduct
+        ? enumStore.getItems('BusinessOrderTypeEnum')?.filter(x => x.value == BusinessOrderTypeEnum.BulkOrder || x.value == BusinessOrderTypeEnum.RetailOrder)
+        : props.productType == ProductTypeEnum.SemiProduct
+          ? enumStore.getItems('BusinessOrderTypeEnum')?.filter(x => x.value == BusinessOrderTypeEnum.BulkOrder)
+          : enumStore.getItems('BusinessOrderTypeEnum')?.filter(x => x.value == BusinessOrderTypeEnum.PurchaseRequisitionOrder),
+  };
+  return data;
+};
+const state = reactive(initData());
+const storeProps = useSelect<BasicData.StoreResponse, BasicData.GetBasicStoresRequest>({
+  api: StoreApi.getBasicStores,
+  searchValue: 'code',
+  form: { uniqueValues: [], code: null },
+  isLoad: true,
+});
+const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+  api: SpuApi.getBasicSpus,
+  searchValue: 'code',
+  form: { productType: props.productType, uniqueValues: [], code: null },
+  isLoad: true,
+});
+const getColumns = () => {
+  let columns: Columns<Warehouse.LeaveStockBatchResponse> = [];
+  columns.push(
+    {
+      type: 'selection',
+      width: 30,
+      fixed: 'left',
+    },
+    {
+      key: 'key',
+      title: () => $t('common.index'),
+      align: 'center',
+      width: 60,
+      fixed: 'left',
+      render: (_, index) => {
+        return index + 1;
+      },
+    },
+    {
+      key: 'relationItemId',
+      title: '关联项Id',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+      render: row => {
+        return row.relationItemId;
+      },
+    },
+    {
+      key: 'type',
+      title: '类型',
+      width: 80,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+      render: row => {
+        return row.leaveStockPlanId ? '抽仓' : row.relationType == BusinessOrderTypeEnum.BulkOrder ? '订购' : '抽仓';
+      },
+    },
+    {
+      key: 'isPrinted',
+      title: '是否打印',
+      width: 80,
+      align: 'center',
+      fixed: 'left',
+      exportRender: row => (row.isPrinted ? 'TRUE' : 'FALSE'),
+      render: row => {
+        return <QSwitch value={row.isPrinted} disabled />;
+      },
+    },
+    {
+      key: 'number',
+      title: '出库批次号',
+      width: 170,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+      render: row => {
+        return (
+          <QButton text type="primary" onClick={() => detail(row.id)}>
+            {row.number}
+          </QButton>
+        );
+      },
+    },
+    {
+      key: 'relationCustomerOrderNumber',
+      title: '关联客户单号',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+      render: row => {
+        return row.relationCustomerOrderNumber;
+      },
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'departmentCode',
+      title: '部门代码',
+      width: 80,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.departmentCode,
+      vif: () => props.productType == ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'departmentName',
+      title: '部门名称',
+      width: 80,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.departmentName,
+      vif: () => props.productType == ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'storeCode',
+      title: '门店代码',
+      width: 80,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.storeCode,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'storeName',
+      title: '门店名称',
+      width: 80,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.storeName,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'companyCode',
+      title: '公司代码',
+      width: 80,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.companyCode,
+    },
+    {
+      key: 'companyName',
+      title: '公司名称',
+      width: 80,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.companyName,
+    },
+    {
+      key: 'purchaseBatchNumber',
+      title: '采购批次号',
+      width: 170,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return (
+          <QButton text type="primary" onClick={() => purchaseBatchDetail(row.id)}>
+            {row.purchaseBatchNumber}
+          </QButton>
+        );
+      },
+    },
+    {
+      key: 'relationType',
+      title: '关联类型',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.relationType ? $t(`BusinessOrderTypeEnum.${row.relationType}`) : row.relationType;
+      },
+    },
+    {
+      key: 'relationNumber',
+      title: '关联号',
+      width: 170,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return (
+          <QButton text type="primary">
+            {row.relationNumber}
+          </QButton>
+        );
+      },
+    },
+    {
+      key: 'relationCustomerPONumber',
+      title: '关联客户PO号',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.relationCustomerPONumber;
+      },
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'relationOrderRef',
+      title: '关联公司订单编号',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.relationOrderRef;
+      },
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'outDepartmentName',
+      title: 'Out',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.currentLeaveStockBatchTracking?.outDepartmentName,
+    },
+    {
+      key: 'inDepartmentName',
+      title: 'In',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.currentLeaveStockBatchTracking?.inDepartmentName,
+    },
+    {
+      key: 'workStepName',
+      title: '工序',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.currentLeaveStockBatchTracking?.workStepName,
+    },
+    {
+      key: 'reason',
+      title: '扫描原因',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.currentLeaveStockBatchTracking?.reason,
+    },
+    {
+      key: 'workStepCreatedOn',
+      title: '操作时间',
+      width: 160,
+      align: 'center',
+      render: row => (!row.currentLeaveStockBatchTracking?.createdOn ? '' : dayjs(row.currentLeaveStockBatchTracking?.createdOn).format('YYYY-MM-DD HH:mm:ss:SSS')),
+    },
+    {
+      key: 'salesSpuCode',
+      title: '销售产品代码',
+      width: 120,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.salesSpuCode,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'salesSpuName',
+      title: '销售产品名称',
+      width: 120,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.salesSpuName,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'salesSpuDescription',
+      title: '销售产品描述',
+      width: 120,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.salesSpuDescription,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'customerSpuCode',
+      title: '客人产品代码',
+      width: 120,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.customerSpuCode,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'customerSpuBagNumber',
+      title: '客人产品镜袋编号',
+      width: 120,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.customerSpuBagNumber,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'spuCode',
+      title: '产品代码',
+      width: 120,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.spuCode,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'warehouseCode',
+      title: '仓库代码',
+      width: 80,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.warehouseCode,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    // {
+    //   key: 'skuItems',
+    //   title: '产品列表',
+    //   width: 300,
+    //   align: 'center',
+    //   ellipsis: {
+    //     tooltip: true,
+    //   },
+    //   render: row => {
+    //     return row.skuItems;
+    //   },
+    //   vif: () => props.productType == ProductTypeEnum.Accessory,
+    // },
+    {
+      key: 'qty',
+      title: '数量',
+      width: 100,
+      align: 'center',
+      exportRender(row) {
+        return row.qty;
+      },
+      render: row => {
+        if (row.productType == ProductTypeEnum.Accessory) {
+          return row.qty;
+        }
+        return (
+          <QButton text type="primary" onClick={() => showSkuInfoView(row.id ?? 0)}>
+            {row.qty}
+          </QButton>
+        );
+      },
+    },
+    {
+      key: 'leaveStockQty',
+      title: '已出货数量',
+      width: 100,
+      align: 'center',
+      exportRender(row) {
+        return row.leaveStockQty;
+      },
+      render: row => {
+        if (row.productType == ProductTypeEnum.Accessory) {
+          return row.leaveStockQty;
+        }
+        return (
+          <QButton text type="primary" onClick={() => showSkuInfoView(row.id ?? 0, QtyTypeEnum.LeaveStockQty)}>
+            {row.leaveStockQty}
+          </QButton>
+        );
+      },
+    },
+    {
+      key: 'status',
+      title: '状态',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return $t(`LeaveStockBatchStatusEnum.${row.status}`);
+      },
+    }
+  );
+  state.workSteps.forEach(x => {
+    columns.push({
+      key: x.code ?? '',
+      title: x.code ?? '',
+      width: 100,
+      align: 'center',
+      exportRender: row => {
+        return Boolean(row.leaveStockBatchWorkSteps?.find(item => item.workStepCode == x.code)) ? 'Y' : 'N';
+      },
+      render: row => {
+        return <QSwitch value={Boolean(row.leaveStockBatchWorkSteps?.find(item => item.workStepCode == x.code))} disabled railStyle={({ checked }) => railStyle(checked, row, x.name ?? '')} />;
+      },
+    });
+  });
+  columns.push(
+    {
+      key: 'finishedOn',
+      title: '完成时间',
+      width: 160,
+      align: 'center',
+    },
+    {
+      key: 'remark',
+      title: () => $t('Common.Remark'),
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+    },
+    {
+      key: 'createdByName',
+      title: () => $t('Common.CreatedByName'),
+      width: 100,
+      align: 'center',
+    },
+    {
+      key: 'createdOn',
+      title: () => $t('Common.CreatedOn'),
+      width: 160,
+      align: 'center',
+    }
+  );
+  return columns;
+};
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.LeaveStockBatchResponse, Warehouse.LeaveStockBatchRequest>({
+  api: LeaveStockBatchApi.query,
+  rowKey: row => row.id ?? 0,
+  tableColumns: getColumns(),
+  form: {
+    uniqueValues: [],
+    productType: props.productType,
+    number: null,
+    purchaseBatchNumber: null,
+    relationType: props.productType == ProductTypeEnum.Accessory ? null : BusinessOrderTypeEnum.BulkOrder,
+    relationId: null,
+    relationItemId: null,
+    relationNumber: null,
+    relationCustomerOrderNumber: null,
+    relationCustomerPONumber: null,
+    relationOrderRef: null,
+    storeId: null,
+    companyId: null,
+    salesSpuCode: null,
+    customerSpuCode: null,
+    customerSpuBagNumber: null,
+    spuId: null,
+    supplierId: null,
+    warehouseId: null,
+    noInputWorkStepId: null,
+    inputWorkStepId: null,
+    createdByName: null,
+    createdOnStart: prevMonthDate(3),
+    createdOnEnd: endOfDay(),
+    finishedOnStart: null,
+    finishedOnEnd: null,
+    status: LeaveStockBatchStatusEnum.Pending,
+    isPrinted: null,
+  },
+  searchColumns: () => [
+    {
+      type: 'Text',
+      field: 'number',
+      label: '出库批次号',
+    },
+    {
+      type: 'Text',
+      field: 'purchaseBatchNumber',
+      label: '采购批次号',
+    },
+    {
+      type: 'Select',
+      field: 'relationType',
+      label: '关联类型',
+      componentProps() {
+        return { options: state.relationTypeDict };
+      },
+    },
+    {
+      type: 'Number',
+      field: 'relationItemId',
+      label: '关联项Id',
+    },
+    {
+      type: 'Text',
+      field: 'relationNumber',
+      label: '关联号',
+    },
+    {
+      type: 'Text',
+      field: 'relationCustomerOrderNumber',
+      label: '关联客户单号',
+    },
+    {
+      type: 'Text',
+      field: 'relationCustomerPONumber',
+      label: '关联客户PO号',
+    },
+    {
+      type: 'Text',
+      field: 'relationOrderRef',
+      label: '关联公司订单编号',
+    },
+    {
+      type: 'Select',
+      field: 'storeId',
+      label: '门店',
+      componentProps() {
+        return {
+          options: storeProps.options.value,
+          valueField: 'id',
+          labelField: 'code',
+          onScroll: storeProps.scroll,
+          onSearch: storeProps.search,
+          renderLabel: (option: BasicData.StoreResponse) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Select',
+      field: 'companyId',
+      label: '公司',
+      componentProps() {
+        return {
+          options: state.companies,
+          valueField: 'id',
+          labelField: 'code',
+          renderLabel: (option: BasicData.CompanyResponse) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Select',
+      field: 'salesSpuCode',
+      label: '销售产品',
+      componentProps() {
+        return {
+          options: state.salesSpus,
+          // labelField: 'code',
+          // valueField: 'code',
+        };
+        // return {
+        //   options: salesLensProps.options.value,
+        //   valueField: 'code',
+        //   onScroll: salesLensProps.scroll,
+        //   onSearch: salesLensProps.search,
+        //   renderLabel: (option: BasicData.SalesLensResponse) => `${option.code}(${option.customerCode})`,
+        // };
+      },
+    },
+    {
+      type: 'Text',
+      field: 'customerSpuCode',
+      label: '客人产品代码',
+    },
+    {
+      type: 'Text',
+      field: 'customerSpuBagNumber',
+      label: '客人产品镜袋编号',
+    },
+    {
+      type: 'Select',
+      field: 'spuId',
+      label: '产品',
+      componentProps() {
+        return {
+          options: spuProps.options.value,
+          valueField: 'id',
+          labelField: 'code',
+          onScroll: spuProps.scroll,
+          onSearch: spuProps.search,
+          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Select',
+      field: 'supplierId',
+      label: '供应商',
+      componentProps() {
+        return {
+          options: state.suppliers,
+          valueField: 'id',
+          labelField: 'code',
+          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Select',
+      field: 'warehouseId',
+      label: '仓库',
+      componentProps() {
+        return {
+          options: state.warehouses,
+          valueField: 'id',
+          labelField: 'code',
+          renderLabel: (option: BasicData.WarehouseResponse) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Select',
+      field: 'noInputWorkStepId',
+      label: '未录入工序',
+      componentProps() {
+        return {
+          options: state.workSteps,
+          valueField: 'id',
+          labelField: 'name',
+          renderLabel: (option: BasicData.WorkStepResponse) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Select',
+      field: 'inputWorkStepId',
+      label: '已录入工序',
+      componentProps() {
+        return {
+          options: state.workSteps,
+          valueField: 'id',
+          labelField: 'name',
+          renderLabel: (option: BasicData.WorkStepResponse) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Radio',
+      field: 'isPrinted',
+      label: '是否打印捡料单',
+    },
+    {
+      type: 'Text',
+      field: 'createdByName',
+      label: '创建人',
+    },
+    {
+      type: 'DatePicker',
+      field: ['createdOnStart', 'createdOnEnd'],
+      label: '创建时间',
+    },
+    {
+      type: 'DatePicker',
+      field: ['finishedOnStart', 'finishedOnEnd'],
+      label: '完成时间',
+    },
+  ],
+});
+const summaryColumns: DataTableCreateSummary<Warehouse.LeaveStockBatchResponse> = pageData => {
+  return {
+    qty: {
+      value: h(
+        'span',
+        { style: { color: 'red' } },
+        pageData.reduce((prevValue, row) => prevValue + (row.qty ?? 0), 0)
+      ),
+    },
+    leaveStockQty: {
+      value: h(
+        'span',
+        { style: { color: 'red' } },
+        pageData.reduce((prevValue, row) => prevValue + (row.leaveStockQty ?? 0), 0)
+      ),
+    },
+  };
+};
+const skuInfoViewRef = ref();
+const cancelFormRef = ref();
+const generateLeaveStockOrderFormRef = ref();
+const generateEnterStockOrderFormRef = ref();
+const addLeaveStockBatchTrackingFormRef = ref();
+const generateLeaveStockOrderFromNumberFormRef = ref();
+const generateLeaveStockOrderFromRetailOrderFormRef = ref();
+const exportDetailFormRef = ref();
+/** 加载基础数据,字典等 */
+const init = async () => {
+  await WarehouseApi.getBasicWarehouses().then(res => {
+    state.warehouses = res.data;
+  });
+  await SupplierApi.getBasicSuppliers().then(res => {
+    state.suppliers = res.data;
+  });
+  await WorkStepApi.getBasicWorkSteps().then(res => {
+    state.workSteps = res.data;
+    tableColumns.value = getColumns();
+  });
+  await CompanyApi.getBasicCompanies().then(res => {
+    state.companies = res.data;
+  });
+  await SalesSpuApi.getBasicSalesSpuComboBoxItems(props.productType).then(res => {
+    state.salesSpus = res.data;
+  });
+};
+const detail = (id?: number | null) => {
+  action(id, (ids: Array<number>) => {
+    if (ids.length > 1) {
+      window.$message?.error('只能选择一个出库批次!');
+      return;
+    }
+    const row = data.value?.find(x => x.id == ids[0]);
+    routerPush({ name: 'warehouse_leave-stock-batch-detail', query: { title: `出库批次详情${row?.number ?? ''}`, id: row?.id, action: ActionEnum.DETAIL } });
+  });
+};
+const purchaseBatchDetail = (id?: number | null) => {
+  action(id, (ids: Array<number>) => {
+    if (ids.length > 1) {
+      window.$message?.error('只能选择一个出库批次!');
+      return;
+    }
+    const row = data.value?.find(x => x.id == ids[0]);
+    routerPush({ name: 'purchase_purchase-batch-detail', query: { title: `采购批次详情${row?.purchaseBatchNumber ?? ''}`, id: row?.purchaseBatchId, action: ActionEnum.DETAIL } });
+  });
+};
+const showGenerateLeaveStockOrderForm = (id?: number | null) => {
+  action(id, (ids: Array<number>) => {
+    generateLeaveStockOrderFormRef.value.openDialog(props.productType, ids);
+  });
+};
+const showGenerateEnterStockOrderForm = (id?: number | null) => {
+  action(id, (ids: Array<number>) => {
+    if (ids.length > 1) {
+      window.$message?.error('只能选择一个出库批次!');
+      return;
+    }
+    generateEnterStockOrderFormRef.value.openDialog(props.productType, ids);
+  });
+};
+const syncWorkSteps = (id?: number | null) => {
+  action(id, async (ids: Array<number>) => {
+    await LeaveStockBatchApi.syncWorkSteps(ids).then(() => {
+      window.$message?.success('同步成功');
+      refresh();
+    });
+  });
+};
+// const relationDetail = (row: Warehouse.EnterStockOrderResponse) => {
+//   if (row.relationType == BusinessOrderTypeEnum.PurchaseOrder) {
+//     routerPush({ name: 'warehouse_purchase-order-detail', query: { title: `采购单详情${row.relationNumber}`, id: row?.relationId, action: ActionEnum.DETAIL } });
+//   } else if (row.relationType == BusinessOrderTypeEnum.TransferOrder) {
+//     routerPush({ name: 'warehouse_transfer-order-detail', query: { title: `调拨单详情${row.relationNumber}`, id: row?.relationId, action: ActionEnum.DETAIL } });
+//   } else if (row.relationType == BusinessOrderTypeEnum.TransferLensOrder) {
+//     routerPush({ name: 'warehouse_transfer-lens-order-detail', query: { title: `产品转换单详情${row.relationNumber}`, id: row?.relationId, action: ActionEnum.DETAIL } });
+//   } else if (row.relationType == BusinessOrderTypeEnum.InventoryOrder) {
+//     routerPush({ name: 'warehouse_inventory-order-detail', query: { title: `库存盘点单详情${row.relationNumber}`, id: row?.relationId, action: ActionEnum.DETAIL } });
+//   }
+// };
+const cancel = (id?: number) => {
+  action(id, (ids: Array<number>) => {
+    cancelFormRef.value.openDialog(ids);
+  });
+};
+const action = (id: number | undefined | null, callBack: Function) => {
+  let ids = [] as Array<number>;
+  if (id) {
+    ids.push(id);
+  } else {
+    ids = form.value.uniqueValues as Array<number>;
+    if (ids.length <= 0) {
+      window.$message?.error('请选择出库批次!');
+      return undefined;
+    }
+  }
+  callBack(ids);
+};
+const showSkuInfoView = (id: number, qtyType?: QtyTypeEnum) => {
+  LeaveStockBatchApi.getSkuInfos(id).then(res => {
+    const request: Base.SkuInfoViewRequest = { qtyType, productType: props.productType, skuInfos: res.data };
+    skuInfoViewRef.value.openDialog(request);
+  });
+};
+const billPrint = (id?: number) => {
+  action(id, async (ids: Array<number>) => {
+    await LeaveStockBatchApi.exportPickingBill(ids).then(res => {
+      print(res);
+      refresh();
+    });
+  });
+};
+const exportExcel = async () => {
+  exportXlsx({ fileName: '出库批次列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+};
+const exportDetailExcel = (id?: number) => {
+  action(id, (ids: Array<number>) => {
+    exportDetailFormRef.value.openDialog(ids);
+  });
+};
+const exportPackingList = (id?: number) => {
+  action(id, async (ids: Array<number>) => {
+    LeaveStockBatchApi.exportPackingList(ids);
+  });
+};
+const railStyle = (checked: boolean, row: Warehouse.LeaveStockBatchResponse, workStepName: string) => {
+  const style: CSSProperties = {};
+  if (checked) {
+    const leaveStockBatchTracking = row.leaveStockBatchTrackings?.find(x => x.workStepName == workStepName);
+    if (leaveStockBatchTracking) {
+      style.background = '#52c41a';
+    }
+  }
+  return style;
+};
+const showTrackingForm = () => {
+  addLeaveStockBatchTrackingFormRef.value.openDialog();
+};
+const showScanLeaveStock = () => {
+  generateLeaveStockOrderFromNumberFormRef.value.openDialog();
+};
+const showScanRetailOrderLeaveStock = () => {
+  generateLeaveStockOrderFromRetailOrderFormRef.value.openDialog();
+};
+onMounted(async () => {
+  await init();
+});
+</script>
+
+<template>
+  <q-view>
+    <template #tabs>
+      <q-tabs v-model:value="form.status" type="card" hasDefault @update:value="refresh">
+        <n-tab v-for="item in state.leaveStockBatchStatusDict" :tab="$t(`LeaveStockBatchStatusEnum.${item.value}`)" :name="item.value" />
+      </q-tabs>
+    </template>
+    <q-table
+      :row-key="rowKey"
+      :data="data"
+      :columns="tableColumns"
+      :pagination="pagination"
+      v-model:checked-row-keys="form.uniqueValues"
+      :search-form-props="searchFormProps"
+      :summary="summaryColumns"
+    >
+      <template #buttons>
+        <q-button
+          v-if="form.status == LeaveStockBatchStatusEnum.Pending"
+          type="success"
+          icon="fluent-mail-inbox-checkmark-24-regular"
+          :licenses="license.LeaveStockBatch.System_LeaveStockBatch_GenerateLeaveStockOrder"
+          @click="showGenerateLeaveStockOrderForm()"
+        >
+          生成出库单
+        </q-button>
+        <q-button type="success" icon="fluent-barcode-scanner-24-regular" :licenses="license.LeaveStockBatch.System_LeaveStockBatch_GenerateLeaveStockOrder" @click="showScanLeaveStock">
+          扫描出库
+        </q-button>
+        <q-button type="success" icon="fluent-barcode-scanner-24-regular" :licenses="license.LeaveStockBatch.System_LeaveStockBatch_GenerateLeaveStockOrder" @click="showScanRetailOrderLeaveStock">
+          散镜订单扫描出库
+        </q-button>
+        <q-button
+          v-if="form.status == LeaveStockBatchStatusEnum.Pending"
+          type="danger"
+          icon="fluent-backspace-24-regular"
+          :licenses="license.LeaveStockBatch.System_LeaveStockBatch_Cancel"
+          @click="cancel()"
+        >
+          {{ $t('common.cancel') }}
+        </q-button>
+        <q-button type="error" icon="fluent:pen-sync-48-filled" :licenses="license.LeaveStockBatch.System_LeaveStockBatch_SyncWorkSteps" @click="syncWorkSteps()">同步工序列表</q-button>
+        <q-button type="warning" icon="fluent-apps-add-in-24-regular" @click="showTrackingForm" :licenses="license.LeaveStockBatch.System_LeaveStockBatch_AddTracking">工序录入</q-button>
+        <n-popconfirm v-if="form.productType != ProductTypeEnum.Accessory" @positive-click="billPrint()">
+          <template #trigger>
+            <q-button type="print" icon="fluent-print-48-regular">打印捡料单</q-button>
+          </template>
+          是否打印捡料单?
+        </n-popconfirm>
+        <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
+        <q-button v-if="props.productType == ProductTypeEnum.EndProduct" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()">导出明细</q-button>
+        <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportPackingList()" v-if="props.productType == ProductTypeEnum.EndProduct">导出装箱明细</q-button>
+        <q-button
+          v-if="form.status == LeaveStockBatchStatusEnum.Pending"
+          type="success"
+          icon="fluent-mail-inbox-checkmark-24-regular"
+          :licenses="license.LeaveStockBatch.System_LeaveStockBatch_GenerateLeaveStockOrder"
+          @click="showGenerateEnterStockOrderForm()"
+        >
+          生成入库单
+        </q-button>
+      </template>
+    </q-table>
+    <GenerateLeaveStockOrderForm ref="generateLeaveStockOrderFormRef" @refresh="refresh"></GenerateLeaveStockOrderForm>
+    <sku-info-view ref="skuInfoViewRef"></sku-info-view>
+    <AuditActionForm ref="cancelFormRef" title="取消" :licenses="license.LeaveStockBatch.System_LeaveStockBatch_Cancel" :audit-action="LeaveStockBatchApi.cancel" @refresh="refresh"></AuditActionForm>
+    <AddLeaveStockBatchTrackingForm ref="addLeaveStockBatchTrackingFormRef"></AddLeaveStockBatchTrackingForm>
+    <GenerateLeaveStockOrderFromNumberForm ref="generateLeaveStockOrderFromNumberFormRef" @refresh="refresh"></GenerateLeaveStockOrderFromNumberForm>
+    <GenerateLeaveStockOrderFromRetailOrderForm ref="generateLeaveStockOrderFromRetailOrderFormRef" @refresh="refresh"></GenerateLeaveStockOrderFromRetailOrderForm>
+    <GenerateEnterStockOrderForm ref="generateEnterStockOrderFormRef"></GenerateEnterStockOrderForm>
+    <ExportDetailForm ref="exportDetailFormRef"></ExportDetailForm>
+  </q-view>
+</template>
+
+<style scoped lang="scss"></style>

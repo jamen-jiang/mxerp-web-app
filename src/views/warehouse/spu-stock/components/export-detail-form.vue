@@ -1,0 +1,73 @@
+<script lang="tsx" setup>
+import { QtyTypeEnum } from '@/enums';
+import { useEnumStore } from '@/store/modules';
+import { FormInst, FormRules } from 'naive-ui';
+import { $t } from '@/locales';
+import SpuStockApi from '@/api/spu-stock';
+defineOptions({ name: 'ExportDetailForm' });
+const enumStore = useEnumStore();
+const initData = () => {
+  let data = {
+    modal: {
+      title: '',
+      show: false,
+      width: 400,
+    },
+    productType: '' as string,
+    keys: [] as Array<number>,
+    qtyType: QtyTypeEnum.Qty,
+    qtyTypeDict: enumStore.getItems('QtyTypeEnum')?.filter(item => item.value == QtyTypeEnum.Qty || item.value == QtyTypeEnum.ActualQty),
+  };
+  return data;
+};
+const state = reactive(initData());
+const ruleFormRef = ref<FormInst>();
+const rules = reactive<FormRules>({
+  qtyType: [{ required: true, message: '请选择类型', trigger: 'change' }],
+});
+// 打开弹窗
+const openDialog = async (productType: string, keys: Array<number>) => {
+  Object.assign(state, initData());
+  state.productType = productType;
+  state.keys = keys;
+  state.modal.show = true;
+  state.modal.title = '导出明细';
+};
+// 关闭弹窗
+const closeDialog = () => {
+  state.modal.show = false;
+};
+const exportExcel = async () => {
+  if (!ruleFormRef.value) return;
+  await ruleFormRef.value.validate(async error => {
+    if (!error) {
+      await SpuStockApi.exportStockDetails(state.productType, state.qtyType, state.keys);
+      closeDialog();
+    }
+  });
+};
+// 暴露变量
+defineExpose({
+  openDialog,
+  closeDialog,
+});
+</script>
+
+<template>
+  <q-modal :title="state.modal.title" v-model:show="state.modal.show" :width="state.modal.width">
+    <template #buttons>
+      <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel()">{{ $t('common.export') }}</q-button>
+    </template>
+    <n-form ref="ruleFormRef" :model="state" :rules="rules" label-width="140px">
+      <n-grid :x-gap="10">
+        <n-gi :span="24">
+          <n-form-item label="类型">
+            <q-select :options="state.qtyTypeDict" clearable v-model:value="state.qtyType" />
+          </n-form-item>
+        </n-gi>
+      </n-grid>
+    </n-form>
+  </q-modal>
+</template>
+
+<style scoped lang="scss"></style>

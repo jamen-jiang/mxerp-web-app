@@ -1,0 +1,38 @@
+@import './reset.css';
+@import './nprogress.css';
+@import './transition.css';
+
+html,
+body,
+#app {
+  height: 100%;
+  text-autospace: normal;
+}
+
+html {
+  overflow-x: hidden;
+  color: rgb(var(--base-text-color));
+}
+/* .bg-layout {
+  background-image: url('/src/assets/texture.png');
+} */
+/* .n-button + .n-button {
+  margin-left: 8px;
+} */
+.n-date-picker,
+.n-input-number {
+  width: 100%;
+}
+/* .n-notification-container .n-notification {
+  width: 600px;
+} */
+.n-log pre {
+  margin: 0 0 10px 0;
+}
+.n-button {
+  user-select: auto;
+}
+/* .n-data-table-tr--summary td {
+  position: sticky;
+  bottom: 0;
+} */

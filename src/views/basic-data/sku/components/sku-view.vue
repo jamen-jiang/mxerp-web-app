@@ -1,0 +1,413 @@
+<script lang="tsx" setup>
+import { license } from '@/constants/license';
+import SkuApi from '@/api/sku';
+import { useRouterPush } from '@/hooks/common/router';
+import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { $t } from '@/locales';
+import { useAttributeStore } from '@/store/modules';
+import SupplierApi from '@/api/supplier';
+import { Columns } from '@/components/table/types';
+import { exportXlsx } from '@/utils/xlsx';
+import SpuApi from '@/api/spu';
+import { useEventBus } from '@/utils/event-bus';
+defineOptions({ name: 'Sku' });
+useEventBus('sku-change', () => refresh());
+const props = defineProps({
+  productType: {
+    type: String,
+    default: null,
+  },
+});
+const { routerPush } = useRouterPush();
+const attributeStore = useAttributeStore();
+const initData = () => {
+  let data = {
+    suppliers: [] as Array<BasicData.SupplierResponse>,
+  };
+  return data;
+};
+const state = reactive(initData());
+const spuProps = useSelect<BasicData.SpuResponse, BasicData.GetBasicSpusRequest>({
+  api: SpuApi.getBasicSpus,
+  searchValue: 'code',
+  form: { productType: props.productType, uniqueValues: [], code: null },
+  isLoad: true,
+});
+const getColumns = () => {
+  let columns: Columns<BasicData.SkuResponse> = [];
+  columns.push(
+    {
+      type: 'selection',
+      width: 30,
+      fixed: 'left',
+    },
+    {
+      key: 'key',
+      title: () => $t('common.index'),
+      align: 'center',
+      width: 60,
+      fixed: 'left',
+      render: (_, index) => {
+        return index + 1;
+      },
+    },
+    {
+      key: 'isEnable',
+      title: '是否禁用',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+      exportRender: row => {
+        row.disabled ? '是' : '否';
+      },
+      render: row => {
+        return <QSwitch value={row.disabled} disabled />;
+      },
+    },
+    {
+      key: 'supplierCode',
+      title: '供应商代码',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+      render: row => {
+        return row.supplierCode;
+      },
+    },
+    {
+      key: 'brandCode',
+      title: '品牌代码',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+      render: row => {
+        return row.brandCode;
+      },
+    },
+    {
+      key: 'spuCode',
+      title: '产品代码',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+    },
+    {
+      key: 'spuName',
+      title: '产品名称',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+    },
+    {
+      key: 'spuDescription',
+      title: '产品描述',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+      render: row => {
+        return row.spuDescription;
+      },
+    },
+    {
+      key: 'opc',
+      title: 'OPC',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+    },
+    {
+      key: 'purchasePrice',
+      title: '采购价格',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.purchasePrice;
+      },
+    },
+    {
+      key: 'currencyCode',
+      title: '币种',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.currencyCode;
+      },
+    },
+    {
+      key: 'unitCode',
+      title: '单位',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.unitCode;
+      },
+    },
+    {
+      key: 'taxRateCode',
+      title: '税率',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.taxRateCode;
+      },
+    },
+    {
+      key: 'moq',
+      title: '起订量',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.moq;
+      },
+    }
+  );
+  attributeStore.attributes
+    .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == props.productType)
+    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
+    .forEach(item => {
+      columns.push({
+        key: item.code!,
+        title: item.name!,
+        width: 150,
+        align: 'center',
+        ellipsis: {
+          tooltip: true,
+        },
+        render: row => {
+          const value = row.attributes ? row.attributes[item.code!] : null;
+          if (value && value instanceof Array) {
+            return value.join(',');
+          }
+          return value;
+        },
+      });
+    });
+  columns.push(
+    {
+      key: 'createdByName',
+      title: () => $t('Common.CreatedByName'),
+      width: 100,
+      align: 'center',
+    },
+    {
+      key: 'createdOn',
+      title: () => $t('Common.CreatedOn'),
+      width: 160,
+      align: 'center',
+    },
+    {
+      key: 'updatedByName',
+      title: () => $t('Common.UpdatedByName'),
+      width: 100,
+      align: 'center',
+    },
+    {
+      key: 'updatedOn',
+      title: () => $t('Common.UpdatedOn'),
+      width: 160,
+      align: 'center',
+    }
+  );
+  return columns;
+};
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SkuResponse, BasicData.SkuRequest>({
+  api: SkuApi.query,
+  rowKey: row => row.id ?? 0,
+  immediate: false,
+  tableColumns: getColumns(),
+  form: {
+    uniqueValues: [],
+    productType: props.productType,
+    spuId: null,
+    opc: null,
+    supplierId: null,
+    keyAttributes: null,
+  },
+  searchColumns: () => [
+    {
+      type: 'Select',
+      field: 'spuId',
+      label: '产品',
+      componentProps() {
+        return {
+          options: spuProps.options.value,
+          valueField: 'id',
+          labelField: 'code',
+          onScroll: spuProps.scroll,
+          onSearch: spuProps.search,
+          renderLabel: (option: BasicData.SpuResponse) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Text',
+      field: 'opc',
+      label: 'OPC',
+    },
+    {
+      type: 'Select',
+      field: 'supplierId',
+      label: '供应商',
+      componentProps() {
+        return {
+          options: state.suppliers,
+          valueField: 'id',
+          labelField: 'code',
+          renderLabel: (option: BasicData.SupplierResponse) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Attribute',
+      field: 'keyAttributes',
+      label: '属性',
+      componentProps() {
+        return {
+          attributes: attributeStore.attributes.filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == props.productType),
+        };
+      },
+    },
+  ],
+});
+const importFormRef = ref();
+const enable = (id?: number) => {
+  action(id, (ids: Array<number>) => {
+    SkuApi.enable(ids).then(() => {
+      window.$message?.success('启用成功');
+      refresh();
+    });
+  });
+};
+const disable = (id?: number) => {
+  action(id, (ids: Array<number>) => {
+    SkuApi.disable(ids).then(() => {
+      window.$message?.success('禁用成功');
+      refresh();
+    });
+  });
+};
+const remove = (id?: number) => {
+  action(id, (ids: Array<number>) => {
+    SkuApi.remove(ids).then(() => {
+      window.$message?.success('删除成功');
+      refresh();
+    });
+  });
+};
+/** 加载基础数据,字典等 */
+const init = async () => {
+  await SupplierApi.getBasicSuppliers().then(res => {
+    state.suppliers = res.data;
+  });
+};
+const add = () => {
+  routerPush({ name: 'basic-data_sku-detail', query: { title: '添加Sku', productType: form.value.productType, action: ActionEnum.ADD } });
+};
+const edit = (id?: number) => {
+  action(id, (ids: Array<number>) => {
+    if (ids.length > 1) {
+      window.$message?.error('只能选择一个Sku!');
+      return;
+    }
+    const row = data.value?.find(x => x.id == ids[0]);
+    routerPush({ name: 'basic-data_sku-detail', query: { title: 'Sku项详情' + (row?.id ?? ''), id: row?.id, action: ActionEnum.DETAIL } });
+  });
+};
+const action = (id: number | undefined, callBack: Function) => {
+  let ids = [] as Array<number>;
+  if (id) {
+    ids.push(id);
+  } else {
+    ids = form.value.uniqueValues as Array<number>;
+    if (ids.length <= 0) {
+      window.$message?.error('请选择Sku!');
+      return undefined;
+    }
+  }
+  callBack(ids);
+};
+const exportExcel = async () => {
+  exportXlsx({ fileName: 'Sku列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+};
+const importExcel = async () => {
+  importFormRef.value.openDialog();
+};
+onMounted(async () => {
+  await init();
+  await refresh();
+});
+</script>
+
+<template>
+  <q-view>
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+      <template #buttons>
+        <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.Sku.System_Sku_Add" @click="add" v-if="productType == ProductTypeEnum.SemiProduct">
+          {{ $t('common.add') }}
+        </q-button>
+        <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.Sku.System_Sku_Modify" split @click="edit()" v-if="productType != ProductTypeEnum.Accessory">
+          {{ $t('common.modify') }}
+        </q-button>
+        <n-popconfirm @positive-click="enable()" v-if="productType == ProductTypeEnum.SemiProduct">
+          <template #trigger>
+            <q-button type="success" icon="fluent:play-28-filled" :licenses="license.Sku.System_Sku_Modify">{{ $t('common.enable') }}</q-button>
+          </template>
+          {{ $t('common.confirmEnable') }}
+        </n-popconfirm>
+        <n-popconfirm @positive-click="disable()" v-if="productType == ProductTypeEnum.SemiProduct">
+          <template #trigger>
+            <q-button type="info" icon="fluent:prohibited-28-filled" :licenses="license.Sku.System_Sku_Modify">{{ $t('common.disable') }}</q-button>
+          </template>
+          {{ $t('common.confirmDisable') }}
+        </n-popconfirm>
+        <n-popconfirm @positive-click="remove()" v-if="productType == ProductTypeEnum.SemiProduct">
+          <template #trigger>
+            <q-button type="danger" icon="fluent-delete-28-regular" :licenses="license.Sku.System_Sku_Remove">{{ $t('common.delete') }}</q-button>
+          </template>
+          {{ $t('common.confirmDelete') }}
+        </n-popconfirm>
+        <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
+        <q-button type="import" icon="fluent-contract-down-left-28-regular" @click="importExcel" v-if="productType != ProductTypeEnum.Accessory">{{ $t('common.import') }}</q-button>
+      </template>
+    </q-table>
+    <import-form ref="importFormRef" title="Sku导入" :export="() => SkuApi.exportTemplate(props.productType)" :import="file => SkuApi.import(props.productType, file)" @refresh="refresh"></import-form>
+  </q-view>
+</template>
+
+<style scoped lang="scss"></style>

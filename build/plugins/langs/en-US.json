@@ -1,0 +1,365 @@
+{
+  "Common": {
+    "All": "All",
+    "Yes": "Yes",
+    "No": "No",
+    "Remark": "Remark",
+    "CreatedByName": "CreatedBy",
+    "CreatedOn": "CreationTime",
+    "UpdatedByName": "UpdatedBy",
+    "UpdatedOn": "UpdateTime",
+    "CheckedByName": "Auditor",
+    "CheckedOn": "AuditTime",
+    "FinishedByName": "CompletedBy",
+    "FinishedOn": "CompletionTime",
+    "CanceledByName": "CanceledBy",
+    "CanceledOn": "CancelTime",
+    "PrintedByName": "PrintedBy",
+    "PrintedOn": "PrintTime",
+    "BusinessType": "BusinessType",
+    "Status": "Status",
+    "Type": "Type"
+  },
+  "App": {
+    "PId": "HigherLevelApp",
+    "Type": "Type",
+    "Name": "RouteName",
+    "Path": "RoutePath",
+    "Component": "ComponentPath",
+    "Redirect": "Redirect",
+    "License": "License",
+    "Title": "AppName",
+    "I18nKey": "I18nKey",
+    "Icon": "Icon",
+    "IsKeepAlive": "IsKeepAlive",
+    "FixedIndexInTab": "FixedIndexInTab",
+    "IsMultiTab": "IsMultiTab",
+    "IsHide": "IsHide",
+    "Sort": "Sort"
+  },
+  "Brand": {
+    "Code": "BrandCode",
+    "Name": "BrandName"
+  },
+  "BusinessOrder": {
+    "BusinessOrderNumber": "BusinessOrderNumber",
+    "BusinessCustomerOrderNumber": "BusinessCustomerOrderNumber",
+    "BusinessCustomerPONumber": "BusinessCustomerPONumber",
+    "BusinessOrderRef": "BusinessOrderRef",
+    "BusinessCustomerSerialNumber": "BusinessCustomerSerialNumber",
+    "BusinessOrderType": "BusinessOrderType"
+  },
+  "StockActionOrder": {
+    "StockActionOrderType": "StockActionOrderType",
+    "StockActionOrderBusinessType": "StockActionOrderBusinessType",
+    "StockActionOrderNumber": "StockActionOrderNumber"
+  },
+  "BulkOrder": {
+    "TransportWay": "TransportWay"
+  },
+  "AppTypeEnum": {
+    "Catalog": "Catalog",
+    "App": "App",
+    "Resource": "Resource"
+  },
+  "CompanyRegionEnum": {
+    "Domestic": "Domestic",
+    "International": "International"
+  },
+  "PositionCategoryEnum": {
+    "T": "Trading orders",
+    "S": "Stock replenishment orders",
+    "O": "Overseas orders"
+  },
+  "EnterStockOrderStatusEnum": {
+    "Pending": "Pending",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "LeaveStockOrderStatusEnum": {
+    "Pending": "Pending",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "InventoryOrderStatusEnum": {
+    "Pending": "Pending",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "PurchaseOrderStatusEnum": {
+    "Pending": "Pending",
+    "EnterStock": "EnterStock",
+    "PartialEnterStock": "PartialEnterStock",
+    "AllEnterStock": "AllEnterStock",
+    "OverEnterStock": "OverEnterStock",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "PurchaseRequisitionOrderStatusEnum": {
+    "Pending": "Pending",
+    "PendingApproval": "PendingApproval",
+    "PendingPurchaseCheck": "PendingPurchaseCheck",
+    "Delivery": "Delivery",
+    "PartialDelivered": "PartialDelivered",
+    "AllDelivered": "AllDelivered",
+    "OverDelivered": "OverDelivered",
+    "Finished": "Finished",
+    "ApprovalRejected": "ApprovalRejected",
+    "PurchaseCheckRejected": "PurchaseCheckRejected",
+    "Canceled": "Canceled"
+  },
+  "BusinessOrderTypeEnum": {
+    "PurchaseOrder": "PurchaseOrder",
+    "TransferOrder": "TransferOrder",
+    "TransferLensOrder": "TransferLensOrder",
+    "InventoryOrder": "InventoryOrder",
+    "RetailOrder": "RetailOrder",
+    "BulkOrder": "BulkOrder",
+    "CustomizedOrder": "CustomizedOrder",
+    "ExternalLeaveStockOrder": "ExternalLeaveStockOrder",
+    "LeaveStockOrder": "LeaveStockOrder",
+    "EnterStockOrder": "EnterStockOrder",
+    "PurchaseRequisitionOrder": "PurchaseRequisitionOrder",
+    "EnterStockBatch": "EnterStockBatch",
+    "LeaveStockBatch": "LeaveStockBatch",
+    "PurchaseBatch": "PurchaseBatch"
+  },
+  "RetailOrderStatusEnum": {
+    "Pending": "Pending",
+    "Delivery": "Delivery",
+    "Delivered": "Delivered",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "BulkOrderStatusEnum": {
+    "Pending": "Pending",
+    "PartialDelivered": "PartialDelivered",
+    "AllDelivered": "AllDelivered",
+    "OverDelivered": "OverDelivered",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "CustomizedOrderStatusEnum": {
+    "Pending": "Pending",
+    "LeaveStock": "LeaveStock",
+    "PartialLeftStock": "PartialLeftStock",
+    "AllLeftStock": "AllLeftStock",
+    "OverLeftStock": "OverLeftStock",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "ExternalLeaveStockOrderStatusEnum": {
+    "Pending": "Pending",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "LeaveStockOrderTypeEnum": {
+    "Deduct": "Deduct",
+    "Customized": "Customized"
+  },
+  "BulkOrderTypeEnum": {
+    "Simple": "Simple",
+    "Customized": "Customized"
+  },
+  "RetailOrderBarCodePrintTypeEnum": {
+    "KTASAHIS": "KTASAHIS",
+    "OD": "OD",
+    "TWOD": "TWOD",
+    "RodenStock": "RodenStock",
+    "Jins": "Jins",
+    "Jins174": "Jins174",
+    "TWJins": "TWJins",
+    "SMD": "SMD",
+    "HKOD": "HKOD",
+    "SEA": "SEA",
+    "KT": "KT",
+    "AS704": "AS704"
+  },
+  "RetailOrderBagPrintTypeEnum": {
+    "RodenStock": "RodenStock Bag",
+    "PH": "PH Bag"
+  },
+  "RetailOrderRXBagPrintTypeEnum": {
+    "Common": "Common"
+  },
+  "RetailOrderWarrantyCardPrintTypeEnum": {
+    "AFC": "AFC WarrantyCard",
+    "ASAHI": "ASAHI WarrantyCard",
+    "VAT": "VAT WarrantyCard",
+    "HKVAT": "HKVAT WarrantyCard",
+    "SEA": "SEA WarrantyCard",
+    "SMD": "SMD WarrantyCard"
+  },
+  "ProductTypeEnum": {
+    "EndProduct": "EndProduct",
+    "SemiProduct": "SemiProduct",
+    "Accessory": "Accessory",
+    "Other": "Other"
+  },
+  "StockActionOrderTypeEnum": {
+    "LeaveStockOrder": "LeaveStockOrder",
+    "EnterStockOrder": "EnterStockOrder"
+  },
+  "SerialNumberTypeEnum": {
+    "EndProductBulkOrder": "EndProductBulkOrder",
+    "EndProductInventoryOrder": "EndProductInventoryOrder",
+    "EndProductEnterStockBatch": "EndProductEnterStockBatch",
+    "EndProductLeaveStockBatch": "EndProductLeaveStockBatch",
+    "EndProductPurchaseBatch": "EndProductPurchaseBatch",
+    "EndProductEnterStockOrder": "EndProductEnterStockOrder",
+    "EndProductLeaveStockOrder": "EndProductLeaveStockOrder",
+    "EndProductPurchaseOrder": "EndProductPurchaseOrder",
+    "SemiProductBulkOrder": "SemiProductBulkOrder",
+    "SemiProductInventoryOrder": "SemiProductInventoryOrder",
+    "SemiProductEnterStockBatch": "SemiProductEnterStockBatch",
+    "SemiProductLeaveStockBatch": "SemiProductLeaveStockBatch",
+    "SemiProductPurchaseBatch": "SemiProductPurchaseBatch",
+    "SemiProductEnterStockOrder": "SemiProductEnterStockOrder",
+    "SemiProductLeaveStockOrder": "SemiProductLeaveStockOrder",
+    "SemiProductPurchaseOrder": "SemiProductPurchaseOrder",
+    "AccessoryInventoryOrder": "AccessoryInventoryOrder",
+    "AccessoryEnterStockBatch": "AccessoryEnterStockBatch",
+    "AccessoryLeaveStockBatch": "AccessoryLeaveStockBatch",
+    "AccessoryPurchaseBatch": "AccessoryPurchaseBatch",
+    "AccessoryEnterStockOrder": "AccessoryEnterStockOrder",
+    "AccessoryLeaveStockOrder": "AccessoryLeaveStockOrder",
+    "AccessoryPurchaseOrder": "AccessoryPurchaseOrder",
+    "RetailOrder": "RetailOrder",
+    "PurchaseRequisitionOrder": "PurchaseRequisitionOrder",
+    "NormalLeaveWarehouseOrder": "NormalLeaveWarehouseOrder",
+    "SecondLeaveWarehouseOrder": "SecondLeaveWarehouseOrder",
+    "Invoice": "Invoice",
+    "TripleInvoice": "TripleInvoice",
+    "EndProductExternalLeaveStockOrder": "EndProductExternalLeaveStockOrder",
+    "SemiProductExternalLeaveStockOrder": "SemiProductExternalLeaveStockOrder"
+  },
+  "StockActionStatisticsLogTypeEnum": {
+    "Opening": "Opening",
+    "Ending": "Ending",
+    "Stock": "Stock"
+  },
+  "LeaveWarehouseOrderTypeEnum": {
+    "Normal": "Normal",
+    "Second": "Second"
+  },
+  "DateTypeEnum": {
+    "Year": "Year",
+    "Month": "Month",
+    "Day": "Day"
+  },
+  "OrderEventOrderTypeEnum": {
+    "BulkOrder": "BulkOrder",
+    "RetailOrder": "RetailOrder",
+    "CustomizedOrder": "CustomizedOrder",
+    "LeaveStockOrder": "LeaveStockOrder"
+  },
+  "RetailOrderWorkStepTypeEnum": {
+    "Warehouse": "Warehouse",
+    "Package": "Package"
+  },
+  "ExternalOrderLogTypeEnum": {
+    "BulkOrder": "BulkOrder",
+    "RetailOrder": "RetailOrder"
+  },
+  "AuditActionEnum": {
+    "Modify": "Modify",
+    "Print": "Print",
+    "RejectCheck": "RejectCheck",
+    "Check": "Check",
+    "UnCheck": "UnCheck",
+    "RejectPass": "RejectPass",
+    "Pass": "Pass",
+    "UnPass": "UnPass",
+    "RejectFinish": "RejectFinish",
+    "Finish": "Finish",
+    "UnFinish": "UnFinish",
+    "Cancel": "Cancel",
+    "Delete": "Delete"
+  },
+  "WorkBusinessTypeEnum": {
+    "PurchaseRequisitionOrder": "PurchaseRequisitionOrder"
+  },
+  "WorkStatusEnum": {
+    "Running": "Running",
+    "Finished": "Finished"
+  },
+  "UserTaskStatusEnum": {
+    "Approve": "Approve",
+    "Refuse": "Refuse"
+  },
+  "TaskEnum": {
+    "Check": "Check",
+    "Approve": "Approve",
+    "PurchaseCheck": "PurchaseCheck"
+  },
+  "AttributeScopeEnum": {
+    "Spu": "Spu",
+    "Sku": "Sku",
+    "SalesSpu": "SalesSpu",
+    "SalesSku": "SalesSku",
+    "Common": "Common"
+  },
+  "InputTypeEnum": {
+    "Text": "Text",
+    "Number": "Number",
+    "Select": "Select",
+    "MultiSelect": "MultiSelect",
+    "Checkbox": "Checkbox",
+    "Radio": "Radio",
+    "Switch": "Switch"
+  },
+  "DataTypeEnum": {
+    "String": "String",
+    "Integer": "Integer",
+    "Decimal": "Decimal",
+    "Boolean": "Boolean"
+  },
+  "RuleTypeEnum": {
+    "GreaterThanOrEqual": "GreaterThanOrEqual",
+    "LessThanOrEqual": "LessThanOrEqual",
+    "GreaterThan": "GreaterThan",
+    "LessThan": "LessThan",
+    "Equal": "Equal",
+    "NotEqual": "NotEqual"
+  },
+  "DimensionTypeEnum": {
+    "Row": "Row",
+    "Column": "Column"
+  },
+  "LeaveStockBatchStatusEnum": {
+    "Pending": "Pending",
+    "Finished": "Finished",
+    "BillIssued": "BillIssued",
+    "Canceled": "Canceled"
+  },
+  "EnterStockBatchStatusEnum": {
+    "Pending": "Pending",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "PurchaseBatchStatusEnum": {
+    "Pending": "Pending",
+    "PartialPurchased": "PartialPurchased",
+    "AllPurchased": "AllPurchased",
+    "OverPurchased": "OverPurchased",
+    "Finished": "Finished",
+    "Canceled": "Canceled"
+  },
+  "CompanyGroupEnum": {
+    "Overseas": "Overseas",
+    "Sea": "Sea",
+    "Other": "Other",
+    "Domestic": "Domestic"
+  },
+  "SpuGroupEnum": {
+    "Common": "Common",
+    "Unusual": "Unusual",
+    "Dull": "Dull",
+    "New": "New"
+  },
+  "SignEntryTypeEnum": {
+    "SignIn": "SignIn",
+    "RefreshToken": "RefreshToken",
+    "SignOut": "SignOut"
+  }
+}

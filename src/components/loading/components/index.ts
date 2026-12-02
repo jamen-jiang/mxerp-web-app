@@ -1,0 +1,10 @@
+export { default as Circle } from './circle.vue';
+export { default as CubeShadow } from './cube-shadow.vue';
+export { default as Grid } from './grid.vue';
+export { default as lettercube } from './lettercube.vue';
+export { default as RotateSquare } from './rotate-square.vue';
+export { default as RotateSquare2 } from './rotate-square2.vue';
+export { default as RotateSquare3 } from './rotate-square3.vue';
+export { default as RotateSquare4 } from './rotate-square4.vue';
+export { default as RotateSquare5 } from './rotate-square5.vue';
+export { default as Stretch } from './stretch.vue';
