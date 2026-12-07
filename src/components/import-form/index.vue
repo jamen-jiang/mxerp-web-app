@@ -1,8 +1,10 @@
 <script lang="tsx" setup>
 import { UploadFileInfo } from 'naive-ui';
+import { useRefStore } from '@/store/modules';
 import { importFormProps } from './types';
 defineOptions({ name: 'ImportForm' });
 const props = defineProps(importFormProps);
+const refStore = useRefStore();
 // 定义子组件向父组件传值/事件
 const emits = defineEmits(['refresh']);
 const initData = () => {
@@ -35,8 +37,10 @@ const save = async () => {
     return;
   }
   if (props.import) {
-    await props.import(state.files[0].file!).then(() => {
-      //window.$message?.success('导入成功!');
+    await props.import(state.files[0].file!).then(res => {
+      res.data?.forEach(item => {
+        refStore.logViewRef.appendLog(item.message, item.isSuccess);
+      });
       emits('refresh');
       closeDialog();
     });

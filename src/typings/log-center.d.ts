@@ -4,16 +4,16 @@ declare namespace LogCenter {
     userName: string | null;
     apiModule: string | null;
     apiName: string | null;
-    startedOn: Date | null;
-    endedOn: Date | null;
+    startedTime: Date | null;
+    endedTime: Date | null;
     isSuccess: boolean | null;
   }
   interface OperationLogDto {
     id: number | null;
     traceId: string | null;
     userName: string | null;
-    startedOn?: Date | null;
-    endedOn?: Date | null;
+    startedTime?: Date | null;
+    endedTime?: Date | null;
     elapsedMilliseconds: number | null;
     apiModule: string | null;
     apiName: string | null;
@@ -41,16 +41,16 @@ declare namespace LogCenter {
     apiName: string | null;
     name: string | null;
     typeName: string | null;
-    startedOn: Date | null;
-    endedOn: Date | null;
+    startedTime: Date | null;
+    endedTime: Date | null;
     isSuccess: boolean | null;
   }
   interface CommandLogDto {
     id: number | null;
     traceId: string | null;
     userName: string | null;
-    startedOn?: Date | null;
-    endedOn?: Date | null;
+    startedTime?: Date | null;
+    endedTime?: Date | null;
     elapsedMilliseconds: number | null;
     apiModule?: string | null;
     apiName?: string | null;
@@ -71,8 +71,8 @@ declare namespace LogCenter {
     type: string | null;
     userCode: string | null;
     userName: string | null;
-    startedOn: Date | null;
-    endedOn: Date | null;
+    startedTime: Date | null;
+    endedTime: Date | null;
     isSuccess: boolean | null;
   }
   interface SignInLogDto {
@@ -80,8 +80,8 @@ declare namespace LogCenter {
     type: string | null;
     userCode: string | null;
     userName: string | null;
-    startedOn?: Date | null;
-    endedOn?: Date | null;
+    startedTime?: Date | null;
+    endedTime?: Date | null;
     elapsedMilliseconds: number | null;
     ip?: string | null;
     city?: string | null;
@@ -117,16 +117,16 @@ declare namespace LogCenter {
     customerPONumber: string | null;
     orderRef: string | null;
     customerSerialNumber: string | null;
-    startedOn: Date | null;
-    endedOn: Date | null;
+    startedTime: Date | null;
+    endedTime: Date | null;
     isSuccess: boolean | null;
   }
   interface ExternalOrderLogDto {
     id: number | null;
     type: string | null;
     userName: string | null;
-    startedOn?: Date | null;
-    endedOn?: Date | null;
+    startedTime?: Date | null;
+    endedTime?: Date | null;
     elapsedMilliseconds: number | null;
     hkNumber: string | null;
     documentaryBarCode: string | null;

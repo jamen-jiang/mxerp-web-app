@@ -46,7 +46,7 @@ export default class DiameterApi {
   static import = (file: File) => {
     let url = '/Diameter/Import';
     let data = { file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //直径导入模版导出
   static exportTemplate = () => {

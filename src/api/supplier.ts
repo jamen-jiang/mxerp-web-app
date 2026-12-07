@@ -40,7 +40,7 @@ export default class SupplierApi {
   static import = (file: File) => {
     let url = '/Supplier/Import';
     let data = { file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //供应商导入模版导出
   static exportTemplate = () => {

@@ -76,7 +76,7 @@ export default class BulkOrderApi {
   static import = (productType: string, file: File) => {
     let url = '/BulkOrder/Import';
     let data = { productType, file };
-    return Alova.Upload<string>(url, data);
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data);
   };
   static exportRangeTemplate = async (id: number) => {
     let url = '/BulkOrder/ExportRangeTemplate';

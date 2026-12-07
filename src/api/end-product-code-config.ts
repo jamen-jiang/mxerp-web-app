@@ -38,7 +38,7 @@ export default class EndProductCodeConfigApi {
   static import = (file: File) => {
     let url = '/EndProductCodeConfig/Import';
     let data = { file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //成品代码配置导入模版导出
   static exportTemplate = () => {

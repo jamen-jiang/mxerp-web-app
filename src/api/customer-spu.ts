@@ -40,7 +40,7 @@ export default class CustomerSpuApi {
   static import = (productType: string, file: File) => {
     let url = '/CustomerSpu/Import';
     let data = { productType, file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //导入模版导出
   static exportTemplate = () => {

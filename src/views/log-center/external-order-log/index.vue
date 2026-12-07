@@ -62,13 +62,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'startedOn',
+      key: 'startedTime',
       title: '开始时间',
       width: 160,
       align: 'center',
     },
     {
-      key: 'endedOn',
+      key: 'endedTime',
       title: '结束时间',
       width: 160,
       align: 'center',
@@ -278,8 +278,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     customerPONumber: null,
     orderRef: null,
     customerSerialNumber: null,
-    startedOn: prevMonthDate(3),
-    endedOn: endOfDay(),
+    startedTime: prevMonthDate(3),
+    endedTime: endOfDay(),
     isSuccess: null,
   },
   searchColumns: () => [
@@ -331,7 +331,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'DatePicker',
-      field: ['startedOn', 'endedOn'],
+      field: ['startedTime', 'endedTime'],
       label: '操作时间',
     },
     {

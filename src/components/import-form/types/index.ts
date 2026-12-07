@@ -4,7 +4,7 @@ export const importFormProps = {
     type: Function as PropType<() => void>,
   },
   import: {
-    type: Function as PropType<(file: File) => Promise<any>>,
+    type: Function as PropType<(file: File) => Promise<Base.ApiResult<Array<Base.OperationResultDto>>>>,
     default: () => {},
   },
   title: {

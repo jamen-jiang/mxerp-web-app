@@ -11,6 +11,8 @@ import { NButton } from 'naive-ui';
 
 defineOptions({ name: 'SemiProductRequisition' });
 
+let isFirstActivated = true;
+
 const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 
@@ -21,7 +23,7 @@ const state = reactive({
 
 const statusLabel = (value: string) => String(enumStore.getLabel('SemiProductRequisitionStatusEnum', value) ?? value);
 
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<SemiProductRequisition.Dto, SemiProductRequisition.Request>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Distribution.SemiProductRequisitionDto, Distribution.SemiProductRequisitionRequest>({
   api: SemiProductRequisitionApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -56,7 +58,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => enumStore.getLabel('SemiProductRequisitionStatusEnum', row.status),
     },
     { key: 'creationTime', title: () => $t('Common.CreatedOn'), width: 160, align: 'center' },
-  ] as Columns<SemiProductRequisition.Dto>,
+  ] as Columns<Distribution.SemiProductRequisitionDto>,
   searchColumns: () => [
     { type: 'Text', field: 'number', label: '申请单号' },
     { type: 'Text', field: 'salesForecastNumber', label: '销售预测单号' },
@@ -94,11 +96,11 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   },
 });
 
-function openDetail(row: SemiProductRequisition.Dto) {
+function openDetail(row: Distribution.SemiProductRequisitionDto) {
   if (!row.id) return;
   routerPush({
-    name: 'purchase-requisition_semi-product-requisition-detail',
-    query: { title: `半成品申请详情${row.number ?? ''}`, id: row.id, action: ActionEnum.DETAIL },
+    name: 'distribution_semi-product-requisition-detail',
+    query: { title: `半成品备货申请详情${row.number ?? ''}`, id: row.id, action: ActionEnum.DETAIL },
   });
 }
 
@@ -109,7 +111,7 @@ const action = (id: number | null | undefined, callback: (ids: Array<number>) =>
   } else {
     ids = (form.value.uniqueValues ?? []) as Array<number>;
     if (ids.length === 0) {
-      window.$message?.error('请选择半成品申请!');
+      window.$message?.error('请选择半成品备货申请!');
       return;
     }
   }
@@ -117,20 +119,20 @@ const action = (id: number | null | undefined, callback: (ids: Array<number>) =>
 };
 
 const add = () => {
-  routerPush({ name: 'purchase-requisition_semi-product-requisition-detail', query: { title: '添加半成品申请', action: ActionEnum.ADD } });
+  routerPush({ name: 'distribution_semi-product-requisition-detail', query: { title: '添加半成品备货申请', action: ActionEnum.ADD } });
 };
 
 const edit = () => {
   action(undefined, ids => {
     if (ids.length > 1) {
-      window.$message?.error('只能选择一个半成品申请!');
+      window.$message?.error('只能选择一个半成品备货申请!');
       return;
     }
     const row = data.value?.find(x => x.id === ids[0]);
     if (!row) return;
     routerPush({
-      name: 'purchase-requisition_semi-product-requisition-detail',
-      query: { title: `修改半成品申请${row.number ?? ''}`, id: row.id, action: ActionEnum.EDIT },
+      name: 'distribution_semi-product-requisition-detail',
+      query: { title: `修改半成品备货申请${row.number ?? ''}`, id: row.id, action: ActionEnum.EDIT },
     });
   });
 };
@@ -165,6 +167,14 @@ const remove = () => {
 onMounted(async () => {
   const res = await StoreApi.getBasicStores({ code: null, uniqueValues: [] });
   state.stores = res.data ?? [];
+});
+
+onActivated(() => {
+  if (isFirstActivated) {
+    isFirstActivated = false;
+    return;
+  }
+  refresh();
 });
 </script>
 
@@ -214,13 +224,13 @@ onMounted(async () => {
           <template #trigger>
             <q-button type="error" icon="fluent-dismiss-24-regular" :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Cancel">取消</q-button>
           </template>
-          确定取消选中的半成品申请?
+          确定取消选中的半成品备货申请?
         </n-popconfirm>
         <n-popconfirm v-if="form.status === 'Pending'" @positive-click="remove">
           <template #trigger>
             <q-button type="error" icon="fluent-delete-28-regular" :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Remove">删除</q-button>
           </template>
-          确定删除选中的半成品申请?
+          确定删除选中的半成品备货申请?
         </n-popconfirm>
       </template>
     </q-table>

@@ -375,6 +375,71 @@ export const generatedRoutes: GeneratedRoute[] = [
     ]
   },
   {
+    name: 'distribution',
+    path: '/distribution',
+    component: 'layout.base',
+    meta: {
+      title: 'distribution',
+      i18nKey: 'route.distribution'
+    },
+    children: [
+      {
+        name: 'distribution_end-product-requisition',
+        path: '/distribution/end-product-requisition',
+        component: 'view.distribution_end-product-requisition',
+        meta: {
+          title: 'distribution_end-product-requisition',
+          i18nKey: 'route.distribution_end-product-requisition'
+        }
+      },
+      {
+        name: 'distribution_end-product-requisition-detail',
+        path: '/distribution/end-product-requisition-detail',
+        component: 'view.distribution_end-product-requisition-detail',
+        meta: {
+          title: 'distribution_end-product-requisition-detail',
+          i18nKey: 'route.distribution_end-product-requisition-detail'
+        }
+      },
+      {
+        name: 'distribution_sales-forecast',
+        path: '/distribution/sales-forecast',
+        component: 'view.distribution_sales-forecast',
+        meta: {
+          title: 'distribution_sales-forecast',
+          i18nKey: 'route.distribution_sales-forecast'
+        }
+      },
+      {
+        name: 'distribution_sales-forecast-detail',
+        path: '/distribution/sales-forecast-detail',
+        component: 'view.distribution_sales-forecast-detail',
+        meta: {
+          title: 'distribution_sales-forecast-detail',
+          i18nKey: 'route.distribution_sales-forecast-detail'
+        }
+      },
+      {
+        name: 'distribution_semi-product-requisition',
+        path: '/distribution/semi-product-requisition',
+        component: 'view.distribution_semi-product-requisition',
+        meta: {
+          title: 'distribution_semi-product-requisition',
+          i18nKey: 'route.distribution_semi-product-requisition'
+        }
+      },
+      {
+        name: 'distribution_semi-product-requisition-detail',
+        path: '/distribution/semi-product-requisition-detail',
+        component: 'view.distribution_semi-product-requisition-detail',
+        meta: {
+          title: 'distribution_semi-product-requisition-detail',
+          i18nKey: 'route.distribution_semi-product-requisition-detail'
+        }
+      }
+    ]
+  },
+  {
     name: 'event',
     path: '/event',
     component: 'layout.base',
@@ -661,24 +726,6 @@ export const generatedRoutes: GeneratedRoute[] = [
     },
     children: [
       {
-        name: 'purchase-requisition_end-product-requisition',
-        path: '/purchase-requisition/end-product-requisition',
-        component: 'view.purchase-requisition_end-product-requisition',
-        meta: {
-          title: 'purchase-requisition_end-product-requisition',
-          i18nKey: 'route.purchase-requisition_end-product-requisition'
-        }
-      },
-      {
-        name: 'purchase-requisition_end-product-requisition-detail',
-        path: '/purchase-requisition/end-product-requisition-detail',
-        component: 'view.purchase-requisition_end-product-requisition-detail',
-        meta: {
-          title: 'purchase-requisition_end-product-requisition-detail',
-          i18nKey: 'route.purchase-requisition_end-product-requisition-detail'
-        }
-      },
-      {
         name: 'purchase-requisition_purchase-requisition-order',
         path: '/purchase-requisition/purchase-requisition-order',
         component: 'view.purchase-requisition_purchase-requisition-order',
@@ -712,24 +759,6 @@ export const generatedRoutes: GeneratedRoute[] = [
         meta: {
           title: 'purchase-requisition_purchase-requisition-order-plan',
           i18nKey: 'route.purchase-requisition_purchase-requisition-order-plan'
-        }
-      },
-      {
-        name: 'purchase-requisition_semi-product-requisition',
-        path: '/purchase-requisition/semi-product-requisition',
-        component: 'view.purchase-requisition_semi-product-requisition',
-        meta: {
-          title: 'purchase-requisition_semi-product-requisition',
-          i18nKey: 'route.purchase-requisition_semi-product-requisition'
-        }
-      },
-      {
-        name: 'purchase-requisition_semi-product-requisition-detail',
-        path: '/purchase-requisition/semi-product-requisition-detail',
-        component: 'view.purchase-requisition_semi-product-requisition-detail',
-        meta: {
-          title: 'purchase-requisition_semi-product-requisition-detail',
-          i18nKey: 'route.purchase-requisition_semi-product-requisition-detail'
         }
       }
     ]
@@ -889,24 +918,6 @@ export const generatedRoutes: GeneratedRoute[] = [
         meta: {
           title: 'sales_retail-order-detail',
           i18nKey: 'route.sales_retail-order-detail'
-        }
-      },
-      {
-        name: 'sales_sales-forecast',
-        path: '/sales/sales-forecast',
-        component: 'view.sales_sales-forecast',
-        meta: {
-          title: 'sales_sales-forecast',
-          i18nKey: 'route.sales_sales-forecast'
-        }
-      },
-      {
-        name: 'sales_sales-forecast-detail',
-        path: '/sales/sales-forecast-detail',
-        component: 'view.sales_sales-forecast-detail',
-        meta: {
-          title: 'sales_sales-forecast-detail',
-          i18nKey: 'route.sales_sales-forecast-detail'
         }
       }
     ]

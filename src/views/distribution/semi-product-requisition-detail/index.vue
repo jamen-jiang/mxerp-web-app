@@ -20,17 +20,17 @@ const formRef = ref<FormInst | null>(null);
 
 const toDate = (value?: string | null) => (value ? dayjs(value).format('YYYY-MM-DD') : null);
 
-const createItem = (): SemiProductRequisition.SaveItemDto => ({
-  semiFinishCode: '',
-  diameter: 0,
-  base: 0,
+const createItem = (): Distribution.SemiProductRequisitionItemDto => ({
+  spuCode: '',
+  diameter: undefined,
+  base: undefined,
   supplierId: null,
-  forecast: 0,
+  forecast: undefined,
   requisitionNumber: '',
-  price: 0,
+  price: undefined,
 });
 
-const initForm = (): SemiProductRequisition.SaveDto => ({
+const initForm = (): Distribution.SemiProductRequisitionDto => ({
   id: route.query.id ? Number(route.query.id) : null,
   number: null,
   salesForecastId: null,
@@ -47,43 +47,43 @@ const state = reactive({
   form: initForm(),
   action: (route.query.action as ActionEnum) ?? ActionEnum.ADD,
   status: null as string | null,
-  forecasts: [] as Array<SalesForecast.Dto>,
+  forecasts: [] as Array<Distribution.SalesForecastDto>,
   suppliers: [] as Array<BasicData.SupplierDto>,
 });
 
 const readonly = computed(() => state.action === ActionEnum.DETAIL);
 const currentForecast = computed(() => state.forecasts.find(x => x.id === state.form.salesForecastId));
 
-const itemColumns = computed<Columns<SemiProductRequisition.SaveItemDto>>(() => [
+const itemColumns = computed<Columns<Distribution.SemiProductRequisitionItemDto>>(() => [
   { key: 'index', title: () => $t('common.index'), width: 55, align: 'center', render: (_, index) => index + 1 },
   {
-    key: 'semiFinishCode',
-    title: 'Semi-finish Code',
+    key: 'spuCode',
+    title: '半成品代码',
     width: 160,
     render: row =>
-      readonly.value ? row.semiFinishCode : h(NInput, { value: row.semiFinishCode, size: 'small', 'onUpdate:value': v => (row.semiFinishCode = v) }),
+      readonly.value ? row.spuCode : h(NInput, { value: row.spuCode, size: 'small', 'onUpdate:value': v => (row.spuCode = v) }),
   },
   {
     key: 'diameter',
-    title: 'Diameter',
+    title: '直径',
     width: 110,
     render: row =>
       readonly.value
         ? row.diameter
-        : h(NInputNumber, { value: row.diameter, size: 'small', showButton: false, 'onUpdate:value': v => (row.diameter = v ?? 0) }),
+        : h(NInputNumber, { value: row.diameter, size: 'small', showButton: false, 'onUpdate:value': v => (row.diameter = v ?? undefined) }),
   },
   {
     key: 'base',
-    title: 'Base',
+    title: '面弯',
     width: 110,
     render: row =>
       readonly.value
         ? row.base
-        : h(NInputNumber, { value: row.base, size: 'small', showButton: false, 'onUpdate:value': v => (row.base = v ?? 0) }),
+        : h(NInputNumber, { value: row.base, size: 'small', showButton: false, 'onUpdate:value': v => (row.base = v ?? undefined) }),
   },
   {
     key: 'supplierId',
-    title: 'Supplier',
+    title: '供应商',
     width: 200,
     render: row =>
       readonly.value
@@ -101,16 +101,16 @@ const itemColumns = computed<Columns<SemiProductRequisition.SaveItemDto>>(() => 
   },
   {
     key: 'forecast',
-    title: 'Forecast',
+    title: '预测数量',
     width: 110,
     render: row =>
       readonly.value
         ? row.forecast
-        : h(NInputNumber, { value: row.forecast, size: 'small', showButton: false, 'onUpdate:value': v => (row.forecast = v ?? 0) }),
+        : h(NInputNumber, { value: row.forecast, size: 'small', showButton: false, 'onUpdate:value': v => (row.forecast = v ?? undefined) }),
   },
   {
     key: 'requisitionNumber',
-    title: 'Requisition Number',
+    title: '申请编号',
     width: 160,
     render: row =>
       readonly.value
@@ -119,12 +119,12 @@ const itemColumns = computed<Columns<SemiProductRequisition.SaveItemDto>>(() => 
   },
   {
     key: 'price',
-    title: 'Price',
+    title: '单价',
     width: 110,
     render: row =>
       readonly.value
         ? row.price
-        : h(NInputNumber, { value: row.price, size: 'small', showButton: false, 'onUpdate:value': v => (row.price = v ?? 0) }),
+        : h(NInputNumber, { value: row.price, size: 'small', showButton: false, 'onUpdate:value': v => (row.price = v ?? undefined) }),
   },
   {
     key: 'action',
@@ -134,7 +134,7 @@ const itemColumns = computed<Columns<SemiProductRequisition.SaveItemDto>>(() => 
     render: (_, index) =>
       readonly.value
         ? null
-        : h(NButton, { size: 'tiny', type: 'error', text: true, onClick: () => state.form.items.splice(index, 1) }, { default: () => '删除' }),
+        : h(NButton, { size: 'tiny', type: 'error', text: true, onClick: () => state.form.items?.splice(index, 1) }, { default: () => '删除' }),
   },
 ]);
 
@@ -147,6 +147,7 @@ const rules = reactive<FormRules>({
 });
 
 const addItem = () => {
+  if (!state.form.items) state.form.items = [];
   state.form.items.push(createItem());
 };
 
@@ -172,13 +173,13 @@ const load = async () => {
     applicationReason: data.applicationReason ?? null,
     remark: data.remark ?? null,
     items: (data.items ?? []).map(item => ({
-      semiFinishCode: item.semiFinishCode ?? '',
-      diameter: item.diameter ?? 0,
-      base: item.base ?? 0,
+      spuCode: item.spuCode ?? '',
+      diameter: item.diameter ?? undefined,
+      base: item.base ?? undefined,
       supplierId: item.supplierId ?? null,
-      forecast: item.forecast ?? 0,
+      forecast: item.forecast ?? undefined,
       requisitionNumber: item.requisitionNumber ?? '',
-      price: item.price ?? 0,
+      price: item.price ?? undefined,
     })),
   };
 };
@@ -190,8 +191,8 @@ const save = async () => {
   } catch {
     return;
   }
-  if (state.form.items.length === 0) {
-    window.$message?.error('请至少添加一条半成品申请明细!');
+  if (!state.form.items || state.form.items.length === 0) {
+    window.$message?.error('请至少添加一条半成品备货申请明细!');
     return;
   }
   if (state.form.id) {
@@ -204,8 +205,8 @@ const save = async () => {
   window.$message?.success('保存成功!');
   const id = Number(res.data);
   routerPush({
-    name: 'purchase-requisition_semi-product-requisition-detail',
-    query: { title: '半成品申请详情', id, action: ActionEnum.DETAIL },
+    name: 'distribution_semi-product-requisition-detail',
+    query: { title: '半成品备货申请详情', id, action: ActionEnum.DETAIL },
   });
 };
 
@@ -222,7 +223,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <q-view>
+  <q-view isScroll>
     <template #buttons>
       <q-button v-if="!readonly" type="primary" icon="fluent-save-24-regular" @click="save">保存</q-button>
       <q-button v-if="state.status === 'Pending' && state.action !== ActionEnum.ADD" type="success" icon="fluent-checkmark-24-regular" @click="submit">提交</q-button>
@@ -276,23 +277,24 @@ onMounted(async () => {
             <n-input :value="enumStore.getLabel('SemiProductRequisitionStatusEnum', state.status) ?? '待提交'" disabled />
           </n-form-item>
         </n-gi>
-        <n-gi :span="12">
+        <n-gi :span="24">
           <n-form-item label="申请原因">
-            <n-input v-model:value="state.form.applicationReason" type="textarea" :rows="2" clearable />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="12">
-          <n-form-item label="备注">
-            <n-input v-model:value="state.form.remark" type="textarea" :rows="2" clearable />
+            <n-input v-model:value="state.form.applicationReason" clearable />
           </n-form-item>
         </n-gi>
         <n-gi :span="24">
-          <n-flex vertical :size="8">
-            <n-space>
-              <q-button v-if="!readonly" type="primary" icon="fluent-apps-add-in-24-regular" @click="addItem">添加明细</q-button>
-            </n-space>
-            <n-data-table :data="state.form.items" :columns="itemColumns" :bordered="false" size="small" />
-          </n-flex>
+          <n-form-item label="备注">
+            <n-input v-model:value="state.form.remark" clearable />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="24">
+          <n-form-item :show-label="false">
+            <q-table :data="state.form.items ?? []" :columns="itemColumns" :flex-height="false">
+              <template #buttons>
+                <q-button v-if="!readonly" type="primary" icon="fluent-apps-add-in-24-regular" @click="addItem">添加明细</q-button>
+              </template>
+            </q-table>
+          </n-form-item>
         </n-gi>
       </n-grid>
     </n-form>

@@ -1,0 +1,143 @@
+/// <summary>
+/// 铺货(成品备货申请/半成品备货申请/销售预测) 相关类型声明。
+/// </summary>
+declare namespace Distribution {
+  interface EndProductRequisitionRequest extends Base.PagedResultRequestDto {
+    number?: string | null;
+    customerId?: number | null;
+    applicant?: string | null;
+    applicationDepartment?: string | null;
+    storageRegion?: string | null;
+    status?: string;
+    requestDeliveryDateStart?: string | null;
+    requestDeliveryDateEnd?: string | null;
+    createdOnStart?: string | null;
+    createdOnEnd?: string | null;
+  }
+
+  interface EndProductRequisitionItemDto extends Base.EntityDto {
+    spuCode?: string | null;
+    description?: string | null;
+    month1Qty?: number | null;
+    month2Qty?: number | null;
+    month3Qty?: number | null;
+    month4Qty?: number | null;
+    month5Qty?: number | null;
+    month6Qty?: number | null;
+    totalQty?: number | null;
+    price?: number | null;
+    minSph?: number | null;
+    maxSph?: number | null;
+    minCyl?: number | null;
+    maxCyl?: number | null;
+  }
+
+  interface EndProductRequisitionDto extends Base.AuditedEntityDto {
+    number?: string | null;
+    applicationDepartment?: string | null;
+    customerId?: number | null;
+    customerCode?: string | null;
+    customerName?: string | null;
+    applicant?: string | null;
+    storageRegion?: string | null;
+    applicationReason?: string | null;
+    package?: string | null;
+    engraving?: string | null;
+    requestDeliveryDate?: string | null;
+    launchDate?: string | null;
+    remark?: string | null;
+    status?: string | null;
+    totalQty?: number | null;
+    itemCount?: number | null;
+    items?: EndProductRequisitionItemDto[] | null;
+  }
+
+  interface SemiProductRequisitionRequest extends Base.PagedResultRequestDto {
+    number?: string | null;
+    salesForecastId?: number | null;
+    salesForecastNumber?: string | null;
+    customerId?: number | null;
+    applicant?: string | null;
+    applicationRegion?: string | null;
+    storageRegion?: string | null;
+    status?: string;
+    requestDeliveryDateStart?: string | null;
+    requestDeliveryDateEnd?: string | null;
+    createdOnStart?: string | null;
+    createdOnEnd?: string | null;
+  }
+
+  interface SemiProductRequisitionItemDto extends Base.EntityDto {
+    spuCode?: string | null;
+    diameter?: number | null;
+    base?: number | null;
+    supplierId?: number | null;
+    supplierCode?: string | null;
+    supplierName?: string | null;
+    forecast?: number | null;
+    requisitionNumber?: string | null;
+    price?: number | null;
+  }
+
+  interface SemiProductRequisitionDto extends Base.AuditedEntityDto {
+    number?: string | null;
+    salesForecastId?: number | null;
+    salesForecastNumber?: string | null;
+    customerId?: number | null;
+    customerCode?: string | null;
+    customerName?: string | null;
+    applicant?: string | null;
+    applicationRegion?: string | null;
+    storageRegion?: string | null;
+    requestDeliveryDate?: string | null;
+    applicationReason?: string | null;
+    remark?: string | null;
+    status?: string | null;
+    totalForecast?: number | null;
+    itemCount?: number | null;
+    items?: SemiProductRequisitionItemDto[] | null;
+  }
+
+  interface SalesForecastRequest extends Base.PagedResultRequestDto {
+    number?: string | null;
+    customerId?: number | null;
+    projectName?: string | null;
+    salesRegion?: string | null;
+    salesperson?: string | null;
+    status?: string;
+    salesCode?: string | null;
+    launchDateStart?: string | null;
+    launchDateEnd?: string | null;
+    createdOnStart?: string | null;
+    createdOnEnd?: string | null;
+  }
+
+  interface SalesForecastItemDto extends Base.EntityDto {
+    salesCode?: string | null;
+    salesName?: string | null;
+    brandCode?: string | null;
+    type?: string | null;
+    month1Qty?: number | null;
+    month2Qty?: number | null;
+    month3Qty?: number | null;
+    month4Qty?: number | null;
+    month5Qty?: number | null;
+    month6Qty?: number | null;
+    totalQty?: number | null;
+  }
+
+  interface SalesForecastDto extends Base.AuditedEntityDto {
+    number?: string | null;
+    launchDate?: string | null;
+    customerId?: number | null;
+    customerCode?: string | null;
+    customerName?: string | null;
+    projectName?: string | null;
+    salesRegion?: string | null;
+    salesperson?: string | null;
+    status?: string | null;
+    totalQty?: number | null;
+    itemCount?: number | null;
+    items?: SalesForecastItemDto[] | null;
+  }
+}

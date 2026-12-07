@@ -46,7 +46,7 @@ export default class WarehouseApi {
   static import = (file: File) => {
     let url = '/Warehouse/Import';
     let data = { file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //仓库导入模版导出
   static exportTemplate = () => {

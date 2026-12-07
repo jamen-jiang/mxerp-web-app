@@ -19,20 +19,20 @@ const formRef = ref<FormInst | null>(null);
 
 const toDate = (value?: string | null) => (value ? dayjs(value).format('YYYY-MM-DD') : null);
 
-const createItem = (): SalesForecast.SaveItemDto => ({
+const createItem = (): Distribution.SalesForecastItemDto => ({
   salesCode: '',
   salesName: '',
   brandCode: '',
   type: '',
-  month1Qty: 0,
-  month2Qty: 0,
-  month3Qty: 0,
-  month4Qty: 0,
-  month5Qty: 0,
-  month6Qty: 0,
+  month1Qty: undefined,
+  month2Qty: undefined,
+  month3Qty: undefined,
+  month4Qty: undefined,
+  month5Qty: undefined,
+  month6Qty: undefined,
 });
 
-const initForm = (): SalesForecast.SaveDto => ({
+const initForm = (): Distribution.SalesForecastDto => ({
   id: route.query.id ? Number(route.query.id) : null,
   number: null,
   launchDate: null,
@@ -52,53 +52,53 @@ const state = reactive({
 
 const readonly = computed(() => state.action === ActionEnum.DETAIL);
 const renderStoreLabel = (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`;
-const itemTotal = (row: SalesForecast.SaveItemDto) =>
-  row.month1Qty + row.month2Qty + row.month3Qty + row.month4Qty + row.month5Qty + row.month6Qty;
+const itemTotal = (row: Distribution.SalesForecastItemDto) =>
+  (row.month1Qty ?? 0) + (row.month2Qty ?? 0) + (row.month3Qty ?? 0) + (row.month4Qty ?? 0) + (row.month5Qty ?? 0) + (row.month6Qty ?? 0);
 
-const itemColumns = computed<Columns<SalesForecast.SaveItemDto>>(() => [
+const itemColumns = computed<Columns<Distribution.SalesForecastItemDto>>(() => [
   { key: 'index', title: () => $t('common.index'), width: 55, align: 'center', render: (_, index) => index + 1 },
   {
     key: 'salesCode',
-    title: 'Sales Code',
+    title: '销售代码',
     width: 150,
     render: row => (readonly.value ? row.salesCode : h(NInput, { value: row.salesCode, size: 'small', 'onUpdate:value': v => (row.salesCode = v) })),
   },
   {
     key: 'salesName',
-    title: 'Sales Name',
+    title: '销售名称',
     width: 200,
     render: row => (readonly.value ? row.salesName : h(NInput, { value: row.salesName, size: 'small', 'onUpdate:value': v => (row.salesName = v) })),
   },
   {
     key: 'brandCode',
-    title: 'Brand Code',
+    title: '品牌代码',
     width: 130,
     render: row => (readonly.value ? row.brandCode : h(NInput, { value: row.brandCode, size: 'small', 'onUpdate:value': v => (row.brandCode = v) })),
   },
   {
     key: 'type',
-    title: 'Type',
+    title: '类型',
     width: 130,
     render: row => (readonly.value ? row.type : h(NInput, { value: row.type, size: 'small', 'onUpdate:value': v => (row.type = v) })),
   },
   ...([1, 2, 3, 4, 5, 6] as const).map(month => ({
     key: `month${month}Qty`,
-    title: `M${month}`,
+    title: `第${month}个月`,
     width: 100,
-    render: (row: SalesForecast.SaveItemDto) =>
+    render: (row: Distribution.SalesForecastItemDto) =>
       readonly.value
-        ? row[`month${month}Qty` as keyof SalesForecast.SaveItemDto]
+        ? row[`month${month}Qty` as keyof Distribution.SalesForecastItemDto]
         : h(NInputNumber, {
-            value: row[`month${month}Qty` as keyof SalesForecast.SaveItemDto] as number,
+            value: row[`month${month}Qty` as keyof Distribution.SalesForecastItemDto] as number,
             min: 0,
             showButton: false,
             size: 'small',
             'onUpdate:value': v => {
-              (row as any)[`month${month}Qty`] = v ?? 0;
+              (row as any)[`month${month}Qty`] = v ?? undefined;
             },
           }),
   })),
-  { key: 'totalQty', title: 'Total Qty', width: 100, align: 'center', render: row => itemTotal(row) },
+  { key: 'totalQty', title: '6个月合计', width: 100, align: 'center', render: row => itemTotal(row) },
   {
     key: 'action',
     title: () => $t('common.action'),
@@ -107,7 +107,7 @@ const itemColumns = computed<Columns<SalesForecast.SaveItemDto>>(() => [
     render: (_, index) =>
       readonly.value
         ? null
-        : h(NButton, { size: 'tiny', type: 'error', text: true, onClick: () => state.form.items.splice(index, 1) }, { default: () => '删除' }),
+        : h(NButton, { size: 'tiny', type: 'error', text: true, onClick: () => state.form.items?.splice(index, 1) }, { default: () => '删除' }),
   },
 ]);
 
@@ -119,6 +119,7 @@ const rules = reactive<FormRules>({
 });
 
 const addItem = () => {
+  if (!state.form.items) state.form.items = [];
   state.form.items.push(createItem());
 };
 
@@ -141,12 +142,12 @@ const load = async () => {
       salesName: item.salesName ?? '',
       brandCode: item.brandCode ?? '',
       type: item.type ?? '',
-      month1Qty: item.month1Qty ?? 0,
-      month2Qty: item.month2Qty ?? 0,
-      month3Qty: item.month3Qty ?? 0,
-      month4Qty: item.month4Qty ?? 0,
-      month5Qty: item.month5Qty ?? 0,
-      month6Qty: item.month6Qty ?? 0,
+      month1Qty: item.month1Qty ?? undefined,
+      month2Qty: item.month2Qty ?? undefined,
+      month3Qty: item.month3Qty ?? undefined,
+      month4Qty: item.month4Qty ?? undefined,
+      month5Qty: item.month5Qty ?? undefined,
+      month6Qty: item.month6Qty ?? undefined,
     })),
   };
 };
@@ -158,7 +159,7 @@ const save = async () => {
   } catch {
     return;
   }
-  if (state.form.items.length === 0) {
+  if (!state.form.items || state.form.items.length === 0) {
     window.$message?.error('请至少添加一条销售预测明细!');
     return;
   }
@@ -172,7 +173,7 @@ const save = async () => {
   window.$message?.success('保存成功!');
   const id = Number(res.data);
   routerPush({
-    name: 'sales_sales-forecast-detail',
+    name: 'distribution_sales-forecast-detail',
     query: { title: '销售预测详情', id, action: ActionEnum.DETAIL },
   });
 };
@@ -192,7 +193,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <q-view>
+  <q-view isScroll>
     <template #buttons>
       <q-button v-if="!readonly" type="primary" icon="fluent-save-24-regular" @click="save">保存</q-button>
       <q-button v-if="state.status === 'Pending' && state.action !== ActionEnum.ADD" type="success" icon="fluent-checkmark-24-regular" @click="submit">提交</q-button>
@@ -243,12 +244,13 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="24">
-          <n-flex vertical :size="8">
-            <n-space>
-              <q-button v-if="!readonly" type="primary" icon="fluent-apps-add-in-24-regular" @click="addItem">添加明细</q-button>
-            </n-space>
-            <n-data-table :data="state.form.items" :columns="itemColumns" :bordered="false" size="small" />
-          </n-flex>
+          <n-form-item :show-label="false">
+            <q-table :data="state.form.items ?? []" :columns="itemColumns" :flex-height="false">
+              <template #buttons>
+                <q-button v-if="!readonly" type="primary" icon="fluent-apps-add-in-24-regular" @click="addItem">添加明细</q-button>
+              </template>
+            </q-table>
+          </n-form-item>
         </n-gi>
       </n-grid>
     </n-form>

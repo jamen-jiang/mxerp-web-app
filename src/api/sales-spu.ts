@@ -63,12 +63,12 @@ export default class SalesSpuApi {
   static import = (productType: string, file: File) => {
     const url = '/SalesSpu/Import';
     const data = { productType, file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //销售产品价格列表导入
   static importSalesSpuPrice = (productType: string, file: File) => {
     const url = '/SalesSpu/ImportSalesSpuPrice';
     const data = { productType, file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
 }

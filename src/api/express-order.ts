@@ -35,12 +35,12 @@ export default class ExpressOrderApi {
   static import = (file: File) => {
     let url = '/ExpressOrder/Import';
     let data = { file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //快递单项导入
   static importItem = (file: File) => {
     let url = '/ExpressOrder/ImportItem';
     let data = { file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
 }

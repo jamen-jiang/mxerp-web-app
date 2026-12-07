@@ -35,7 +35,7 @@ export default class SalesSpuOtherAssignItemApi {
   static import = (file: File) => {
     let url = '/SalesSpuOtherAssignItem/Import';
     let data = { file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //销售产品其他分配项导入模版导出
   static exportTemplate = () => {

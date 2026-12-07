@@ -11,6 +11,8 @@ import { NButton } from 'naive-ui';
 
 defineOptions({ name: 'SalesForecast' });
 
+let isFirstActivated = true;
+
 const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 
@@ -21,7 +23,7 @@ const state = reactive({
 
 const statusLabel = (value: string) => String(enumStore.getLabel('SalesForecastStatusEnum', value) ?? value);
 
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<SalesForecast.Dto, SalesForecast.Request>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Distribution.SalesForecastDto, Distribution.SalesForecastRequest>({
   api: SalesForecastApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -55,7 +57,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => enumStore.getLabel('SalesForecastStatusEnum', row.status),
     },
     { key: 'creationTime', title: () => $t('Common.CreatedOn'), width: 160, align: 'center' },
-  ] as Columns<SalesForecast.Dto>,
+  ] as Columns<Distribution.SalesForecastDto>,
   searchColumns: () => [
     { type: 'Text', field: 'number', label: '预测单号' },
     {
@@ -91,10 +93,10 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   },
 });
 
-function openDetail(row: SalesForecast.Dto) {
+function openDetail(row: Distribution.SalesForecastDto) {
   if (!row.id) return;
   routerPush({
-    name: 'sales_sales-forecast-detail',
+    name: 'distribution_sales-forecast-detail',
     query: { title: `销售预测详情${row.number ?? ''}`, id: row.id, action: ActionEnum.DETAIL },
   });
 }
@@ -114,7 +116,7 @@ const action = (id: number | null | undefined, callback: (ids: Array<number>) =>
 };
 
 const add = () => {
-  routerPush({ name: 'sales_sales-forecast-detail', query: { title: '添加销售预测', action: ActionEnum.ADD } });
+  routerPush({ name: 'distribution_sales-forecast-detail', query: { title: '添加销售预测', action: ActionEnum.ADD } });
 };
 
 const edit = () => {
@@ -126,7 +128,7 @@ const edit = () => {
     const row = data.value?.find(x => x.id === ids[0]);
     if (!row) return;
     routerPush({
-      name: 'sales_sales-forecast-detail',
+      name: 'distribution_sales-forecast-detail',
       query: { title: `修改销售预测${row.number ?? ''}`, id: row.id, action: ActionEnum.EDIT },
     });
   });
@@ -162,6 +164,14 @@ const remove = () => {
 onMounted(async () => {
   const res = await StoreApi.getBasicStores({ code: null, uniqueValues: [] });
   state.stores = res.data ?? [];
+});
+
+onActivated(() => {
+  if (isFirstActivated) {
+    isFirstActivated = false;
+    return;
+  }
+  refresh();
 });
 </script>
 

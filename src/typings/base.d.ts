@@ -60,7 +60,7 @@ declare namespace Base {
   /**
    * @description 统一返回对象
    */
-  interface ApiDto<T = any> {
+  interface ApiResult<T = any> {
     /**
      * 状态码
      */
@@ -74,13 +74,17 @@ declare namespace Base {
      */
     data: T;
     /**
-     * @description 操作结果明细
-     */
-    results?: Array<OperationResultDto>;
-    /**
      * 是否成功
      */
     isSuccess: boolean;
+    /**
+     * @description 附加信息
+     */
+    details?: string;
+    /**
+     * @description 链路追踪 Id
+     */
+    traceId?: string;
   }
   interface ComboBox {
     category: string;

@@ -4,7 +4,7 @@ import { BASIC_PAGESIZE, BASIC_PAGESIZES } from '@/constants/basic';
 import { PaginationProps } from 'naive-ui';
 import { CreateRowKey } from 'naive-ui/es/data-table/src/interface';
 type TableConfig<Response, Request extends Base.PagedResultRequestDto> = {
-  api?: ((request: Request) => Promise<Base.ApiDto<Base.PagedResultDto<Response> | Response[]>>) | (() => Promise<Base.ApiDto<Base.PagedResultDto<Response> | Response[]>>);
+  api?: ((request: Request) => Promise<Base.ApiResult<Base.PagedResultDto<Response> | Response[]>>) | (() => Promise<Base.ApiResult<Base.PagedResultDto<Response> | Response[]>>);
   rowKey: CreateRowKey<Response>;
   tableColumns: Columns<Response>;
   form?: Request;

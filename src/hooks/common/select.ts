@@ -2,7 +2,7 @@ import { BASIC_DATA_PAGESIZE } from '@/constants/basic';
 import { ValueAtom } from 'naive-ui/es/select/src/interface';
 import { IsAny, Paths } from 'type-fest';
 type SelectConfig<Response, Request extends Base.PagedResultRequestDto> = {
-  api: ((request: Request) => Promise<Base.ApiDto<any[]>>) | (() => Promise<Base.ApiDto<any[]>>);
+  api: ((request: Request) => Promise<Base.ApiResult<any[]>>) | (() => Promise<Base.ApiResult<any[]>>);
   searchValue: IsAny<Request> extends true ? string | [string, string] : Paths<Request> | [Paths<Request>, Paths<Request>];
   form: Request;
   updateValue?: (value: any) => void;

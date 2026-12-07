@@ -65,87 +65,85 @@ class Request {
             reader.onload = (e: any) => {
               try {
                 const result = JSON.parse(e.target.result);
-                return reject(new AxiosError(result.message, result.status));
+                return reject(new AxiosError(result.message, String(result.status)));
               } catch {
                 return reject(new AxiosError('下载失败', '500'));
               }
             };
             reader.readAsText(data);
           });
-        } else {
-          const results = data.results as Base.OperationResultDto[] | undefined;
-
-          if (results?.length) {
-            const refStore = useRefStore();
-            results.forEach(item => {
-              refStore.logViewRef.appendLog(item.message, item.isSuccess);
-            });
-            data.isSuccess = results.every(item => item.isSuccess);
-          }
-
-          switch (data.status) {
-            case 200: {
-              return data;
-            }
-            default: {
-              errorHandle(data.status, data.message);
-              return Promise.reject(response);
-            }
-          }
         }
+        return data;
       },
       onError: async (error, _method) => {
         // 接收到异常响应的处理开始
+        // 优先使用后端信封里的 message: 业务异常的真正原因(如"品牌代码不能为空")只在这里,
+        // 按状态码写死文案会把它吞掉。下载/导出类请求的响应体是 Blob, 需要先读文本再解析。
+        let body: any = error?.response?.data;
+        if (typeof Blob !== 'undefined' && body instanceof Blob) {
+          try {
+            body = /(json|text)/i.test(body.type) ? JSON.parse(await body.text()) : undefined;
+          } catch {
+            body = undefined;
+          }
+        } else if (typeof body === 'string') {
+          try {
+            body = JSON.parse(body);
+          } catch {
+            body = undefined;
+          }
+        }
+        const backendMessage: string = typeof body?.message === 'string' ? body.message : '';
         let message = '';
         if (error && error.response) {
           // 1.公共错误处理
           // 2.根据响应码具体处理
           switch (error.response.status) {
             case 400:
-              message = '错误请求(400)';
+              message = backendMessage || '错误请求(400)';
               break;
             case 401: {
-              message = '登录已失效，请重新登录(401)';
+              message = backendMessage || '登录已失效，请重新登录(401)';
               // 登录态失效: 清空本地登录信息并回到登录页, 避免停在启动页
               await useAuthStore().resetStore();
               break;
             }
             case 403:
-              message = '拒绝访问(403)';
+              message = backendMessage || '拒绝访问(403)';
               break;
             case 404:
-              message = '请求错误,未找到该资源(404)';
+              message = backendMessage || '请求错误,未找到该资源(404)';
               // window.location.href = '/NotFound';
               break;
             case 405:
-              message = '请求方法未允许(405)';
+              message = backendMessage || '请求方法未允许(405)';
               break;
             case 408:
-              message = '请求超时(408)';
+              message = backendMessage || '请求超时(408)';
               break;
             case 429:
-              message = '重复操作(429)';
+              message = backendMessage || '重复操作(429)';
               break;
             case 500:
-              message = '服务器端出错(500)';
+              message = backendMessage || '服务器端出错(500)';
               break;
             case 501:
-              message = '网络未实现(501)';
+              message = backendMessage || '网络未实现(501)';
               break;
             case 502:
-              message = '网络错误(502)';
+              message = backendMessage || '网络错误(502)';
               break;
             case 503:
-              message = '服务不可用(503)';
+              message = backendMessage || '服务不可用(503)';
               break;
             case 504:
-              message = '网络超时(504)';
+              message = backendMessage || '网络超时(504)';
               break;
             case 505:
-              message = 'http版本不支持该请求(505)';
+              message = backendMessage || 'http版本不支持该请求(505)';
               break;
             default:
-              message = `连接错误${error.response.status}`;
+              message = backendMessage || `连接错误${error.response.status}`;
           }
         } else {
           // 超时处理
@@ -156,26 +154,34 @@ class Request {
           }
         }
         window.$message?.error(message);
-        return Promise.reject(new AxiosError(message, error.code));
+        return Promise.reject(
+          new AxiosError(
+            message,
+            String(error.code ?? error.response?.status ?? ''),
+            error.config,
+            error.request,
+            error.response,
+          ),
+        );
       },
       onComplete: async method => {
         this.cancelLoading(method.config.showLoading);
       },
     });
   }
-  Get<T = any>(url: string, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
+  Get<T = any>(url: string, config?: CustomMethodCreateConfig<Base.ApiResult<T>>) {
     return this.instance.Get(url, config);
   }
-  Post<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
+  Post<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiResult<T>>) {
     return this.instance.Post(url, data, config);
   }
-  Put<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
+  Put<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiResult<T>>) {
     return this.instance.Put(url, data, config);
   }
-  Delete<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
+  Delete<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiResult<T>>) {
     return this.instance.Delete(url, data, config);
   }
-  Upload<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiDto<T>>) {
+  Upload<T = any>(url: string, data?: RequestBody, config?: CustomMethodCreateConfig<Base.ApiResult<T>>) {
     if (!config) {
       config = {};
     }

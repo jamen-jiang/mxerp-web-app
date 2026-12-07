@@ -3,22 +3,22 @@ import Alova from '@/alova';
 /** 销售预测接口 */
 export default class SalesForecastApi {
   // 销售预测视图
-  static query = (params: SalesForecast.Request) => {
+  static query = (params: Distribution.SalesForecastRequest) => {
     const url = '/SalesForecast/Query';
-    return Alova.Get<Base.PagedResultDto<SalesForecast.Dto>>(url, { params, showLoading: true });
+    return Alova.Get<Base.PagedResultDto<Distribution.SalesForecastDto>>(url, { params, showLoading: true });
   };
   // 销售预测详情
   static detail = (id: number) => {
     const url = '/SalesForecast/Detail';
-    return Alova.Get<SalesForecast.Dto>(url, { params: { id }, showLoading: true });
+    return Alova.Get<Distribution.SalesForecastDto>(url, { params: { id }, showLoading: true });
   };
   // 销售预测添加
-  static add = (data: SalesForecast.SaveDto) => {
+  static add = (data: Distribution.SalesForecastDto) => {
     const url = '/SalesForecast/Add';
     return Alova.Post(url, data, { showLoading: true });
   };
   // 销售预测修改
-  static modify = (data: SalesForecast.SaveDto) => {
+  static modify = (data: Distribution.SalesForecastDto) => {
     const url = '/SalesForecast/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };

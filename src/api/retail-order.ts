@@ -78,7 +78,7 @@ export default class RetailOrderApi {
   static import = (file: File) => {
     const url = '/RetailOrder/Import';
     const data = { file };
-    return Alova.Upload(url, data, { showLoading: true });
+    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   // 获取可出库的散镜订单
   static getCanLeaveStockByNumber = (number: string) => {

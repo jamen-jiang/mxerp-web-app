@@ -475,7 +475,7 @@ export const license = {
     System_SalesForecast_Cancel: 'System_SalesForecast_Cancel',
     System_SalesForecast_Remove: 'System_SalesForecast_Remove',
   },
-  // 半成品申请许可证
+  // 半成品备货申请许可证
   SemiProductRequisition: {
     System_SemiProductRequisition_View: 'System_SemiProductRequisition_View',
     System_SemiProductRequisition_Add: 'System_SemiProductRequisition_Add',
@@ -484,7 +484,7 @@ export const license = {
     System_SemiProductRequisition_Cancel: 'System_SemiProductRequisition_Cancel',
     System_SemiProductRequisition_Remove: 'System_SemiProductRequisition_Remove',
   },
-  // 成品申请许可证
+  // 成品备货申请许可证
   EndProductRequisition: {
     System_EndProductRequisition_View: 'System_EndProductRequisition_View',
     System_EndProductRequisition_Add: 'System_EndProductRequisition_Add',
