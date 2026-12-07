@@ -87,10 +87,14 @@ declare module "@elegant-router/types" {
     "purchase_purchase-order": "/purchase/purchase-order";
     "purchase_purchase-order-detail": "/purchase/purchase-order-detail";
     "purchase-requisition": "/purchase-requisition";
+    "purchase-requisition_end-product-requisition": "/purchase-requisition/end-product-requisition";
+    "purchase-requisition_end-product-requisition-detail": "/purchase-requisition/end-product-requisition-detail";
     "purchase-requisition_purchase-requisition-order": "/purchase-requisition/purchase-requisition-order";
     "purchase-requisition_purchase-requisition-order-batch": "/purchase-requisition/purchase-requisition-order-batch";
     "purchase-requisition_purchase-requisition-order-detail": "/purchase-requisition/purchase-requisition-order-detail";
     "purchase-requisition_purchase-requisition-order-plan": "/purchase-requisition/purchase-requisition-order-plan";
+    "purchase-requisition_semi-product-requisition": "/purchase-requisition/semi-product-requisition";
+    "purchase-requisition_semi-product-requisition-detail": "/purchase-requisition/semi-product-requisition-detail";
     "quotation": "/quotation";
     "quotation_company-mark-up": "/quotation/company-mark-up";
     "report": "/report";
@@ -108,6 +112,8 @@ declare module "@elegant-router/types" {
     "sales_packing-slip": "/sales/packing-slip";
     "sales_retail-order": "/sales/retail-order";
     "sales_retail-order-detail": "/sales/retail-order-detail";
+    "sales_sales-forecast": "/sales/sales-forecast";
+    "sales_sales-forecast-detail": "/sales/sales-forecast-detail";
     "system": "/system";
     "system_app": "/system/app";
     "system_department": "/system/department";
@@ -265,10 +271,14 @@ declare module "@elegant-router/types" {
     | "pmc_external-leave-stock-order-detail"
     | "pmc_external-leave-stock-order"
     | "pmc_external-retail-order-tracking"
+    | "purchase-requisition_end-product-requisition-detail"
+    | "purchase-requisition_end-product-requisition"
     | "purchase-requisition_purchase-requisition-order-batch"
     | "purchase-requisition_purchase-requisition-order-detail"
     | "purchase-requisition_purchase-requisition-order-plan"
     | "purchase-requisition_purchase-requisition-order"
+    | "purchase-requisition_semi-product-requisition-detail"
+    | "purchase-requisition_semi-product-requisition"
     | "purchase_purchase-batch-detail"
     | "purchase_purchase-batch-generate-purchase-order"
     | "purchase_purchase-batch"
@@ -288,6 +298,8 @@ declare module "@elegant-router/types" {
     | "sales_packing-slip"
     | "sales_retail-order-detail"
     | "sales_retail-order"
+    | "sales_sales-forecast-detail"
+    | "sales_sales-forecast"
     | "system_app"
     | "system_department"
     | "system_job"

@@ -466,6 +466,33 @@ export const license = {
     System_PurchaseRequisitionOrder_GenerateLeaveStockBatch: 'System_PurchaseRequisitionOrder_GenerateLeaveStockBatch',
     System_PurchaseRequisitionOrder_GeneratePurchaseBatch: 'System_PurchaseRequisitionOrder_GeneratePurchaseBatch',
   },
+  // 销售预测许可证
+  SalesForecast: {
+    System_SalesForecast_View: 'System_SalesForecast_View',
+    System_SalesForecast_Add: 'System_SalesForecast_Add',
+    System_SalesForecast_Modify: 'System_SalesForecast_Modify',
+    System_SalesForecast_Submit: 'System_SalesForecast_Submit',
+    System_SalesForecast_Cancel: 'System_SalesForecast_Cancel',
+    System_SalesForecast_Remove: 'System_SalesForecast_Remove',
+  },
+  // 半成品申请许可证
+  SemiProductRequisition: {
+    System_SemiProductRequisition_View: 'System_SemiProductRequisition_View',
+    System_SemiProductRequisition_Add: 'System_SemiProductRequisition_Add',
+    System_SemiProductRequisition_Modify: 'System_SemiProductRequisition_Modify',
+    System_SemiProductRequisition_Submit: 'System_SemiProductRequisition_Submit',
+    System_SemiProductRequisition_Cancel: 'System_SemiProductRequisition_Cancel',
+    System_SemiProductRequisition_Remove: 'System_SemiProductRequisition_Remove',
+  },
+  // 成品申请许可证
+  EndProductRequisition: {
+    System_EndProductRequisition_View: 'System_EndProductRequisition_View',
+    System_EndProductRequisition_Add: 'System_EndProductRequisition_Add',
+    System_EndProductRequisition_Modify: 'System_EndProductRequisition_Modify',
+    System_EndProductRequisition_Submit: 'System_EndProductRequisition_Submit',
+    System_EndProductRequisition_Cancel: 'System_EndProductRequisition_Cancel',
+    System_EndProductRequisition_Remove: 'System_EndProductRequisition_Remove',
+  },
   // 岗位许可证
   Post: {
     System_Post_View: 'System_Post_View',

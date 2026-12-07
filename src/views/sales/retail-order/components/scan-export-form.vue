@@ -14,12 +14,12 @@ const initData = () => {
       height: 600,
     },
     form: { number: '' },
-    orders: [] as Array<Sales.RetailOrderResponse>,
+    orders: [] as Array<Sales.RetailOrderDto>,
   };
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.RetailOrderResponse, Base.PageRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.RetailOrderDto, Base.PagedResultRequestDto>({
   rowKey: row => row.id ?? 0,
   tableColumns: [
     {
@@ -240,7 +240,7 @@ const openDialog = async () => {
   await init();
 };
 const exportExcel = async () => {
-  const columns: Columns<Sales.RetailOrderResponse> = [
+  const columns: Columns<Sales.RetailOrderDto> = [
     {
       key: 'key',
       title: () => $t('common.index'),
@@ -379,7 +379,7 @@ const exportExcel = async () => {
       title: '操作时间',
       width: 160,
       align: 'center',
-      render: row => (!row.currentRetailOrderTracking?.createdOn ? '' : dayjs(row.currentRetailOrderTracking?.createdOn).format('YYYY-MM-DD HH:mm:ss:SSS')),
+      render: row => (!row.currentRetailOrderTracking?.creationTime ? '' : dayjs(row.currentRetailOrderTracking?.creationTime).format('YYYY-MM-DD HH:mm:ss:SSS')),
     },
     {
       key: 'outGood',
@@ -1208,7 +1208,7 @@ const exportExcel = async () => {
   exportXlsx({ fileName: '散镜订单列表', columns: columns, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
 };
 const exportSimpleExcel = async () => {
-  const simpleTableColumns: Columns<Sales.RetailOrderResponse> = [
+  const simpleTableColumns: Columns<Sales.RetailOrderDto> = [
     {
       key: 'key',
       title: () => $t('common.index'),
@@ -1366,7 +1366,7 @@ const addOrder = async () => {
     numberRef.value.focus();
   });
 };
-const remove = (row: Sales.RetailOrderResponse) => {
+const remove = (row: Sales.RetailOrderDto) => {
   state.orders = state.orders.filter(item => item.id != row.id);
 };
 // 暴露变量

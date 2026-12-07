@@ -1,8 +1,6 @@
 import SignEntryApi from '@/api/sign-entry';
 import { useAuthStore, useRefStore } from '@/store/modules';
 import { localStg } from '@/utils/storage';
-import { MessageRenderMessage, NAlert } from 'naive-ui';
-import SvgIcon from '@/components/custom/svg-icon.vue';
 import { Method, RespondedAlovaGenerics } from 'alova';
 import { AlovaGenericsType } from './type';
 import { AxiosResponse } from 'axios';
@@ -33,55 +31,8 @@ export const handleRefreshToken = async () => {
     throw error;
   }
 };
-export const errorHandle = (status: number, message: string) => {
-  switch (status) {
-    case 1:
-      window.$message?.error('token无效');
-      break;
-    case 2:
-      window.$message?.error('token过期');
-      // toSignIn();
-      break;
-    case 401:
-      window.$message?.error('权限不足,请联系管理员');
-      break;
-    case 403:
-      window.$message?.error('403');
-      break;
-    // case 98:
-    //   window.$message?.error(message);
-    //   break;
-    case 99:
-      window.$message?.error('系统异常');
-      break;
-    default:
-      window.$message?.error(message, { render: renderMessage, duration: 8000 });
-    // window.$message?.error(message);
-  }
-};
-const renderMessage: MessageRenderMessage = props => {
-  return h(
-    NAlert,
-    {
-      closable: props.closable,
-      onClose: props.onClose,
-      type: 'default',
-      style: {
-        whiteSpace: 'pre-line',
-      },
-    },
-    {
-      default: () => props.content,
-      icon: () =>
-        h(SvgIcon, {
-          icon: 'fluent-dismiss-circle-48-filled',
-          style: {
-            color: '#f5222d',
-            fontSize: '20px',
-          },
-        }),
-    }
-  );
+export const errorHandle = (_status: number, message: string) => {
+  window.$message?.error(message);
 };
 /**
  * 开启一个下载对话框
