@@ -8,9 +8,9 @@ declare namespace Purchase {
     supplierId: number | null;
     spuId: number | null;
     warehouseId: number | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     status: string;
   }
   interface PurchaseOrderDto extends Base.AuditedEntityDto, Base.Supplier {
@@ -66,9 +66,9 @@ declare namespace Purchase {
     spuId: number | null;
     supplierId: string | null;
     warehouseId: number | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     status: string;
   }
   interface PurchaseBatchDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {

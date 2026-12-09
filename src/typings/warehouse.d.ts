@@ -2,9 +2,9 @@ declare namespace Warehouse {
   interface InventoryOrderRequest extends Base.PagedResultRequestDto {
     productType: string | null;
     number: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     status: string;
     spuId: number | null;
     supplierId: string | null;
@@ -78,9 +78,9 @@ declare namespace Warehouse {
     spuId: number | null;
     supplierId: string | null;
     warehouseId: number | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     status: string;
   }
   interface EnterStockOrderDto extends Base.AuditedEntityDto {
@@ -121,9 +121,9 @@ declare namespace Warehouse {
     spuId: number | null;
     supplierId: number | null;
     warehouseId: number | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     finishedOnStart: Date | null;
     finishedOnEnd: Date | null;
     status: string;
@@ -191,9 +191,9 @@ declare namespace Warehouse {
     spuId: number | null;
     supplierId: number | null;
     warehouseId: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
   }
   interface SpuStockActionLogDto extends Base.EntityDto, Base.Store, Base.Company, Base.Spu, Base.Supplier, Base.Warehouse {
     productType?: string | null;
@@ -221,9 +221,9 @@ declare namespace Warehouse {
     supplierId: number | null;
     warehouseId: string | null;
     skuAttributes: Record<string, any> | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
   }
   interface StockActionLogDto extends Base.AuditedEntityDto, Base.Store, Base.Company, Base.Spu, Base.Supplier, Base.Warehouse {
     productType?: string | null;
@@ -287,9 +287,9 @@ declare namespace Warehouse {
     warehouseId: number | null;
     noInputWorkStepId: number | null;
     inputWorkStepId: number | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     finishedOnStart: Date | null;
     finishedOnEnd: Date | null;
     isPrinted: boolean | null;
@@ -356,9 +356,9 @@ declare namespace Warehouse {
     salesSpuCode: string | null;
     customerSpuCode: string | null;
     spuId: number | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     finishedOnStart: Date | null;
     finishedOnEnd: Date | null;
     notInKeys: Array<string>;

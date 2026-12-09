@@ -76,7 +76,7 @@ const fetchData = async () => {
       let data = params.data as Statistics.EveryDayOrderQtyDto;
       routerPush({
         name: 'sales_bulk-order',
-        query: { group: data.group ?? '', companyId: data.companyId, createdOnStart: startOfDay().toISOString(), createdOnEnd: endOfDay().toISOString() },
+        query: { group: data.group ?? '', companyId: data.companyId, creationTimeStart: startOfDay().toISOString(), creationTimeEnd: endOfDay().toISOString() },
       });
     });
   });

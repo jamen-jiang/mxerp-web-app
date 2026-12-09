@@ -8,9 +8,9 @@ declare namespace Finance {
     consignee: string | null;
     consignCompany: string | null;
     consignAreaCode: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     isPrinted: boolean | null;
   }
   interface InvoiceDto extends Base.AuditedEntityDto, Base.Customer, Base.ParentCustomer, Base.CustomerAddress {
@@ -47,9 +47,9 @@ declare namespace Finance {
     consignee: string | null;
     consignCompany: string | null;
     consignAreaCode: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     isPrinted: boolean | null;
   }
 }

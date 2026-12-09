@@ -68,9 +68,9 @@ export default class LeaveWarehouseOrderApi {
     return Alova.Download(url, data);
   };
   //批量更新创建时间
-  static batchModifyCreatedOn = (ids: Array<number>, createdOn: Date) => {
-    let url = '/LeaveWarehouseOrder/BatchModifyCreatedOn';
-    const data = { ids, createdOn };
+  static batchModifyCreationTime = (ids: Array<number>, creationTime: Date) => {
+    let url = '/LeaveWarehouseOrder/BatchModifyCreationTime';
+    const data = { ids, creationTime };
     return Alova.Put(url, data, { showLoading: true });
   };
 }

@@ -142,7 +142,7 @@ export const license = {
     System_BulkOrder_AutomaticAssign: 'System_BulkOrder_AutomaticAssign',
     System_BulkOrder_AllCustomized: 'System_BulkOrder_AllCustomized',
     System_BulkOrder_BatchModify: 'System_BulkOrder_BatchModify',
-    System_BulkOrder_BatchModifyCreatedOn: 'System_BulkOrder_BatchModifyCreatedOn',
+    System_BulkOrder_BatchModifyCreationTime: 'System_BulkOrder_BatchModifyCreationTime',
     System_BulkOrder_BatchModifySalesLens: 'System_BulkOrder_BatchModifySalesLens',
     System_BulkOrder_GenerateLeaveStockBatch: 'System_BulkOrder_GenerateLeaveStockBatch',
     System_BulkOrder_GeneratePurchaseBatch: 'System_BulkOrder_GeneratePurchaseBatch',
@@ -180,7 +180,7 @@ export const license = {
     System_LeaveStockOrder_AddExpress: 'System_LeaveStockOrder_AddExpress',
     System_LeaveStockOrder_ModifyLeaveStockOrderQtyAndCheck: 'System_LeaveStockOrder_ModifyLeaveStockOrderQtyAndCheck',
     System_LeaveStockOrder_CheckRetailLeaveStockOrder: 'System_LeaveStockOrder_CheckRetailLeaveStockOrder',
-    System_LeaveStockOrder_BatchModifyCreatedOn: 'System_LeaveStockOrder_BatchModifyCreatedOn',
+    System_LeaveStockOrder_BatchModifyCreationTime: 'System_LeaveStockOrder_BatchModifyCreationTime',
   },
   // 工厂订单出库记录
   FactoryOrderLeaveStockLog: {
@@ -315,7 +315,7 @@ export const license = {
     System_LeaveWarehouseOrder_Add: 'System_LeaveWarehouseOrder_Add',
     System_LeaveWarehouseOrder_Modify: 'System_LeaveWarehouseOrder_Modify',
     System_LeaveWarehouseOrder_Remove: 'System_LeaveWarehouseOrder_Remove',
-    System_LeaveWarehouseOrder_BatchModifyCreatedOn: 'System_LeaveWarehouseOrder_BatchModifyCreatedOn',
+    System_LeaveWarehouseOrder_BatchModifyCreationTime: 'System_LeaveWarehouseOrder_BatchModifyCreationTime',
   },
   // 出仓单项许可证
   LeaveWarehouseOrderItem: {

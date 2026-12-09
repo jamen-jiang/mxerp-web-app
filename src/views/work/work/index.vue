@@ -127,14 +127,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       align: 'center',
     },
     // {
-    //   key: 'updatedByName',
-    //   title: () => $t('Common.UpdatedByName'),
+    //   key: 'lastModifier',
+    //   title: () => $t('Common.LastModifier'),
     //   width: 100,
     //   align: 'center',
     // },
     // {
-    //   key: 'updatedOn',
-    //   title: () => $t('Common.UpdatedOn'),
+    //   key: 'lastModificationTime',
+    //   title: () => $t('Common.LastModificationTime'),
     //   width: 160,
     //   align: 'center',
     // },
@@ -146,8 +146,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     name: null,
     businessType: null,
     businessNumber: null,
-    createdOnStart: prevMonthDate(3),
-    createdOnEnd: endOfDay(),
+    creationTimeStart: prevMonthDate(3),
+    creationTimeEnd: endOfDay(),
   },
   searchColumns: () => [
     {
@@ -170,7 +170,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '申请时间',
     },
   ],

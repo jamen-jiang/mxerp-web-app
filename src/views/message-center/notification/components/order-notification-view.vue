@@ -83,7 +83,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
   ],
-  form: { uniqueValues: [], orderType: null, orderNumber: null, subject: null, createdOnStart: prevMonthDate(3), createdOnEnd: endOfDay(), isRead: null },
+  form: { uniqueValues: [], orderType: null, orderNumber: null, subject: null, creationTimeStart: prevMonthDate(3), creationTimeEnd: endOfDay(), isRead: null },
   searchColumns: () => [
     {
       type: 'Text',
@@ -92,7 +92,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '发送时间',
     },
     {

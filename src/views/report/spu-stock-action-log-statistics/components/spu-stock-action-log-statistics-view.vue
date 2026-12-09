@@ -151,8 +151,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     type: null,
     spuId: null,
     warehouseId: null,
-    createdOnStart: prevMonthDate(3),
-    createdOnEnd: endOfDay(),
+    finishedTimeStart: prevMonthDate(3),
+    finishedTimeEnd: endOfDay(),
   },
   searchColumns: () => [
     {
@@ -185,7 +185,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['finishedTimeStart', 'finishedTimeEnd'],
       label: '出入库时间',
     },
   ],

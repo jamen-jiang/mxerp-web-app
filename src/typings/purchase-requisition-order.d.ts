@@ -5,9 +5,9 @@ declare namespace PurchaseRequisition {
     departmentId: number | null;
     companyId: number | null;
     spuId: number | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     status: string;
   }
   interface PurchaseRequisitionOrderDto extends Base.AuditedEntityDto {

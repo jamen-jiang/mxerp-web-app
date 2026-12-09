@@ -990,25 +990,25 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       key: 'creator',
-      title: () => $t('Common.CreatedByName'),
+      title: () => $t('Common.Creator'),
       width: 100,
       align: 'center',
     },
     {
       key: 'creationTime',
-      title: () => $t('Common.CreatedOn'),
+      title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
     },
     {
       key: 'lastModifier',
-      title: () => $t('Common.UpdatedByName'),
+      title: () => $t('Common.LastModifier'),
       width: 100,
       align: 'center',
     },
     {
       key: 'lastModificationTime',
-      title: () => $t('Common.UpdatedOn'),
+      title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
     },
@@ -1019,14 +1019,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     storeId: null,
     storeCityCode: null,
     salesLensCode: null,
-    createdOnStart: startOfDay(),
-    createdOnEnd: endOfDay(),
+    creationTimeStart: startOfDay(),
+    creationTimeEnd: endOfDay(),
     uniqueValues: [],
   },
   searchColumns: () => [
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '创建时间',
     },
     {

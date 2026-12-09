@@ -3,9 +3,9 @@ declare namespace Shipment {
     leaveStockOrderNumber: string | null;
     expressCompanyName: string | null;
     expressNumber: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
   }
   interface ShipmentDto extends Base.AuditedEntityDto {
     leaveStockOrderNumber?: string;

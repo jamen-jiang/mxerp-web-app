@@ -8,7 +8,7 @@ import { useRouterPush } from '@/hooks/common/router';
 import CompanyApi from '@/api/company';
 import { print } from '@/utils/print';
 import { license } from '@/constants/license';
-import BatchModifyCreatedOnForm from './batch-modify-created-on-form.vue';
+import BatchModifyCreationTimeForm from './batch-modify-creation-time-form.vue';
 import ExportForm from './export-form.vue';
 // import LeaveWarehouseOrderForm from './leave-warehouse-order-form.vue';
 // import AddLeaveWarehouseOrderItemForm from './add-leave-warehouse-order-item-form.vue';
@@ -282,13 +282,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       key: 'printer',
-      title: () => $t('Common.PrintedByName'),
+      title: () => $t('Common.Printer'),
       width: 100,
       align: 'center',
     },
     {
       key: 'printedTime',
-      title: () => $t('Common.PrintedOn'),
+      title: () => $t('Common.PrintedTime'),
       width: 160,
       align: 'center',
     },
@@ -305,9 +305,9 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     relationNumber: null,
     relationCustomerOrderNumber: null,
     relationCustomerPONumber: null,
-    createdByName: null,
-    createdOnStart: prevMonthDate(3),
-    createdOnEnd: endOfDay(),
+    creator: null,
+    creationTimeStart: prevMonthDate(3),
+    creationTimeEnd: endOfDay(),
     isPrinted: null,
   },
   searchColumns: () => [
@@ -375,12 +375,12 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Text',
-      field: 'createdByName',
+      field: 'creator',
       label: '创建人',
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '创建时间',
     },
     {
@@ -555,7 +555,7 @@ const summaryColumns: DataTableCreateSummary<Sales.BulkOrderItemDto> = pageData 
   };
 };
 const exportFormRef = ref();
-const batchModifyCreatedOnFormRef = ref();
+const batchModifyCreationTimeFormRef = ref();
 /** 加载基础数据,字典等 */
 const init = async () => {
   await CompanyApi.getBasicCompanies().then(res => {
@@ -595,9 +595,9 @@ const detail = (id?: number | null) => {
     routerPush({ name: 'sales_leave-warehouse-order-detail', query: { title: `出仓单详情${row?.number ?? ''}`, id: row?.id, action: ActionEnum.DETAIL } });
   });
 };
-const batchModifyCreatedOn = (id?: number | null) => {
+const batchModifyCreationTime = (id?: number | null) => {
   action(id, (ids: Array<number>) => {
-    batchModifyCreatedOnFormRef.value.openDialog(ids);
+    batchModifyCreationTimeFormRef.value.openDialog(ids);
   });
 };
 const remove = (id?: number) => {
@@ -669,7 +669,7 @@ onMounted(async () => {
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.LeaveWarehouseOrder.System_LeaveWarehouseOrder_Modify" @click="detail()">
           {{ $t('common.modify') }}
         </q-button>
-        <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.LeaveWarehouseOrder.System_LeaveWarehouseOrder_BatchModifyCreatedOn" @click="batchModifyCreatedOn()">
+        <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.LeaveWarehouseOrder.System_LeaveWarehouseOrder_BatchModifyCreationTime" @click="batchModifyCreationTime()">
           批量更新创建时间
         </q-button>
         <n-popconfirm @positive-click="remove()">
@@ -700,7 +700,7 @@ onMounted(async () => {
         <q-button type="print" icon="fluent-print-48-regular" @click="showExportForm">打印对账单</q-button>
       </template>
     </q-table>
-    <BatchModifyCreatedOnForm ref="batchModifyCreatedOnFormRef" @refresh="refresh"></BatchModifyCreatedOnForm>
+    <BatchModifyCreationTimeForm ref="batchModifyCreationTimeFormRef" @refresh="refresh"></BatchModifyCreationTimeForm>
     <ExportForm ref="exportFormRef"></ExportForm>
   </q-view>
 </template>

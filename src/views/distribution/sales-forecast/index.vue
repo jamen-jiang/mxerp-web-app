@@ -56,7 +56,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       align: 'center',
       render: row => enumStore.getLabel('SalesForecastStatusEnum', row.status),
     },
-    { key: 'creationTime', title: () => $t('Common.CreatedOn'), width: 160, align: 'center' },
+    { key: 'creationTime', title: () => $t('Common.CreationTime'), width: 160, align: 'center' },
   ] as Columns<Distribution.SalesForecastDto>,
   searchColumns: () => [
     { type: 'Text', field: 'number', label: '预测单号' },
@@ -76,7 +76,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     { type: 'Text', field: 'salesperson', label: '销售员' },
     { type: 'Text', field: 'salesCode', label: '销售代码' },
     { type: 'DatePicker', field: ['launchDateStart', 'launchDateEnd'], label: '上市日期' },
-    { type: 'DatePicker', field: ['createdOnStart', 'createdOnEnd'], label: '创建时间' },
+    { type: 'DatePicker', field: ['creationTimeStart', 'creationTimeEnd'], label: '创建时间' },
   ],
   form: {
     uniqueValues: [],
@@ -88,8 +88,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     status: '',
     launchDateStart: null,
     launchDateEnd: null,
-    createdOnStart: null,
-    createdOnEnd: null,
+    creationTimeStart: null,
+    creationTimeEnd: null,
   },
 });
 

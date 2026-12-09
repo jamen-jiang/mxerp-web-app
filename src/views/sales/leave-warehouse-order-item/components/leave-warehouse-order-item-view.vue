@@ -370,13 +370,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       key: 'printer',
-      title: () => $t('Common.PrintedByName'),
+      title: () => $t('Common.Printer'),
       width: 100,
       align: 'center',
     },
     {
       key: 'printedTime',
-      title: () => $t('Common.PrintedOn'),
+      title: () => $t('Common.PrintedTime'),
       width: 160,
       align: 'center',
     },
@@ -393,9 +393,9 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     relationNumber: null,
     relationCustomerOrderNumber: null,
     relationCustomerPONumber: null,
-    createdByName: null,
-    createdOnStart: prevMonthDate(3),
-    createdOnEnd: endOfDay(),
+    creator: null,
+    creationTimeStart: prevMonthDate(3),
+    creationTimeEnd: endOfDay(),
     isPrinted: null,
   },
   searchColumns: () => [
@@ -463,12 +463,12 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Text',
-      field: 'createdByName',
+      field: 'creator',
       label: '创建人',
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '创建时间',
     },
     {

@@ -32,8 +32,8 @@ declare namespace MessageCenter {
     orderType: string | null;
     orderNumber: string | null;
     subject: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     isRead: boolean | null;
   }
   interface NotificationDto extends Base.AuditedEntityDto {

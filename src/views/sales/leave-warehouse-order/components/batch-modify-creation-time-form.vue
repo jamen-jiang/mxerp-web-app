@@ -2,7 +2,7 @@
 import LeaveWarehouseOrderApi from '@/api/leave-warehouse-order';
 import { license } from '@/constants/license';
 import { FormInst, FormRules } from 'naive-ui';
-defineOptions({ name: 'BatchModifyCreatedOnForm' });
+defineOptions({ name: 'BatchModifyCreationTimeForm' });
 // 定义子组件向父组件传值/事件
 const emits = defineEmits(['refresh']);
 const initData = () => {
@@ -13,14 +13,14 @@ const initData = () => {
       width: 400,
     },
     ids: [] as Array<number>,
-    createdOn: new Date(),
+    creationTime: new Date(),
   };
   return data;
 };
 const state = reactive(initData());
 const ruleFormRef = ref<FormInst>();
 const rules = reactive<FormRules>({
-  createdOn: [{ type: 'date', required: true, message: '请输入创建时间', trigger: 'blur' }],
+  creationTime: [{ type: 'date', required: true, message: '请输入创建时间', trigger: 'blur' }],
 });
 // 打开弹窗
 const openDialog = async (ids: Array<number>) => {
@@ -37,7 +37,7 @@ const save = async () => {
   if (!ruleFormRef.value) return;
   await ruleFormRef.value.validate(error => {
     if (!error) {
-      LeaveWarehouseOrderApi.batchModifyCreatedOn(state.ids, state.createdOn).then(() => {
+      LeaveWarehouseOrderApi.batchModifyCreationTime(state.ids, state.creationTime).then(() => {
         window.$message?.success('批量更新成功!');
         closeDialog();
         emits('refresh');
@@ -57,7 +57,7 @@ defineExpose({
     <template #buttons>
       <n-popconfirm @positive-click="save()">
         <template #trigger>
-          <q-button type="primary" icon="fluent-save-28-regular" :licenses="license.LeaveWarehouseOrder.System_LeaveWarehouseOrder_BatchModifyCreatedOn">保存</q-button>
+          <q-button type="primary" icon="fluent-save-28-regular" :licenses="license.LeaveWarehouseOrder.System_LeaveWarehouseOrder_BatchModifyCreationTime">保存</q-button>
         </template>
         是否保存?
       </n-popconfirm>
@@ -65,8 +65,8 @@ defineExpose({
     <n-form ref="ruleFormRef" :model="state" :rules="rules" label-width="140px">
       <n-grid :x-gap="10">
         <n-gi :span="24">
-          <n-form-item label="创建时间" path="createdOn">
-            <q-single-date-picker v-model:date="state.createdOn" placeholder="请输入创建时间" />
+          <n-form-item label="创建时间" path="creationTime">
+            <q-single-date-picker v-model:date="state.creationTime" placeholder="请输入创建时间" />
           </n-form-item>
         </n-gi>
       </n-grid>

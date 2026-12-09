@@ -297,30 +297,30 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       key: 'creator',
-      title: () => $t('Common.CreatedByName'),
+      title: () => $t('Common.Creator'),
       width: 100,
       align: 'center',
     },
     {
       key: 'creationTime',
-      title: () => $t('Common.CreatedOn'),
+      title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
     },
     {
       key: 'lastModifier',
-      title: () => $t('Common.UpdatedByName'),
+      title: () => $t('Common.LastModifier'),
       width: 100,
       align: 'center',
     },
     {
       key: 'lastModificationTime',
-      title: () => $t('Common.UpdatedOn'),
+      title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
     },
   ],
-  form: { uniqueValues: [], code: null, name: null, createdByName: null, createdOnStart: null, createdOnEnd: null, supplierCode: null },
+  form: { uniqueValues: [], code: null, name: null, creator: null, creationTimeStart: null, creationTimeEnd: null, supplierCode: null },
   searchColumns: () => [
     {
       type: 'Text',
@@ -346,12 +346,12 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Text',
-      field: 'createdByName',
+      field: 'creator',
       label: '创建人',
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '创建时间',
     },
   ],

@@ -131,13 +131,13 @@ const leaveStockBatchTable = reactive(
       },
       {
         key: 'creator',
-        title: () => $t('Common.CreatedByName'),
+        title: () => $t('Common.Creator'),
         width: 100,
         align: 'center',
       },
       {
         key: 'creationTime',
-        title: () => $t('Common.CreatedOn'),
+        title: () => $t('Common.CreationTime'),
         width: 160,
         align: 'center',
       },
@@ -258,13 +258,13 @@ const purchaseBatchTable = reactive(
       },
       {
         key: 'creator',
-        title: () => $t('Common.CreatedByName'),
+        title: () => $t('Common.Creator'),
         width: 100,
         align: 'center',
       },
       {
         key: 'creationTime',
-        title: () => $t('Common.CreatedOn'),
+        title: () => $t('Common.CreationTime'),
         width: 160,
         align: 'center',
       },

@@ -57,7 +57,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       align: 'center',
       render: row => enumStore.getLabel('EndProductRequisitionStatusEnum', row.status),
     },
-    { key: 'creationTime', title: () => $t('Common.CreatedOn'), width: 160, align: 'center' },
+    { key: 'creationTime', title: () => $t('Common.CreationTime'), width: 160, align: 'center' },
   ] as Columns<Distribution.EndProductRequisitionDto>,
   searchColumns: () => [
     { type: 'Text', field: 'number', label: '申请单号' },
@@ -77,7 +77,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     { type: 'Text', field: 'applicationDepartment', label: '申请部门' },
     { type: 'Text', field: 'storageRegion', label: '存储区域' },
     { type: 'DatePicker', field: ['requestDeliveryDateStart', 'requestDeliveryDateEnd'], label: '要求交期' },
-    { type: 'DatePicker', field: ['createdOnStart', 'createdOnEnd'], label: '创建时间' },
+    { type: 'DatePicker', field: ['creationTimeStart', 'creationTimeEnd'], label: '创建时间' },
   ],
   form: {
     uniqueValues: [],
@@ -89,8 +89,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     status: '',
     requestDeliveryDateStart: null,
     requestDeliveryDateEnd: null,
-    createdOnStart: null,
-    createdOnEnd: null,
+    creationTimeStart: null,
+    creationTimeEnd: null,
   },
 });
 

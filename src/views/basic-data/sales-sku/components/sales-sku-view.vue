@@ -138,25 +138,25 @@ const getColumns = () => {
   columns.push(
     {
       key: 'creator',
-      title: () => $t('Common.CreatedByName'),
+      title: () => $t('Common.Creator'),
       width: 100,
       align: 'center',
     },
     {
       key: 'creationTime',
-      title: () => $t('Common.CreatedOn'),
+      title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
     },
     {
       key: 'lastModifier',
-      title: () => $t('Common.UpdatedByName'),
+      title: () => $t('Common.LastModifier'),
       width: 100,
       align: 'center',
     },
     {
       key: 'lastModificationTime',
-      title: () => $t('Common.UpdatedOn'),
+      title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
     }

@@ -207,18 +207,18 @@ const getColumns = () => {
     },
     {
       key: 'creator',
-      title: () => $t('Common.CreatedByName'),
+      title: () => $t('Common.Creator'),
       width: 100,
       align: 'center',
     },
     {
       key: 'creationTime',
-      title: () => $t('Common.CreatedOn'),
+      title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
     },
     {
-      key: 'checkedOn',
+      key: 'checkedTime',
       title: '完成时间',
       width: 160,
       align: 'center',
@@ -251,7 +251,7 @@ const getColumns = () => {
   );
   // columns.push(
   //   {
-  //     key: 'finishedOn',
+  //     key: 'finishedTime',
   //     title: '完成时间',
   //     width: 160,
   //     align: 'center',
@@ -266,14 +266,14 @@ const getColumns = () => {
   //     },
   //   },
   //   {
-  //     key: 'createdByName',
-  //     title: () => $t('Common.CreatedByName'),
+  //     key: 'creator',
+  //     title: () => $t('Common.Creator'),
   //     width: 100,
   //     align: 'center',
   //   },
   //   {
-  //     key: 'createdOn',
-  //     title: () => $t('Common.CreatedOn'),
+  //     key: 'creationTime',
+  //     title: () => $t('Common.CreationTime'),
   //     width: 160,
   //     align: 'center',
   //   }
@@ -294,9 +294,9 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     spuId: null,
     supplierId: null,
     warehouseId: null,
-    createdByName: null,
-    createdOnStart: prevMonthDate(3),
-    createdOnEnd: endOfDay(),
+    creator: null,
+    creationTimeStart: prevMonthDate(3),
+    creationTimeEnd: endOfDay(),
     finishedOnStart: null,
     finishedOnEnd: null,
     status: LeaveStockOrderStatusEnum.Pending,
@@ -374,12 +374,12 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Text',
-      field: 'createdByName',
+      field: 'creator',
       label: '创建人',
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '创建时间',
     },
     {
@@ -541,7 +541,7 @@ onMounted(async () => {
         >
           {{ $t('common.modify') }}
         </q-button>
-        <!-- <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.LeaveStockOrder.System_LeaveStockOrder_BatchModifyCreatedOn" @click="batchModifyCreatedOn()">
+        <!-- <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.LeaveStockOrder.System_LeaveStockOrder_BatchModifyCreationTime" @click="batchModifyCreationTime()">
           批量更新创建时间
         </q-button> -->
         <n-popconfirm v-if="form.status == LeaveStockOrderStatusEnum.Pending" @positive-click="check()">

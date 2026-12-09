@@ -13,7 +13,7 @@ import { useRouterPush } from '@/hooks/common/router';
 import { endOfDay, prevMonthDate, startOfDay } from '@/utils/date';
 import { print } from '@/utils/print';
 import BatchModifyForm from './batch-modify-form.vue';
-import BatchModifyCreatedOnForm from './batch-modify-created-on-form.vue';
+import BatchModifyCreationTimeForm from './batch-modify-creation-time-form.vue';
 import { Columns } from '@/components/table/types';
 import { $t } from '@/locales';
 import SpuApi from '@/api/spu';
@@ -343,14 +343,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     // {
-    //   key: 'finishedOn',
+    //   key: 'finishedTime',
     //   title: '完成时间',
     //   width: 160,
     //   align: 'center',
     // },
     {
       key: 'creator',
-      title: () => $t('Common.CreatedByName'),
+      title: () => $t('Common.Creator'),
       width: 100,
       align: 'center',
     },
@@ -364,9 +364,9 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     customerPONumber: null,
     orderRef: null,
     customerSerialNumber: null,
-    createdByName: null,
-    createdOnStart: route.query.createdOnStart ? (route.query.createdOnStart as unknown as Date) : prevMonthDate(3),
-    createdOnEnd: route.query.createdOnEnd ? (route.query.createdOnEnd as unknown as Date) : endOfDay(),
+    creator: null,
+    creationTimeStart: route.query.creationTimeStart ? (route.query.creationTimeStart as unknown as Date) : prevMonthDate(3),
+    creationTimeEnd: route.query.creationTimeEnd ? (route.query.creationTimeEnd as unknown as Date) : endOfDay(),
     status: '',
     isConfirm: null,
     storeId: null,
@@ -511,12 +511,12 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Text',
-      field: 'createdByName',
+      field: 'creator',
       label: '创建人',
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '创建时间',
     },
     {
@@ -836,7 +836,7 @@ const itemColumns = ref<Columns<Sales.BulkOrderItemDto>>([
 const importFormRef = ref();
 const skuInfoViewRef = ref();
 const batchModifyFormRef = ref();
-const batchModifyCreatedOnFormRef = ref();
+const batchModifyCreationTimeFormRef = ref();
 const unPassFormRef = ref();
 const cancelFormRef = ref();
 /** 加载基础数据,字典等 */
@@ -877,9 +877,9 @@ const batchModify = (id?: number | null) => {
     batchModifyFormRef.value.openDialog(ids);
   });
 };
-const batchModifyCreatedOn = (id?: number | null) => {
+const batchModifyCreationTime = (id?: number | null) => {
   action(id, (ids: Array<number>) => {
-    batchModifyCreatedOnFormRef.value.openDialog(ids);
+    batchModifyCreationTimeFormRef.value.openDialog(ids);
   });
 };
 const pass = (id?: number) => {
@@ -1079,7 +1079,7 @@ onMounted(async () => {
         >
           批量更新
         </q-button>
-        <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.BulkOrder.System_BulkOrder_BatchModifyCreatedOn" @click="batchModifyCreatedOn()">批量更新创建时间</q-button>
+        <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.BulkOrder.System_BulkOrder_BatchModifyCreationTime" @click="batchModifyCreationTime()">批量更新创建时间</q-button>
         <!-- <n-popconfirm v-if="form.status != BulkOrderStatusEnum.Canceled" @positive-click="batchModifySalesLens()">
           <template #trigger>
             <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.System_BulkOrder_BatchModifySalesLens">批量更新销售产品</q-button>
@@ -1142,7 +1142,7 @@ onMounted(async () => {
     <AuditActionForm ref="unPassFormRef" title="弃通" :licenses="license.BulkOrder.System_BulkOrder_UnPass" :audit-action="BulkOrderApi.unPass" @refresh="refresh"></AuditActionForm>
     <AuditActionForm ref="cancelFormRef" title="取消" :licenses="license.BulkOrder.System_BulkOrder_Cancel" :audit-action="BulkOrderApi.cancel" @refresh="refresh"></AuditActionForm>
     <BatchModifyForm ref="batchModifyFormRef" @refresh="refresh"></BatchModifyForm>
-    <BatchModifyCreatedOnForm ref="batchModifyCreatedOnFormRef" @refresh="refresh"></BatchModifyCreatedOnForm>
+    <BatchModifyCreationTimeForm ref="batchModifyCreationTimeFormRef" @refresh="refresh"></BatchModifyCreationTimeForm>
   </q-view>
 </template>
 

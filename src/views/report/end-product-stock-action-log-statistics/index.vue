@@ -104,8 +104,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   ],
   form: {
     uniqueValues: [],
-    createdOnStart: prevMonthDate(3),
-    createdOnEnd: endOfDay(),
+    finishedTimeStart: prevMonthDate(3),
+    finishedTimeEnd: endOfDay(),
     spuId: null,
     type: null,
     degreesType: null,
@@ -128,7 +128,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['finishedTimeStart', 'finishedTimeEnd'],
       label: '出入库时间',
     },
   ],

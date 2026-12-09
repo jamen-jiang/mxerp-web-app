@@ -209,13 +209,13 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       key: 'creator',
-      title: () => $t('Common.CreatedByName'),
+      title: () => $t('Common.Creator'),
       width: 100,
       align: 'center',
     },
     {
       key: 'creationTime',
-      title: () => $t('Common.CreatedOn'),
+      title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
     },
@@ -231,9 +231,9 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     relationCustomerPONumber: null,
     storeId: null,
     companyId: null,
-    createdByName: null,
-    createdOnStart: prevMonthDate(3),
-    createdOnEnd: endOfDay(),
+    creator: null,
+    creationTimeStart: prevMonthDate(3),
+    creationTimeEnd: endOfDay(),
     finishedOnStart: null,
     finishedOnEnd: null,
     salesSpuCode: null,
@@ -357,12 +357,12 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Text',
-      field: 'createdByName',
+      field: 'creator',
       label: '创建人',
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '创建时间',
     },
     {

@@ -12,14 +12,14 @@ declare namespace PMC {
     orderOnEnd: Date | null;
     deliveryOnStart: Date | null;
     deliveryOnEnd: Date | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     finishedOnStart: Date | null;
     finishedOnEnd: Date | null;
     status: string;
     noInputWorkStepId: number | null;
     inputWorkStepId: number | null;
-    createdByName: string | null;
+    creator: string | null;
   }
   interface ExternalLeaveStockOrderDto extends Base.AuditedEntityDto, Base.Store, Base.Company, Base.SalesSpu, Base.Spu, Base.Supplier {
     productType?: string | null;
@@ -77,8 +77,8 @@ declare namespace PMC {
     inDepartmentId: number | null;
     workStepId: number | null;
     reason: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
   }
   interface ExternalRetailOrderTrackingDto extends Base.CreationAuditedEntityDto {
     outDepartmentCode?: string | null;

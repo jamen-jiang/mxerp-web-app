@@ -236,25 +236,25 @@ const getColumns = () => {
   columns.push(
     {
       key: 'creator',
-      title: () => $t('Common.CreatedByName'),
+      title: () => $t('Common.Creator'),
       width: 100,
       align: 'center',
     },
     {
       key: 'creationTime',
-      title: () => $t('Common.CreatedOn'),
+      title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
     },
     {
       key: 'lastModifier',
-      title: () => $t('Common.UpdatedByName'),
+      title: () => $t('Common.LastModifier'),
       width: 100,
       align: 'center',
     },
     {
       key: 'lastModificationTime',
-      title: () => $t('Common.UpdatedOn'),
+      title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
     }
@@ -308,16 +308,6 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         };
       },
     },
-    // {
-    //   type: 'Text',
-    //   field: 'createdByName',
-    //   label: '创建人',
-    // },
-    // {
-    //   type: 'DatePicker',
-    //   field: ['createdOnStart', 'createdOnEnd'],
-    //   label: '创建时间',
-    // },
   ],
 });
 const importFormRef = ref();

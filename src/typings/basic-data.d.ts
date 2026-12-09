@@ -231,9 +231,9 @@ declare namespace BasicData {
   interface LensRequest extends Base.PagedResultRequestDto {
     code: string | null;
     name: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     supplierCode: string | null;
   }
 
@@ -388,9 +388,9 @@ declare namespace BasicData {
     code: string | null;
     name: string | null;
     supplierCode: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
   }
 
   interface SemiProductLensDto extends Base.AuditedEntityDto {

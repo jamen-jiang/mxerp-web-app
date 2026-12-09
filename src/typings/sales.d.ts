@@ -7,9 +7,9 @@ declare namespace Sales {
     customerPONumber: string | null;
     orderRef: string | null;
     customerSerialNumber: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     deliveryOnStart: Date | null;
     deliveryOnEnd: Date | null;
     status: string;
@@ -76,9 +76,9 @@ declare namespace Sales {
     customerSerialNumber: string | null;
     invoicePrintOnStart: Date | null;
     invoicePrintOnEnd: Date | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     status: string;
     isConfirm: boolean | null;
     storeId: number | null;
@@ -142,9 +142,9 @@ declare namespace Sales {
     relationNumber: string | null;
     relationCustomerOrderNumber: string | null;
     relationCustomerPONumber: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     isPrinted: boolean | null;
   }
   interface LeaveWarehouseOrderDto extends Base.AuditedEntityDto, Base.Company {
@@ -199,9 +199,9 @@ declare namespace Sales {
     relationNumber: string | null;
     relationCustomerOrderNumber: string | null;
     relationCustomerPONumber: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     isPrinted: boolean | null;
   }
   interface LeaveWarehouseOrderItemQueryDto extends Base.AuditedEntityDto, Base.Company, Base.SalesSpu, Base.Spu {
@@ -249,9 +249,9 @@ declare namespace Sales {
     customerOrderNumber: string | null;
     customerPONumber: string | null;
     documentaryBarCode: string | null;
-    createdByName: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creator: string | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
     finishedOnStart: Date | null;
     finishedOnEnd: Date | null;
     status: string;
@@ -359,7 +359,6 @@ declare namespace Sales {
     //workStepCode?: string | null;
     //workStepName?: string | null;
     //reason?: string | null;
-    //workStepCreatedOn?: Date | null;
     retailOrderTrackings?: Array<RetailOrderTrackingDto> | null;
     currentRetailOrderTracking?: RetailOrderTrackingDto | null;
     auditLogs?: Array<LogCenter.AuditLogDto>;
@@ -389,8 +388,8 @@ declare namespace Sales {
     storeId: number | null;
     storeCityCode: string | null;
     salesLensCode: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
   }
   interface PackingSlipDto extends Base.AuditedEntityDto, Base.Store {
     qrCode?: string | null;

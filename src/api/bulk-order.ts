@@ -95,9 +95,9 @@ export default class BulkOrderApi {
     return Alova.Put(url, undefined, { params, showLoading: true });
   };
   //批量更新创建时间
-  static batchModifyCreatedOn = (ids: Array<number>, createdOn: Date) => {
-    let url = '/BulkOrder/BatchModifyCreatedOn';
-    const params = { ids, createdOn };
+  static batchModifyCreationTime = (ids: Array<number>, creationTime: Date) => {
+    let url = '/BulkOrder/BatchModifyCreationTime';
+    const params = { ids, creationTime };
     return Alova.Put(url, undefined, { params, showLoading: true });
   };
   //批量更新销售镜种

@@ -11,8 +11,8 @@ declare namespace Distribution {
     status?: string;
     requestDeliveryDateStart?: string | null;
     requestDeliveryDateEnd?: string | null;
-    createdOnStart?: string | null;
-    createdOnEnd?: string | null;
+    creationTimeStart?: string | null;
+    creationTimeEnd?: string | null;
   }
 
   interface EndProductRequisitionItemDto extends Base.EntityDto {
@@ -63,8 +63,8 @@ declare namespace Distribution {
     status?: string;
     requestDeliveryDateStart?: string | null;
     requestDeliveryDateEnd?: string | null;
-    createdOnStart?: string | null;
-    createdOnEnd?: string | null;
+    creationTimeStart?: string | null;
+    creationTimeEnd?: string | null;
   }
 
   interface SemiProductRequisitionItemDto extends Base.EntityDto {
@@ -108,8 +108,8 @@ declare namespace Distribution {
     salesCode?: string | null;
     launchDateStart?: string | null;
     launchDateEnd?: string | null;
-    createdOnStart?: string | null;
-    createdOnEnd?: string | null;
+    creationTimeStart?: string | null;
+    creationTimeEnd?: string | null;
   }
 
   interface SalesForecastItemDto extends Base.EntityDto {

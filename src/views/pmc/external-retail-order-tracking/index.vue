@@ -116,8 +116,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     inDepartmentId: null,
     workStepId: null,
     reason: null,
-    createdOnStart: prevMonthDate(3),
-    createdOnEnd: endOfDay(),
+    creationTimeStart: prevMonthDate(3),
+    creationTimeEnd: endOfDay(),
   },
   searchColumns: () => [
     {
@@ -186,7 +186,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'DatePicker',
-      field: ['createdOnStart', 'createdOnEnd'],
+      field: ['creationTimeStart', 'creationTimeEnd'],
       label: '操作时间',
     },
   ],

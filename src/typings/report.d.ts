@@ -11,8 +11,8 @@ declare namespace Report {
     type: string | null;
     spuId: number | null;
     warehouseId: number | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
   }
   interface SpuStockActionLogStatisticsDto {
     /** 产品Id */
@@ -46,8 +46,8 @@ declare namespace Report {
     dynamics: Record<string, number> | null;
   }
   interface EndProductStockActionLogStatisticsRequest extends Base.PagedResultRequestDto {
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
     spuId: number | null;
     type: string | null;
     degreesType: string | null;

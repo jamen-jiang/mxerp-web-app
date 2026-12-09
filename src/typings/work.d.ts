@@ -29,7 +29,7 @@ declare namespace Work {
     name: string | null;
     businessType: string | null;
     businessNumber: string | null;
-    createdOnStart: Date | null;
-    createdOnEnd: Date | null;
+    creationTimeStart: Date | null;
+    creationTimeEnd: Date | null;
   }
 }
