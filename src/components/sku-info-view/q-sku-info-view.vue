@@ -268,7 +268,7 @@ watch(
       if (old.length > 0) {
         for (let i = old.length - 1; i >= 0; i--) {
           let skuInfo = old[i];
-          let sku = skus.value?.find(i => JSON.stringify(i.specAttributes) == JSON.stringify(skuInfo.skuAttributes));
+          let sku = skus.value?.find(i => JSON.stringify(i.specAttributes) == JSON.stringify(skuInfo.specAttributes));
           if (!sku) {
             old.splice(i, 1);
           } else {
@@ -306,7 +306,7 @@ const handleUpload = async (fileList: UploadFileInfo[]) => {
     const warehouse = state.warehouses.find(x => x.id == warehouseId.value);
     let list: Array<Base.SkuInfoDto> = res.data;
     list.forEach(x => {
-      let id = currentSkuInfos.value?.find(p => JSON.stringify(p.skuAttributes) == JSON.stringify(x.skuAttributes) && p.warehouseId == warehouse?.id)?.id;
+      let id = currentSkuInfos.value?.find(p => JSON.stringify(p.specAttributes) == JSON.stringify(x.specAttributes) && p.warehouseId == warehouse?.id)?.id;
       x.id = id;
       x.warehouseId = warehouse?.id;
       x.warehouseCode = warehouse?.code;

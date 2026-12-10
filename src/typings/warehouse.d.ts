@@ -51,7 +51,7 @@ declare namespace Warehouse {
     spuId: number | null;
     supplierId: number | null;
     warehouseId: number | null;
-    skuAttributes: BasicData.SpecAttributesDto | null;
+    specAttributes: BasicData.SpecAttributesDto | null;
     isGreaterThanZero: boolean | null;
     isFreezeQtyGreaterThanZero: boolean | null;
   }
@@ -67,7 +67,7 @@ declare namespace Warehouse {
     lowerLimitQty: number | null;
     unitCode?: string | null;
     spuAttributes?: Record<string, any>;
-    skuAttributes?: BasicData.SpecAttributesDto | null;
+    specAttributes?: BasicData.SpecAttributesDto | null;
   }
   interface EnterStockOrderRequest extends Base.PagedResultRequestDto {
     productType: string | null;
@@ -220,7 +220,7 @@ declare namespace Warehouse {
     spuId: number | null;
     supplierId: number | null;
     warehouseId: string | null;
-    skuAttributes: BasicData.SpecAttributesDto | null;
+    specAttributes: BasicData.SpecAttributesDto | null;
     creator: string | null;
     finishedTimeStart: Date | null;
     finishedTimeEnd: Date | null;
@@ -239,7 +239,7 @@ declare namespace Warehouse {
     finisher?: string | null;
     finishedTime?: Date | null;
     spuAttributes?: Record<string, any>;
-    skuAttributes?: BasicData.SpecAttributesDto | null;
+    specAttributes?: BasicData.SpecAttributesDto | null;
   }
   interface ExpressOrderRequest extends Base.PagedResultRequestDto {
     number: string | null;

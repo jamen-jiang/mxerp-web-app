@@ -85,7 +85,7 @@ const getColumns = () => {
           tooltip: true,
         },
         render: row => {
-          const value = row.skuAttributes ? getSpecAttributeValue(row.skuAttributes, item.code) : null;
+          const value = row.specAttributes ? getSpecAttributeValue(row.specAttributes, item.code) : null;
           if (Array.isArray(value)) {
             return value.join(',');
           }
@@ -189,7 +189,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     spuId: null,
     supplierId: null,
     warehouseId: null,
-    skuAttributes: null,
+    specAttributes: null,
     isGreaterThanZero: null,
     isFreezeQtyGreaterThanZero: null,
   },
@@ -237,7 +237,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Attribute',
-      field: 'skuAttributes',
+      field: 'specAttributes',
       label: '属性',
       componentProps() {
         return {

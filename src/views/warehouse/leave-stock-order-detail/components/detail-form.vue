@@ -46,13 +46,13 @@ const spuAttributes = computed(() => {
     });
   return content.join('\n');
 });
-const skuAttributes = computed(() => {
+const specAttributes = computed(() => {
   let content: Array<string> = [];
   attributeStore.attributes
     .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == state.productType)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
-      let value = state.form.skuAttributes ? (getSpecAttributeValue(state.form.skuAttributes, item.code) ?? '') : '';
+      let value = state.form.specAttributes ? (getSpecAttributeValue(state.form.specAttributes, item.code) ?? '') : '';
       if (Array.isArray(value)) {
         value = value.join(',');
       }
@@ -105,7 +105,7 @@ const choose = (sku: BasicData.SkuDto) => {
   state.form.supplierName = sku.supplierName;
   state.form.unit = sku.unitCode;
   state.form.spuAttributes = sku.spuAttributes;
-  state.form.skuAttributes = sku.specAttributes;
+  state.form.specAttributes = sku.specAttributes;
 };
 const warehouseChange = (val?: number | null) => {
   const warehouse = state.warehouses.find(x => x.id == val);
@@ -173,7 +173,7 @@ onMounted(() => {});
         </n-gi>
         <n-gi :span="12">
           <n-form-item label="Sku属性">
-            <n-input :value="skuAttributes" type="textarea" autosize disabled placeholder=""></n-input>
+            <n-input :value="specAttributes" type="textarea" autosize disabled placeholder=""></n-input>
           </n-form-item>
         </n-gi>
       </n-grid>

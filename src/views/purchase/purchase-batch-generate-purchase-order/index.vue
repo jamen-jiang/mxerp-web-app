@@ -145,7 +145,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
       },
     },
     {
-      key: 'skuAttributes',
+      key: 'specAttributes',
       title: 'Sku属性',
       width: 150,
       align: 'center',
@@ -158,7 +158,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
           .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == state.productType)
           .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
           .forEach(item => {
-            let value = row.skuAttributes ? (getSpecAttributeValue(row.skuAttributes, item.code) ?? '') : '';
+            let value = row.specAttributes ? (getSpecAttributeValue(row.specAttributes, item.code) ?? '') : '';
             if (Array.isArray(value)) {
               value = value.join(',');
             }
@@ -273,10 +273,10 @@ watch(
         ?.skuInfos?.filter(
           x =>
             (x.spuId != skuInfo.spuId || x.warehouseId != skuInfo.warehouseId) &&
-            ((state.productType != ProductTypeEnum.Accessory && JSON.stringify(x.skuAttributes) == JSON.stringify(skuInfo.skuAttributes)) || x.skuId == skuInfo.skuId)
+            ((state.productType != ProductTypeEnum.Accessory && JSON.stringify(x.specAttributes) == JSON.stringify(skuInfo.specAttributes)) || x.skuId == skuInfo.skuId)
         );
       let currentSkuInfo = currentPurchaseBatch.value.skuInfos.find(
-        x => (state.productType != ProductTypeEnum.Accessory && JSON.stringify(x.skuAttributes) == JSON.stringify(skuInfo.skuAttributes)) || x.skuId == skuInfo.skuId
+        x => (state.productType != ProductTypeEnum.Accessory && JSON.stringify(x.specAttributes) == JSON.stringify(skuInfo.specAttributes)) || x.skuId == skuInfo.skuId
       );
       let residueQty = (currentSkuInfo?.qty ?? 0) - (currentSkuInfo?.purchaseQty ?? 0);
       let qty = residueQty - (skuInfo.qty ?? 0);

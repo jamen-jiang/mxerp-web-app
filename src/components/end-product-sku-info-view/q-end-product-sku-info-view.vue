@@ -126,7 +126,7 @@ const total = (name: string): number => {
 
   let sum = 0;
   for (const item of props.skuInfos) {
-    const sph = item.skuAttributes?.sph;
+    const sph = item.specAttributes?.sph;
     if (sph === undefined) continue;
     const numSph = Number(sph);
     if (name === '-/-' && numSph > 0) continue;
@@ -287,8 +287,8 @@ const updateEndProductStockInfos = (sph: number, cyl: number, row: any, v: numbe
   // 构建查找 Map
   const skuInfoMap = new Map<string, Base.SkuInfoDto>();
   for (const item of skuInfos) {
-    const isph = item.skuAttributes?.sph;
-    const icyl = item.skuAttributes?.cyl;
+    const isph = item.specAttributes?.sph;
+    const icyl = item.specAttributes?.cyl;
     if (isph !== undefined && icyl !== undefined) {
       skuInfoMap.set(`${Number(isph)}_${Number(icyl)}`, item);
     }
@@ -321,7 +321,7 @@ const updateEndProductStockInfos = (sph: number, cyl: number, row: any, v: numbe
       warehouseId: props.warehouse?.id ?? null,
       warehouseCode: props.warehouse?.code ?? null,
       warehouseName: props.warehouse?.name ?? null,
-      skuAttributes: row.skuAttributes,
+      specAttributes: row.specAttributes,
       spuAttributes: row.spuAttributes,
       otherAttributes: {
         Size: row.otherAttributes?.Size ?? null,
@@ -341,7 +341,7 @@ const onClickoutside = () => {
 const handleTransform = () => {
   emits(
     'setSkuInfos',
-    props.skuInfos?.filter(x => (activeTab.value == '+/-' ? (x.skuAttributes?.sph ?? 0) > 0 : (x.skuAttributes?.sph ?? 0) <= 0))
+    props.skuInfos?.filter(x => (activeTab.value == '+/-' ? (x.specAttributes?.sph ?? 0) > 0 : (x.specAttributes?.sph ?? 0) <= 0))
   );
 };
 const handleRightClick = (e: MouseEvent, key: string) => {

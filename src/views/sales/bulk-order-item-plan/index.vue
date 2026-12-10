@@ -59,7 +59,7 @@ const initLeaveStockPlanSkuInfos = () => {
   let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems?.sort((a, b) => (a.sequence || 0) - (b.sequence || 0)) ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
-      let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.specAttributes) == JSON.stringify(item.skuAttributes));
+      let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.specAttributes) == JSON.stringify(item.specAttributes));
       if (!sku) {
         continue;
       }
@@ -68,7 +68,7 @@ const initLeaveStockPlanSkuInfos = () => {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,
-        skuAttributes: item.skuAttributes,
+        specAttributes: item.specAttributes,
         otherAttributes: item.otherAttributes,
         qty: qty,
       };
@@ -81,7 +81,7 @@ const initPurchasePlanSkuInfos = () => {
   let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems?.sort((a, b) => Number(b.isPriorityCustomized) - Number(a.isPriorityCustomized) || (a.sequence ?? 0) - (b.sequence ?? 0)) ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
-      let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.specAttributes) == JSON.stringify(item.skuAttributes));
+      let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.specAttributes) == JSON.stringify(item.specAttributes));
       if (!sku) {
         continue;
       }
@@ -89,14 +89,14 @@ const initPurchasePlanSkuInfos = () => {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,
-        skuAttributes: item.skuAttributes,
+        specAttributes: item.specAttributes,
         otherAttributes: item.otherAttributes,
       };
       if (state.bulkOrderItemPlan.leaveStockPlan || state.bulkOrderItemPlan.purchasePlan) {
         let qty = state.bulkOrderItemPlan.purchasePlan?.skuInfos.find(x => x.skuId == sku.skuId && x.warehouseId == salesSpuAssignItem.warehouseId)?.qty;
         skuInfo.qty = qty;
       } else {
-        let noAssignQty = (item.qty ?? 0) - skuInfos.filter(x => JSON.stringify(x.skuAttributes) == JSON.stringify(item.skuAttributes)).reduce((sum, row) => sum + (row.qty ?? 0), 0);
+        let noAssignQty = (item.qty ?? 0) - skuInfos.filter(x => JSON.stringify(x.specAttributes) == JSON.stringify(item.specAttributes)).reduce((sum, row) => sum + (row.qty ?? 0), 0);
         if (noAssignQty > 0) {
           skuInfo.qty = noAssignQty;
         }
@@ -111,17 +111,17 @@ const autoAssign = async () => {
   let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems?.sort((a, b) => (a.sequence || 0) - (b.sequence || 0)) ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
-      let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.specAttributes) == JSON.stringify(item.skuAttributes));
+      let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.specAttributes) == JSON.stringify(item.specAttributes));
       if (!sku) {
         continue;
       }
       const { data: stock } = await StockApi.detail(state.salesSpu.productType ?? '', sku.skuId ?? 0, salesSpuAssignItem.warehouseId ?? 0);
       let otherQty = skuInfos
-        .filter(x => x.warehouseId == salesSpuAssignItem.warehouseId && JSON.stringify(x.skuAttributes) == JSON.stringify(sku.specAttributes))
+        .filter(x => x.warehouseId == salesSpuAssignItem.warehouseId && JSON.stringify(x.specAttributes) == JSON.stringify(sku.specAttributes))
         .reduce((sum, row) => sum + (row.qty ?? 0), 0);
       // +
       // state.form.skuInfos
-      //   .filter(x => x.warehouseId == salesSpuAssignItem.warehouseId && JSON.stringify(x.skuAttributes) == JSON.stringify(sku.specAttributes))
+      //   .filter(x => x.warehouseId == salesSpuAssignItem.warehouseId && JSON.stringify(x.specAttributes) == JSON.stringify(sku.specAttributes))
       //   .reduce((sum, row) => sum + (row.qty ?? 0), 0);
       let currentQty = state.bulkOrderItemPlan.leaveStockPlan?.skuInfos.find(x => x.skuId == sku.skuId && x.warehouseId == salesSpuAssignItem.warehouseId)?.qty;
       let noAssignQty = (item.qty ?? 0) - otherQty;
@@ -129,7 +129,7 @@ const autoAssign = async () => {
         spuId: sku.spuId,
         skuId: sku.skuId,
         warehouseId: salesSpuAssignItem.warehouseId,
-        skuAttributes: item.skuAttributes,
+        specAttributes: item.specAttributes,
         otherAttributes: item.otherAttributes,
         qty: null,
       };
@@ -160,19 +160,19 @@ const save = async () => {
     initPurchasePlanSkuInfos();
   });
 };
-// skuAttributes 的判等口径不变（还是同一份 JSON.stringify 结果），但每条只算一次；
+// specAttributes 的判等口径不变（还是同一份 JSON.stringify 结果），但每条只算一次；
 // 原来每次比较都现场序列化两个对象，一趟同步就是 匹配项 × 全表 × 2 次 stringify。
-const NO_SKU_ATTRIBUTES = '__no_skuAttributes__';
-const skuAttributesKeyCache = new Map<unknown, string>();
-function skuAttributesKey(x: { skuAttributes?: Record<string, any> | null }) {
-  const attrs = x.skuAttributes;
+const NO_SKU_ATTRIBUTES = '__no_specAttributes__';
+const specAttributesKeyCache = new Map<unknown, string>();
+function specAttributesKey(x: { specAttributes?: Record<string, any> | null }) {
+  const attrs = x.specAttributes;
   // 逐字对齐 JSON.stringify 的结果：undefined 序列化和自身都不相等，null 序列化成 'null'
   if (attrs === undefined) return NO_SKU_ATTRIBUTES;
   if (attrs === null) return 'null';
-  let key = skuAttributesKeyCache.get(attrs);
+  let key = specAttributesKeyCache.get(attrs);
   if (key === undefined) {
     key = JSON.stringify(attrs);
-    skuAttributesKeyCache.set(attrs, key);
+    specAttributesKeyCache.set(attrs, key);
   }
   return key;
 }
@@ -191,7 +191,7 @@ function syncQuantities(type: 'purchase' | 'leave') {
   // 订单 SKU 按属性建一次索引，替代每个匹配项都 find 一遍（find 取第一条，这里同样只留第一条）
   const bulkItemByAttributes = new Map<string, Sales.BulkOrderItemSkuInfoDto>();
   for (const x of state.bulkOrderItem.skuInfos ?? []) {
-    const key = skuAttributesKey(x);
+    const key = specAttributesKey(x);
     if (!bulkItemByAttributes.has(key)) bulkItemByAttributes.set(key, x);
   }
 
@@ -213,8 +213,8 @@ function syncQuantities(type: 'purchase' | 'leave') {
     const crossList = targetList.filter(x => x.spuId == salesSpuAssignItem.spuId && x.warehouseId == salesSpuAssignItem.warehouseId);
 
     for (const item of matchedItems) {
-      // 4. 查找 bulkOrderItem 中的对应 SKU（按 skuAttributes 的序列化结果比较）
-      const key = skuAttributesKey(item);
+      // 4. 查找 bulkOrderItem 中的对应 SKU（按 specAttributes 的序列化结果比较）
+      const key = specAttributesKey(item);
       const bulkItem = bulkItemByAttributes.get(key);
       const totalQty = bulkItem?.qty ?? 0;
 
@@ -229,12 +229,12 @@ function syncQuantities(type: 'purchase' | 'leave') {
       let otherMatcheQty = 0;
       let otherCrossMatcheQty = 0;
       for (const x of sourceList) {
-        if ((x.spuId !== salesSpuAssignItem.spuId || x.warehouseId !== salesSpuAssignItem.warehouseId) && skuAttributesKey(x) === key) {
+        if ((x.spuId !== salesSpuAssignItem.spuId || x.warehouseId !== salesSpuAssignItem.warehouseId) && specAttributesKey(x) === key) {
           otherMatcheQty += x.qty ?? 0;
         }
       }
       for (const x of targetList) {
-        if ((x.spuId !== salesSpuAssignItem.spuId || x.warehouseId !== salesSpuAssignItem.warehouseId) && skuAttributesKey(x) === key) {
+        if ((x.spuId !== salesSpuAssignItem.spuId || x.warehouseId !== salesSpuAssignItem.warehouseId) && specAttributesKey(x) === key) {
           otherCrossMatcheQty += x.qty ?? 0;
         }
       }
@@ -246,12 +246,12 @@ function syncQuantities(type: 'purchase' | 'leave') {
         continue;
       }
 
-      // 8. 从 crossList 中筛选交叉匹配项（差异点：purchase 用 skuId+warehouseId，leave 用 skuAttributes）
+      // 8. 从 crossList 中筛选交叉匹配项（差异点：purchase 用 skuId+warehouseId，leave 用 specAttributes）
       let crossMatches;
       if (isPurchase) {
         crossMatches = crossList.filter(x => x.skuId == item.skuId && x.warehouseId == item.warehouseId);
       } else {
-        crossMatches = crossList.filter(x => skuAttributesKey(x) === key);
+        crossMatches = crossList.filter(x => specAttributesKey(x) === key);
       }
 
       // 9. 调用分配函数（原 allocateRemaining 保持不变）

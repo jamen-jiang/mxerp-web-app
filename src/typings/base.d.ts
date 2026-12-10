@@ -279,7 +279,7 @@ declare namespace Base {
     price?: number | null;
     taxRate?: number | null;
     spuAttributes?: Record<string, any>;
-    skuAttributes?: BasicData.SpecAttributesDto | null;
+    specAttributes?: BasicData.SpecAttributesDto | null;
     otherAttributes?: Record<string, any>;
   }
   interface QtyDto {

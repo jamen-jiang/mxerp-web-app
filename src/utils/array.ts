@@ -58,8 +58,8 @@ export function toEndProductSkuInfos(degreesType: string, skus: Array<Base.Basic
   const skuInfoMap = new Map<string, Base.SkuInfoDto>();
   if (skuInfos) {
     for (const item of skuInfos) {
-      const sph = item.skuAttributes?.sph;
-      const cyl = item.skuAttributes?.cyl;
+      const sph = item.specAttributes?.sph;
+      const cyl = item.specAttributes?.cyl;
       if (sph !== undefined && cyl !== undefined) {
         skuInfoMap.set(`${Number(sph)}_${Number(cyl)}`, item);
       }
@@ -91,7 +91,7 @@ export function toEndProductSkuInfos(degreesType: string, skus: Array<Base.Basic
         salesSpuId: sku?.salesSpuId ?? null,
         skuId: sku?.skuId ?? null,
         spuId: sku?.spuId ?? null,
-        skuAttributes: sku?.specAttributes ?? null,
+        specAttributes: sku?.specAttributes ?? null,
         otherAttributes: skuInfo?.otherAttributes ?? null,
       };
       cell[qtyField] = skuInfo ? (!(skuInfo as any)[qtyField] ? null : (skuInfo as any)[qtyField]) : null;
@@ -121,9 +121,9 @@ export function toSemiProductSkuInfos(skus: Array<Base.BasicSkuDto> | undefined 
   }
   const skuInfoIndex = new Map<string, Base.SkuInfoDto>();
   for (const item of skuInfos ?? []) {
-    const dims = parseDims(item.skuAttributes);
+    const dims = parseDims(item.specAttributes);
     if (!dims.usable) continue;
-    const key = `${dims.rowKey}|${item.skuAttributes?.eyeType ?? null}`;
+    const key = `${dims.rowKey}|${item.specAttributes?.eyeType ?? null}`;
     if (!skuInfoIndex.has(key)) skuInfoIndex.set(key, item);
   }
   const ranges = skus
@@ -166,7 +166,7 @@ export function toSemiProductSkuInfos(skus: Array<Base.BasicSkuDto> | undefined 
       //row['supplierCode'] = sku?.supplierCode;
       //row['supplierName'] = sku?.supplierName;
       //row['unit'] = sku?.unit;
-      row['skuAttributes'] = sku?.specAttributes;
+      row['specAttributes'] = sku?.specAttributes;
       row['otherAttributes'] = null;
       row[qtyType] = null;
       if (item != undefined) {
@@ -190,10 +190,10 @@ export function toSemiProductSkuInfos(skus: Array<Base.BasicSkuDto> | undefined 
   // for (let sku of skus) {
   //   const item = skuInfos?.find(
   //     x =>
-  //       (x.skuAttributes ? x.skuAttributes['EyeType'] : null) == (sku.keyAttributes ? sku.keyAttributes['EyeType'] : null) &&
-  //       (x.skuAttributes ? x.skuAttributes['Diameter'] : null) == (sku.keyAttributes ? sku.keyAttributes['Diameter'] : null) &&
-  //       (x.skuAttributes ? x.skuAttributes['Base'] : null) == (sku.keyAttributes ? sku.keyAttributes['Base'] : null) &&
-  //       (x.skuAttributes ? x.skuAttributes['Add'] : null) == (sku.keyAttributes ? sku.keyAttributes['Add'] : null)
+  //       (x.specAttributes ? x.specAttributes['EyeType'] : null) == (sku.keyAttributes ? sku.keyAttributes['EyeType'] : null) &&
+  //       (x.specAttributes ? x.specAttributes['Diameter'] : null) == (sku.keyAttributes ? sku.keyAttributes['Diameter'] : null) &&
+  //       (x.specAttributes ? x.specAttributes['Base'] : null) == (sku.keyAttributes ? sku.keyAttributes['Base'] : null) &&
+  //       (x.specAttributes ? x.specAttributes['Add'] : null) == (sku.keyAttributes ? sku.keyAttributes['Add'] : null)
   //   );
   //   let xyTable = xyTables.find(
   //     x =>

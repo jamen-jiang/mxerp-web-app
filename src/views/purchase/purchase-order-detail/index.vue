@@ -158,7 +158,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
       },
     },
     {
-      key: 'skuAttributes',
+      key: 'specAttributes',
       title: 'Sku属性',
       width: 150,
       align: 'center',
@@ -171,7 +171,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
           .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == state.form.productType)
           .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
           .forEach(item => {
-            let value = row.skuAttributes ? (getSpecAttributeValue(row.skuAttributes, item.code) ?? '') : '';
+            let value = row.specAttributes ? (getSpecAttributeValue(row.specAttributes, item.code) ?? '') : '';
             if (Array.isArray(value)) {
               value = value.join(',');
             }
