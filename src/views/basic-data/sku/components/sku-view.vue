@@ -257,7 +257,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     spuId: null,
     opc: null,
     supplierId: null,
-    keyAttributes: null,
+    specAttributes: null,
   },
   searchColumns: () => [
     {
@@ -295,7 +295,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Attribute',
-      field: 'keyAttributes',
+      field: 'specAttributes',
       label: '属性',
       componentProps() {
         return {

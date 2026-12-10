@@ -1,4 +1,5 @@
 <script lang="tsx" setup>
+import { getSpecAttributeValue } from '@/utils/spec-attributes';
 import { FormInst, FormRules } from 'naive-ui';
 import WarehouseApi from '@/api/warehouse';
 import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
@@ -55,7 +56,7 @@ const spuAttributes = computed(() => {
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
       let value = state.form.spuAttributes ? (state.form.spuAttributes[item.code!] ?? '') : '';
-      if (value && value instanceof Array) {
+      if (Array.isArray(value)) {
         value = value.join(',');
       }
       content.push(`${item.name}: ${value}`);
@@ -68,8 +69,8 @@ const skuAttributes = computed(() => {
     .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == state.productType)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
-      let value = state.form.skuAttributes ? (state.form.skuAttributes[item.code!] ?? '') : '';
-      if (value && value instanceof Array) {
+      let value = state.form.skuAttributes ? (getSpecAttributeValue(state.form.skuAttributes, item.code) ?? '') : '';
+      if (Array.isArray(value)) {
         value = value.join(',');
       }
       content.push(`${item.name}: ${value}`);
@@ -103,7 +104,7 @@ const choose = (sku: BasicData.SkuDto) => {
   state.form.supplierName = sku.supplierName;
   state.form.unit = sku.unitCode;
   state.form.spuAttributes = sku.spuAttributes;
-  state.form.skuAttributes = sku.keyAttributes;
+  state.form.skuAttributes = sku.specAttributes;
 };
 const warehouseChange = (val?: number | null) => {
   const warehouse = state.warehouses.find(x => x.id == val);

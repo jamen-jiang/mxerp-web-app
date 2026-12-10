@@ -89,7 +89,7 @@ const choose = (sku: BasicData.SkuDto) => {
   state.form.supplierName = sku.supplierName;
   state.form.unit = sku.unitCode;
   state.form.spuAttributes = sku.spuAttributes;
-  state.form.skuAttributes = sku.keyAttributes;
+  state.form.skuAttributes = sku.specAttributes;
 };
 // 暴露变量
 defineExpose({

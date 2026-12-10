@@ -561,12 +561,20 @@ declare namespace BasicData {
     companyIds?: Array<number>;
     companies?: Array<BasicData.CompanyDto>;
   }
+  interface SpecAttributesDto {
+    sph?: number | null;
+    cyl?: number | null;
+    eyeType?: string | null;
+    diameter?: number | null;
+    base?: number | null;
+    add?: number | null;
+  }
   interface SkuRequest extends Base.PagedResultRequestDto {
     productType: string;
     spuId: number | null;
     opc: string | null;
     supplierId: number | null;
-    keyAttributes: Record<string, any> | null;
+    specAttributes: Record<string, string | null> | null;
   }
   interface SkuDto extends Base.AuditedEntityDto {
     productType?: string | null;
@@ -595,7 +603,7 @@ declare namespace BasicData {
     disabled?: boolean;
     remark?: string | null;
     spuAttributes?: Record<string, any>;
-    keyAttributes?: Record<string, any>;
+    specAttributes?: SpecAttributesDto | null;
     otherAttributes?: Record<string, any>;
     attributes?: Record<string, any>;
   }
@@ -603,7 +611,7 @@ declare namespace BasicData {
     productType: string;
     companyId: number | null;
     salesSpuCode: string | null;
-    keyAttributes: Record<string, any> | null;
+    specAttributes: Record<string, string | null> | null;
   }
   interface SalesSkuDto extends Base.AuditedEntityDto {
     productType?: string | null;
@@ -617,7 +625,7 @@ declare namespace BasicData {
     opc?: string | null;
     remark?: string | null;
     salesSpuAttributes?: Record<string, any>;
-    keyAttributes?: Record<string, any>;
+    specAttributes?: SpecAttributesDto | null;
     otherAttributes?: Record<string, any>;
     attributes?: Record<string, any>;
   }

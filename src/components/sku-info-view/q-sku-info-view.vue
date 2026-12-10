@@ -268,7 +268,7 @@ watch(
       if (old.length > 0) {
         for (let i = old.length - 1; i >= 0; i--) {
           let skuInfo = old[i];
-          let sku = skus.value?.find(i => JSON.stringify(i.keyAttributes) == JSON.stringify(skuInfo.skuAttributes));
+          let sku = skus.value?.find(i => JSON.stringify(i.specAttributes) == JSON.stringify(skuInfo.skuAttributes));
           if (!sku) {
             old.splice(i, 1);
           } else {

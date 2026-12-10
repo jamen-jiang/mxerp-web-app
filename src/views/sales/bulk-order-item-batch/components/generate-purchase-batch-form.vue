@@ -37,12 +37,12 @@ const openDialog = async (productType: string, bulkOrderItem: Sales.BulkOrderIte
   let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems ?? []) {
     for (let item of state.bulkOrderItem.skuInfos ?? []) {
-      let sku = state.skus.find(x => JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
+      let sku = state.skus.find(x => JSON.stringify(x.specAttributes) == JSON.stringify(item.skuAttributes));
       if (!sku) {
         continue;
       }
       let otherQty = skuInfos
-        .filter(x => x.warehouseId == salesSpuAssignItem.warehouseId && JSON.stringify(x.skuAttributes) == JSON.stringify(sku.keyAttributes))
+        .filter(x => x.warehouseId == salesSpuAssignItem.warehouseId && JSON.stringify(x.skuAttributes) == JSON.stringify(sku.specAttributes))
         .reduce((sum, row) => sum + (row.qty ?? 0), 0);
       let alreadyQty = (item.pendingLeaveStockQty ?? 0) + (item.pendingPurchaseQty ?? 0) + (item.purchaseQty ?? 0);
       let noAssignQty = (item.oweQty ?? 0) - otherQty - alreadyQty;

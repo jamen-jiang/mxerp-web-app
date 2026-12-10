@@ -1,4 +1,5 @@
 <script lang="tsx" setup>
+import { getSpecAttributeValue } from '@/utils/spec-attributes';
 import { DataTableCreateSummary } from 'naive-ui';
 import WarehouseApi from '@/api/warehouse';
 import StockActionLogApi from '@/api/stock-action-log';
@@ -220,8 +221,8 @@ const getColumns = () => {
           tooltip: true,
         },
         render: row => {
-          const value = row.skuAttributes ? row.skuAttributes[item.code!] : null;
-          if (value && value instanceof Array) {
+          const value = row.skuAttributes ? getSpecAttributeValue(row.skuAttributes, item.code) : null;
+          if (Array.isArray(value)) {
             return value.join(',');
           }
           return value;

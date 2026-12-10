@@ -232,10 +232,10 @@ const updateSemiProductSkuInfos = (eyeType: string, diameter: number, base: numb
   let skuInfos = props.skuInfos ?? [];
   let skuInfo = skuInfos?.find(
     x =>
-      (x.skuAttributes ? x.skuAttributes['EyeType'] : null) == eyeType &&
-      parseInt(x.skuAttributes ? x.skuAttributes['Diameter'] : null) == diameter &&
-      parseInt(x.skuAttributes ? x.skuAttributes['Base'] : null) == base &&
-      parseInt(x.skuAttributes ? x.skuAttributes['Add'] : null) == add
+      (x.skuAttributes?.eyeType ?? null) == eyeType &&
+      parseInt(String(x.skuAttributes?.diameter ?? '')) == diameter &&
+      parseInt(String(x.skuAttributes?.base ?? '')) == base &&
+      parseInt(String(x.skuAttributes?.add ?? '')) == add
   );
   if (skuInfo) {
     skuInfo[field.value] = v;

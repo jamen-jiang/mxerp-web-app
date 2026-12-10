@@ -1,4 +1,5 @@
 <script lang="tsx" setup>
+import { getSpecAttributeValue } from '@/utils/spec-attributes';
 import StockApi from '@/api/stock';
 import SupplierApi from '@/api/supplier';
 import WarehouseApi from '@/api/warehouse';
@@ -84,8 +85,8 @@ const getColumns = () => {
           tooltip: true,
         },
         render: row => {
-          const value = row.skuAttributes ? row.skuAttributes[item.code!] : null;
-          if (value && value instanceof Array) {
+          const value = row.skuAttributes ? getSpecAttributeValue(row.skuAttributes, item.code) : null;
+          if (Array.isArray(value)) {
             return value.join(',');
           }
           return value;

@@ -1,4 +1,5 @@
 <script lang="tsx" setup>
+import { getSpecAttributeValue } from '@/utils/spec-attributes';
 import DetailForm from './components/detail-form.vue';
 import { useRoute } from 'vue-router';
 import type { DataTableCreateSummary, FormInst, FormRules } from 'naive-ui';
@@ -128,7 +129,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
           .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
           .forEach(item => {
             let value = row.spuAttributes ? (row.spuAttributes[item.code!] ?? '') : '';
-            if (value && value instanceof Array) {
+            if (Array.isArray(value)) {
               value = value.join(',');
             }
             content.push(`${item.name}: ${value}`);
@@ -150,8 +151,8 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
           .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == state.form.productType)
           .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
           .forEach(item => {
-            let value = row.skuAttributes ? (row.skuAttributes[item.code!] ?? '') : '';
-            if (value && value instanceof Array) {
+            let value = row.skuAttributes ? (getSpecAttributeValue(row.skuAttributes, item.code) ?? '') : '';
+            if (Array.isArray(value)) {
               value = value.join(',');
             }
             content.push(`${item.name}: ${value}`);
@@ -172,7 +173,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
         if (row.otherAttributes) {
           Object.entries(row.otherAttributes).forEach(([key, value]) => {
             let v = value;
-            if (value && value instanceof Array) {
+            if (Array.isArray(value)) {
               v = value.join(',');
             }
             content.push(`${key}: ${v}`);

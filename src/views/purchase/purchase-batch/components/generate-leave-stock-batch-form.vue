@@ -43,12 +43,12 @@ const openDialog = async (id: number) => {
   let skuInfos: Array<Base.SkuInfoDto> = [];
   for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems ?? []) {
     for (let item of state.purchaseBatch.skuInfos ?? []) {
-      let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
+      let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.specAttributes) == JSON.stringify(item.skuAttributes));
       if (!sku) {
         continue;
       }
       let otherQty = skuInfos
-        .filter(x => (x.spuId != salesSpuAssignItem.spuId || x.warehouseId != salesSpuAssignItem.warehouseId) && JSON.stringify(x.skuAttributes) == JSON.stringify(sku.keyAttributes))
+        .filter(x => (x.spuId != salesSpuAssignItem.spuId || x.warehouseId != salesSpuAssignItem.warehouseId) && JSON.stringify(x.skuAttributes) == JSON.stringify(sku.specAttributes))
         .reduce((sum, row) => sum + (row.qty ?? 0), 0);
       let alreadyQty = item.pendingLeaveStockQty ?? 0; //+ (item.pendingPurchaseQty ?? 0);
       let noAssignQty = (item.oweQty ?? 0) - otherQty - alreadyQty;
@@ -72,12 +72,12 @@ const openDialog = async (id: number) => {
     skuInfos = [];
     for (let salesSpuAssignItem of state.salesSpu.salesSpuAssignItems ?? []) {
       for (let item of state.purchaseBatch.skuInfos ?? []) {
-        let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.keyAttributes) == JSON.stringify(item.skuAttributes));
+        let sku = state.skus.find(x => x.spuId == salesSpuAssignItem.spuId && JSON.stringify(x.specAttributes) == JSON.stringify(item.skuAttributes));
         if (!sku) {
           continue;
         }
         let otherQty = skuInfos
-          .filter(x => (x.spuId != salesSpuAssignItem.spuId || x.warehouseId != salesSpuAssignItem.warehouseId) && JSON.stringify(x.skuAttributes) == JSON.stringify(sku.keyAttributes))
+          .filter(x => (x.spuId != salesSpuAssignItem.spuId || x.warehouseId != salesSpuAssignItem.warehouseId) && JSON.stringify(x.skuAttributes) == JSON.stringify(sku.specAttributes))
           .reduce((sum, row) => sum + (row.qty ?? 0), 0);
         let alreadyQty = item.pendingLeaveStockQty ?? 0; //+ (item.pendingPurchaseQty ?? 0);
         let noAssignQty = (item.oweQty ?? 0) - otherQty - alreadyQty;

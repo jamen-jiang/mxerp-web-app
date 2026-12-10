@@ -107,8 +107,8 @@ const cylValues = computed(() => {
   const set = new Set<number>();
   if (!props.skus) return [];
   for (const sku of props.skus) {
-    const val = sku.keyAttributes?.['CYL'];
-    if (val !== undefined && val >= -400 && val <= 0) {
+    const val = sku.specAttributes?.cyl;
+    if (val !== undefined && val !== null && val >= -400 && val <= 0) {
       set.add(Number(val));
     }
   }
@@ -126,7 +126,7 @@ const total = (name: string): number => {
 
   let sum = 0;
   for (const item of props.skuInfos) {
-    const sph = item.skuAttributes?.['SPH'];
+    const sph = item.skuAttributes?.sph;
     if (sph === undefined) continue;
     const numSph = Number(sph);
     if (name === '-/-' && numSph > 0) continue;
@@ -287,8 +287,8 @@ const updateEndProductStockInfos = (sph: number, cyl: number, row: any, v: numbe
   // 构建查找 Map
   const skuInfoMap = new Map<string, Base.SkuInfoDto>();
   for (const item of skuInfos) {
-    const isph = item.skuAttributes?.['SPH'];
-    const icyl = item.skuAttributes?.['CYL'];
+    const isph = item.skuAttributes?.sph;
+    const icyl = item.skuAttributes?.cyl;
     if (isph !== undefined && icyl !== undefined) {
       skuInfoMap.set(`${Number(isph)}_${Number(icyl)}`, item);
     }
@@ -300,8 +300,8 @@ const updateEndProductStockInfos = (sph: number, cyl: number, row: any, v: numbe
     skuInfo[field.value] = v;
   } else {
     const matrixSku = props.skus?.find(m => {
-      const msph = m.keyAttributes?.['SPH'];
-      const mcyl = m.keyAttributes?.['CYL'];
+      const msph = m.specAttributes?.sph;
+      const mcyl = m.specAttributes?.cyl;
       return Number(msph) === sph && Number(mcyl) === cyl;
     });
 
@@ -341,7 +341,7 @@ const onClickoutside = () => {
 const handleTransform = () => {
   emits(
     'setSkuInfos',
-    props.skuInfos?.filter(x => (activeTab.value == '+/-' ? x.skuAttributes!['SPH'] > 0 : x.skuAttributes!['SPH'] <= 0))
+    props.skuInfos?.filter(x => (activeTab.value == '+/-' ? (x.skuAttributes?.sph ?? 0) > 0 : (x.skuAttributes?.sph ?? 0) <= 0))
   );
 };
 const handleRightClick = (e: MouseEvent, key: string) => {

@@ -1,5 +1,5 @@
-<script lang="tsx" setup>
-import { ActionEnum, AttributeScopeEnum } from '@/enums';
+﻿<script lang="tsx" setup>
+import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
 import { license } from '@/constants/license';
 import { useRoute } from 'vue-router';
 import { FormInst, FormRules } from 'naive-ui';
@@ -8,13 +8,14 @@ import SalesSpuApi from '@/api/sales-spu';
 import { $t } from '@/locales';
 import SalesSkuApi from '@/api/sales-sku';
 import { emitter } from '@/utils/event-bus';
+import { emptySpecAttributes, normalizeSpecAttributes } from '@/utils/spec-attributes';
 defineOptions({ name: 'SalesSkuDetail' });
 const attributeStore = useAttributeStore();
 const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType } as BasicData.SalesSkuDto,
+    form: { productType: route.query.productType, specAttributes: emptySpecAttributes() } as BasicData.SalesSkuDto,
     id: route.query.id as unknown as number | undefined,
     attributes: attributeStore.attributes,
     action: route.query.action as ActionEnum,
@@ -37,8 +38,15 @@ const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSp
   isLoad: false,
 });
 const ruleFormRef = ref<FormInst>();
-const keyAttributeFormRef = ref();
 const otherAttributeFormRef = ref();
+const isEndProduct = computed(() => state.form.productType === ProductTypeEnum.EndProduct);
+const isSemiProduct = computed(() => state.form.productType === ProductTypeEnum.SemiProduct);
+const specAttributes = computed(() => {
+  if (!state.form.specAttributes) {
+    state.form.specAttributes = emptySpecAttributes();
+  }
+  return state.form.specAttributes;
+});
 const rules = reactive<FormRules>({
   salesSpuId: [{ type: 'number', required: true, message: '请选择销售产品', trigger: 'change' }],
 });
@@ -50,6 +58,9 @@ const detail = async () => {
   }
   await SalesSkuApi.detail(state.id).then(res => {
     state.form = res.data;
+    if (!state.form.specAttributes) {
+      state.form.specAttributes = emptySpecAttributes();
+    }
   });
 };
 const edit = async () => {
@@ -59,9 +70,8 @@ const save = async () => {
   if (!ruleFormRef.value) return;
   await ruleFormRef.value.validate(async error => {
     if (!error) {
-      await keyAttributeFormRef.value.validate();
       await otherAttributeFormRef.value.validate();
-      state.form.attributes = { ...state.form.keyAttributes, ...state.form.otherAttributes };
+      state.form.specAttributes = normalizeSpecAttributes(state.form.specAttributes);
       if (!state.form.id) {
         await SalesSkuApi.add(state.form).then(async res => {
           window.$message?.success('保存成功!');
@@ -125,14 +135,47 @@ onMounted(async () => {
             <n-input v-model:value="state.form.opc" placeholder="请输入OPC" />
           </n-form-item>
         </n-gi>
+        <n-gi :span="6" v-if="isEndProduct">
+          <n-form-item label="SPH">
+            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.sph" />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="6" v-if="isEndProduct">
+          <n-form-item label="CYL">
+            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.cyl" />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="6" v-if="isSemiProduct">
+          <n-form-item label="眼别">
+            <n-select
+              :disabled="!!state.form.id"
+              v-model:value="specAttributes.eyeType"
+              :options="[
+                { label: 'R', value: 'R' },
+                { label: 'L', value: 'L' },
+                { label: 'RL', value: 'RL' },
+              ]"
+              clearable
+            />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="6" v-if="isSemiProduct">
+          <n-form-item label="直径">
+            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.diameter" />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="6" v-if="isSemiProduct">
+          <n-form-item label="基弧">
+            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.base" />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="6" v-if="isSemiProduct">
+          <n-form-item label="加光">
+            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.add" />
+          </n-form-item>
+        </n-gi>
       </n-grid>
     </n-form>
-    <q-attribute-form
-      ref="keyAttributeFormRef"
-      :attributes="state.attributes.filter(x => x.scope === AttributeScopeEnum.SalesSku && x.isKey && x.productType === state.form.productType)"
-      v-model:value="state.form.keyAttributes"
-      :disabled="state.action === ActionEnum.DETAIL || (state.form.id ? true : false)"
-    ></q-attribute-form>
     <q-attribute-form
       ref="otherAttributeFormRef"
       :attributes="state.attributes.filter(x => x.scope === AttributeScopeEnum.SalesSku && !x.isKey && x.productType === state.form.productType)"

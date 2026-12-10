@@ -173,7 +173,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     productType: props.productType,
     companyId: null,
     salesSpuCode: null,
-    keyAttributes: null,
+    specAttributes: null,
   },
   searchColumns: () => [
     {
@@ -210,7 +210,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Attribute',
-      field: 'keyAttributes',
+      field: 'specAttributes',
       label: '属性',
       componentProps() {
         return {
