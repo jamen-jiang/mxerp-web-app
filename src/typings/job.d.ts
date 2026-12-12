@@ -8,7 +8,7 @@ declare namespace Job {
     methodName?: string | null;
     cron?: string | null;
     remark?: string | null;
-    isEnable?: boolean;
+    jobId?: string | null;
     nextTime?: string | null;
   }
 }

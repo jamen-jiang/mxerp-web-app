@@ -77,7 +77,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'isEnable',
+      key: 'jobId',
       title: '是否启用',
       width: 100,
       align: 'center',
@@ -85,7 +85,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         tooltip: true,
       },
       render: row => {
-        return <QSwitch value={row.isEnable} disabled />;
+        return <QSwitch value={!!row.jobId} disabled />;
       },
     },
     {
@@ -122,7 +122,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         tooltip: true,
       },
       render: row => {
-        if (row.isEnable) {
+        if (row.jobId) {
           return (
             <n-popconfirm
               on-positive-click={() => execute(row.id)}
