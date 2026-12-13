@@ -30,13 +30,13 @@ export default class SkuApi {
     let url = '/Sku/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };
-  //Sku删除
+  //恢复Sku订购
   static enable = (ids: Array<Number>) => {
     let url = '/Sku/Enable';
     const params = { ids };
     return Alova.Put(url, undefined, { params, showLoading: true });
   };
-  //Sku禁用
+  //Sku停订
   static disable = (ids: Array<Number>) => {
     let url = '/Sku/Disable';
     const params = { ids };

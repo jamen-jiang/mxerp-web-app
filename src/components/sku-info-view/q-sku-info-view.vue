@@ -5,6 +5,7 @@ import SalesSpuApi from '@/api/sales-spu';
 import SpuApi from '@/api/spu';
 import WarehouseApi from '@/api/warehouse';
 import { ProductTypeEnum, QtyTypeEnum, SkuInfoActionEnum } from '@/enums';
+import { normalizeSpecAttributes } from '@/utils/spec-attributes';
 import { UploadFileInfo } from 'naive-ui';
 defineOptions({ name: 'QStockInfoView' });
 const emits = defineEmits(['update:skuInfos', 'changeKey', 'addKey', 'removeKey']);
@@ -409,7 +410,12 @@ const addKey = () => {
     let newSkuInfos: Array<Base.SkuInfoDto> = [];
     if (state.transformSkuInfos.length > 0) {
       state.transformSkuInfos.forEach(x => {
-        let item = skuInfos.value?.find(a => a.salesSkuId == x.salesSkuId && a.skuId == x.skuId && a.warehouseId == x.warehouseId);
+        const specAttributes = JSON.stringify(normalizeSpecAttributes(x.specAttributes));
+        let item = skuInfos.value?.find(a =>
+          props.isSales
+            ? JSON.stringify(normalizeSpecAttributes(a.specAttributes)) === specAttributes
+            : a.salesSkuId == x.salesSkuId && a.skuId == x.skuId && a.warehouseId == x.warehouseId,
+        );
         if (item) {
           item.salesSpuId = state.salesSpuId;
           item.spuId = state.spuId;

@@ -52,8 +52,8 @@ const getColumns = () => {
       },
     },
     {
-      key: 'isEnable',
-      title: '是否禁用',
+      key: 'isDisabled',
+      title: '是否停订',
       width: 100,
       align: 'center',
       ellipsis: {
@@ -61,10 +61,10 @@ const getColumns = () => {
       },
       fixed: 'left',
       exportRender: row => {
-        row.disabled ? '是' : '否';
+        return row.isDisabled ? '是' : '否';
       },
       render: row => {
-        return <QSwitch value={row.disabled} disabled />;
+        return <QSwitch value={row.isDisabled} disabled />;
       },
     },
     {
@@ -309,7 +309,7 @@ const importFormRef = ref();
 const enable = (id?: number) => {
   action(id, (ids: Array<number>) => {
     SkuApi.enable(ids).then(() => {
-      window.$message?.success('启用成功');
+      window.$message?.success('恢复订购成功');
       refresh();
     });
   });
@@ -317,7 +317,7 @@ const enable = (id?: number) => {
 const disable = (id?: number) => {
   action(id, (ids: Array<number>) => {
     SkuApi.disable(ids).then(() => {
-      window.$message?.success('禁用成功');
+      window.$message?.success('停订成功');
       refresh();
     });
   });
@@ -386,15 +386,15 @@ onMounted(async () => {
         </q-button>
         <n-popconfirm @positive-click="enable()" v-if="productType == ProductTypeEnum.SemiProduct">
           <template #trigger>
-            <q-button type="success" icon="fluent:play-28-filled" :licenses="license.Sku.System_Sku_Modify">{{ $t('common.enable') }}</q-button>
+            <q-button type="success" icon="fluent:play-28-filled" :licenses="license.Sku.System_Sku_Modify">恢复订购</q-button>
           </template>
-          {{ $t('common.confirmEnable') }}
+          确认恢复订购吗?
         </n-popconfirm>
         <n-popconfirm @positive-click="disable()" v-if="productType == ProductTypeEnum.SemiProduct">
           <template #trigger>
-            <q-button type="info" icon="fluent:prohibited-28-filled" :licenses="license.Sku.System_Sku_Modify">{{ $t('common.disable') }}</q-button>
+            <q-button type="info" icon="fluent:prohibited-28-filled" :licenses="license.Sku.System_Sku_Modify">停订</q-button>
           </template>
-          {{ $t('common.confirmDisable') }}
+          确认停订吗?
         </n-popconfirm>
         <n-popconfirm @positive-click="remove()" v-if="productType == ProductTypeEnum.SemiProduct">
           <template #trigger>

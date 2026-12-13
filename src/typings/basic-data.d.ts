@@ -555,7 +555,7 @@ declare namespace BasicData {
     taxRateCode?: string | null;
     taxRateName?: string | null;
     moq?: number | null;
-    disabled?: boolean;
+    isDisabled?: boolean;
     remark?: string | null;
     attributes?: Record<string, any>;
     companyIds?: Array<number>;
@@ -600,7 +600,7 @@ declare namespace BasicData {
     taxRateCode?: string | null;
     taxRateName?: string | null;
     moq?: number | null;
-    disabled?: boolean;
+    isDisabled?: boolean;
     remark?: string | null;
     spuAttributes?: Record<string, any>;
     specAttributes?: SpecAttributesDto | null;

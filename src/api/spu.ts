@@ -30,13 +30,13 @@ export default class SpuApi {
     let url = '/Spu/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };
-  //产品启用
+  //恢复产品订购
   static enable = (ids: Array<Number>) => {
     let url = '/Spu/Enable';
     const params = { ids };
     return Alova.Put(url, undefined, { params, showLoading: true });
   };
-  //产品禁用
+  //产品停订
   static disable = (ids: Array<Number>) => {
     let url = '/Spu/Disable';
     const params = { ids };
