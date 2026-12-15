@@ -241,7 +241,6 @@ const updateSemiProductSkuInfos = (eyeType: string, diameter: number, base: numb
     skuInfo[field.value] = v;
   } else {
     skuInfo = {
-      salesSkuId: row.salesSkuId,
       salesSpuId: row.salesSpuId,
       salesSpuCode: props.salesSpu?.code,
       salesSpuName: props.salesSpu?.name,

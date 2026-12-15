@@ -307,7 +307,6 @@ const updateEndProductStockInfos = (sph: number, cyl: number, row: any, v: numbe
 
     const newSku: any = {
       skuId: row.skuId ?? matrixSku?.skuId ?? null,
-      salesSkuId: row.salesSkuId ?? matrixSku?.salesSkuId ?? null,
       salesSpuId: row.salesSpuId ?? matrixSku?.salesSpuId ?? null,
       spuId: row.spuId ?? matrixSku?.spuId ?? null,
       salesSpuCode: props.salesSpu?.code ?? null,

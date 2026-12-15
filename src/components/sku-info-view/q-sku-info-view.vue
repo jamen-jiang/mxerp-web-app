@@ -273,7 +273,6 @@ watch(
           if (!sku) {
             old.splice(i, 1);
           } else {
-            skuInfo.salesSkuId = sku.salesSkuId;
             skuInfo.salesSpuId = sku.salesSpuId;
             //skuInfo.salesSpuCode = sku.salesSpuCode;
             //skuInfo.salesSpuName = sku.salesSpuName;
@@ -414,7 +413,7 @@ const addKey = () => {
         let item = skuInfos.value?.find(a =>
           props.isSales
             ? JSON.stringify(normalizeSpecAttributes(a.specAttributes)) === specAttributes
-            : a.salesSkuId == x.salesSkuId && a.skuId == x.skuId && a.warehouseId == x.warehouseId,
+            : a.skuId == x.skuId && a.warehouseId == x.warehouseId,
         );
         if (item) {
           item.salesSpuId = state.salesSpuId;

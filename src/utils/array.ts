@@ -87,7 +87,6 @@ export function toEndProductSkuInfos(degreesType: string, skus: Array<Base.Basic
 
       // 使用普通对象，不进行深度响应式
       const cell: any = {
-        salesSkuId: sku?.salesSkuId ?? null,
         salesSpuId: sku?.salesSpuId ?? null,
         skuId: sku?.skuId ?? null,
         spuId: sku?.spuId ?? null,
@@ -154,7 +153,6 @@ export function toSemiProductSkuInfos(skus: Array<Base.BasicSkuDto> | undefined 
       const sku = range.usable ? skuIndex.get(`${range.rowKey}|${eyeType}`) : undefined;
       const row = (xyTable[eyeType] = {} as any);
       row['hasSku'] = sku != undefined;
-      row['salesSkuId'] = sku?.salesSkuId;
       row['salesSpuId'] = sku?.salesSpuId;
       //row['salesSpuCode'] = sku?.salesSpuCode;
       //row['salesSpuName'] = sku?.salesSpuName;

@@ -259,7 +259,6 @@ declare namespace Base {
   }
   interface SkuInfoDto extends QtyDto {
     id?: number | null;
-    salesSkuId?: number | null;
     salesSpuId?: number | null;
     salesSpuCode?: string | null;
     salesSpuName?: string | null;
@@ -308,7 +307,6 @@ declare namespace Base {
     tips: Array<Tip>;
   }
   interface BasicSkuDto {
-    salesSkuId?: number | null;
     salesSpuId?: number | null;
     skuId?: number | null;
     spuId?: number | null;
