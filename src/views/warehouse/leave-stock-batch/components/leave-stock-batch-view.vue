@@ -1,31 +1,31 @@
 <script lang="tsx" setup>
-import { license } from '@/constants/license';
-import SkuInfoView from '@/views/common/sku-info-view.vue';
-import WarehouseApi from '@/api/warehouse';
-import { ActionEnum, BusinessOrderTypeEnum, LeaveStockBatchStatusEnum, ProductTypeEnum, QtyTypeEnum } from '@/enums';
+import CompanyApi from '@/api/company';
 import LeaveStockBatchApi from '@/api/leave-stock-batch';
-import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate } from '@/utils/date';
-import SupplierApi from '@/api/supplier';
-import { $t } from '@/locales';
+import SalesSpuApi from '@/api/sales-spu.js';
 import SpuApi from '@/api/spu';
 import StoreApi from '@/api/store';
+import SupplierApi from '@/api/supplier';
+import WarehouseApi from '@/api/warehouse';
+import WorkStepApi from '@/api/work-step';
+import { Columns } from '@/components/table/types';
+import { license } from '@/constants/license';
+import { ActionEnum, BusinessOrderTypeEnum, LeaveStockBatchStatusEnum, ProductTypeEnum, QtyTypeEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
+import { $t } from '@/locales';
+import { useDictionaryStore, useEnumStore } from '@/store/modules';
+import { endOfDay, prevMonthDate } from '@/utils/date';
+import { print } from '@/utils/print';
+import { exportXlsx } from '@/utils/xlsx';
+import SkuInfoView from '@/views/common/sku-info-view.vue';
+import dayjs from 'dayjs';
+import { DataTableCreateSummary } from 'naive-ui';
+import { CSSProperties } from 'vue';
+import AddLeaveStockBatchTrackingForm from './add-leave-stock-batch-tracking-form.vue';
+import ExportDetailForm from './export-detail-form.vue';
+import GenerateEnterStockOrderForm from './generate-enter-stock-order-form.vue';
 import GenerateLeaveStockOrderForm from './generate-leave-stock-order-form.vue';
 import GenerateLeaveStockOrderFromNumberForm from './generate-leave-stock-order-from-number-form.vue';
 import GenerateLeaveStockOrderFromRetailOrderForm from './generate-leave-stock-order-from-retail-order-form.vue';
-import GenerateEnterStockOrderForm from './generate-enter-stock-order-form.vue';
-import { print } from '@/utils/print';
-import { exportXlsx } from '@/utils/xlsx';
-import { CSSProperties } from 'vue';
-import { Columns } from '@/components/table/types';
-import AddLeaveStockBatchTrackingForm from './add-leave-stock-batch-tracking-form.vue';
-import WorkStepApi from '@/api/work-step';
-import dayjs from 'dayjs';
-import CompanyApi from '@/api/company';
-import SalesSpuApi from '@/api/sales-spu.js';
-import ExportDetailForm from './export-detail-form.vue';
-import { DataTableCreateSummary } from 'naive-ui';
 defineOptions({ name: 'LeaveStockBatch' });
 const props = defineProps({
   productType: {
@@ -66,6 +66,127 @@ const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   form: { productType: props.productType, uniqueValues: [], code: null },
   isLoad: true,
 });
+const spuColumns = ref<Columns<Warehouse.LeaveStockBatchSpuDto>>([
+  {
+    key: 'key',
+    title: () => $t('common.index'),
+    align: 'center',
+    width: 60,
+    fixed: 'left',
+    render: (_, index) => index + 1,
+  },
+
+  {
+    key: 'salesSpuCode',
+    title: '销售产品代码',
+    width: 120,
+    align: 'center',
+    ellipsis: { tooltip: true },
+    vif: () => props.productType != ProductTypeEnum.Accessory,
+  },
+  {
+    key: 'salesSpuName',
+    title: '销售产品名称',
+    width: 120,
+    align: 'center',
+    ellipsis: { tooltip: true },
+    vif: () => props.productType != ProductTypeEnum.Accessory,
+  },
+  {
+    key: 'customerSpuCode',
+    title: '客人产品代码',
+    width: 120,
+    align: 'center',
+    ellipsis: { tooltip: true },
+    vif: () => props.productType != ProductTypeEnum.Accessory,
+  },
+  {
+    key: 'customerSpuBagNumber',
+    title: '客人产品镜袋编号',
+    width: 140,
+    align: 'center',
+    ellipsis: { tooltip: true },
+    vif: () => props.productType != ProductTypeEnum.Accessory,
+  },
+  {
+    key: 'brandCode',
+    title: '品牌代码',
+    width: 100,
+    align: 'center',
+    ellipsis: { tooltip: true },
+    vif: () => props.productType != ProductTypeEnum.Accessory,
+  },
+  {
+    key: 'brandName',
+    title: '品牌名称',
+    width: 100,
+    align: 'center',
+    ellipsis: { tooltip: true },
+    vif: () => props.productType != ProductTypeEnum.Accessory,
+  },
+  {
+    key: 'spuCode',
+    title: '产品代码',
+    width: 120,
+    align: 'center',
+    ellipsis: { tooltip: true },
+    vif: () => props.productType != ProductTypeEnum.Accessory,
+  },
+  {
+    key: 'spuName',
+    title: '产品名称',
+    width: 120,
+    align: 'center',
+    ellipsis: { tooltip: true },
+    vif: () => props.productType != ProductTypeEnum.Accessory,
+  },
+  {
+    key: 'supplierCode',
+    title: '供应商代码',
+    width: 100,
+    align: 'center',
+    ellipsis: { tooltip: true },
+  },
+  {
+    key: 'supplierName',
+    title: '供应商名称',
+    width: 120,
+    align: 'center',
+    ellipsis: { tooltip: true },
+  },
+  {
+    key: 'warehouseCode',
+    title: '仓库代码',
+    width: 100,
+    align: 'center',
+    ellipsis: { tooltip: true },
+  },
+  {
+    key: 'warehouseName',
+    title: '仓库名称',
+    width: 120,
+    align: 'center',
+    ellipsis: { tooltip: true },
+  },
+  {
+    key: 'qty',
+    title: '数量',
+    width: 100,
+    align: 'center',
+  },
+  {
+    key: 'leaveStockQty',
+    title: '已出库数量',
+    width: 100,
+    align: 'center',
+  },
+  {
+    key: 'billingQty',
+    title: '开单片数',
+    width: 100,
+    align: 'center',
+  },
+]);
 const getColumns = () => {
   let columns: Columns<Warehouse.LeaveStockBatchDto> = [];
   columns.push(
@@ -73,6 +194,25 @@ const getColumns = () => {
       type: 'selection',
       width: 30,
       fixed: 'left',
+    },
+    {
+      type: 'expand',
+      width: 30,
+      fixed: 'left',
+      renderExpand: row => {
+        if (row.id && !row.spus) {
+          loadSpus(row);
+        }
+        return (
+          <QTable
+            flexHeight={false}
+            style={{ width: '1200px' }}
+            data={row.spus ?? []}
+            rowKey={(spu: Warehouse.LeaveStockBatchSpuDto) => `${spu.leaveStockBatchId}-${spu.skuId}-${spu.warehouseId}-${spu.salesSpuId ?? 0}-${spu.customerSpuId ?? 0}`}
+            columns={spuColumns.value}
+          ></QTable>
+        );
+      },
     },
     {
       key: 'key',
@@ -333,96 +473,6 @@ const getColumns = () => {
       align: 'center',
       render: row => (!row.currentLeaveStockBatchTracking?.creationTime ? '' : dayjs(row.currentLeaveStockBatchTracking?.creationTime).format('YYYY-MM-DD HH:mm:ss:SSS')),
     },
-    {
-      key: 'salesSpuCode',
-      title: '销售产品代码',
-      width: 120,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.salesSpuCode,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    {
-      key: 'salesSpuName',
-      title: '销售产品名称',
-      width: 120,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.salesSpuName,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    {
-      key: 'salesSpuDescription',
-      title: '销售产品描述',
-      width: 120,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.salesSpuDescription,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    {
-      key: 'customerSpuCode',
-      title: '客人产品代码',
-      width: 120,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.customerSpuCode,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    {
-      key: 'customerSpuBagNumber',
-      title: '客人产品镜袋编号',
-      width: 120,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.customerSpuBagNumber,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    {
-      key: 'spuCode',
-      title: '产品代码',
-      width: 120,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.spuCode,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    {
-      key: 'warehouseCode',
-      title: '仓库代码',
-      width: 80,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.warehouseCode,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    // {
-    //   key: 'skuItems',
-    //   title: '产品列表',
-    //   width: 300,
-    //   align: 'center',
-    //   ellipsis: {
-    //     tooltip: true,
-    //   },
-    //   render: row => {
-    //     return row.skuItems;
-    //   },
-    //   vif: () => props.productType == ProductTypeEnum.Accessory,
-    // },
     {
       key: 'qty',
       title: '数量',
@@ -863,6 +913,11 @@ const showSkuInfoView = (id: number, qtyType?: QtyTypeEnum) => {
   LeaveStockBatchApi.getSkuInfos(id).then(res => {
     const request: Base.SkuInfoViewRequest = { qtyType, productType: props.productType, skuInfos: res.data };
     skuInfoViewRef.value.openDialog(request);
+  });
+};
+const loadSpus = (row: Warehouse.LeaveStockBatchDto) => {
+  LeaveStockBatchApi.getSpus(row.id ?? 0).then(res => {
+    row.spus = res.data;
   });
 };
 const billPrint = (id?: number) => {
