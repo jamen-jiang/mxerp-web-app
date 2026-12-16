@@ -6,7 +6,7 @@ import SpuStockActionLogApi from '@/api/spu-stock-action-log';
 import { ActionEnum, BusinessOrderTypeEnum, ProductTypeEnum, StockActionOrderTypeEnum } from '@/enums';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import SupplierApi from '@/api/supplier';
 import { $t } from '@/locales';
 import { Columns } from '@/components/table/types';
@@ -257,6 +257,7 @@ const getColumns = () => {
       title: '出入库时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.finishedTime),
     }
   );
   return columns;

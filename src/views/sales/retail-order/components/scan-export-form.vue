@@ -4,6 +4,7 @@ import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
 import { Columns } from '@/components/table/types';
 import dayjs from 'dayjs';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'ScanExportForm' });
 const initData = () => {
   let data = {
@@ -1170,6 +1171,7 @@ const exportExcel = async () => {
       title: '完成时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.finishedTime),
     },
     {
       key: 'remark',
@@ -1191,6 +1193,7 @@ const exportExcel = async () => {
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -1203,6 +1206,7 @@ const exportExcel = async () => {
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ];
   exportXlsx({ fileName: '散镜订单列表', columns: columns, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });

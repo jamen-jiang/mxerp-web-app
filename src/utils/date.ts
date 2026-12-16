@@ -35,3 +35,15 @@ export const endOfDay = (d?: number | string | Date) => {
 export const prevMonthDate = (number = 1) => {
   return dayjs().subtract(number, 'month').startOf('day').toDate();
 };
+
+/**
+ * 格式化日期时间为 yyyy-MM-dd HH:mm:ss
+ *
+ * @param d 日期（Date / 时间戳 / 字符串）
+ * @returns 格式化后的字符串，空值返回空字符串
+ */
+export const formatDateTime = (d?: number | string | Date | null) => {
+  if (d === null || d === undefined || d === '') return '';
+  const date = dayjs(d);
+  return date.isValid() ? date.format('YYYY-MM-DD HH:mm:ss') : String(d);
+};

@@ -4,6 +4,7 @@ import EndProductCodeConfigForm from './components/end-product-code-config-form.
 import EndProductCodeConfigApi from '@/api/end-product-code-config';
 import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'EndProductCodeConfig' });
 const initData = () => {
   let data = {};
@@ -72,6 +73,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -84,6 +86,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], category: null, code: null, degreesType: null },

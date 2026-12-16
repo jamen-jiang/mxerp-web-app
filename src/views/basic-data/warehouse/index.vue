@@ -4,6 +4,7 @@ import { license } from '@/constants/license';
 import WarehouseForm from './components/warehouse-form.vue';
 import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Warehouse' });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.WarehouseDto, BasicData.WarehouseRequest>({
   api: WarehouseApi.query,
@@ -97,6 +98,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -109,6 +111,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], code: null, name: null },

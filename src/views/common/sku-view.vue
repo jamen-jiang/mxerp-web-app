@@ -6,6 +6,7 @@ import { Columns } from '@/components/table/types';
 import { AttributeScopeEnum, ProductTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import { useAttributeStore, useDictionaryStore, useEnumStore } from '@/store/modules';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'SkuView' });
 const dictionaryStore = useDictionaryStore();
 const attributeStore = useAttributeStore();
@@ -233,6 +234,7 @@ const getColumns = () => {
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -245,6 +247,7 @@ const getColumns = () => {
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     }
   );
   return columns;

@@ -10,7 +10,7 @@ import StoreApi from '@/api/store';
 import SupplierApi from '@/api/supplier';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate, startOfDay } from '@/utils/date';
+import { endOfDay, prevMonthDate, startOfDay, formatDateTime } from '@/utils/date';
 import { print } from '@/utils/print';
 import BatchModifyForm from './batch-modify-form.vue';
 import BatchModifyCreationTimeForm from './batch-modify-creation-time-form.vue';
@@ -221,6 +221,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => '接单时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'deliveryOn',

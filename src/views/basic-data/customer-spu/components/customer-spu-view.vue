@@ -7,6 +7,7 @@ import CompanyApi from '@/api/company';
 import SalesSpuApi from '@/api/sales-spu';
 import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'CustomerSpu' });
 const props = defineProps({
   productType: {
@@ -146,6 +147,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -158,6 +160,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
     {
       key: 'operate',

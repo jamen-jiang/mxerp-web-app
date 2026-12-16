@@ -11,7 +11,7 @@ import { ActionEnum, BulkOrderStatusEnum, ProductTypeEnum, QtyTypeEnum } from '@
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import { useEventBus } from '@/utils/event-bus';
 import { exportXlsx } from '@/utils/xlsx';
 import SkuInfoView from '@/views/common/sku-info-view.vue';
@@ -219,6 +219,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => '接单时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'deliveryOn',

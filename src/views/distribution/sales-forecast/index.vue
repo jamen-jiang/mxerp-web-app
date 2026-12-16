@@ -8,6 +8,7 @@ import { useEnumStore } from '@/store/modules';
 import { $t } from '@/locales';
 import { Columns } from '@/components/table/types';
 import { NButton } from 'naive-ui';
+import { formatDateTime } from '@/utils/date';
 
 defineOptions({ name: 'SalesForecast' });
 
@@ -41,7 +42,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
           { default: () => row.number ?? '' }
         ),
     },
-    { key: 'launchDate', title: '上市日期', width: 120, align: 'center', render: row => row.launchDate },
+    { key: 'launchDate', title: '上市日期', width: 120, align: 'center', render: row => formatDateTime(row.launchDate) },
     { key: 'customerCode', title: '客户代码', width: 120, align: 'center', render: row => row.customerCode },
     { key: 'customerName', title: '客户名称', width: 200, align: 'center', ellipsis: { tooltip: true }, render: row => row.customerName },
     { key: 'projectName', title: '项目名称', width: 200, align: 'center', ellipsis: { tooltip: true }, render: row => row.projectName },
@@ -56,7 +57,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       align: 'center',
       render: row => enumStore.getLabel('SalesForecastStatusEnum', row.status),
     },
-    { key: 'creationTime', title: () => $t('Common.CreationTime'), width: 160, align: 'center' },
+    { key: 'creationTime', title: () => $t('Common.CreationTime'), width: 160, align: 'center', render: row => formatDateTime(row.creationTime) },
   ] as Columns<Distribution.SalesForecastDto>,
   searchColumns: () => [
     { type: 'Text', field: 'number', label: '预测单号' },

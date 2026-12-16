@@ -6,7 +6,7 @@ import StoreApi from '@/api/store';
 import { ProductTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { prevMonthDate, endOfDay } from '@/utils/date';
+import { prevMonthDate, endOfDay, formatDateTime } from '@/utils/date';
 defineOptions({ name: 'LeaveStockBatchBillView' });
 const dictionaryStore = useDictionaryStore();
 const enumStore = useEnumStore();
@@ -218,6 +218,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
   ],
   form: {

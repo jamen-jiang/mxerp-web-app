@@ -4,7 +4,7 @@ import ExternalRetailOrderTrackingForm from './components/external-retail-order-
 import ExternalRetailOrderTrackingApi from '@/api/external-retail-order-tracking';
 import DepartmentApi from '@/api/department';
 import EmployeeApi from '@/api/employee';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import RetailOrderWorkStepApi from '@/api/retail-order-work-step';
 import { useDictionaryStore } from '@/store/modules';
 import { $t } from '@/locales';
@@ -87,6 +87,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '操作时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'externalRetailOrderNumber',

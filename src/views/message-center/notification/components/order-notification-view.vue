@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
 import { license } from '@/constants/license';
 import NotificationApi from '@/api/notification';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import { useNotificationStore } from '@/store/modules/notification';
 import { $t } from '@/locales';
 import SendMessageForm from './send-message-form.vue';
@@ -72,6 +72,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       ellipsis: {
         tooltip: true,
       },
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'isRead',

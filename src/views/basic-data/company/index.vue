@@ -8,6 +8,7 @@ import { useEnumStore } from '@/store/modules';
 import { Columns } from '@/components/table/types';
 import { exportXlsx } from '@/utils/xlsx';
 import { useEventBus } from '@/utils/event-bus';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Company' });
 useEventBus('company-change', () => refresh());
 const { routerPush } = useRouterPush();
@@ -211,6 +212,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -223,6 +225,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: {

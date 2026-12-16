@@ -94,7 +94,7 @@ declare namespace Warehouse {
     reversalQty?: number | null;
     //originalQty?: number | null;
     status?: string;
-    //finishedTime?: Date | null;
+    finishedTime?: Date | null;
     remark?: string | null;
     skuInfos: Array<EnterStockOrderItemDto>;
     auditLogs?: Array<LogCenter.AuditLogDto>;
@@ -138,7 +138,8 @@ declare namespace Warehouse {
     qty?: number | null;
     reversalQty?: number | null;
     status?: string;
-    //finishedTime?: Date | null;
+    checkedTime?: Date | null;
+    finishedTime?: Date | null;
     remark?: string | null;
     skuInfos: Array<LeaveStockOrderItemDto>;
     auditLogs?: Array<LogCenter.AuditLogDto>;
@@ -311,9 +312,10 @@ declare namespace Warehouse {
     leaveStockQty?: number | null;
     isPrinted?: boolean;
     status?: string;
+    finishedTime?: Date | null;
     remark?: string | null;
     skuInfos: Array<LeaveStockBatchItemDto>;
-    spus?: Array<LeaveStockBatchSpuDto>;
+    leaveStockBatchSpus?: Array<LeaveStockBatchSpuDto>;
     leaveStockBatchWorkSteps?: Array<LeaveStockBatchWorkStepDto>;
     workStepIds?: Array<number> | null;
     leaveStockBatchTrackings?: Array<LeaveStockBatchTrackingDto>;

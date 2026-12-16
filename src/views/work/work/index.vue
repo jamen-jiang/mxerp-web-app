@@ -6,7 +6,7 @@ import { ActionEnum, WorkBusinessTypeEnum, WorkTypeEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import HandleForm from './components/handle-form.vue';
 import { useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Work' });
 const { routerPush } = useRouterPush();
 const props = defineProps({
@@ -125,6 +125,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '申请时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     // {
     //   key: 'lastModifier',

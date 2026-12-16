@@ -6,7 +6,7 @@ import { ActionEnum, BusinessOrderTypeEnum, LeaveStockOrderStatusEnum, QtyTypeEn
 import LeaveStockOrderApi from '@/api/leave-stock-order';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import SupplierApi from '@/api/supplier';
 import { $t } from '@/locales';
 import GenerateRedLeaveStockOrderForm from './generate-red-leave-stock-order-form.vue';
@@ -216,12 +216,14 @@ const getColumns = () => {
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'checkedTime',
       title: '完成时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.checkedTime),
     },
     {
       key: 'operate',

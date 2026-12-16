@@ -6,6 +6,7 @@ import UserApi from '@/api/user';
 import { $t } from '@/locales';
 import RankApi from '@/api/rank';
 import CompanyApi from '@/api/company';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'User' });
 const initData = () => {
   let data = {
@@ -118,6 +119,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -130,6 +132,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], companyId: null, departmentId: null, postId: null, rankId: 0, name: null, userName: null, email: null },

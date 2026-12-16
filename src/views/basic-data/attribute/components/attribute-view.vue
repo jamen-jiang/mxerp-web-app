@@ -6,6 +6,7 @@ import { ActionEnum } from '@/enums';
 import { $t } from '@/locales';
 import { useEnumStore } from '@/store/modules';
 import { useEventBus } from '@/utils/event-bus';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Attribute' });
 useEventBus('attribute-change', () => refresh());
 const props = defineProps({
@@ -176,6 +177,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -188,6 +190,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: {

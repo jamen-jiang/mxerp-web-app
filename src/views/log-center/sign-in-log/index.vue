@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
 import SignInLogApi from '@/api/sign-in-log';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import { useEnumStore, useRefStore } from '@/store/modules';
 import { $t } from '@/locales';
 defineOptions({ name: 'SignInLog' });
@@ -74,12 +74,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '开始时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.startedTime),
     },
     {
       key: 'endedTime',
       title: '结束时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.endedTime),
     },
     {
       key: 'elapsedMilliseconds',

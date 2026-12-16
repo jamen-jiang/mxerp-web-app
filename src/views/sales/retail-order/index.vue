@@ -14,7 +14,7 @@ import { ActionEnum, ProcessTypeEnum, ProductTypeEnum, RetailOrderStatusEnum } f
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import { print } from '@/utils/print';
 import { exportXlsx } from '@/utils/xlsx';
 import dayjs from 'dayjs';
@@ -974,6 +974,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '完成时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.finishedTime),
     },
     {
       key: 'remark',
@@ -995,6 +996,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -1007,6 +1009,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: {

@@ -5,6 +5,7 @@ import RetailOrderWorkStepApi from '@/api/retail-order-work-step';
 import { useDictionaryStore } from '@/store/modules';
 import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx.js';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'RetailOrderWorkStep' });
 const dictionaryStore = useDictionaryStore();
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.RetailOrderWorkStepDto, BasicData.RetailOrderWorkStepRequest>({
@@ -90,6 +91,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -102,6 +104,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], code: null, name: null },

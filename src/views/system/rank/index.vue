@@ -4,6 +4,7 @@ import RankForm from './components/rank-form.vue';
 import RankApi from '@/api/rank';
 import { $t } from '@/locales';
 import { NFlex } from 'naive-ui';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Rank' });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<System.RankDto, Base.PagedResultRequestDto>({
   api: RankApi.query,
@@ -51,6 +52,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -63,6 +65,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
     {
       key: 'operate',

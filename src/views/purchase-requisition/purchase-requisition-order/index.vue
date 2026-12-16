@@ -4,7 +4,7 @@ import { ActionEnum, ProductTypeEnum, PurchaseRequisitionOrderStatusEnum } from 
 import PurchaseRequisitionOrderApi from '@/api/purchase-requisition-order';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import { $t } from '@/locales';
 import { Columns } from '@/components/table/types';
 import CompanyApi from '@/api/company';
@@ -231,6 +231,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     // {
     //   key: 'operate',
@@ -411,6 +412,7 @@ const itemColumns = ref<Columns<PurchaseRequisition.PurchaseRequisitionOrderItem
     title: '要求交期',
     width: 160,
     align: 'center',
+    render: row => (row.mustDeliveryOn ? formatDateTime(row.mustDeliveryOn).slice(0, 10) : ''),
   },
   {
     key: 'deliveryAddress',
@@ -427,6 +429,7 @@ const itemColumns = ref<Columns<PurchaseRequisition.PurchaseRequisitionOrderItem
     title: '预计交期',
     width: 160,
     align: 'center',
+    render: row => (row.deliveryOn ? formatDateTime(row.deliveryOn).slice(0, 10) : ''),
   },
   {
     key: 'isFirst',

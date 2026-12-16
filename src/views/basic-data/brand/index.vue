@@ -4,6 +4,7 @@ import BrandForm from './components/brand-form.vue';
 import BrandApi from '@/api/brand';
 import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Brand' });
 const initData = () => {
   let data = {};
@@ -63,6 +64,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -75,6 +77,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], code: null, name: null },

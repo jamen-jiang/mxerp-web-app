@@ -6,6 +6,7 @@ import NotificationEventApi from '@/api/notification-event';
 import { useEnumStore } from '@/store/modules';
 import { NotificationEventOrderTypeEnum } from '@/enums';
 import { $t } from '@/locales';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'NotificationEvent' });
 const enumStore = useEnumStore();
 const initData = () => {
@@ -120,6 +121,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -132,6 +134,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
 });

@@ -9,6 +9,7 @@ import SalesSpuApi from '@/api/sales-spu.js';
 import { ProductTypeEnum } from '@/enums/index.js';
 import SpuApi from '@/api/spu.js';
 import WarehouseApi from '@/api/warehouse.js';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'SalesSpuOtherAssignItem' });
 const initData = () => {
   let data = {
@@ -173,6 +174,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -185,6 +187,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: {

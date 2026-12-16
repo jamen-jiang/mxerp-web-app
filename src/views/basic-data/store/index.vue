@@ -8,6 +8,7 @@ import CompanyApi from '@/api/company';
 import { useRouterPush } from '@/hooks/common/router';
 import { ActionEnum } from '@/enums';
 import { useEventBus } from '@/utils/event-bus';
+import { formatDateTime } from '@/utils/date';
 const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 defineOptions({ name: 'Store' });
@@ -253,6 +254,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -265,6 +267,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: {

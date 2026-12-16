@@ -1,12 +1,13 @@
 <script lang="tsx" setup>
-import { license } from '@/constants/license';
-import DepartmentForm from './components/department-form.vue';
-import DepartmentTree from '@/views/common/department-tree.vue';
-import DepartmentApi from '@/api/department';
-import { NFlex } from 'naive-ui';
-import { $t } from '@/locales';
 import CompanyApi from '@/api/company';
+import DepartmentApi from '@/api/department';
+import { license } from '@/constants/license';
+import { $t } from '@/locales';
+import { formatDateTime } from '@/utils/date';
 import { exportXlsx } from '@/utils/xlsx.js';
+import DepartmentTree from '@/views/common/department-tree.vue';
+import { NFlex } from 'naive-ui';
+import DepartmentForm from './components/department-form.vue';
 defineOptions({ name: 'Department' });
 const initData = () => {
   let data = {
@@ -53,6 +54,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       ellipsis: {
         tooltip: true,
       },
+      fixed: 'left',
     },
     {
       key: 'companyName',
@@ -125,6 +127,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -137,6 +140,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
     {
       key: 'operate',

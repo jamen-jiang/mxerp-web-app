@@ -3,6 +3,7 @@ import { license } from '@/constants/license';
 import JobForm from './components/job-form.vue';
 import JobApi from '@/api/job';
 import { $t } from '@/locales';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Job' });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Job.JobDto, Job.JobRequest>({
   api: JobApi.query,
@@ -66,6 +67,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       ellipsis: {
         tooltip: true,
       },
+      render: row => formatDateTime(row.nextTime),
     },
     {
       key: 'remark',
@@ -99,6 +101,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -111,6 +114,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
     {
       key: 'operate',

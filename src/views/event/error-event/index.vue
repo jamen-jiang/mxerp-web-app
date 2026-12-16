@@ -5,6 +5,7 @@ import { NTag } from 'naive-ui';
 import ErrorEventApi from '@/api/error-event';
 import { useEnumStore } from '@/store/modules';
 import { $t } from '@/locales';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'ErrorEvent' });
 const enumStore = useEnumStore();
 const initData = () => {
@@ -112,6 +113,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -124,6 +126,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
 });

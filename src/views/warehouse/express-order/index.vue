@@ -5,6 +5,7 @@ import ExpressOrderApi from '@/api/express-order';
 import { $t } from '@/locales';
 import { Columns } from '@/components/table/types';
 import { exportXlsx } from '@/utils/xlsx.js';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'ExpressOrder' });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.ExpressOrderDto, Warehouse.ExpressOrderRequest>({
   api: ExpressOrderApi.query,
@@ -61,6 +62,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -73,6 +75,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], number: null, customerCode: null },

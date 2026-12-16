@@ -5,6 +5,7 @@ import LensApi from '@/api/lens';
 import SupplierApi from '@/api/supplier';
 import { useAuthStore } from '@/store/modules';
 import { $t } from '@/locales';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Lens' });
 const authStore = useAuthStore();
 const initData = () => {
@@ -306,6 +307,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -318,6 +320,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], code: null, name: null, creator: null, creationTimeStart: null, creationTimeEnd: null, supplierCode: null },

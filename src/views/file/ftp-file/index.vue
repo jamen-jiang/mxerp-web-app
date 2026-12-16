@@ -3,6 +3,7 @@ import { license } from '@/constants/license';
 import FtpFileApi from '@/api/ftp-file';
 import ImportForm from './components/import-form.vue';
 import { $t } from '@/locales';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'OrderFile' });
 const initData = () => {
   let data = {};
@@ -71,6 +72,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
   ],
   form: { uniqueValues: [], path: null, fileName: null },

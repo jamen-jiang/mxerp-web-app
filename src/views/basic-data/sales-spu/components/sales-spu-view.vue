@@ -12,6 +12,7 @@ import { $t } from '@/locales';
 import SpuApi from '@/api/spu';
 import { exportXlsx } from '@/utils/xlsx';
 import { useEventBus } from '@/utils/event-bus';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'SalesSpu' });
 useEventBus('sales-spu-change', () => refresh());
 const props = defineProps({
@@ -192,6 +193,7 @@ const getColumns = () => {
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -204,6 +206,7 @@ const getColumns = () => {
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
     {
       key: 'operate',

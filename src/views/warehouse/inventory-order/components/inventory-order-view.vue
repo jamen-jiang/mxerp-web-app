@@ -7,7 +7,7 @@ import { license } from '@/constants/license';
 import { ActionEnum, InventoryOrderStatusEnum, ProductTypeEnum, QtyTypeEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import SupplierApi from '@/api/supplier';
 import { $t } from '@/locales';
 import SpuApi from '@/api/spu';
@@ -159,6 +159,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '完成时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.finishedTime),
     },
     {
       key: 'remark',
@@ -180,6 +181,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
   ],
   form: {

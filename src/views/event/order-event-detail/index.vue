@@ -10,6 +10,7 @@ import { ActionEnum, OrderEventOrderTypeEnum } from '@/enums/index.js';
 import DepartmentApi from '@/api/department.js';
 import { toTree } from '@/utils/array';
 import OrdereventItemForm from './components/order-event-item-form.vue';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'OrderEventDetail' });
 const enumStore = useEnumStore();
 const route = useRoute();
@@ -93,6 +94,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -105,6 +107,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
 });

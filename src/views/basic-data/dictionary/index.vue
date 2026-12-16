@@ -5,6 +5,7 @@ import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { ActionEnum } from '@/enums/index.js';
 import { useEventBus } from '@/utils/event-bus';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Dictionary' });
 useEventBus('company-change', () => refresh());
 const { routerPush } = useRouterPush();
@@ -64,6 +65,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -76,6 +78,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], name: null, category: null },

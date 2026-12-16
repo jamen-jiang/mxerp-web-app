@@ -11,6 +11,7 @@ import { exportXlsx } from '@/utils/xlsx';
 import SalesSpuApi from '@/api/sales-spu';
 import CompanyApi from '@/api/company';
 import { useEventBus } from '@/utils/event-bus';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'SalesSku' });
 useEventBus('sales-sku-change', () => refresh());
 const props = defineProps({
@@ -147,6 +148,7 @@ const getColumns = () => {
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -159,6 +161,7 @@ const getColumns = () => {
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     }
   );
   return columns;

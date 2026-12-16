@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
 import { license } from '@/constants/license';
 import EmailApi from '@/api/email';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import EmailForm from './components/email-form.vue';
 import { useRefStore } from '@/store/modules';
 import { $t } from '@/locales';
@@ -112,6 +112,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       ellipsis: {
         tooltip: true,
       },
+      render: row => formatDateTime(row.sendedOn),
     },
     {
       key: 'isSuccess',

@@ -4,6 +4,7 @@ import SerialNumberForm from './components/serial-number-form.vue';
 import SerialNumberApi from '@/api/serial-number';
 import { useEnumStore } from '@/store/modules';
 import { $t } from '@/locales';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'SerialNumber' });
 const enumStore = useEnumStore();
 const initData = () => {
@@ -169,6 +170,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -181,6 +183,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], type: null },

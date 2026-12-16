@@ -10,6 +10,7 @@ import { useRoute } from 'vue-router';
 import GenerateLeaveStockBatchForm from './components/generate-leave-stock-batch-form.vue';
 // import GeneratePurchaseBatchForm from './components/generate-purchase-batch-form.vue';
 import PurchaseRequisitionOrderApi from '@/api/purchase-requisition-order';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'BulkOrderItemBatch' });
 const dictionaryStore = useDictionaryStore();
 const route = useRoute();
@@ -119,6 +120,7 @@ const leaveStockBatchTable = reactive(
         title: '完成时间',
         width: 160,
         align: 'center',
+        render: row => formatDateTime(row.finishedTime),
       },
       {
         key: 'remark',
@@ -140,6 +142,7 @@ const leaveStockBatchTable = reactive(
         title: () => $t('Common.CreationTime'),
         width: 160,
         align: 'center',
+        render: row => formatDateTime(row.creationTime),
       },
       {
         key: 'operate',
@@ -246,6 +249,7 @@ const purchaseBatchTable = reactive(
         title: '完成时间',
         width: 160,
         align: 'center',
+        render: row => formatDateTime(row.finishedTime),
       },
       {
         key: 'remark',
@@ -267,6 +271,7 @@ const purchaseBatchTable = reactive(
         title: () => $t('Common.CreationTime'),
         width: 160,
         align: 'center',
+        render: row => formatDateTime(row.creationTime),
       },
       {
         key: 'operate',

@@ -5,6 +5,7 @@ import { license } from '@/constants/license';
 import PostApi from '@/api/post';
 import { $t } from '@/locales';
 import RankApi from '@/api/rank';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Post' });
 const initData = () => {
   let data = {
@@ -112,6 +113,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -124,6 +126,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], companyId: null, departmentId: null, rankId: 0, name: null },

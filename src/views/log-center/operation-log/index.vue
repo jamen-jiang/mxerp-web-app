@@ -2,7 +2,7 @@
 import OperationLogApi from '@/api/operation-log';
 import { $t } from '@/locales';
 import { useRefStore } from '@/store/modules';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 defineOptions({ name: 'OperationLog' });
 const initData = () => {
   let data = {
@@ -61,12 +61,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '开始时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.startedTime),
     },
     {
       key: 'endedTime',
       title: '结束时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.endedTime),
     },
     {
       key: 'elapsedMilliseconds',

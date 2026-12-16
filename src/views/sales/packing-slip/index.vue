@@ -5,7 +5,7 @@ import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
 import StoreApi from '@/api/store';
 import { print } from '@/utils/print';
-import { endOfDay, startOfDay } from '@/utils/date';
+import { endOfDay, startOfDay, formatDateTime } from '@/utils/date';
 import ScanAddAndPrintForm from './components/scan-add-and-print-form.vue';
 import ScanAddForm from './components/scan-add-form.vue';
 import ScanRemoveForm from './components/scan-remove-form.vue';
@@ -57,6 +57,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '出货时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.deliveredOn),
     },
     {
       key: 'cartonNo',
@@ -999,6 +1000,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -1011,6 +1013,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: {

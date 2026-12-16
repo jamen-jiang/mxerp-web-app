@@ -4,6 +4,7 @@ import PositionForm from './components/position-form.vue';
 import PositionApi from '@/api/position';
 import { $t } from '@/locales';
 import { exportXlsx } from '@/utils/xlsx';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Position' });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.PositionDto, BasicData.PositionRequest>({
   api: PositionApi.query,
@@ -110,6 +111,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -122,6 +124,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], code: null, name: null },

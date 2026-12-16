@@ -8,7 +8,7 @@ import PurchaseOrderApi from '@/api/purchase-order';
 import { print } from '@/utils/print';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import SupplierApi from '@/api/supplier';
 import { $t } from '@/locales';
 import SpuApi from '@/api/spu';
@@ -285,6 +285,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '收货时间',
       width: 160,
       align: 'center',
+      render: row => (row.deliveryOn ? formatDateTime(row.deliveryOn).slice(0, 10) : ''),
     },
     {
       key: 'deliveryer',
@@ -374,6 +375,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     // {
     //   key: 'operate',

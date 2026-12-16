@@ -2,7 +2,7 @@
 import { ActionEnum, BusinessOrderTypeEnum, ProductTypeEnum } from '@/enums';
 import CompanyApi from '@/api/company';
 import { useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import LeaveWarehouseOrderItemApi from '@/api/leave-warehouse-order-item';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
@@ -367,6 +367,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '开单时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'printer',
@@ -379,6 +380,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.PrintedTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.printedTime),
     },
   ],
   form: {

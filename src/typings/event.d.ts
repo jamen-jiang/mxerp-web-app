@@ -18,6 +18,8 @@ declare namespace Event {
     remark?: string | null;
     companies?: Array<BasicData.CompanyDto> | null;
     companyIds?: Array<number> | null;
+    creationTime?: Date | null;
+    lastModificationTime?: Date | null;
   }
   export interface ErrorEventDto extends Base.AuditedEntityDto {
     type?: string | null;

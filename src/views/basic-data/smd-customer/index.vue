@@ -2,6 +2,7 @@
 import { license } from '@/constants/license';
 import SMDCustomerApi from '@/api/smd-customer';
 import { $t } from '@/locales';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'SMDCustomer' });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<BasicData.SMDCustomerDto, BasicData.SMDCustomerRequest>({
   api: SMDCustomerApi.query,
@@ -299,6 +300,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       ellipsis: {
         tooltip: true,
       },
+      render: row => formatDateTime(row.deliveryDate),
     },
     {
       key: 'deliveryTimeSpan',
@@ -434,6 +436,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       ellipsis: {
         tooltip: true,
       },
+      render: row => formatDateTime(row.senderDate),
     },
     {
       key: 'signForSMSNotification',
@@ -536,6 +539,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -548,6 +552,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], code: null },

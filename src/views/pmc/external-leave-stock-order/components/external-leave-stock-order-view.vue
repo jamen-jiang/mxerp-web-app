@@ -15,6 +15,7 @@ import { $t } from '@/locales';
 import SpuApi from '@/api/spu';
 import { exportXlsx } from '@/utils/xlsx';
 import CompanyApi from '@/api/company';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'ExternalLeaveStockOrder' });
 const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
@@ -236,6 +237,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       ellipsis: {
         tooltip: true,
       },
+      render: row => formatDateTime(row.orderOn),
     },
     {
       key: 'deliveryOn',
@@ -533,6 +535,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '完成时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.finishedTime),
     },
     {
       key: 'remark',
@@ -554,6 +557,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
   ],
   form: {

@@ -5,6 +5,7 @@ import AppApi from '@/api/app';
 import { AppTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import { NFlex } from 'naive-ui';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'App' });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<System.AppDto, Base.PagedResultRequestDto>({
   api: AppApi.query,
@@ -169,6 +170,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -181,6 +183,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
     {
       key: 'operate',

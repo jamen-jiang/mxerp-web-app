@@ -86,6 +86,7 @@ declare namespace Purchase {
     pendingLeaveStockQty?: number | null;
     canLeaveStockQty?: number | null;
     status?: string;
+    finishedTime?: Date | null;
     remark?: string | null;
     skuInfos: Array<PurchaseBatchItemDto>;
     auditLogs?: Array<LogCenter.AuditLogDto>;

@@ -5,6 +5,7 @@ import Privilege from '@/views/system/privilege/index.vue';
 import { MasterEnum } from '@/enums';
 import RoleApi from '@/api/role';
 import { $t } from '@/locales';
+import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'Role' });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<System.RoleDto, System.RoleRequest>({
   api: RoleApi.query,
@@ -53,6 +54,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     },
     {
       key: 'lastModifier',
@@ -65,6 +67,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: () => $t('Common.LastModificationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.lastModificationTime),
     },
   ],
   form: { uniqueValues: [], name: null },

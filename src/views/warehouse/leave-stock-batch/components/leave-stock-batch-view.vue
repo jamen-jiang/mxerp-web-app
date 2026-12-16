@@ -13,7 +13,7 @@ import { ActionEnum, BusinessOrderTypeEnum, LeaveStockBatchStatusEnum, ProductTy
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import { print } from '@/utils/print';
 import { exportXlsx } from '@/utils/xlsx';
 import SkuInfoView from '@/views/common/sku-info-view.vue';
@@ -200,18 +200,29 @@ const getColumns = () => {
       width: 30,
       fixed: 'left',
       renderExpand: row => {
-        if (row.id && !row.spus) {
-          loadSpus(row);
-        }
         return (
           <QTable
+            bordered={false}
             flexHeight={false}
             style={{ width: '1200px' }}
-            data={row.spus ?? []}
+            data={row.leaveStockBatchSpus ?? []}
             rowKey={(spu: Warehouse.LeaveStockBatchSpuDto) => `${spu.leaveStockBatchId}-${spu.skuId}-${spu.warehouseId}-${spu.salesSpuId ?? 0}-${spu.customerSpuId ?? 0}`}
             columns={spuColumns.value}
           ></QTable>
         );
+        // if (row.id && !row.spus) {
+        //   loadSpus(row);
+        // }
+        // return (
+        //   <QTable
+        //     bordered={false}
+        //     flexHeight={false}
+        //     style={{ width: '1200px' }}
+        //     data={row.spus ?? []}
+        //     rowKey={(spu: Warehouse.LeaveStockBatchSpuDto) => `${spu.leaveStockBatchId}-${spu.skuId}-${spu.warehouseId}-${spu.salesSpuId ?? 0}-${spu.customerSpuId ?? 0}`}
+        //     columns={spuColumns.value}
+        //   ></QTable>
+        // );
       },
     },
     {
@@ -544,6 +555,7 @@ const getColumns = () => {
       title: '完成时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.finishedTime),
     },
     {
       key: 'remark',
@@ -565,6 +577,7 @@ const getColumns = () => {
       title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.creationTime),
     }
   );
   return columns;
@@ -915,11 +928,6 @@ const showSkuInfoView = (id: number, qtyType?: QtyTypeEnum) => {
     skuInfoViewRef.value.openDialog(request);
   });
 };
-const loadSpus = (row: Warehouse.LeaveStockBatchDto) => {
-  LeaveStockBatchApi.getSpus(row.id ?? 0).then(res => {
-    row.spus = res.data;
-  });
-};
 const billPrint = (id?: number) => {
   action(id, async (ids: Array<number>) => {
     await LeaveStockBatchApi.exportPickingBill(ids).then(res => {
@@ -973,6 +981,7 @@ onMounted(async () => {
       </q-tabs>
     </template>
     <q-table
+      default-expand-all
       :row-key="rowKey"
       :data="data"
       :columns="tableColumns"

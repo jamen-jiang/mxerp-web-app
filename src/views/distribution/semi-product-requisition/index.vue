@@ -8,6 +8,7 @@ import { useEnumStore } from '@/store/modules';
 import { $t } from '@/locales';
 import { Columns } from '@/components/table/types';
 import { NButton } from 'naive-ui';
+import { formatDateTime } from '@/utils/date';
 
 defineOptions({ name: 'SemiProductRequisition' });
 
@@ -47,7 +48,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     { key: 'applicant', title: '申请人', width: 120, align: 'center', render: row => row.applicant },
     { key: 'applicationRegion', title: '申请区域', width: 120, align: 'center', render: row => row.applicationRegion },
     { key: 'storageRegion', title: '存储区域', width: 120, align: 'center', render: row => row.storageRegion },
-    { key: 'requestDeliveryDate', title: '要求交期', width: 120, align: 'center', render: row => row.requestDeliveryDate },
+    { key: 'requestDeliveryDate', title: '要求交期', width: 120, align: 'center', render: row => formatDateTime(row.requestDeliveryDate) },
     { key: 'totalForecast', title: '预测总数', width: 100, align: 'center', render: row => row.totalForecast ?? 0 },
     { key: 'itemCount', title: '明细数', width: 90, align: 'center', render: row => row.itemCount ?? 0 },
     {
@@ -57,7 +58,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       align: 'center',
       render: row => enumStore.getLabel('SemiProductRequisitionStatusEnum', row.status),
     },
-    { key: 'creationTime', title: () => $t('Common.CreationTime'), width: 160, align: 'center' },
+    { key: 'creationTime', title: () => $t('Common.CreationTime'), width: 160, align: 'center', render: row => formatDateTime(row.creationTime) },
   ] as Columns<Distribution.SemiProductRequisitionDto>,
   searchColumns: () => [
     { type: 'Text', field: 'number', label: '申请单号' },

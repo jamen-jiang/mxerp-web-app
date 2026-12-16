@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
 import CommandLogApi from '@/api/command-log';
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import { useRefStore } from '@/store/modules';
 import { $t } from '@/locales';
 
@@ -62,12 +62,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '开始时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.startedTime),
     },
     {
       key: 'endedTime',
       title: '结束时间',
       width: 160,
       align: 'center',
+      render: row => formatDateTime(row.endedTime),
     },
     {
       key: 'elapsedMilliseconds',

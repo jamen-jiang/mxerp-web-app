@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-import { endOfDay, prevMonthDate } from '@/utils/date';
+import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import SystemLogApi from '@/api/system-log';
 import { useRefStore } from '@/store/modules';
 import { $t } from '@/locales';
@@ -39,6 +39,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       ellipsis: {
         tooltip: true,
       },
+      render: row => formatDateTime(row.timeStamp),
     },
     {
       key: 'message',
