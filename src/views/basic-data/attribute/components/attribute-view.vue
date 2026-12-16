@@ -194,7 +194,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     productType: props.productType,
     scope: '',
     code: null,
@@ -339,7 +339,7 @@ const action = (id: number | undefined, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择属性!');
       return undefined;
@@ -360,7 +360,7 @@ onMounted(async () => {
         <n-tab v-for="item in state.attributeScopeDict" :tab="$t(`AttributeScopeEnum.${item.value}`)" :name="item.value" />
       </q-tabs>
     </template>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.Attribute.System_Attribute_Add" @click="add">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.Attribute.System_Attribute_Modify" split @click="edit()">{{ $t('common.modify') }}</q-button>

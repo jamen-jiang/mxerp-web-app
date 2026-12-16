@@ -2,7 +2,7 @@ import { setupVueRootValidator } from 'vite-plugin-vue-transition-root-validator
 import { createApp } from 'vue';
 import App from './App.vue';
 import { getLocale, setupI18n } from './locales';
-import { setupDayjs, setupIconifyOffline, setupLoading, setupNProgress, setupVMdEditor } from './plugins';
+import { setupAppErrorHandle, setupDayjs, setupIconifyOffline, setupLoading, setupNProgress, setupVMdEditor } from './plugins';
 import './plugins/assets';
 import { setupRouter } from './router';
 import { setupStore } from './store';
@@ -18,6 +18,8 @@ async function setupApp() {
   setupDayjs();
 
   const app = createApp(App);
+
+  setupAppErrorHandle(app);
 
   setupStore(app);
 

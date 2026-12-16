@@ -31,7 +31,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: state.productType, uniqueValues: [], code: null },
+  form: { productType: state.productType, uniqueKeys: [], code: null },
   isLoad: false,
 });
 const getColumns = () => {
@@ -258,7 +258,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   rowKey: row => row.id ?? 0,
   tableColumns: getColumns(),
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     productType: ProductTypeEnum.EndProduct,
     spuId: null,
     opc: null,
@@ -339,15 +339,15 @@ const init = async () => {
 //   //useStore.window.windowSingleAdd('查看权限（' + row.name + '）', 'Privilege', '', params, undefined, 300, 600);
 // };
 const save = () => {
-  if (form.value.uniqueValues.length <= 0) {
+  if (form.value.uniqueKeys.length <= 0) {
     window.$message?.error('请选择Sku!');
     return;
   }
-  if (form.value.uniqueValues.length > 1) {
+  if (form.value.uniqueKeys.length > 1) {
     window.$message?.error('只能选择一个Sku!');
     return;
   }
-  const row = data.value?.find(x => x.id == form.value.uniqueValues[0]);
+  const row = data.value?.find(x => x.id == form.value.uniqueKeys[0]);
   emits('choose', row);
   closeDialog();
 };
@@ -370,7 +370,7 @@ defineExpose({
       :data="data"
       :columns="tableColumns"
       :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueValues"
+      v-model:checked-row-keys="form.uniqueKeys"
       :search-form-props="searchFormProps"
       height="100%"
     ></q-table>

@@ -147,7 +147,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
   ],
-  form: { uniqueValues: [], name: null },
+  form: { uniqueKeys: [], name: null },
   searchColumns: () => [
     {
       type: 'Text',
@@ -209,7 +209,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择任务!');
       return undefined;
@@ -221,7 +221,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.Job.System_Job_Add" @click="add">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.Job.System_Job_Modify" @click="edit()">{{ $t('common.modify') }}</q-button>

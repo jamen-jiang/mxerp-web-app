@@ -49,31 +49,31 @@ const state = reactive(initData());
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   isLoad: true,
 });
 const spuRProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const spuLProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], code: null },
   isLoad: true,
 });
 // const salesLensRProps = useSelect<BasicData.SalesLensResponse, BasicData.GetBasicSalesLensesRequest>({
 //   api: SalesLensApi.getBasicSalesLenses,
 //   searchValue: 'code',
-//   form: { uniqueValues: [], productType: ProductTypeEnum.EndProduct, customerId: null, code: null },
+//   form: { uniqueKeys: [], productType: ProductTypeEnum.EndProduct, customerId: null, code: null },
 //   isLoad: true,
 // });
 // const salesLensLProps = useSelect<BasicData.SalesLensResponse, BasicData.GetBasicSalesLensesRequest>({
 //   api: SalesLensApi.getBasicSalesLenses,
 //   searchValue: 'code',
-//   form: { uniqueValues: [], productType: ProductTypeEnum.EndProduct, customerId: null, code: null },
+//   form: { uniqueKeys: [], productType: ProductTypeEnum.EndProduct, customerId: null, code: null },
 //   isLoad: true,
 // });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.RetailOrderDto, Sales.RetailOrderRequest>({
@@ -1013,7 +1013,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     group: route.query.group as string | null,
     notInIds: [],
     number: null,
@@ -1443,7 +1443,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择散镜订单!');
       return undefined;
@@ -1452,7 +1452,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   callBack(ids);
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '散镜订单列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '散镜订单列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportSimpleExcel = async () => {
   const simpleTableColumns: Columns<Sales.RetailOrderDto> = [
@@ -1593,7 +1593,7 @@ const exportSimpleExcel = async () => {
       },
     },
   ];
-  exportXlsx({ fileName: '散镜订单简单列表', columns: simpleTableColumns, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '散镜订单简单列表', columns: simpleTableColumns, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportYjjdk = (id?: number) => {
   action(id, (ids: Array<number>) => {
@@ -1669,7 +1669,7 @@ onMounted(async () => {
       :data="data"
       :columns="tableColumns"
       :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueValues"
+      v-model:checked-row-keys="form.uniqueKeys"
       :search-form-props="searchFormProps"
       :summary="summaryColumns"
     >

@@ -1,8 +1,8 @@
 import { SearchFormProps } from '@/components/search-form/types';
 import { simplyOmit } from '@/utils/simplyOmit';
-import { dataTableProps, DataTableSize } from 'naive-ui';
+import { dataTableProps } from 'naive-ui';
+import { TableColumn } from 'naive-ui/es/data-table/src/interface';
 import { ExtractPublicPropsTypes } from '../../utils';
-import { TableBaseColumn, TableColumn } from 'naive-ui/es/data-table/src/interface';
 export type Column<T = any> = TableColumn<T> & {
   vif?: boolean | (() => boolean);
   exportRender?: (row: T, rowIndex: number) => any; // 用于导出（优先使用）

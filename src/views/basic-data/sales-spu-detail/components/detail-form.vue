@@ -25,7 +25,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: state.productType, uniqueValues: [], code: null },
+  form: { productType: state.productType, uniqueKeys: [], code: null },
   updateValue: (val?: number) => {
     let spu = spuProps.options.value.find(x => x.id == val);
     state.form.spuCode = spu?.code;

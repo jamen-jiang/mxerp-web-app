@@ -153,16 +153,7 @@ class Request {
             message = '连接服务器失败';
           }
         }
-        window.$message?.error(message);
-        return Promise.reject(
-          new AxiosError(
-            message,
-            String(error.code ?? error.response?.status ?? ''),
-            error.config,
-            error.request,
-            error.response,
-          ),
-        );
+        return Promise.reject(new AxiosError(message, String(error.code ?? error.response?.status ?? ''), error.config, error.request, error.response));
       },
       onComplete: async method => {
         this.cancelLoading(method.config.showLoading);

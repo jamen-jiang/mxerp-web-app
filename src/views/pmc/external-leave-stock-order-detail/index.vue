@@ -29,7 +29,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: state.form.productType ?? '', uniqueValues: [], code: null },
+  form: { productType: state.form.productType ?? '', uniqueKeys: [], code: null },
   updateValue: (val?: number) => {
     let spu = spuProps.options.value.find(x => x.id == val);
     state.form.spuCode = spu?.code ?? null;
@@ -44,7 +44,7 @@ const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   updateValue: (val?: number) => {
     const store = storeProps.options.value.find(item => item.id == val);
     state.form.storeCode = store?.code;
@@ -71,7 +71,7 @@ const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: state.form.productType ?? '', uniqueValues: [], companyId: null, code: null },
+  form: { productType: state.form.productType ?? '', uniqueKeys: [], companyId: null, code: null },
   updateValue: (val?: number | null) => {
     const salesSpu = salesSpuProps.options.value.find(item => item.id == val);
     state.form.salesSpuCode = salesSpu?.code ?? null;
@@ -153,15 +153,15 @@ onMounted(async () => {
   await detail();
   await init();
   if (state.form.storeId) {
-    storeProps.updateForm({ uniqueValues: [state.form.storeId] });
+    storeProps.updateForm({ uniqueKeys: [state.form.storeId] });
   }
   storeProps.start();
   if (state.form.salesSpuId) {
-    salesSpuProps.updateForm({ productType: state.form.productType ?? '', uniqueValues: [state.form.salesSpuId] });
+    salesSpuProps.updateForm({ productType: state.form.productType ?? '', uniqueKeys: [state.form.salesSpuId] });
   }
   salesSpuProps.start();
   if (state.form.spuId) {
-    spuProps.updateForm({ productType: state.form.productType ?? '', uniqueValues: [state.form.spuId] });
+    spuProps.updateForm({ productType: state.form.productType ?? '', uniqueKeys: [state.form.spuId] });
   }
   spuProps.start();
 });

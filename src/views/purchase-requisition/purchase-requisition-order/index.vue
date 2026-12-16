@@ -33,7 +33,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.Accessory, uniqueValues: [], code: null },
+  form: { productType: ProductTypeEnum.Accessory, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<PurchaseRequisition.PurchaseRequisitionOrderDto, PurchaseRequisition.PurchaseRequisitionOrderRequest>({
@@ -261,7 +261,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     // },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     number: null,
     serialNumber: null,
     departmentId: null,
@@ -504,7 +504,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择申购单!');
       return undefined;
@@ -535,7 +535,7 @@ const showPlan = (row: PurchaseRequisition.PurchaseRequisitionOrderDto) => {
   routerPush({ name: 'purchase-requisition_purchase-requisition-order-plan', query: { purchaseRequisitionOrderId: row.id } });
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '申购单列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '申购单列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const billPrint = (id?: number) => {
   action(id, (ids: Array<number>) => {
@@ -561,7 +561,7 @@ onMounted(async () => {
         <n-tab v-for="item in state.statusDict" :tab="$t(`PurchaseRequisitionOrderStatusEnum.${item.value}`)" :name="item.value" />
       </q-tabs>
     </template>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.PurchaseRequisitionOrder.System_PurchaseRequisitionOrder_Add" @click="add">{{ $t('common.add') }}</q-button>
         <q-button
@@ -630,7 +630,7 @@ onMounted(async () => {
       v-model:show="state.cancelFormShow"
       title="取消"
       :licenses="license.PurchaseRequisitionOrder.System_PurchaseRequisitionOrder_Cancel"
-      :ids="(form.uniqueValues as Array<number>)"
+      :ids="(form.uniqueKeys as Array<number>)"
       :audit-action="PurchaseRequisitionOrderApi.cancel"
       :refresh="refresh"
     ></HangfireAuditActionForm>

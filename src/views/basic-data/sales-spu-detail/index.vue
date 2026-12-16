@@ -134,7 +134,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
 const detailFormRef = ref();
 const routingFormRef = ref();
 /** 路线表格的勾选状态（分配项表格用的是 useTable 的 form） */
-const routingSelection = reactive({ uniqueValues: [] as Array<number | string> });
+const routingSelection = reactive({ uniqueKeys: [] as Array<number | string> });
 /** 路线表格列 */
 const routingColumns: Columns<BasicData.SalesSpuRoutingDto> = [
   {
@@ -251,15 +251,15 @@ const showAddDetailForm = () => {
   detailFormRef.value.openDialog(state.form.productType);
 };
 const showEditDetailForm = () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择分配项!');
     return;
   }
-  if ((form.value.uniqueValues.length ?? 0) > 1) {
+  if ((form.value.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一个分配项!');
     return;
   }
-  const row = state.form.salesSpuAssignItems?.find(x => `${x.spuId}|${x.warehouseId}` == form.value.uniqueValues[0]);
+  const row = state.form.salesSpuAssignItems?.find(x => `${x.spuId}|${x.warehouseId}` == form.value.uniqueKeys[0]);
   detailFormRef.value.openDialog(state.form.productType, row);
 };
 const handleSaveDetail = async (model: BasicData.SalesSpuAssignItemDto) => {
@@ -271,15 +271,15 @@ const handleSaveDetail = async (model: BasicData.SalesSpuAssignItemDto) => {
     }
     state.form.salesSpuAssignItems.push(model);
   }
-  form.value.uniqueValues = [];
+  form.value.uniqueKeys = [];
   detailFormRef.value.closeDialog();
 };
 const handleRemoveDetail = async () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择分配项!');
     return;
   }
-  form.value.uniqueValues.forEach(key => {
+  form.value.uniqueKeys.forEach(key => {
     let index = state.form.salesSpuAssignItems?.findIndex(item => `${item.spuId}|${item.warehouseId}` == key) ?? -1;
     if (index != -1) {
       state.form.salesSpuAssignItems?.splice(index, 1);
@@ -300,15 +300,15 @@ const showAddRoutingForm = () => {
   routingFormRef.value.openDialog(routingSpus.value);
 };
 const showEditRoutingForm = () => {
-  if (routingSelection.uniqueValues.length <= 0) {
+  if (routingSelection.uniqueKeys.length <= 0) {
     window.$message?.error('请选择产品路线!');
     return;
   }
-  if (routingSelection.uniqueValues.length > 1) {
+  if (routingSelection.uniqueKeys.length > 1) {
     window.$message?.error('只能选择一个产品路线!');
     return;
   }
-  const row = state.form.salesSpuRoutings?.find(x => x.id == routingSelection.uniqueValues[0]);
+  const row = state.form.salesSpuRoutings?.find(x => x.id == routingSelection.uniqueKeys[0]);
   routingFormRef.value.openDialog(routingSpus.value, row);
 };
 const handleSaveRouting = async (model: BasicData.SalesSpuRoutingDto) => {
@@ -320,21 +320,21 @@ const handleSaveRouting = async (model: BasicData.SalesSpuRoutingDto) => {
     }
     state.form.salesSpuRoutings.push(model);
   }
-  routingSelection.uniqueValues = [];
+  routingSelection.uniqueKeys = [];
   routingFormRef.value.closeDialog();
 };
 const handleRemoveRouting = async () => {
-  if (routingSelection.uniqueValues.length <= 0) {
+  if (routingSelection.uniqueKeys.length <= 0) {
     window.$message?.error('请选择产品路线!');
     return;
   }
-  routingSelection.uniqueValues.forEach(key => {
+  routingSelection.uniqueKeys.forEach(key => {
     let index = state.form.salesSpuRoutings?.findIndex(item => item.id == key) ?? -1;
     if (index != -1) {
       state.form.salesSpuRoutings?.splice(index, 1);
     }
   });
-  routingSelection.uniqueValues = [];
+  routingSelection.uniqueKeys = [];
 };
 const handleImgUpload = (options: { file: UploadFileInfo }) => {
   if (options.file.status == 'removed') {
@@ -470,7 +470,7 @@ onMounted(async () => {
     <n-grid :x-gap="10">
       <n-gi :span="24">
         <n-form-item :show-label="false">
-          <q-table :data="state.form.salesSpuAssignItems" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueValues" :flex-height="false">
+          <q-table :data="state.form.salesSpuAssignItems" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys" :flex-height="false">
             <template #buttons>
               <q-button type="primary" icon="fluent-apps-add-in-24-regular" @click="showAddDetailForm" :disabled="state.action == ActionEnum.DETAIL">添加分配项</q-button>
               <q-button type="warning" icon="fluent-draw-shape-24-regular" @click="showEditDetailForm" :disabled="state.action == ActionEnum.DETAIL">修改分配项</q-button>
@@ -489,7 +489,7 @@ onMounted(async () => {
     <n-grid :x-gap="10">
       <n-gi :span="24">
         <n-form-item :show-label="false">
-          <q-table :data="state.form.salesSpuRoutings" :columns="routingColumns" :flex-height="false" v-model:checked-row-keys="routingSelection.uniqueValues" :row-key="row => row.id ?? 0">
+          <q-table :data="state.form.salesSpuRoutings" :columns="routingColumns" :flex-height="false" v-model:checked-row-keys="routingSelection.uniqueKeys" :row-key="row => row.id ?? 0">
             <template #buttons>
               <q-button type="primary" icon="fluent-apps-add-in-24-regular" @click="showAddRoutingForm" :disabled="state.action == ActionEnum.DETAIL">添加路线</q-button>
               <q-button type="warning" icon="fluent-draw-shape-24-regular" @click="showEditRoutingForm" :disabled="state.action == ActionEnum.DETAIL">修改路线</q-button>

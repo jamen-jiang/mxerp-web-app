@@ -38,7 +38,7 @@ const state = reactive(initData());
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: state.productType ?? '', uniqueValues: [], companyId: null, code: null },
+  form: { productType: state.productType ?? '', uniqueKeys: [], companyId: null, code: null },
   updateValue: async (val?: number | null) => {
     const salesSpu = salesSpuProps.options.value.find(item => item.id == val);
     if (!salesSpu) {
@@ -136,7 +136,7 @@ watch(
   async val => {
     const salesSpuId = val ? val[0].salesSpuId : null;
     if (salesSpuId != state.form.salesSpuId) {
-      salesSpuProps.updateForm({ uniqueValues: salesSpuId ? [salesSpuId] : [] });
+      salesSpuProps.updateForm({ uniqueKeys: salesSpuId ? [salesSpuId] : [] });
       await salesSpuProps.start();
       await salesSpuProps.updateValue(salesSpuId);
     }

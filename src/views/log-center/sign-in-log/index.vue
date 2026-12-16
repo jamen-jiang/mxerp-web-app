@@ -165,7 +165,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
   ],
-  form: { uniqueValues: [], type: null, userCode: null, userName: null, startedTime: prevMonthDate(3), endedTime: endOfDay(), isSuccess: null },
+  form: { uniqueKeys: [], type: null, userCode: null, userName: null, startedTime: prevMonthDate(3), endedTime: endOfDay(), isSuccess: null },
   searchColumns: () => [
     {
       type: 'Select',
@@ -207,7 +207,7 @@ const show = (str: string) => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps"></q-table>
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps"></q-table>
   </q-view>
 </template>
 

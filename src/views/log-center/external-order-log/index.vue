@@ -273,7 +273,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   form: {
     type: null,
     userName: null,
-    uniqueValues: [],
+    uniqueKeys: [],
     hkNumber: null,
     documentaryBarCode: null,
     customerOrderNumber: null,
@@ -347,13 +347,13 @@ const show = async (row: LogCenter.ExternalOrderLogDto, key: string) => {
   useRefStore().textViewRef.openDialog(row[key as keyof typeof row]);
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '外部订单日志列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '外部订单日志列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 </script>
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
       </template>

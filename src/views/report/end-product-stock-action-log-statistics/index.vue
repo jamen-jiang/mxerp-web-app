@@ -24,7 +24,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Report.EndProductStockActionLogStatisticsDto, Report.EndProductStockActionLogStatisticsRequest>({
@@ -103,7 +103,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     finishedTimeStart: prevMonthDate(3),
     finishedTimeEnd: endOfDay(),
     spuId: null,
@@ -151,7 +151,7 @@ const showSkuInfoView = (row: Report.EndProductStockActionLogStatisticsDto, type
   });
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '成品出入库记录统计', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '成品出入库记录统计', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportFixedEndProductStockActionLogStatisticsExcel = async () => {
   EndProductStockActionLogStatisticsApi.exportFixedEndProductStockActionLogStatistics(form.value);
@@ -199,7 +199,7 @@ onMounted(async () => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportFixedEndProductStockActionLogStatisticsExcel">导出指定成品出入库记录统计</q-button>

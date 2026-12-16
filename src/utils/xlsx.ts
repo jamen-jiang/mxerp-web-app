@@ -8,7 +8,7 @@ export interface ExportOptions {
   fileName?: string;
   columns?: Columns;
   data?: any[];
-  uniqueValues?: Array<number | string>;
+  uniqueKeys?: Array<number | string>;
   rowKey: CreateRowKey<any>;
 }
 
@@ -101,12 +101,12 @@ const downloadExcel = async (workbook: ExcelJS.Workbook, fileName: string) => {
 };
 
 export const exportXlsx = async (options: ExportOptions): Promise<void> => {
-  const { fileName, columns, data = [], uniqueValues = [], rowKey } = options;
+  const { fileName, columns, data = [], uniqueKeys = [], rowKey } = options;
   const finalFileName = getDefaultFileName(fileName);
 
   let finalData = data;
-  if (uniqueValues && uniqueValues.length > 0) {
-    finalData = data.filter(row => uniqueValues.includes(rowKey(row)));
+  if (uniqueKeys && uniqueKeys.length > 0) {
+    finalData = data.filter(row => uniqueKeys.includes(rowKey(row)));
   }
 
   try {

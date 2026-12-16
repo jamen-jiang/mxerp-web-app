@@ -199,7 +199,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     traceId: null,
     userName: null,
     apiModule: null,
@@ -265,7 +265,7 @@ const show = async (id: number, key: string) => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps"></q-table>
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps"></q-table>
   </q-view>
 </template>
 

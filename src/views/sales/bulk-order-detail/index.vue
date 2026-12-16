@@ -39,7 +39,7 @@ const state = reactive(initData());
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   updateValue: (val?: number) => {
     const store = storeProps.options.value.find(item => item.id == val);
     state.form.storeCode = store?.code;
@@ -246,16 +246,16 @@ const showAddItemForm = () => {
   }
 };
 const showEditItemForm = () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择销售产品!');
     return;
   }
-  if ((form.value.uniqueValues.length ?? 0) > 1) {
+  if ((form.value.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一个销售产品!');
     return;
   }
   if (state.form.storeId) {
-    const row = state.form.bulkOrderItems.find(x => x.salesSpuId == form.value.uniqueValues[0]);
+    const row = state.form.bulkOrderItems.find(x => x.salesSpuId == form.value.uniqueKeys[0]);
     detailFormRef.value.openDialog(state.form.productType, state.form.storeId, state.form.companyId, row);
   } else {
     window.$message?.error('请选择门店!');
@@ -270,15 +270,15 @@ const handleSaveItem = async (model: Sales.BulkOrderItemDto) => {
     }
     state.form.bulkOrderItems.push(model);
   }
-  form.value.uniqueValues = [];
+  form.value.uniqueKeys = [];
   detailFormRef.value.closeDialog();
 };
 const handleRemoveItem = async () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择销售产品!');
     return;
   }
-  form.value.uniqueValues.forEach(key => {
+  form.value.uniqueKeys.forEach(key => {
     let index = state.form.bulkOrderItems?.findIndex(item => item.salesSpuId == key) ?? -1;
     if (index != -1) {
       state.form.bulkOrderItems?.splice(index, 1);
@@ -302,7 +302,7 @@ const showImage = (attachmentIds: Array<number>) => {
 onMounted(async () => {
   await detail();
   if (state.form.storeId) {
-    storeProps.updateForm({ uniqueValues: [state.form.storeId] });
+    storeProps.updateForm({ uniqueKeys: [state.form.storeId] });
   }
   storeProps.start();
 });
@@ -425,7 +425,7 @@ onMounted(async () => {
       <n-grid :x-gap="10">
         <n-gi :span="24">
           <n-form-item :show-label="false">
-            <q-table :data="state.form.bulkOrderItems" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueValues" :flex-height="false">
+            <q-table :data="state.form.bulkOrderItems" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys" :flex-height="false">
               <template #buttons>
                 <q-button type="primary" :disabled="state.action == ActionEnum.DETAIL" icon="fluent-apps-add-in-24-regular" @click="showAddItemForm">添加产品</q-button>
                 <q-button type="warning" :disabled="state.action == ActionEnum.DETAIL" icon="fluent-draw-shape-24-regular" @click="showEditItemForm">修改产品</q-button>

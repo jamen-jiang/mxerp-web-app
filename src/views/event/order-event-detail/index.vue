@@ -186,15 +186,15 @@ const showAddItemForm = () => {
   detailFormRef.value.openDialog();
 };
 const showEditItemForm = () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择一项!');
     return;
   }
-  if ((form.value.uniqueValues.length ?? 0) > 1) {
+  if ((form.value.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一项!');
     return;
   }
-  const row = state.form.orderEventItems?.find(x => x.id == form.value.uniqueValues[0]);
+  const row = state.form.orderEventItems?.find(x => x.id == form.value.uniqueKeys[0]);
   detailFormRef.value.openDialog(row);
 };
 const handleSaveItem = async (model: Event.OrderEventItemDto) => {
@@ -202,15 +202,15 @@ const handleSaveItem = async (model: Event.OrderEventItemDto) => {
   if (state.form.orderEventItems.indexOf(model) == -1) {
     state.form.orderEventItems.push(model);
   }
-  form.value.uniqueValues = [];
+  form.value.uniqueKeys = [];
   detailFormRef.value.closeDialog();
 };
 const handleRemoveItem = async () => {
-  if (form.value.uniqueValues.length <= 0) {
+  if (form.value.uniqueKeys.length <= 0) {
     window.$message?.error('请选择列表!');
     return;
   }
-  form.value.uniqueValues.forEach(key => {
+  form.value.uniqueKeys.forEach(key => {
     let index = state.form.orderEventItems?.findIndex(x => x.id == key) ?? -1;
     if (index != -1) {
       state.form.orderEventItems?.splice(index, 1);
@@ -283,7 +283,7 @@ onMounted(async () => {
         </n-gi>
       </n-grid>
     </n-form>
-    <q-table :row-key="rowKey" :data="state.form.orderEventItems" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :flex-height="false">
+    <q-table :row-key="rowKey" :data="state.form.orderEventItems" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :flex-height="false">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" @click="showAddItemForm" :disabled="state.action == ActionEnum.DETAIL">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" @click="showEditItemForm" :disabled="state.action == ActionEnum.DETAIL">{{ $t('common.modify') }}</q-button>

@@ -564,7 +564,7 @@ onMounted(async () => {
           :row-key="leaveStockBatchTable.rowKey"
           :data="state.leaveStockBatchs"
           :columns="leaveStockBatchTable.tableColumns"
-          v-model:checked-row-keys="leaveStockBatchTable.form.uniqueValues"
+          v-model:checked-row-keys="leaveStockBatchTable.form.uniqueKeys"
           :height="300"
         >
           <!-- <template #buttons v-if="state.bulkOrderItem.status == BulkOrderStatusEnum.Delivery || state.bulkOrderItem.status == BulkOrderStatusEnum.PartialDelivered">
@@ -579,7 +579,7 @@ onMounted(async () => {
           :row-key="purchaseBatchTable.rowKey"
           :data="state.purchaseBatchs"
           :columns="purchaseBatchTable.tableColumns"
-          v-model:checked-row-keys="purchaseBatchTable.form.uniqueValues"
+          v-model:checked-row-keys="purchaseBatchTable.form.uniqueKeys"
           :height="300"
         >
           <!-- <template #buttons v-if="state.bulkOrderItem.status == BulkOrderStatusEnum.Delivery || state.bulkOrderItem.status == BulkOrderStatusEnum.PartialDelivered">

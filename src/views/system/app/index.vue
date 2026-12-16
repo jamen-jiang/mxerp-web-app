@@ -212,11 +212,11 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
 });
 const appFormRef = ref();
 const remove = async () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择应用!');
     return;
   }
-  await AppApi.remove(form.value.uniqueValues[0] as number).then(async () => {
+  await AppApi.remove(form.value.uniqueKeys[0] as number).then(async () => {
     window.$message?.success('删除成功');
     await refresh();
   });
@@ -225,7 +225,7 @@ const add = (id?: number | null) => {
   appFormRef.value.openDialog(undefined, id);
 };
 const edit = (id?: number | null) => {
-  const value = id || (form.value.uniqueValues.length > 0 ? form.value.uniqueValues[0] : undefined);
+  const value = id || (form.value.uniqueKeys.length > 0 ? form.value.uniqueKeys[0] : undefined);
   if (!value) {
     window.$message?.error('请选择应用!');
     return;
@@ -236,7 +236,7 @@ const edit = (id?: number | null) => {
 
 <template>
   <q-view>
-    <q-table :data="data" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueValues" tree virtual-scroll scrollX="2860">
+    <q-table :data="data" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys" tree virtual-scroll scrollX="2860">
       <template #buttons>
         <q-button type="primary" icon="fluent:apps-add-in-24-regular" :license="license.App.System_App_Add" @click="add()">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent:draw-shape-24-regular" :license="license.App.System_App_Modify" @click="edit()">{{ $t('common.modify') }}</q-button>

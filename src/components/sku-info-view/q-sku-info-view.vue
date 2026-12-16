@@ -76,13 +76,13 @@ const state = reactive(initData());
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: props.productType ?? '', companyId: props.companyId ?? null, uniqueValues: [], code: null },
+  form: { productType: props.productType ?? '', companyId: props.companyId ?? null, uniqueKeys: [], code: null },
   isLoad: false,
 });
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: props.productType ?? '', uniqueValues: [], code: null },
+  form: { productType: props.productType ?? '', uniqueKeys: [], code: null },
   isLoad: false,
 });
 const field = computed(() => {
@@ -249,11 +249,11 @@ watch(
       }
       loadedSelectIds.value = signature;
       if (salesSpuIds.length > 0) {
-        salesSpuProps.updateForm({ uniqueValues: salesSpuIds });
+        salesSpuProps.updateForm({ uniqueKeys: salesSpuIds });
         salesSpuProps.start();
       }
       if (spuIds.length > 0) {
-        spuProps.updateForm({ uniqueValues: spuIds });
+        spuProps.updateForm({ uniqueKeys: spuIds });
         spuProps.start();
       }
     }

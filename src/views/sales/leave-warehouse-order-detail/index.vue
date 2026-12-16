@@ -32,7 +32,7 @@ const initData = () => {
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   updateValue: (val?: number) => {
     const store = storeProps.options.value.find(item => item.id == val);
     // state.form.storeCode = store?.code;
@@ -307,15 +307,15 @@ const showAddItemForm = () => {
   );
 };
 const showEditItemForm = () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择一项!');
     return;
   }
-  if ((form.value.uniqueValues.length ?? 0) > 1) {
+  if ((form.value.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一项!');
     return;
   }
-  const row = state.form.leaveWarehouseOrderItems?.find(x => `${x.leaveStockBatchId}|${x.salesSpuId ?? null}|${x.spuId}` == form.value.uniqueValues[0]);
+  const row = state.form.leaveWarehouseOrderItems?.find(x => `${x.leaveStockBatchId}|${x.salesSpuId ?? null}|${x.spuId}` == form.value.uniqueKeys[0]);
   itemFormRef.value.openDialog(state.form.productType, row);
 };
 const handleSaveItem = async (model: Sales.LeaveWarehouseOrderItemDto) => {
@@ -327,7 +327,7 @@ const handleSaveItem = async (model: Sales.LeaveWarehouseOrderItemDto) => {
     }
     state.form.leaveWarehouseOrderItems.push(model);
   }
-  form.value.uniqueValues = [];
+  form.value.uniqueKeys = [];
   itemFormRef.value.closeDialog();
 };
 const handleSaveItems = async (items: Array<Sales.LeaveWarehouseOrderItemDto>) => {
@@ -344,17 +344,17 @@ const handleSaveItems = async (items: Array<Sales.LeaveWarehouseOrderItemDto>) =
   state.form.leaveWarehouseOrderItems?.push(...items);
 };
 const handleRemoveItem = async () => {
-  if (form.value.uniqueValues.length <= 0) {
+  if (form.value.uniqueKeys.length <= 0) {
     window.$message?.error('请选择列表!');
     return;
   }
-  form.value.uniqueValues.forEach(key => {
+  form.value.uniqueKeys.forEach(key => {
     let index = state.form.leaveWarehouseOrderItems?.findIndex(x => `${x.leaveStockBatchId}|${x.salesSpuId ?? null}|${x.spuId}` == key) ?? -1;
     if (index != -1) {
       state.form.leaveWarehouseOrderItems?.splice(index, 1);
     }
   });
-  form.value.uniqueValues = [];
+  form.value.uniqueKeys = [];
 };
 const edit = async () => {
   state.action = ActionEnum.EDIT;
@@ -529,7 +529,7 @@ onMounted(async () => {
     <n-grid :x-gap="10">
       <n-gi :span="24">
         <n-form-item :show-label="false">
-          <q-table :data="state.form.leaveWarehouseOrderItems" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueValues" :flex-height="false">
+          <q-table :data="state.form.leaveWarehouseOrderItems" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys" :flex-height="false">
             <template #buttons>
               <q-button type="primary" icon="fluent-apps-add-in-24-regular" @click="showAddItemForm" :disabled="state.action == ActionEnum.DETAIL">添加</q-button>
               <q-button type="warning" :disabled="state.action == ActionEnum.DETAIL" icon="fluent-draw-shape-24-regular" @click="showEditItemForm">修改</q-button>

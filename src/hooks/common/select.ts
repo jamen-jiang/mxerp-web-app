@@ -16,7 +16,7 @@ export const useSelect = <Response, Request extends Base.PagedResultRequestDto>(
   const options = ref<Response[]>([]);
   const update = async () => {
     if (!isLoad.value) return;
-    config.form.uniqueValues = config.form.uniqueValues?.filter(x => x) ?? [];
+    config.form.uniqueKeys = config.form.uniqueKeys?.filter(x => x) ?? [];
     const res = await config.api(config.form);
     if (res.data.length > 0) {
       options.value.push(...res.data);
@@ -58,12 +58,12 @@ export const useSelect = <Response, Request extends Base.PagedResultRequestDto>(
       | (number[] | null | undefined)
       | (ValueAtom[] | null | undefined)
   ) => {
-    config.form.uniqueValues = [];
+    config.form.uniqueKeys = [];
     if (value instanceof Array) {
-      config.form.uniqueValues = value;
+      config.form.uniqueKeys = value;
     } else {
       if (value) {
-        config.form.uniqueValues.push(value);
+        config.form.uniqueKeys.push(value);
       }
     }
     if (config.updateValue) {

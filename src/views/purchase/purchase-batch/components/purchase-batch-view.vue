@@ -46,13 +46,13 @@ const state = reactive(initData());
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   isLoad: true,
 });
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: props.productType, uniqueValues: [], code: null },
+  form: { productType: props.productType, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Purchase.PurchaseBatchDto, Purchase.PurchaseBatchRequest>({
@@ -455,7 +455,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     productType: props.productType,
     number: null,
     purchaseOrderNumber: null,
@@ -733,7 +733,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择采购批次!');
       return undefined;
@@ -757,7 +757,7 @@ const showSkuInfoView = (id: number, qtyType?: QtyTypeEnum) => {
   });
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '采购批次列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '采购批次列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportDetailExcel = (id?: number) => {
   action(id, (ids: Array<number>) => {
@@ -786,7 +786,7 @@ onMounted(async () => {
       :data="data"
       :columns="tableColumns"
       :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueValues"
+      v-model:checked-row-keys="form.uniqueKeys"
       :search-form-props="searchFormProps"
       :summary="summaryColumns"
     >

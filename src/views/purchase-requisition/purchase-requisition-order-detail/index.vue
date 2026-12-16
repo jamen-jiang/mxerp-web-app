@@ -253,15 +253,15 @@ const showAddItemForm = () => {
   detailFormRef.value.openDialog();
 };
 const showEditItemForm = () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择一项!');
     return;
   }
-  if ((form.value.uniqueValues.length ?? 0) > 1) {
+  if ((form.value.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一项!');
     return;
   }
-  const row = state.form.purchaseRequisitionOrderItems.find(x => x.skuId == form.value.uniqueValues[0]);
+  const row = state.form.purchaseRequisitionOrderItems.find(x => x.skuId == form.value.uniqueKeys[0]);
   detailFormRef.value.openDialog(row);
 };
 const handleSaveItem = async (model: PurchaseRequisition.PurchaseRequisitionOrderItemDto) => {
@@ -273,15 +273,15 @@ const handleSaveItem = async (model: PurchaseRequisition.PurchaseRequisitionOrde
     }
     state.form.purchaseRequisitionOrderItems.push(model);
   }
-  form.value.uniqueValues = [];
+  form.value.uniqueKeys = [];
   detailFormRef.value.closeDialog();
 };
 const handleRemoveItem = async () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择Sku!');
     return;
   }
-  form.value.uniqueValues.forEach(key => {
+  form.value.uniqueKeys.forEach(key => {
     let index = state.form.purchaseRequisitionOrderItems?.findIndex(item => item.skuId == key) ?? -1;
     if (index != -1) {
       state.form.purchaseRequisitionOrderItems?.splice(index, 1);
@@ -380,7 +380,7 @@ onMounted(async () => {
             :data="state.form.purchaseRequisitionOrderItems"
             :columns="tableColumns"
             :row-key="rowKey"
-            v-model:checked-row-keys="form.uniqueValues"
+            v-model:checked-row-keys="form.uniqueKeys"
             :summary="summaryColumns"
             :flex-height="false"
           >

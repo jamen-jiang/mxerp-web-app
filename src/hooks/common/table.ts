@@ -22,7 +22,7 @@ export const useTable = <Response, Request extends Base.PagedResultRequestDto>(c
   const form = ref(config.form ?? {}) as Ref<Request>;
   const data = ref<Response[] | undefined>([]);
   const init = async () => {
-    updatePageRequest({ uniqueValues: [], pageIndex: form.value.pageIndex ?? 1, pageSize: form.value.pageSize ?? BASIC_PAGESIZE });
+    updatePageRequest({ uniqueKeys: [], pageIndex: form.value.pageIndex ?? 1, pageSize: form.value.pageSize ?? BASIC_PAGESIZE });
     if (config.api) {
       const res = await config.api(form.value);
       if ((res.data as Base.PagedResultDto).items) {

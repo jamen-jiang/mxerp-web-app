@@ -78,7 +78,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
   ],
-  form: { uniqueValues: [], level: null, timeStampStart: prevMonthDate(3), timeStampEnd: endOfDay() },
+  form: { uniqueKeys: [], level: null, timeStampStart: prevMonthDate(3), timeStampEnd: endOfDay() },
   searchColumns: () => [
     {
       type: 'Text',
@@ -106,7 +106,7 @@ const show = (row: LogCenter.SystemLogDto) => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps"></q-table>
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps"></q-table>
   </q-view>
 </template>
 

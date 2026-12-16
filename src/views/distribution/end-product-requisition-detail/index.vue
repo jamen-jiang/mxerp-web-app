@@ -124,7 +124,7 @@ const addItem = () => {
 };
 
 const load = async () => {
-  const storeRes = await StoreApi.getBasicStores({ code: null, uniqueValues: [] });
+  const storeRes = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
   state.stores = storeRes.data ?? [];
 
   if (!state.form.id) return;

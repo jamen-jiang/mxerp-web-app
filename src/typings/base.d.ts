@@ -19,7 +19,7 @@ declare namespace Base {
   }
   /** 对应 Snow.Application.Dtos.PagedResultRequestDto */
   interface PagedResultRequestDto {
-    uniqueValues: Array<number | string>;
+    uniqueKeys: Array<number | string>;
     /** 每页大小 */
     pageSize?: number;
     /** 当前页码 */

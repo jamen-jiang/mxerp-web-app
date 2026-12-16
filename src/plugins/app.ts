@@ -7,7 +7,12 @@ export function setupAppErrorHandle(app: App) {
   app.config.errorHandler = (err, vm, info) => {
     // eslint-disable-next-line no-console
     console.error(err, vm, info);
+    if (err instanceof Error) window.$message?.error(err.message);
   };
+
+  window.addEventListener('unhandledrejection', event => {
+    if (event.reason instanceof Error) window.$message?.error(event.reason.message);
+  });
 }
 
 export function setupAppVersionNotification() {

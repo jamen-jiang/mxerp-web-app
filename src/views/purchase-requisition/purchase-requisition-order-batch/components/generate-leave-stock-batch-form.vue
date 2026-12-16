@@ -190,7 +190,7 @@ defineExpose({
         是否生成?
       </n-popconfirm>
     </template>
-    <q-table :data="state.form.skuInfos" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueValues"></q-table>
+    <q-table :data="state.form.skuInfos" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys"></q-table>
   </q-modal>
 </template>
 

@@ -35,7 +35,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: props.productType, uniqueValues: [], code: null },
+  form: { productType: props.productType, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const getColumns = () => {
@@ -231,7 +231,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   api: SalesSpuApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: getColumns(),
-  form: { uniqueValues: [], productType: props.productType, companyId: null, code: null, spuId: null, warehouseId: null },
+  form: { uniqueKeys: [], productType: props.productType, companyId: null, code: null, spuId: null, warehouseId: null },
   searchColumns: () => [
     {
       type: 'Select',
@@ -403,7 +403,7 @@ const action = (id: number | undefined, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择销售产品!');
       return undefined;
@@ -415,7 +415,7 @@ const showImage = (attachmentIds: Array<number>) => {
   imageViewRef.value.openDialog(attachmentIds);
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '销售产品列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '销售产品列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 // const exportSalesLensDetailExcel = async () => {
 //   await SalesLensApi.exportSalesLensDetail(state.request);
@@ -447,7 +447,7 @@ onMounted(async () => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.SalesSpu.System_SalesSpu_Add" @click="add">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.SalesSpu.System_SalesSpu_Modify" split @click="edit()">{{ $t('common.modify') }}</q-button>

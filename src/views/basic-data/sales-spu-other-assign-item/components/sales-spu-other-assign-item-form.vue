@@ -25,7 +25,7 @@ const state = reactive(initData());
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], companyId: null, code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], companyId: null, code: null },
   updateValue: (val?: number | null) => {
     const salesSpu = salesSpuProps.options.value.find(x => x.id == val);
     state.form.salesSpuCode = salesSpu?.code;
@@ -39,7 +39,7 @@ const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSp
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], code: null },
   updateValue: (val?: number) => {
     let spu = spuProps.options.value.find(x => x.id == val);
     state.form.spuCode = spu?.code;
@@ -69,11 +69,11 @@ const openDialog = async (id: number | undefined) => {
   }
   await init();
   if (state.form.salesSpuId) {
-    salesSpuProps.updateForm({ uniqueValues: [state.form.salesSpuId] });
+    salesSpuProps.updateForm({ uniqueKeys: [state.form.salesSpuId] });
   }
   salesSpuProps.start();
   if (state.form.spuId) {
-    spuProps.updateForm({ uniqueValues: [state.form.spuId] });
+    spuProps.updateForm({ uniqueKeys: [state.form.spuId] });
   }
   spuProps.start();
 };

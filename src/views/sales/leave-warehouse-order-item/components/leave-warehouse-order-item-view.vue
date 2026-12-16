@@ -384,7 +384,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     productType: props.productType,
     type: null,
     number: null,
@@ -527,7 +527,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择出仓单项!');
       return undefined;
@@ -536,7 +536,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   callBack(ids);
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '出仓单项列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '出仓单项列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 
 onMounted(async () => {
@@ -551,7 +551,7 @@ onMounted(async () => {
       :data="data"
       :columns="tableColumns"
       :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueValues"
+      v-model:checked-row-keys="form.uniqueKeys"
       :search-form-props="searchFormProps"
       :summary="summaryColumns"
     >

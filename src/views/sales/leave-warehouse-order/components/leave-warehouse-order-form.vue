@@ -30,7 +30,7 @@ const state = reactive(initData());
 const customerProps = useSelect<BasicData.CustomerResponse, BasicData.GetBasicCustomersRequest>({
   api: CustomerApi.getBasicCustomers,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   updateValue: async (val?: string) => {
     const customer = customerProps.options.value.find(x => x.code == val);
     state.form.customerCode = customer?.code;

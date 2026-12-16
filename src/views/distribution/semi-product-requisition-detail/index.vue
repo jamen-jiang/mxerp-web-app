@@ -152,7 +152,7 @@ const addItem = () => {
 };
 
 const load = async () => {
-  const forecastRes = await SalesForecastApi.query({ pageSize: 1000, uniqueValues: [] });
+  const forecastRes = await SalesForecastApi.query({ pageSize: 1000, uniqueKeys: [] });
   state.forecasts = forecastRes.data.items ?? [];
   const supplierRes = await SupplierApi.getBasicSuppliers();
   state.suppliers = supplierRes.data ?? [];

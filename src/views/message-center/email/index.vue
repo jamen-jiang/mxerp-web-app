@@ -160,7 +160,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
   ],
-  form: { uniqueValues: [], to: null, cc: null, subject: null, from: null, name: null, sendedOnStart: prevMonthDate(3), sendedOnEnd: endOfDay(), isSuccess: null },
+  form: { uniqueKeys: [], to: null, cc: null, subject: null, from: null, name: null, sendedOnStart: prevMonthDate(3), sendedOnEnd: endOfDay(), isSuccess: null },
   searchColumns: () => [
     {
       type: 'Text',
@@ -230,7 +230,7 @@ const action = (id: number | undefined, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择邮件!');
       return undefined;
@@ -248,7 +248,7 @@ const show = (str: string) => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.Email.System_Email_Modify" @click="edit()">{{ $t('common.modify') }}</q-button>
         <n-popconfirm @positive-click="resend()">

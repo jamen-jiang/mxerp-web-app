@@ -424,7 +424,7 @@ onMounted(async () => {
           :data="state.form.leaveStockPlanSkuInfos"
           :columns="leaveStockPlanTable.tableColumns"
           :row-key="leaveStockPlanTable.rowKey"
-          v-model:checked-row-keys="leaveStockPlanTable.form.uniqueValues"
+          v-model:checked-row-keys="leaveStockPlanTable.form.uniqueKeys"
           :flex-height="false"
         ></q-table>
       </n-tab-pane>
@@ -433,7 +433,7 @@ onMounted(async () => {
           :data="state.form.purchasePlanSkuInfos"
           :columns="purchasePlanTable.tableColumns"
           :row-key="purchasePlanTable.rowKey"
-          v-model:checked-row-keys="purchasePlanTable.form.uniqueValues"
+          v-model:checked-row-keys="purchasePlanTable.form.uniqueKeys"
           :flex-height="false"
         ></q-table>
       </n-tab-pane>

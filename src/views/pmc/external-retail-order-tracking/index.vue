@@ -110,7 +110,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     externalRetailOrderNumber: null,
     employeeId: null,
     outDepartmentId: null,
@@ -222,7 +222,7 @@ onMounted(async () => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" @click="showLeaveStock" :licenses="license.ExternalRetailOrderTracking.System_ExternalRetailOrderTracking_Add">工序录入</q-button>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>

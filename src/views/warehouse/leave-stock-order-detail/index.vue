@@ -253,15 +253,15 @@ const showAddItemForm = () => {
   detailFormRef.value.openDialog(state.form.productType);
 };
 const showEditItemForm = () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择一项!');
     return;
   }
-  if ((form.value.uniqueValues.length ?? 0) > 1) {
+  if ((form.value.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一项!');
     return;
   }
-  const row = state.form.skuInfos.find(x => `${x.skuId}|${x.warehouseId}` == form.value.uniqueValues[0]);
+  const row = state.form.skuInfos.find(x => `${x.skuId}|${x.warehouseId}` == form.value.uniqueKeys[0]);
   detailFormRef.value.openDialog(state.form.productType, row);
 };
 const handleSaveItem = async (model: Warehouse.LeaveStockOrderItemDto) => {
@@ -273,15 +273,15 @@ const handleSaveItem = async (model: Warehouse.LeaveStockOrderItemDto) => {
     }
     state.form.skuInfos.push(model);
   }
-  form.value.uniqueValues = [];
+  form.value.uniqueKeys = [];
   detailFormRef.value.closeDialog();
 };
 const handleRemoveItem = async () => {
-  if (form.value.uniqueValues.length <= 0) {
+  if (form.value.uniqueKeys.length <= 0) {
     window.$message?.error('请选择列表!');
     return;
   }
-  form.value.uniqueValues.forEach(key => {
+  form.value.uniqueKeys.forEach(key => {
     let index = state.form.skuInfos?.findIndex(x => `${x.skuId}|${x.warehouseId}` == key) ?? -1;
     if (index != -1) {
       state.form.skuInfos?.splice(index, 1);
@@ -365,7 +365,7 @@ onMounted(async () => {
               <q-sku-info-view :product-type="state.form.productType" v-model:sku-infos="state.form.skuInfos" :is-edit="state.action != ActionEnum.DETAIL"></q-sku-info-view>
             </n-tab-pane>
             <n-tab-pane tab="列表" name="list" display-directive="show">
-              <q-table :data="state.form.skuInfos" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueValues" :summary="summaryColumns" :height="600">
+              <q-table :data="state.form.skuInfos" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys" :summary="summaryColumns" :height="600">
                 <template #buttons>
                   <q-button type="primary" :disabled="state.action == ActionEnum.DETAIL" icon="fluent-apps-add-in-24-regular" @click="showAddItemForm">添加</q-button>
                   <q-button type="warning" :disabled="state.action == ActionEnum.DETAIL" icon="fluent-draw-shape-24-regular" @click="showEditItemForm">修改</q-button>

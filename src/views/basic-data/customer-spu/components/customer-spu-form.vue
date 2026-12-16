@@ -26,7 +26,7 @@ const state = reactive(initData());
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: state.form.productType ?? '', uniqueValues: [], companyId: null, code: null },
+  form: { productType: state.form.productType ?? '', uniqueKeys: [], companyId: null, code: null },
   updateValue: (val?: number | null) => {
     const salesSpu = salesSpuProps.options.value.find(x => x.id == val);
     state.form.salesSpuCode = salesSpu?.code;
@@ -68,7 +68,7 @@ const openDialog = async (productType: ProductTypeEnum, id: number | undefined) 
     state.form.productType = productType;
   }
   await init();
-  salesSpuProps.updateForm({ productType: productType, companyId: state.form.companyId, uniqueValues: state.form.salesSpuId ? [state.form.salesSpuId] : [] });
+  salesSpuProps.updateForm({ productType: productType, companyId: state.form.companyId, uniqueKeys: state.form.salesSpuId ? [state.form.salesSpuId] : [] });
   salesSpuProps.start();
 };
 // 关闭弹窗

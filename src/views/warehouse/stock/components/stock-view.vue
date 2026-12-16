@@ -30,7 +30,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: props.productType, uniqueValues: [], code: null },
+  form: { productType: props.productType, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const getColumns = () => {
@@ -184,7 +184,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   rowKey: row => row.id ?? 0,
   tableColumns: getColumns(),
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     productType: props.productType,
     spuId: null,
     supplierId: null,
@@ -268,7 +268,7 @@ const init = async () => {
   });
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '库存列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '库存列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 // const action = (id: number | undefined, callBack: Function) => {
 //   let ids = [] as Array<number>;
@@ -290,7 +290,7 @@ onMounted(async () => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
       </template>

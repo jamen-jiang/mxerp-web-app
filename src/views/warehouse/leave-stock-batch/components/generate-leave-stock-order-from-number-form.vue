@@ -92,7 +92,7 @@ defineExpose({
       </n-grid>
       <n-grid :x-gap="10">
         <n-gi :span="24">
-          <q-table :row-key="rowKey" :data="data" :columns="tableColumns" v-model:checked-row-keys="form.uniqueValues" :height="300" />
+          <q-table :row-key="rowKey" :data="data" :columns="tableColumns" v-model:checked-row-keys="form.uniqueKeys" :height="300" />
         </n-gi>
       </n-grid>
     </n-form>

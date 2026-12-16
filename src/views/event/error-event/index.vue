@@ -156,7 +156,7 @@ const action = (id: number | undefined, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择错误事件配置!');
       return undefined;
@@ -168,7 +168,7 @@ const action = (id: number | undefined, callBack: Function) => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.ErrorEvent.System_ErrorEvent_Add" @click="add">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.ErrorEvent.System_ErrorEvent_Modify" @click="edit()">{{ $t('common.modify') }}</q-button>

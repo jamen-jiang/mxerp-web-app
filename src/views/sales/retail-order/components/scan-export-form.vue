@@ -1209,7 +1209,7 @@ const exportExcel = async () => {
       render: row => formatDateTime(row.lastModificationTime),
     },
   ];
-  exportXlsx({ fileName: '散镜订单列表', columns: columns, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '散镜订单列表', columns: columns, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportSimpleExcel = async () => {
   const simpleTableColumns: Columns<Sales.RetailOrderDto> = [
@@ -1350,7 +1350,7 @@ const exportSimpleExcel = async () => {
       },
     },
   ];
-  exportXlsx({ fileName: '散镜订单简单列表', columns: simpleTableColumns, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '散镜订单简单列表', columns: simpleTableColumns, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportYjjdk = async () => {
   if (state.orders.length > 0) {
@@ -1395,7 +1395,7 @@ defineExpose({
         </n-gi>
       </n-grid>
       <n-grid :x-gap="10">
-        <n-gi :span="24"><q-table :row-key="rowKey" :data="data" :columns="tableColumns" v-model:checked-row-keys="form.uniqueValues" :height="500" /></n-gi>
+        <n-gi :span="24"><q-table :row-key="rowKey" :data="data" :columns="tableColumns" v-model:checked-row-keys="form.uniqueKeys" :height="500" /></n-gi>
       </n-grid>
     </n-form>
   </q-modal>

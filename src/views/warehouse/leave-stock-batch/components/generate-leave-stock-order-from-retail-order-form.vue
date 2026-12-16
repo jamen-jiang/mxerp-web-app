@@ -24,13 +24,13 @@ const state = reactive(initData());
 const spuRProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const spuLProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const ruleFormRef = ref<FormInst>();
@@ -74,12 +74,12 @@ const keyupEnter = async () => {
         if (res.isSuccess) {
           state.form = res.data;
           if (state.form.spuIdR) {
-            spuRProps.updateForm({ uniqueValues: [state.form.spuIdR] });
+            spuRProps.updateForm({ uniqueKeys: [state.form.spuIdR] });
             await spuRProps.start();
           }
           spuRProps.updateValue(state.form.spuIdR);
           if (state.form.spuIdL) {
-            spuLProps.updateForm({ uniqueValues: [state.form.spuIdL] });
+            spuLProps.updateForm({ uniqueKeys: [state.form.spuIdL] });
             await spuLProps.start();
           }
           spuLProps.updateValue(state.form.spuIdL);

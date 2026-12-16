@@ -18,7 +18,7 @@ const initData = () => {
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   isLoad: true,
 });
 const state = reactive(initData());
@@ -1024,7 +1024,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     salesLensCode: null,
     creationTimeStart: startOfDay(),
     creationTimeEnd: endOfDay(),
-    uniqueValues: [],
+    uniqueKeys: [],
   },
   searchColumns: () => [
     {
@@ -1101,7 +1101,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues ?? [];
+    ids = form.value.uniqueKeys ?? [];
     if (ids.length <= 0) {
       window.$message?.error('请选择装箱单!');
       return undefined;
@@ -1122,7 +1122,7 @@ const exportBill = async () => {
   });
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '装箱单列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '装箱单列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportParcelContent = () => {
   PackingSlipApi.exportParcelContent(form.value);
@@ -1149,7 +1149,7 @@ onMounted(() => {});
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.PackingSlip.System_PackingSlip_Add" @click="addAndPrint">扫描单号添加并打印</q-button>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.PackingSlip.System_PackingSlip_Add" @click="add">扫描单号添加</q-button>

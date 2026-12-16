@@ -259,7 +259,7 @@ defineExpose({
         <q-sku-info-view :product-type="state.productType" v-model:sku-infos="state.form.skuInfos" is-edit :has-tab-event="false"></q-sku-info-view>
       </n-tab-pane>
       <n-tab-pane tab="列表" name="list" display-directive="show">
-        <q-table :data="state.form.skuInfos" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueValues" :summary="summaryColumns" :height="600"></q-table>
+        <q-table :data="state.form.skuInfos" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys" :summary="summaryColumns" :height="600"></q-table>
       </n-tab-pane>
     </n-tabs>
   </q-modal>

@@ -32,7 +32,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: props.productType, uniqueValues: [], code: null },
+  form: { productType: props.productType, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Report.SpuStockActionLogStatisticsDto, Report.SpuStockActionLogStatisticsRequest>({
@@ -146,7 +146,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     productType: props.productType,
     type: null,
     spuId: null,
@@ -209,7 +209,7 @@ const showSkuInfoView = (spuId: number, warehouseId: number, type: string) => {
   });
 };
 const exportExcel = () => {
-  exportXlsx({ fileName: '产品出入库记录统计报表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '产品出入库记录统计报表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportDetailExcel = () => {
   SpuStockActionLogStatisticsApi.exportDetail(form.value);
@@ -288,7 +288,7 @@ onMounted(async () => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel">{{ '导出明细' }}</q-button>

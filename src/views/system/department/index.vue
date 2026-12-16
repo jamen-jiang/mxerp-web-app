@@ -162,7 +162,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       },
     },
   ],
-  form: { uniqueValues: [], companyId: null },
+  form: { uniqueKeys: [], companyId: null },
 });
 const departmentFormRef = ref();
 const importFormRef = ref();
@@ -176,11 +176,11 @@ const handleNodeClick = (companyId?: number, departmentId?: number) => {
   refresh();
 };
 const remove = async () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择部门!');
     return;
   }
-  await DepartmentApi.remove(form.value.uniqueValues[0] as number).then(() => {
+  await DepartmentApi.remove(form.value.uniqueKeys[0] as number).then(() => {
     window.$message?.success('删除成功');
     refresh();
   });
@@ -189,7 +189,7 @@ const add = (companyId?: number | null, parentId?: number | null) => {
   departmentFormRef.value.openDialog(companyId ?? form.value.companyId, parentId ?? form.value.parentId);
 };
 const edit = (companyId?: number | null, parentId?: number | null, id?: number | null) => {
-  const value = id || (form.value.uniqueValues.length > 0 ? form.value.uniqueValues[0] : undefined);
+  const value = id || (form.value.uniqueKeys.length > 0 ? form.value.uniqueKeys[0] : undefined);
   if (!value) {
     window.$message?.error('请选择部门!');
     return;
@@ -197,7 +197,7 @@ const edit = (companyId?: number | null, parentId?: number | null, id?: number |
   departmentFormRef.value.openDialog(companyId ?? form.value.companyId, parentId ?? form.value.parentId, value);
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '部门列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '部门列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const importExcel = async () => {
   importFormRef.value.openDialog();
@@ -212,7 +212,7 @@ onMounted(async () => {
     <template #left>
       <department-tree @node-click="handleNodeClick"></department-tree>
     </template>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" v-model:checked-row-keys="form.uniqueValues" tree virtual-scroll :scroll-x="2320">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" v-model:checked-row-keys="form.uniqueKeys" tree virtual-scroll :scroll-x="2320">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.Department.System_Department_Add" @click="add()">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.Department.System_Department_Modify" @click="edit()">{{ $t('common.modify') }}</q-button>

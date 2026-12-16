@@ -134,15 +134,15 @@ const showAddContactForm = () => {
   companyContactFormRef.value.openDialog();
 };
 const showEditContactForm = () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择联系人!');
     return;
   }
-  if ((form.value.uniqueValues.length ?? 0) > 1) {
+  if ((form.value.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一个联系人!');
     return;
   }
-  const row = state.form.companyContacts?.find(x => x.name == form.value.uniqueValues[0]);
+  const row = state.form.companyContacts?.find(x => x.name == form.value.uniqueKeys[0]);
   companyContactFormRef.value.openDialog(row);
 };
 const handleSaveContact = async (model: BasicData.CompanyContactDto) => {
@@ -154,15 +154,15 @@ const handleSaveContact = async (model: BasicData.CompanyContactDto) => {
     }
     state.form.companyContacts.push(model);
   }
-  form.value.uniqueValues = [];
+  form.value.uniqueKeys = [];
   companyContactFormRef.value.closeDialog();
 };
 const handleRemoveContact = async () => {
-  if ((form.value.uniqueValues.length ?? 0) <= 0) {
+  if ((form.value.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择联系人!');
     return;
   }
-  form.value.uniqueValues.forEach(key => {
+  form.value.uniqueKeys.forEach(key => {
     let index = state.form.companyContacts?.findIndex(item => item.name == key) ?? -1;
     if (index != -1) {
       state.form.companyContacts?.splice(index, 1);
@@ -249,7 +249,7 @@ onMounted(async () => {
           <n-input v-model:value="state.form.remark" />
         </n-form-item-gi>
         <n-form-item-gi :span="24" :show-label="false">
-          <q-table :data="state.form.companyContacts" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueValues" :height="500">
+          <q-table :data="state.form.companyContacts" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys" :height="500">
             <template #buttons>
               <q-button type="primary" icon="fluent-apps-add-in-24-regular" @click="showAddContactForm" :disabled="state.action == ActionEnum.DETAIL">添加联系人</q-button>
               <q-button type="warning" icon="fluent-draw-shape-24-regular" @click="showEditContactForm" :disabled="state.action == ActionEnum.DETAIL">修改联系人</q-button>

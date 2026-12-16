@@ -186,7 +186,7 @@ const submit = async () => {
 };
 
 onMounted(async () => {
-  const res = await StoreApi.getBasicStores({ code: null, uniqueValues: [] });
+  const res = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
   state.stores = res.data ?? [];
   await load();
 });

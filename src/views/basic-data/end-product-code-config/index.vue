@@ -89,7 +89,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => formatDateTime(row.lastModificationTime),
     },
   ],
-  form: { uniqueValues: [], category: null, code: null, degreesType: null },
+  form: { uniqueKeys: [], category: null, code: null, degreesType: null },
   searchColumns: () => [
     {
       type: 'Text',
@@ -135,7 +135,7 @@ const action = (id: number | undefined, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues ?? [];
+    ids = form.value.uniqueKeys ?? [];
     if (ids.length <= 0) {
       window.$message?.error('请选择成品代码配置!');
       return undefined;
@@ -148,7 +148,7 @@ const exportExcel = async () => {
     fileName: '成品代码配置列表',
     columns: tableColumns.value,
     data: data.value,
-    uniqueValues: form.value.uniqueValues,
+    uniqueKeys: form.value.uniqueKeys,
     rowKey: rowKey,
   });
 };
@@ -160,7 +160,7 @@ onMounted(() => {});
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.EndProductCodeConfig.System_EndProductCodeConfig_Add" @click="add">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.EndProductCodeConfig.System_EndProductCodeConfig_Modify" @click="edit()">{{ $t('common.modify') }}</q-button>

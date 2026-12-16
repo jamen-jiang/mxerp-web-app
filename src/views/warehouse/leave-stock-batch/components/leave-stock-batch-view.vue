@@ -57,25 +57,16 @@ const state = reactive(initData());
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   isLoad: true,
 });
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: props.productType, uniqueValues: [], code: null },
+  form: { productType: props.productType, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const spuColumns = ref<Columns<Warehouse.LeaveStockBatchSpuDto>>([
-  {
-    key: 'key',
-    title: () => $t('common.index'),
-    align: 'center',
-    width: 60,
-    fixed: 'left',
-    render: (_, index) => index + 1,
-  },
-
   {
     key: 'salesSpuCode',
     title: '销售产品代码',
@@ -202,9 +193,7 @@ const getColumns = () => {
       renderExpand: row => {
         return (
           <QTable
-            bordered={false}
             flexHeight={false}
-            style={{ width: '1200px' }}
             data={row.leaveStockBatchSpus ?? []}
             rowKey={(spu: Warehouse.LeaveStockBatchSpuDto) => `${spu.leaveStockBatchId}-${spu.skuId}-${spu.warehouseId}-${spu.salesSpuId ?? 0}-${spu.customerSpuId ?? 0}`}
             columns={spuColumns.value}
@@ -587,7 +576,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   rowKey: row => row.id ?? 0,
   tableColumns: getColumns(),
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     productType: props.productType,
     number: null,
     purchaseBatchNumber: null,
@@ -806,6 +795,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
 });
+const expandedRowKeys = ref<Array<number | string>>([]);
+watch(
+  data,
+  rows => {
+    expandedRowKeys.value = (rows ?? []).map(row => row.id ?? 0);
+  },
+  { immediate: true }
+);
 const summaryColumns: DataTableCreateSummary<Warehouse.LeaveStockBatchDto> = pageData => {
   return {
     qty: {
@@ -914,7 +911,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择出库批次!');
       return undefined;
@@ -937,7 +934,7 @@ const billPrint = (id?: number) => {
   });
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '出库批次列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '出库批次列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportDetailExcel = (id?: number) => {
   action(id, (ids: Array<number>) => {
@@ -981,12 +978,13 @@ onMounted(async () => {
       </q-tabs>
     </template>
     <q-table
-      default-expand-all
+      sticky-expanded-rows
+      v-model:expanded-row-keys="expandedRowKeys"
       :row-key="rowKey"
       :data="data"
       :columns="tableColumns"
       :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueValues"
+      v-model:checked-row-keys="form.uniqueKeys"
       :search-form-props="searchFormProps"
       :summary="summaryColumns"
     >

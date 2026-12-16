@@ -78,7 +78,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => formatDateTime(row.lastModificationTime),
     },
   ],
-  form: { uniqueValues: [], number: null, customerCode: null },
+  form: { uniqueKeys: [], number: null, customerCode: null },
   searchColumns: () => [
     {
       type: 'Text',
@@ -174,7 +174,7 @@ const action = (id: number | undefined, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择快递单!');
       return undefined;
@@ -183,7 +183,7 @@ const action = (id: number | undefined, callBack: Function) => {
   callBack(ids);
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '快递单列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '快递单列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const importExcel = async () => {
   importFormRef.value.openDialog();
@@ -195,7 +195,7 @@ const importItemExcel = async () => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.ExpressOrder.System_ExpressOrder_Add" @click="add">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.ExpressOrder.System_ExpressOrder_Modify" @click="edit()">{{ $t('common.modify') }}</q-button>

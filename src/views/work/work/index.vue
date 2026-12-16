@@ -141,7 +141,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     // },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     type: props.type,
     status: '',
     name: null,
@@ -192,7 +192,7 @@ const action = (id: number | undefined, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues ?? [];
+    ids = form.value.uniqueKeys ?? [];
     if (ids.length <= 0) {
       window.$message?.error('请选择工作!');
       return undefined;
@@ -226,7 +226,7 @@ onMounted(() => {});
         <n-tab v-for="item in state.workStatusDict" :tab="$t(`WorkStatusEnum.${item.value}`)" :name="item.value" />
       </q-tabs>
     </template>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="danger" icon="fluent-archive-settings-32-regular" :licenses="license.Work.System_Work_Handle" @click="showHandleForm()" v-if="props.type == WorkTypeEnum.ToDo">处理</q-button>
         <n-popconfirm v-if="props.type == WorkTypeEnum.MyPublish" @positive-click="terminate()">

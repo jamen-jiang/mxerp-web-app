@@ -169,15 +169,15 @@ const showAddItemForm = () => {
   itemFormRef.value.openDialog();
 };
 const showEditItemForm = () => {
-  if ((itemTable.form.uniqueValues.length ?? 0) <= 0) {
+  if ((itemTable.form.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择属性项!');
     return;
   }
-  if ((itemTable.form.uniqueValues.length ?? 0) > 1) {
+  if ((itemTable.form.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一个属性项!');
     return;
   }
-  const row = state.form.attributeItems?.find(x => x.value == itemTable.form.uniqueValues[0]);
+  const row = state.form.attributeItems?.find(x => x.value == itemTable.form.uniqueKeys[0]);
   itemFormRef.value.openDialog(row);
 };
 const handleSaveItem = async (model: BasicData.AttributeItemDto) => {
@@ -189,15 +189,15 @@ const handleSaveItem = async (model: BasicData.AttributeItemDto) => {
     }
     state.form.attributeItems.push(model);
   }
-  itemTable.form.uniqueValues = [];
+  itemTable.form.uniqueKeys = [];
   itemFormRef.value.closeDialog();
 };
 const handleRemoveItem = async () => {
-  if ((itemTable.form.uniqueValues.length ?? 0) <= 0) {
+  if ((itemTable.form.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择属性项!');
     return;
   }
-  itemTable.form.uniqueValues.forEach(key => {
+  itemTable.form.uniqueKeys.forEach(key => {
     let index = state.form.attributeItems?.findIndex(item => item.value == key) ?? -1;
     if (index != -1) {
       state.form.attributeItems?.splice(index, 1);
@@ -208,15 +208,15 @@ const showAddValidateRuleForm = () => {
   validateRuleFormRef.value.openDialog();
 };
 const showEditValidateRuleForm = () => {
-  if ((validateRuleTable.form.uniqueValues.length ?? 0) <= 0) {
+  if ((validateRuleTable.form.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择校验规则!');
     return;
   }
-  if ((validateRuleTable.form.uniqueValues.length ?? 0) > 1) {
+  if ((validateRuleTable.form.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一个校验规则!');
     return;
   }
-  const row = state.form.attributeValidateRules?.find(x => x.expression == validateRuleTable.form.uniqueValues[0]);
+  const row = state.form.attributeValidateRules?.find(x => x.expression == validateRuleTable.form.uniqueKeys[0]);
   validateRuleFormRef.value.openDialog(row);
 };
 const handleSaveValidateRule = async (model: BasicData.AttributeValidateRuleDto) => {
@@ -228,15 +228,15 @@ const handleSaveValidateRule = async (model: BasicData.AttributeValidateRuleDto)
     }
     state.form.attributeValidateRules.push(model);
   }
-  validateRuleTable.form.uniqueValues = [];
+  validateRuleTable.form.uniqueKeys = [];
   validateRuleFormRef.value.closeDialog();
 };
 const handleRemoveValidateRule = async () => {
-  if ((validateRuleTable.form.uniqueValues.length ?? 0) <= 0) {
+  if ((validateRuleTable.form.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择校验规则!');
     return;
   }
-  validateRuleTable.form.uniqueValues.forEach(expression => {
+  validateRuleTable.form.uniqueKeys.forEach(expression => {
     let index = state.form.attributeValidateRules?.findIndex(item => item.expression == expression) ?? -1;
     if (index != -1) {
       state.form.attributeValidateRules?.splice(index, 1);
@@ -326,7 +326,7 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="12">
           <n-form-item :show-label="false">
-            <q-table :data="state.form.attributeItems" :columns="itemTable.tableColumns" :row-key="itemTable.rowKey" v-model:checked-row-keys="itemTable.form.uniqueValues" :height="500">
+            <q-table :data="state.form.attributeItems" :columns="itemTable.tableColumns" :row-key="itemTable.rowKey" v-model:checked-row-keys="itemTable.form.uniqueKeys" :height="500">
               <template #buttons>
                 <q-button
                   type="primary"
@@ -369,7 +369,7 @@ onMounted(async () => {
               :data="state.form.attributeValidateRules"
               :columns="validateRuleTable.tableColumns"
               :row-key="validateRuleTable.rowKey"
-              v-model:checked-row-keys="validateRuleTable.form.uniqueValues"
+              v-model:checked-row-keys="validateRuleTable.form.uniqueKeys"
               :height="500"
             >
               <template #buttons>

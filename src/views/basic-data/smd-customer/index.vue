@@ -555,7 +555,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => formatDateTime(row.lastModificationTime),
     },
   ],
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   searchColumns: () => [
     {
       type: 'Text',
@@ -570,7 +570,7 @@ const action = (id: number | undefined, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择苏明达客户!');
       return undefined;
@@ -588,7 +588,7 @@ const importExcel = async () => {
 
 <template>
   <q-view>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps">
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">
       <template #buttons>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel" :licenses="license.SMDCustomer.System_SMDCustomer_Export">{{ $t('common.export') }}</q-button>
         <q-button type="import" icon="fluent-contract-down-left-28-regular" @click="importExcel" :licenses="license.SMDCustomer.System_SMDCustomer_Import">{{ $t('common.import') }}</q-button>

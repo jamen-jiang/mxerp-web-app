@@ -282,7 +282,7 @@ defineExpose({
     <template #buttons>
       <q-button type="primary" icon="fluent-save-28-regular" @click="save">确认</q-button>
     </template>
-    <q-table :data="state.leaveWarehouseOrderItems" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueValues" :summary="summaryColumns" height="100%">
+    <q-table :data="state.leaveWarehouseOrderItems" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys" :summary="summaryColumns" height="100%">
       <template #buttons>
         <q-button type="primary" icon="fluent-quiz-new-48-regular" @click="showLeaveStockBillView">选择出库批次</q-button>
         <q-button type="primary" icon="fluent:barcode-scanner-48-regular" @click="showScan">扫描添加出库批次</q-button>

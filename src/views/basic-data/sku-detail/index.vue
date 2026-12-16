@@ -34,7 +34,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: state.form.productType ?? '', uniqueValues: [], code: null },
+  form: { productType: state.form.productType ?? '', uniqueKeys: [], code: null },
   isLoad: false,
 });
 const ruleFormRef = ref<FormInst>();
@@ -118,7 +118,7 @@ onMounted(async () => {
   await detail();
   await init();
   if (state.form.spuId) {
-    spuProps.updateForm({ productType: state.form.productType ?? '', uniqueValues: [state.form.spuId] });
+    spuProps.updateForm({ productType: state.form.productType ?? '', uniqueKeys: [state.form.spuId] });
   }
   spuProps.start();
 });

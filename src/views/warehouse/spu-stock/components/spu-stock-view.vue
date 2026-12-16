@@ -29,7 +29,7 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: props.productType, uniqueValues: [], code: null },
+  form: { productType: props.productType, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.SpuStockDto, Warehouse.SpuStockRequest>({
@@ -241,7 +241,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     productType: props.productType,
     group: route.query.group as string | null,
     spuId: null,
@@ -362,7 +362,7 @@ const showSkuInfoView = (spuId: number, warehouseId: number, qtyType: QtyTypeEnu
   });
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '产品库存列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '产品库存列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportStockDetailsExcel = async (id?: number) => {
   action(id, (ids: Array<number>) => {
@@ -378,7 +378,7 @@ const action = (id: number | undefined, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择库存!');
       return undefined;
@@ -398,7 +398,7 @@ onMounted(async () => {
       :data="data"
       :columns="tableColumns"
       :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueValues"
+      v-model:checked-row-keys="form.uniqueKeys"
       :search-form-props="searchFormProps"
       :summary="summaryColumns"
     >

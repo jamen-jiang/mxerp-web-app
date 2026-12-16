@@ -121,15 +121,15 @@ const showAddItemForm = () => {
   itemFormRef.value.openDialog();
 };
 const showEditItemForm = () => {
-  if ((itemTable.form.uniqueValues.length ?? 0) <= 0) {
+  if ((itemTable.form.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择字典项!');
     return;
   }
-  if ((itemTable.form.uniqueValues.length ?? 0) > 1) {
+  if ((itemTable.form.uniqueKeys.length ?? 0) > 1) {
     window.$message?.error('只能选择一个字典项!');
     return;
   }
-  const row = state.form.dictionaryItems?.find(x => x.value == itemTable.form.uniqueValues[0]);
+  const row = state.form.dictionaryItems?.find(x => x.value == itemTable.form.uniqueKeys[0]);
   itemFormRef.value.openDialog(row);
 };
 const handleSaveItem = async (model: BasicData.DictionaryItemDto) => {
@@ -141,15 +141,15 @@ const handleSaveItem = async (model: BasicData.DictionaryItemDto) => {
     }
     state.form.dictionaryItems.push(model);
   }
-  itemTable.form.uniqueValues = [];
+  itemTable.form.uniqueKeys = [];
   itemFormRef.value.closeDialog();
 };
 const handleRemoveItem = async () => {
-  if ((itemTable.form.uniqueValues.length ?? 0) <= 0) {
+  if ((itemTable.form.uniqueKeys.length ?? 0) <= 0) {
     window.$message?.error('请选择字典项!');
     return;
   }
-  itemTable.form.uniqueValues.forEach(key => {
+  itemTable.form.uniqueKeys.forEach(key => {
     let index = state.form.dictionaryItems?.findIndex(item => item.value == key) ?? -1;
     if (index != -1) {
       state.form.dictionaryItems?.splice(index, 1);
@@ -194,7 +194,7 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="24">
           <n-form-item :show-label="false">
-            <q-table :data="state.form.dictionaryItems" :columns="itemTable.tableColumns" :row-key="itemTable.rowKey" v-model:checked-row-keys="itemTable.form.uniqueValues" :height="500">
+            <q-table :data="state.form.dictionaryItems" :columns="itemTable.tableColumns" :row-key="itemTable.rowKey" v-model:checked-row-keys="itemTable.form.uniqueKeys" :height="500">
               <template #buttons>
                 <q-button
                   type="primary"

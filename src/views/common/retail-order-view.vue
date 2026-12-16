@@ -38,19 +38,19 @@ const state = reactive(initData());
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   isLoad: false,
 });
 const spuRProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const spuLProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueValues: [], code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.RetailOrderDto, Sales.RetailOrderRequest>({
@@ -961,7 +961,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     notInIds: [],
     number: null,
     outArea: null,
@@ -1287,11 +1287,11 @@ const init = async () => {
   });
 };
 const save = () => {
-  if (form.value.uniqueValues.length <= 0) {
+  if (form.value.uniqueKeys.length <= 0) {
     window.$message?.error('请选择散镜订单!');
     return;
   }
-  const rows = data.value?.filter(x => form.value.uniqueValues.indexOf(x.id ?? 0) != -1);
+  const rows = data.value?.filter(x => form.value.uniqueKeys.indexOf(x.id ?? 0) != -1);
   emits('choose', rows);
   closeDialog();
 };
@@ -1308,7 +1308,7 @@ defineExpose({
     <template #buttons>
       <q-button type="primary" icon="fluent-save-28-regular" @click="save">选择</q-button>
     </template>
-    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueValues" :search-form-props="searchFormProps" height="100%"></q-table>
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" height="100%"></q-table>
   </q-modal>
 </template>
 

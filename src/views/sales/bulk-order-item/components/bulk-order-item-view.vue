@@ -42,19 +42,19 @@ const state = reactive(initData());
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   api: SpuApi.getBasicSpus,
   searchValue: 'code',
-  form: { productType: props.productType, uniqueValues: [], code: null },
+  form: { productType: props.productType, uniqueKeys: [], code: null },
   isLoad: true,
 });
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
-  form: { uniqueValues: [], code: null },
+  form: { uniqueKeys: [], code: null },
   isLoad: true,
 });
 // const salesLensProps = useSelect<BasicData.SalesLensResponse, BasicData.GetBasicSalesLensesRequest>({
 //   api: SalesLensApi.getBasicSalesLenses,
 //   searchValue: 'code',
-//   form: { uniqueValues: [], productType: props.productType, customerId: null, code: null },
+//   form: { uniqueKeys: [], productType: props.productType, customerId: null, code: null },
 //   isLoad: true,
 // });
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.BulkOrderItemQueryDto, Sales.BulkOrderItemQueryRequest>({
@@ -496,7 +496,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    uniqueValues: [],
+    uniqueKeys: [],
     id: null,
     productType: props.productType,
     number: null,
@@ -739,7 +739,7 @@ const bulkOrderDetail = (id?: number | null) => {
   });
 };
 const exportExcel = async () => {
-  exportXlsx({ fileName: '批量订单项列表', columns: tableColumns.value, data: data.value, uniqueValues: form.value.uniqueValues, rowKey: rowKey });
+  exportXlsx({ fileName: '批量订单项列表', columns: tableColumns.value, data: data.value, uniqueKeys: form.value.uniqueKeys, rowKey: rowKey });
 };
 const exportDetailExcel = async (id?: number) => {
   action(id, (ids: Array<number>) => {
@@ -751,7 +751,7 @@ const action = (id: number | undefined | null, callBack: Function) => {
   if (id) {
     ids.push(id);
   } else {
-    ids = form.value.uniqueValues as Array<number>;
+    ids = form.value.uniqueKeys as Array<number>;
     if (ids.length <= 0) {
       window.$message?.error('请选择批量订单项!');
       return undefined;
@@ -823,7 +823,7 @@ onMounted(async () => {
       :data="data"
       :columns="tableColumns"
       :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueValues"
+      v-model:checked-row-keys="form.uniqueKeys"
       :search-form-props="searchFormProps"
       :summary="summaryColumns"
     >
