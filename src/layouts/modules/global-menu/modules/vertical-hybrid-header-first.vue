@@ -1,21 +1,18 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
-import type { RouteKey } from '@elegant-router/types';
-import { useBoolean } from '@sa/hooks';
-import { SimpleScrollbar } from '@sa/materials';
 import { GLOBAL_HEADER_MENU_ID, GLOBAL_SIDER_MENU_ID } from '@/constants/app';
+import { useRouterPush } from '@/hooks/common/router';
+import { $t } from '@/locales';
 import { useAppStore } from '@/store/modules/app';
 import { useRouteStore } from '@/store/modules/route';
 import { useThemeStore } from '@/store/modules/theme';
-import { useRouterPush } from '@/hooks/common/router';
-import { useMenu, useMixMenuContext } from '../context';
+import type { RouteKey } from '@elegant-router/types';
+import { useBoolean } from '@sa/hooks';
+import { SimpleScrollbar } from '@sa/materials';
+import { computed, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import GlobalLogo from '../../global-logo/index.vue';
-<<<<<<< HEAD
-import { $t } from '@/locales';
-=======
 import FirstLevelMenu from '../components/first-level-menu.vue';
->>>>>>> 2bae6cd7 (style(projects): sort imports across src)
+import { useMenu, useMixMenuContext } from '../context';
 
 defineOptions({
   name: 'VerticalHybridHeaderFirst',

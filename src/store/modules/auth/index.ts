@@ -3,7 +3,6 @@ import UserApi from '@/api/user';
 import { SetupStoreId } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
-import { Lock } from '@/models/base';
 import { localStg } from '@/utils/storage';
 import { useLoading } from '@sa/hooks';
 import { defineStore } from 'pinia';
@@ -33,8 +32,6 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
 
   /** Is login */
   const isLogin = computed(() => Boolean(token.value));
-
-  const lock = new Lock();
 
   /** Reset auth store */
   async function resetStore() {
@@ -134,8 +131,6 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
   }
 
   async function refreshToken() {
-    await lock.acquire();
-
     const refreshToken = localStg.get('refreshToken') || '';
     const refreshTokenMethod = SignEntryApi.refreshToken(refreshToken);
     // set the refreshToken role, so that the request will not be intercepted
@@ -151,26 +146,6 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
       await resetStore();
       throw error;
     }
-
-    // let success = false;
-    // const { data, isSuccess } = await SignEntryApi.refreshToken(refreshToken);
-    // if (!isSuccess || !data) {
-    //   await resetStore();
-    //   success = false;
-    // } else {
-    //   await loginByToken(data);
-    //   success = true;
-    // }
-    lock.release();
-    // return success;
-    // const { data, isSuccess } = await SignEntryApi.refreshToken(refreshToken);
-    // if (!isSuccess) {
-    //   await resetStore();
-    //   return false;
-    // } else {
-    //   await loginByToken(data);
-    //   return true;
-    // }
   }
 
   async function loginByToken(loginToken: Api.Auth.LoginToken) {

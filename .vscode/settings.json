@@ -1,3 +1,4 @@
 {
-  "ts.preferences.includePackageJsonAutoImports": "auto"
+  "ts.preferences.includePackageJsonAutoImports": "auto",
+  "eslint.enable": false
 }

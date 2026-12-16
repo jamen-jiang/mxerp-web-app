@@ -1,17 +1,13 @@
 <script setup lang="ts">
-import { computed, reactive } from 'vue';
-import { loginModuleRecord } from '@/constants/app';
-import { $t } from '@/locales';
-<<<<<<< HEAD
-import { localStg } from '@/utils/storage';
-=======
-import { useAuthStore } from '@/store/modules/auth';
 import { useFormRules, useNaiveForm } from '@/hooks/common/form';
 import { useRouterPush } from '@/hooks/common/router';
->>>>>>> 2bae6cd7 (style(projects): sort imports across src)
+import { $t } from '@/locales';
+import { useAuthStore } from '@/store/modules/auth';
+import { localStg } from '@/utils/storage';
+import { computed, reactive } from 'vue';
 
 defineOptions({
-  name: 'PwdLogin'
+  name: 'PwdLogin',
 });
 
 const authStore = useAuthStore();
@@ -93,7 +89,7 @@ onUnmounted(() => {
         <NButton class="flex-1" block @click="toggleLoginModule('register')">
           {{ $t(loginModuleRecord.register) }}
         </NButton>
-      </div> 
+      </div>
 -->
     </NSpace>
   </NForm>
