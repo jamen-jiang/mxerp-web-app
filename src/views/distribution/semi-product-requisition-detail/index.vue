@@ -23,33 +23,26 @@ const enumStore = useEnumStore();
 const formRef = ref<FormInst | null>(null);
 const skuFormRef = ref<InstanceType<typeof SkuForm> | null>(null);
 
-const toDate = (value?: string | null) => (value ? dayjs(value).format('YYYY-MM-DD') : null);
-
 // 临时行 Key(新建行尚无 Id, 用负数避免与后端 Id 冲突)
 let tempId = -1;
 const nextTempId = () => tempId--;
 
-const createSku = (): SkuDto => ({
+const createItem = (): ItemDto => ({
   id: nextTempId(),
-  spuCode: '',
-  spuDescription: '',
-  diameter: null,
-  base: null,
-  add: null,
-  eyeType: null,
-  supplierId: null,
+  salesCode: '',
   qty: null,
-  price: null
+  forecastQty: null,
+  skus: []
 });
 
 const initForm = (): Distribution.SemiProductRequisitionDto => ({
   id: route.query.id ? Number(route.query.id) : null,
   number: null,
   salesForecastId: null,
-  applicant: '',
+  applicant: null,
   applicationDepartmentId: null,
   applicationTime: null,
-  storageRegion: '',
+  storageRegion: null,
   deliveryTime: null,
   applicationReason: null,
   remark: null,
@@ -176,7 +169,6 @@ const itemColumns = computed<Columns<ItemDto>>(() => [
             'onUpdate:value': (v: number | null) => (row.forecastQty = v)
           })
   },
-  { key: 'totalForecastQty', title: '规格预估合计', width: 130, align: 'center', render: row => (row.forecastQty ?? 0) },
   {
     key: 'totalRequisitionQty',
     title: '备货数量',
@@ -184,7 +176,6 @@ const itemColumns = computed<Columns<ItemDto>>(() => [
     align: 'center',
     render: row => (row.forecastQty ?? 0) * 3
   },
-  { key: 'skuCount', title: '规格数', width: 90, align: 'center', render: row => row.skus?.length ?? 0 },
   {
     key: 'action',
     title: () => $t('common.action'),
@@ -202,7 +193,7 @@ const itemColumns = computed<Columns<ItemDto>>(() => [
 const rules = reactive<FormRules>({
   salesForecastId: [{ required: true, message: '请选择销售预估', trigger: 'change', type: 'number' }],
   storageRegion: [{ required: true, message: '请选择存货地区', trigger: 'change' }],
-  deliveryTime: [{ required: true, message: '请选择交货时间', trigger: 'change', type: 'string' }]
+  deliveryTime: [{ required: true, message: '请选择交货时间', trigger: 'change', type: 'date' }]
 });
 
 const openSkuDialog = (itemIndex: number, skuIndex = -1) => {
@@ -239,6 +230,11 @@ const handleSaveSku = (sku: SkuDto) => {
     item.skus.push(sku);
   }
   skuFormRef.value?.closeDialog();
+};
+
+const addItem = () => {
+  if (!state.form.items) state.form.items = [];
+  state.form.items.push(createItem());
 };
 
 const validateItems = () => {
@@ -305,49 +301,134 @@ const buildPayload = (): Distribution.SemiProductRequisitionDto => ({
   }))
 });
 
+// 把销售预估明细按销售代码(trim 后)聚合, 汇总总数量作为预估数量, 规格行留空由用户补充
+const buildItemsFromForecast = (forecast: Distribution.SalesForecastDto): ItemDto[] => {
+  const totals = new Map<string, number>();
+  for (const item of forecast.items ?? []) {
+    const code = (item.salesCode ?? '').trim();
+    if (!code) continue;
+    totals.set(code, (totals.get(code) ?? 0) + (item.totalQty ?? 0));
+  }
+  return Array.from(totals, ([salesCode, forecastQty]) => ({
+    id: nextTempId(),
+    salesCode,
+    qty: null,
+    forecastQty,
+    skus: []
+  }));
+};
+
+// 合并销售预估详情到下拉数据, 保证表头客户/申请人/部门/申请时间等信息取自最新详情
+const mergeForecastDetail = (detail: Distribution.SalesForecastDto) => {
+  if (detail.id === undefined || detail.id === null) return;
+  const index = state.forecasts.findIndex(x => x.id === detail.id);
+  if (index >= 0) {
+    state.forecasts[index] = { ...state.forecasts[index], ...detail };
+  } else {
+    state.forecasts.push(detail);
+  }
+};
+
+// 取销售预估最新详情并校验状态, 不通过时返回 null
+const fetchForecastDetail = async (id: number) => {
+  const res = await SalesForecastApi.detail(id);
+  const detail = res.data;
+  if (!detail) {
+    window.$message?.error('销售预估不存在!');
+    return null;
+  }
+  if (detail.status !== 'Submitted') {
+    window.$message?.error('只有已提交的销售预估才能生成半成品铺货!');
+    return null;
+  }
+  mergeForecastDetail(detail);
+  return detail;
+};
+
+const fillItemsFromForecast = (detail: Distribution.SalesForecastDto) => {
+  state.form.salesForecastId = detail.id ?? null;
+  state.form.items = buildItemsFromForecast(detail);
+};
+
+// 新增页手动切换销售预估: 重新取详情并带出明细, 已有明细时先确认避免覆盖手填数据
+const handleForecastChange = async (value: number | null) => {
+  if (state.action !== ActionEnum.ADD) {
+    state.form.salesForecastId = value;
+    return;
+  }
+  if (!value) {
+    state.form.salesForecastId = null;
+    return;
+  }
+  const detail = await fetchForecastDetail(value);
+  if (!detail) return;
+  const items = state.form.items ?? [];
+  if (items.length === 0) {
+    fillItemsFromForecast(detail);
+    return;
+  }
+  window.$dialog?.info({
+    title: '提示',
+    content: '切换销售预估将重新带出该预估的明细, 并覆盖当前已填写的明细, 是否继续?',
+    positiveText: '确定',
+    negativeText: '取消',
+    onPositiveClick: () => {
+      fillItemsFromForecast(detail);
+    }
+  });
+};
+
 const load = async () => {
   const forecastRes = await SalesForecastApi.query({ pageSize: 1000, uniqueKeys: [] });
   state.forecasts = forecastRes.data.items ?? [];
   const supplierRes = await SupplierApi.getBasicSuppliers();
   state.suppliers = supplierRes.data ?? [];
 
-  if (!state.form.id) return;
-  const res = await SemiProductRequisitionApi.detail(state.form.id);
-  const data = res.data;
-  if (!data) return;
-  state.status = data.status ?? null;
-  state.form = {
-    id: data.id ?? state.form.id,
-    number: data.number ?? null,
-    salesForecastId: data.salesForecastId ?? null,
-    applicant: data.applicant ?? '',
-    applicationDepartmentId: data.applicationDepartmentId ?? null,
-    applicationTime: toDate(data.applicationTime),
-    storageRegion: data.storageRegion ?? '',
-    deliveryTime: toDate(data.deliveryTime),
-    applicationReason: data.applicationReason ?? null,
-    remark: data.remark ?? null,
-    items: (data.items ?? []).map(item => ({
-      id: item.id,
-      salesCode: item.salesCode ?? '',
-      qty: item.qty ?? null,
-      forecastQty: item.forecastQty ?? null,
-      skus: (item.skus ?? []).map(sku => ({
-        id: sku.id,
-        spuCode: sku.spuCode ?? '',
-        spuDescription: sku.spuDescription ?? '',
-        diameter: sku.diameter ?? null,
-        base: sku.base ?? null,
-        add: sku.add ?? null,
-        eyeType: sku.eyeType ?? null,
-        supplierId: sku.supplierId ?? null,
-        supplierCode: sku.supplierCode ?? null,
-        supplierName: sku.supplierName ?? null,
-        qty: sku.qty ?? null,
-        price: sku.price ?? null
+  if (state.form.id) {
+    const res = await SemiProductRequisitionApi.detail(state.form.id);
+    const data = res.data;
+    if (!data) return;
+    state.status = data.status ?? null;
+    state.form = {
+      id: data.id ?? state.form.id,
+      number: data.number ?? null,
+      salesForecastId: data.salesForecastId ?? null,
+      applicant: data.applicant ?? null,
+      applicationDepartmentId: data.applicationDepartmentId ?? null,
+      applicationTime: data.applicationTime ?? null,
+      storageRegion: data.storageRegion ?? null,
+      deliveryTime: data.deliveryTime ?? null,
+      applicationReason: data.applicationReason ?? null,
+      remark: data.remark ?? null,
+      items: (data.items ?? []).map(item => ({
+        id: item.id,
+        salesCode: item.salesCode ?? '',
+        qty: item.qty ?? null,
+        forecastQty: item.forecastQty ?? null,
+        skus: (item.skus ?? []).map(sku => ({
+          id: sku.id,
+          spuCode: sku.spuCode ?? '',
+          spuDescription: sku.spuDescription ?? '',
+          diameter: sku.diameter ?? null,
+          base: sku.base ?? null,
+          add: sku.add ?? null,
+          eyeType: sku.eyeType ?? null,
+          supplierId: sku.supplierId ?? null,
+          supplierCode: sku.supplierCode ?? null,
+          supplierName: sku.supplierName ?? null,
+          qty: sku.qty ?? null,
+          price: sku.price ?? null
+        }))
       }))
-    }))
-  };
+    };
+    return;
+  }
+
+  const routeForecastId = Number(route.query.salesForecastId);
+  if (state.action === ActionEnum.ADD && Number.isFinite(routeForecastId) && routeForecastId > 0) {
+    const detail = await fetchForecastDetail(routeForecastId);
+    if (detail) fillItemsFromForecast(detail);
+  }
 };
 
 const save = async () => {
@@ -409,12 +490,13 @@ onMounted(async () => {
         <n-gi :span="6">
           <n-form-item label="销售预估" path="salesForecastId">
             <n-select
-              v-model:value="state.form.salesForecastId"
+              :value="state.form.salesForecastId"
               clearable
               filterable
               :options="state.forecasts"
               label-field="number"
               value-field="id"
+              @update:value="handleForecastChange"
             />
           </n-form-item>
         </n-gi>
@@ -449,12 +531,7 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="交货时间" path="deliveryTime">
-            <n-date-picker
-              v-model:formatted-value="state.form.deliveryTime"
-              type="date"
-              value-format="yyyy-MM-dd"
-              clearable
-            />
+            <q-single-date-picker v-model:date="state.form.deliveryTime" placeholder="请输入交货时间" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -483,6 +560,11 @@ onMounted(async () => {
               :flex-height="false"
               :row-key="(row: ItemDto) => row.id ?? 0"
             >
+              <template #buttons>
+                <q-button v-if="!readonly" type="primary" icon="fluent-apps-add-in-24-regular" @click="addItem">
+                  添加明细
+                </q-button>
+              </template>
             </q-table>
           </n-form-item>
         </n-gi>

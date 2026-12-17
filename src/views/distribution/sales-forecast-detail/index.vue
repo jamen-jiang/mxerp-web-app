@@ -1,7 +1,6 @@
 <script lang="tsx" setup>
 import { useRoute } from 'vue-router';
-import { FormInst, FormRules, NButton, NDatePicker, NInput, NInputNumber, NSelect } from 'naive-ui';
-import dayjs from 'dayjs';
+import { FormInst, FormRules, NButton, NInput, NInputNumber, NSelect } from 'naive-ui';
 import SalesForecastApi from '@/api/sales-forecast';
 import StoreApi from '@/api/store';
 import DepartmentApi from '@/api/department';
@@ -19,8 +18,6 @@ const { routerPush } = useRouterPush();
 const enumStore = useEnumStore();
 const authStore = useAuthStore();
 const formRef = ref<FormInst | null>(null);
-
-const toDate = (value?: string | null) => (value ? dayjs(value).format('YYYY-MM-DD') : null);
 
 const createItem = (): Distribution.SalesForecastItemDto => ({
   salesCode: '',
@@ -136,7 +133,7 @@ const itemColumns = computed<Columns<Distribution.SalesForecastItemDto>>(() => [
 
 const rules = reactive<FormRules>({
   departmentId: [{ type: 'number', required: true, message: '请选择部门', trigger: 'change' }],
-  launchTime: [{ required: true, message: '请选择销售时间', trigger: 'change', type: 'string' }],
+  launchTime: [{ required: true, message: '请选择销售时间', trigger: 'change', type: 'date' }],
   customerId: [{ required: true, message: '请选择客户', trigger: 'change', type: 'number' }],
   salesRegion: [{ required: true, message: '请输入销售地区', trigger: 'blur' }]
 });
@@ -155,7 +152,7 @@ const load = async () => {
   state.form = {
     id: data.id ?? state.form.id,
     number: data.number ?? null,
-    launchTime: toDate(data.launchTime),
+    launchTime: data.launchTime ?? null,
     departmentId: data.departmentId ?? null,
     customerId: data.customerId ?? null,
     projectName: data.projectName ?? null,
@@ -239,12 +236,7 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="销售时间" path="launchTime">
-            <n-date-picker
-              v-model:formatted-value="state.form.launchTime"
-              type="date"
-              value-format="yyyy-MM-dd"
-              clearable
-            />
+            <q-single-date-picker v-model:date="state.form.launchTime" placeholder="请输入销售时间" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">

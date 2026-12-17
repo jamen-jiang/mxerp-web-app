@@ -24,6 +24,11 @@ const state = reactive({
 
 const statusLabel = (value: string) => String(enumStore.getLabel('SemiProductRequisitionStatusEnum', value) ?? value);
 
+const handleStatusChange = (value: string | number) => {
+  form.value.status = String(value);
+  refresh();
+};
+
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<
   Distribution.SemiProductRequisitionDto,
   Distribution.SemiProductRequisitionRequest
@@ -76,15 +81,6 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     { key: 'qty', title: '申请数量', width: 100, align: 'center', render: row => row.qty ?? 0 },
     { key: 'forecastQty', title: '预估数量', width: 100, align: 'center', render: row => row.forecastQty ?? 0 },
-    { key: 'totalForecastQty', title: '预估总数', width: 100, align: 'center', render: row => row.totalForecastQty ?? 0 },
-    {
-      key: 'totalRequisitionQty',
-      title: '备货总数',
-      width: 100,
-      align: 'center',
-      render: row => row.totalRequisitionQty ?? 0
-    },
-    { key: 'itemCount', title: '明细数', width: 90, align: 'center', render: row => row.itemCount ?? 0 },
     {
       key: 'status',
       title: '状态',
@@ -221,7 +217,7 @@ onActivated(() => {
 <template>
   <q-view>
     <template #tabs>
-      <q-tabs v-model:value="form.status" type="card" hasDefault @update:value="refresh">
+      <q-tabs :value="form.status ?? undefined" type="card" hasDefault @update:value="handleStatusChange">
         <n-tab v-for="item in state.statusDict" :key="item.value" :tab="statusLabel(item.value)" :name="item.value" />
       </q-tabs>
     </template>

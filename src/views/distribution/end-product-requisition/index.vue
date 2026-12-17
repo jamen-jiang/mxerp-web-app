@@ -1,28 +1,37 @@
 <script lang="tsx" setup>
 import EndProductRequisitionApi from '@/api/end-product-requisition';
 import StoreApi from '@/api/store';
+import DepartmentApi from '@/api/department';
 import { license } from '@/constants/license';
 import { ActionEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
-import { useEnumStore } from '@/store/modules';
+import { useAuthStore, useEnumStore } from '@/store/modules';
 import { $t } from '@/locales';
 import { Columns } from '@/components/table/types';
 import { NButton } from 'naive-ui';
 import { formatDateTime } from '@/utils/date';
+import { toTree } from '@/utils/array';
 
 defineOptions({ name: 'EndProductRequisition' });
 
 let isFirstActivated = true;
 
 const enumStore = useEnumStore();
+const authStore = useAuthStore();
 const { routerPush } = useRouterPush();
 
 const state = reactive({
   stores: [] as Array<BasicData.StoreDto>,
+  departments: [] as Array<System.DepartmentDto>,
   statusDict: enumStore.getItems('EndProductRequisitionStatusEnum') ?? [],
 });
 
 const statusLabel = (value: string) => String(enumStore.getLabel('EndProductRequisitionStatusEnum', value) ?? value);
+
+const handleStatusChange = (value: string | number) => {
+  form.value.status = String(value);
+  refresh();
+};
 
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Distribution.EndProductRequisitionDto, Distribution.EndProductRequisitionRequest>({
   api: EndProductRequisitionApi.query,
@@ -44,12 +53,11 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     { key: 'customerCode', title: '客户代码', width: 120, align: 'center', render: row => row.customerCode },
     { key: 'customerName', title: '客户名称', width: 200, align: 'center', ellipsis: { tooltip: true }, render: row => row.customerName },
-    { key: 'applicationDepartment', title: '申请部门', width: 140, align: 'center', render: row => row.applicationDepartment },
+    { key: 'departmentName', title: '申请部门', width: 140, align: 'center', render: row => row.departmentName },
     { key: 'storageRegion', title: '存货地区', width: 120, align: 'center', render: row => row.storageRegion },
     { key: 'deliveryTime', title: '交货时间', width: 120, align: 'center', render: row => formatDateTime(row.deliveryTime) },
     { key: 'launchTime', title: '销售时间', width: 120, align: 'center', render: row => formatDateTime(row.launchTime) },
     { key: 'totalQty', title: '总数量', width: 100, align: 'center', render: row => row.totalQty ?? 0 },
-    { key: 'itemCount', title: '明细数', width: 90, align: 'center', render: row => row.itemCount ?? 0 },
     {
       key: 'status',
       title: '状态',
@@ -73,7 +81,17 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         renderLabel: (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`,
       }),
     },
-    { type: 'Text', field: 'applicationDepartment', label: '申请部门' },
+    {
+      type: 'TreeSelect',
+      field: 'departmentId',
+      label: '申请部门',
+      componentProps: () => ({
+        clearable: true,
+        options: toTree(state.departments),
+        labelField: 'name',
+        keyField: 'id',
+      }),
+    },
     { type: 'Text', field: 'storageRegion', label: '存货地区' },
     { type: 'DatePicker', field: ['deliveryTimeStart', 'deliveryTimeEnd'], label: '交货时间' },
     { type: 'DatePicker', field: ['creationTimeStart', 'creationTimeEnd'], label: '创建时间' },
@@ -82,7 +100,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     uniqueKeys: [],
     number: null,
     customerId: null,
-    applicationDepartment: null,
+    departmentId: null,
     storageRegion: null,
     status: '',
     deliveryTimeStart: null,
@@ -163,6 +181,8 @@ const remove = () => {
 onMounted(async () => {
   const res = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
   state.stores = res.data ?? [];
+  const departmentRes = await DepartmentApi.getBasicDepartments();
+  state.departments = (departmentRes.data ?? []).filter(x => (authStore.userInfo.departmentIds?.indexOf(x.id ?? 0) ?? -1) != -1);
 });
 
 onActivated(() => {
@@ -177,7 +197,7 @@ onActivated(() => {
 <template>
   <q-view>
     <template #tabs>
-      <q-tabs v-model:value="form.status" type="card" hasDefault @update:value="refresh">
+      <q-tabs :value="form.status ?? undefined" type="card" hasDefault @update:value="handleStatusChange">
         <n-tab v-for="item in state.statusDict" :key="item.value" :tab="statusLabel(item.value)" :name="item.value" />
       </q-tabs>
     </template>

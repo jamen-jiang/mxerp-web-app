@@ -7,8 +7,7 @@ import { ActionEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useAuthStore, useEnumStore } from '@/store/modules';
-import dayjs from 'dayjs';
-import { FormInst, FormRules, NButton, NDatePicker, NInput, NInputNumber, NSelect } from 'naive-ui';
+import { FormInst, FormRules, NButton, NInput, NInputNumber, NSelect } from 'naive-ui';
 import { useRoute } from 'vue-router';
 import { toTree } from '@/utils/array';
 
@@ -19,8 +18,6 @@ const { routerPush } = useRouterPush();
 const enumStore = useEnumStore();
 const authStore = useAuthStore();
 const formRef = ref<FormInst | null>(null);
-
-const toDate = (value?: string | null) => (value ? dayjs(value).format('YYYY-MM-DD') : null);
 
 const createItem = (): Distribution.EndProductRequisitionItemDto => ({
   spuCode: '',
@@ -41,7 +38,7 @@ const createItem = (): Distribution.EndProductRequisitionItemDto => ({
 const initForm = (): Distribution.EndProductRequisitionDto => ({
   id: route.query.id ? Number(route.query.id) : null,
   number: null,
-  applicationDepartment: null,
+  departmentId: null,
   customerId: null,
   storageRegion: null,
   applicationReason: null,
@@ -113,12 +110,12 @@ const itemColumns = computed<Columns<Distribution.EndProductRequisitionItemDto>>
 ]);
 
 const rules = reactive<FormRules>({
-  applicationDepartment: [{ required: true, message: '请选择申请部门', trigger: 'change' }],
+  departmentId: [{ required: true, message: '请选择申请部门', trigger: 'change', type: 'number' }],
   customerId: [{ required: true, message: '请选择客户', trigger: 'change', type: 'number' }],
   storageRegion: [{ required: true, message: '请选择存货地区', trigger: 'change' }],
   applicationReason: [{ required: true, message: '请输入申请原因', trigger: 'blur' }],
-  deliveryTime: [{ required: true, message: '请选择交货时间', trigger: 'change', type: 'string' }],
-  launchTime: [{ required: true, message: '请选择销售时间', trigger: 'change', type: 'string' }],
+  deliveryTime: [{ required: true, message: '请选择交货时间', trigger: 'change', type: 'date' }],
+  launchTime: [{ required: true, message: '请选择销售时间', trigger: 'change', type: 'date' }],
 });
 
 const addItem = () => {
@@ -141,14 +138,14 @@ const load = async () => {
   state.form = {
     id: data.id ?? state.form.id,
     number: data.number ?? null,
-    applicationDepartment: data.applicationDepartment ?? null,
+    departmentId: data.departmentId ?? null,
     customerId: data.customerId ?? null,
     storageRegion: data.storageRegion ?? null,
     applicationReason: data.applicationReason ?? null,
     package: data.package ?? null,
     engraving: data.engraving ?? null,
-    deliveryTime: toDate(data.deliveryTime),
-    launchTime: toDate(data.launchTime),
+    deliveryTime: data.deliveryTime ?? null,
+    launchTime: data.launchTime ?? null,
     remark: data.remark ?? null,
     items: (data.items ?? []).map(item => ({
       spuCode: item.spuCode ?? '',
@@ -220,14 +217,14 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="申请部门" path="applicationDepartment">
+          <n-form-item label="申请部门" path="departmentId">
             <n-tree-select
               clearable
-              v-model:value="state.form.applicationDepartment"
+              v-model:value="state.form.departmentId"
               :options="toTree(state.departments)"
               default-expand-all
               label-field="name"
-              key-field="name"
+              key-field="id"
               placeholder="请选择申请部门"
               show-line
             />
@@ -249,12 +246,12 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="交货时间" path="deliveryTime">
-            <n-date-picker v-model:formatted-value="state.form.deliveryTime" type="date" value-format="yyyy-MM-dd" clearable />
+            <q-single-date-picker v-model:date="state.form.deliveryTime" placeholder="请输入交货时间" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="销售时间" path="launchTime">
-            <n-date-picker v-model:formatted-value="state.form.launchTime" type="date" value-format="yyyy-MM-dd" clearable />
+            <q-single-date-picker v-model:date="state.form.launchTime" placeholder="请输入销售时间" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">

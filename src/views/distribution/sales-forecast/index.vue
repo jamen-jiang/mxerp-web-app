@@ -3,7 +3,6 @@ import { NButton } from 'naive-ui';
 import { license } from '@/constants/license';
 import { formatDateTime } from '@/utils/date';
 import SalesForecastApi from '@/api/sales-forecast';
-import SemiProductRequisitionApi from '@/api/semi-product-requisition';
 import StoreApi from '@/api/store';
 import { $t } from '@/locales';
 import { useEnumStore } from '@/store/modules';
@@ -24,6 +23,11 @@ const state = reactive({
 });
 
 const statusLabel = (value: string) => String(enumStore.getLabel('SalesForecastStatusEnum', value) ?? value);
+
+const handleStatusChange = (value: string | number) => {
+  form.value.status = String(value);
+  refresh();
+};
 
 const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<
   Distribution.SalesForecastDto,
@@ -205,13 +209,9 @@ const generate = () => {
       window.$message?.error('只有已提交的销售预估才能生成半成品铺货!');
       return;
     }
-    SemiProductRequisitionApi.generate(ids[0]).then(res => {
-      const id = Number(res.data);
-      window.$message?.success('生成成功!');
-      routerPush({
-        name: 'distribution_semi-product-requisition-detail',
-        query: { title: '半成品备货申请详情', id, action: ActionEnum.EDIT }
-      });
+    routerPush({
+      name: 'distribution_semi-product-requisition-detail',
+      query: { title: '添加半成品备货申请', action: ActionEnum.ADD, salesForecastId: ids[0] }
     });
   });
 };
@@ -233,7 +233,7 @@ onActivated(() => {
 <template>
   <q-view>
     <template #tabs>
-      <q-tabs v-model:value="form.status" type="card" hasDefault @update:value="refresh">
+      <q-tabs :value="form.status ?? undefined" type="card" hasDefault @update:value="handleStatusChange">
         <n-tab v-for="item in state.statusDict" :key="item.value" :tab="statusLabel(item.value)" :name="item.value" />
       </q-tabs>
     </template>
