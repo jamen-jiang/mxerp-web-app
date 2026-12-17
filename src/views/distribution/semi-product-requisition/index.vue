@@ -43,7 +43,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       key: 'salesForecastNumber',
-      title: '销售预测单号',
+      title: '销售预估单号',
       width: 180,
       align: 'center',
       render: row => row.salesForecastNumber
@@ -58,7 +58,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => row.customerName
     },
     { key: 'applicant', title: '申请人', width: 120, align: 'center', render: row => row.applicant },
-    { key: 'applicationRegion', title: '申请区域', width: 120, align: 'center', render: row => row.applicationRegion },
+    { key: 'departmentName', title: '申请部门', width: 120, align: 'center', render: row => row.departmentName },
     {
       key: 'applicationTime',
       title: '申请时间',
@@ -74,7 +74,9 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       align: 'center',
       render: row => formatDateTime(row.deliveryTime)
     },
-    { key: 'totalForecast', title: '预测总数', width: 100, align: 'center', render: row => row.totalForecast ?? 0 },
+    { key: 'qty', title: '申请数量', width: 100, align: 'center', render: row => row.qty ?? 0 },
+    { key: 'forecastQty', title: '预估数量', width: 100, align: 'center', render: row => row.forecastQty ?? 0 },
+    { key: 'totalForecastQty', title: '预估总数', width: 100, align: 'center', render: row => row.totalForecastQty ?? 0 },
     {
       key: 'totalRequisitionQty',
       title: '备货总数',
@@ -100,7 +102,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   ] as Columns<Distribution.SemiProductRequisitionDto>,
   searchColumns: () => [
     { type: 'Text', field: 'number', label: '申请单号' },
-    { type: 'Text', field: 'salesForecastNumber', label: '销售预测单号' },
+    { type: 'Text', field: 'salesForecastNumber', label: '销售预估单号' },
     {
       type: 'Select',
       field: 'customerId',
@@ -114,7 +116,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       })
     },
     { type: 'Text', field: 'applicant', label: '申请人' },
-    { type: 'Text', field: 'applicationRegion', label: '申请区域' },
+    { type: 'Text', field: 'applicationDepartmentId', label: '申请部门' },
     { type: 'Text', field: 'storageRegion', label: '存货地区' },
     { type: 'DatePicker', field: ['applicationTimeStart', 'applicationTimeEnd'], label: '申请时间' },
     { type: 'DatePicker', field: ['deliveryTimeStart', 'deliveryTimeEnd'], label: '交货时间' },
@@ -126,7 +128,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     salesForecastNumber: null,
     customerId: null,
     applicant: null,
-    applicationRegion: null,
+    applicationDepartmentId: null,
     storageRegion: null,
     status: '',
     applicationTimeStart: null,
@@ -158,13 +160,6 @@ const action = (id: number | null | undefined, callback: (ids: Array<number>) =>
     }
   }
   callback(ids);
-};
-
-const add = () => {
-  routerPush({
-    name: 'distribution_semi-product-requisition-detail',
-    query: { title: '添加半成品备货申请', action: ActionEnum.ADD }
-  });
 };
 
 const edit = () => {
@@ -239,14 +234,6 @@ onActivated(() => {
       :search-form-props="searchFormProps"
     >
       <template #buttons>
-        <q-button
-          type="primary"
-          icon="fluent-apps-add-in-24-regular"
-          :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Add"
-          @click="add"
-        >
-          {{ $t('common.add') }}
-        </q-button>
         <q-button
           v-if="form.status === 'Pending'"
           type="warning"

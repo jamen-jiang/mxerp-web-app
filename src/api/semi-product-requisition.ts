@@ -23,7 +23,7 @@ export default class SemiProductRequisitionApi {
     const url = '/SemiProductRequisition/Modify';
     return Alova.Put(url, data, { showLoading: true });
   };
-  // 从销售预测生成半成品铺货(备货申请)
+  // 从销售预估生成半成品铺货(备货申请)
   static generate = (salesForecastId: number) => {
     const url = '/SemiProductRequisition/Generate';
     return Alova.Post<number>(url, undefined, { params: { salesForecastId }, showLoading: true });

@@ -466,7 +466,7 @@ export const license = {
     System_PurchaseRequisitionOrder_GenerateLeaveStockBatch: 'System_PurchaseRequisitionOrder_GenerateLeaveStockBatch',
     System_PurchaseRequisitionOrder_GeneratePurchaseBatch: 'System_PurchaseRequisitionOrder_GeneratePurchaseBatch',
   },
-  // 销售预测许可证
+  // 销售预估许可证
   SalesForecast: {
     System_SalesForecast_View: 'System_SalesForecast_View',
     System_SalesForecast_Add: 'System_SalesForecast_Add',

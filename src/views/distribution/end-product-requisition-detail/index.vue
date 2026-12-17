@@ -1,20 +1,23 @@
 <script lang="tsx" setup>
 import EndProductRequisitionApi from '@/api/end-product-requisition';
 import StoreApi from '@/api/store';
+import DepartmentApi from '@/api/department';
 import { Columns } from '@/components/table/types';
 import { ActionEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
-import { useEnumStore } from '@/store/modules';
+import { useAuthStore, useEnumStore } from '@/store/modules';
 import dayjs from 'dayjs';
 import { FormInst, FormRules, NButton, NDatePicker, NInput, NInputNumber, NSelect } from 'naive-ui';
 import { useRoute } from 'vue-router';
+import { toTree } from '@/utils/array';
 
 defineOptions({ name: 'EndProductRequisitionDetail' });
 
 const route = useRoute();
 const { routerPush } = useRouterPush();
 const enumStore = useEnumStore();
+const authStore = useAuthStore();
 const formRef = ref<FormInst | null>(null);
 
 const toDate = (value?: string | null) => (value ? dayjs(value).format('YYYY-MM-DD') : null);
@@ -40,13 +43,12 @@ const initForm = (): Distribution.EndProductRequisitionDto => ({
   number: null,
   applicationDepartment: null,
   customerId: null,
-  applicant: '',
   storageRegion: null,
   applicationReason: null,
   package: null,
   engraving: null,
-  requestDeliveryDate: null,
-  launchDate: null,
+  deliveryTime: null,
+  launchTime: null,
   remark: null,
   items: [],
 });
@@ -56,6 +58,8 @@ const state = reactive({
   action: (route.query.action as ActionEnum) ?? ActionEnum.ADD,
   status: null as string | null,
   stores: [] as Array<BasicData.StoreDto>,
+  departments: [] as Array<System.DepartmentDto>,
+  storageRegionDict: enumStore.getItems('StorageRegionEnum') ?? []
 });
 
 const readonly = computed(() => state.action === ActionEnum.DETAIL);
@@ -109,13 +113,12 @@ const itemColumns = computed<Columns<Distribution.EndProductRequisitionItemDto>>
 ]);
 
 const rules = reactive<FormRules>({
-  applicationDepartment: [{ required: true, message: '请输入申请部门', trigger: 'blur' }],
+  applicationDepartment: [{ required: true, message: '请选择申请部门', trigger: 'change' }],
   customerId: [{ required: true, message: '请选择客户', trigger: 'change', type: 'number' }],
-  applicant: [{ required: true, message: '请输入申请人', trigger: 'blur' }],
-  storageRegion: [{ required: true, message: '请输入存储区域', trigger: 'blur' }],
+  storageRegion: [{ required: true, message: '请选择存货地区', trigger: 'change' }],
   applicationReason: [{ required: true, message: '请输入申请原因', trigger: 'blur' }],
-  requestDeliveryDate: [{ required: true, message: '请选择要求交期', trigger: 'change', type: 'string' }],
-  launchDate: [{ required: true, message: '请选择上市日期', trigger: 'change', type: 'string' }],
+  deliveryTime: [{ required: true, message: '请选择交货时间', trigger: 'change', type: 'string' }],
+  launchTime: [{ required: true, message: '请选择销售时间', trigger: 'change', type: 'string' }],
 });
 
 const addItem = () => {
@@ -127,6 +130,9 @@ const load = async () => {
   const storeRes = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
   state.stores = storeRes.data ?? [];
 
+  const departmentRes = await DepartmentApi.getBasicDepartments();
+  state.departments = (departmentRes.data ?? []).filter(x => (authStore.userInfo.departmentIds?.indexOf(x.id ?? 0) ?? -1) != -1);
+
   if (!state.form.id) return;
   const res = await EndProductRequisitionApi.detail(state.form.id);
   const data = res.data;
@@ -137,13 +143,12 @@ const load = async () => {
     number: data.number ?? null,
     applicationDepartment: data.applicationDepartment ?? null,
     customerId: data.customerId ?? null,
-    applicant: data.applicant ?? '',
     storageRegion: data.storageRegion ?? null,
     applicationReason: data.applicationReason ?? null,
     package: data.package ?? null,
     engraving: data.engraving ?? null,
-    requestDeliveryDate: toDate(data.requestDeliveryDate),
-    launchDate: toDate(data.launchDate),
+    deliveryTime: toDate(data.deliveryTime),
+    launchTime: toDate(data.launchTime),
     remark: data.remark ?? null,
     items: (data.items ?? []).map(item => ({
       spuCode: item.spuCode ?? '',
@@ -216,7 +221,16 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="申请部门" path="applicationDepartment">
-            <n-input v-model:value="state.form.applicationDepartment" clearable />
+            <n-tree-select
+              clearable
+              v-model:value="state.form.applicationDepartment"
+              :options="toTree(state.departments)"
+              default-expand-all
+              label-field="name"
+              key-field="name"
+              placeholder="请选择申请部门"
+              show-line
+            />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -225,23 +239,22 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="申请人" path="applicant">
-            <n-input v-model:value="state.form.applicant" clearable />
+          <n-form-item label="存货地区" path="storageRegion">
+            <q-select
+              v-model:value="state.form.storageRegion"
+              :options="state.storageRegionDict"
+              placeholder="请选择存货地区"
+            />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="存储区域" path="storageRegion">
-            <n-input v-model:value="state.form.storageRegion" clearable />
+          <n-form-item label="交货时间" path="deliveryTime">
+            <n-date-picker v-model:formatted-value="state.form.deliveryTime" type="date" value-format="yyyy-MM-dd" clearable />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="要求交期" path="requestDeliveryDate">
-            <n-date-picker v-model:formatted-value="state.form.requestDeliveryDate" type="date" value-format="yyyy-MM-dd" clearable />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="6">
-          <n-form-item label="上市日期" path="launchDate">
-            <n-date-picker v-model:formatted-value="state.form.launchDate" type="date" value-format="yyyy-MM-dd" clearable />
+          <n-form-item label="销售时间" path="launchTime">
+            <n-date-picker v-model:formatted-value="state.form.launchTime" type="date" value-format="yyyy-MM-dd" clearable />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">

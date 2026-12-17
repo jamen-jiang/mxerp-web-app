@@ -32,21 +32,14 @@ const nextTempId = () => tempId--;
 const createSku = (): SkuDto => ({
   id: nextTempId(),
   spuCode: '',
+  spuDescription: '',
   diameter: null,
   base: null,
   add: null,
   eyeType: null,
   supplierId: null,
-  forecast: null,
-  requisitionQty: 0,
+  qty: null,
   price: null
-});
-
-const createItem = (): ItemDto => ({
-  id: nextTempId(),
-  salesCode: '',
-  forecast: null,
-  skus: []
 });
 
 const initForm = (): Distribution.SemiProductRequisitionDto => ({
@@ -54,7 +47,7 @@ const initForm = (): Distribution.SemiProductRequisitionDto => ({
   number: null,
   salesForecastId: null,
   applicant: '',
-  applicationRegion: '',
+  applicationDepartmentId: null,
   applicationTime: null,
   storageRegion: '',
   deliveryTime: null,
@@ -68,7 +61,8 @@ const state = reactive({
   action: (route.query.action as ActionEnum) ?? ActionEnum.ADD,
   status: null as string | null,
   forecasts: [] as Array<Distribution.SalesForecastDto>,
-  suppliers: [] as Array<BasicData.SupplierDto>
+  suppliers: [] as Array<BasicData.SupplierDto>,
+  storageRegionDict: enumStore.getItems('StorageRegionEnum') ?? []
 });
 
 // 规格行编辑上下文
@@ -83,11 +77,11 @@ const currentForecast = computed(() => state.forecasts.find(x => x.id === state.
 const getSkuSignature = (sku: SkuDto) =>
   [sku.spuCode ?? '', sku.diameter ?? '', sku.base ?? '', sku.add ?? '', sku.eyeType ?? ''].join('|');
 
-const sumSkuForecast = (row: ItemDto) => (row.skus ?? []).reduce((sum, sku) => sum + (sku.forecast ?? 0), 0);
 
 const skuColumns = (itemIndex: number): Columns<SkuDto> => [
   { key: 'index', title: () => $t('common.index'), width: 55, align: 'center', render: (_, index) => index + 1 },
   { key: 'spuCode', title: '毛料代码', width: 150, align: 'center', render: row => row.spuCode },
+  { key: 'spuDescription', title: '产品描述', width: 200, align: 'center', render: row => row.spuDescription },
   { key: 'diameter', title: '直径', width: 90, align: 'center', render: row => row.diameter },
   { key: 'base', title: '面弯', width: 90, align: 'center', render: row => row.base },
   { key: 'add', title: 'Add', width: 90, align: 'center', render: row => row.add },
@@ -99,8 +93,7 @@ const skuColumns = (itemIndex: number): Columns<SkuDto> => [
     align: 'center',
     render: row => state.suppliers.find(x => x.id === row.supplierId)?.code ?? row.supplierCode ?? ''
   },
-  { key: 'forecast', title: '预测数量', width: 110, align: 'center', render: row => row.forecast ?? 0 },
-  { key: 'requisitionQty', title: '备货数量', width: 110, align: 'center', render: row => (row.forecast ?? 0) * 3 },
+  { key: 'qty', title: '申请数量', width: 110, align: 'center', render: row => row.qty ?? 0 },
   { key: 'price', title: '单价', width: 110, align: 'center', render: row => row.price ?? 0 },
   {
     key: 'action',
@@ -166,29 +159,30 @@ const itemColumns = computed<Columns<ItemDto>>(() => [
             'onUpdate:value': (v: string) => (row.salesCode = v)
           })
   },
+  { key: 'qty', title: '申请数量', width: 130, align: 'center', render: row => (row.skus ?? []).reduce((sum, sku) => sum + (sku.qty ?? 0), 0) },
   {
-    key: 'forecast',
-    title: '预测数量',
+    key: 'forecastQty',
+    title: '预估数量',
     width: 130,
     align: 'center',
     render: row =>
       readonly.value
-        ? (row.forecast ?? 0)
+        ? (row.forecastQty ?? 0)
         : h(NInputNumber, {
-            value: row.forecast ?? null,
+            value: row.forecastQty ?? null,
             size: 'small',
             showButton: false,
-            placeholder: '请输入预测数量',
-            'onUpdate:value': (v: number | null) => (row.forecast = v)
+            placeholder: '请输入预估数量',
+            'onUpdate:value': (v: number | null) => (row.forecastQty = v)
           })
   },
-  { key: 'totalForecast', title: '规格预测合计', width: 130, align: 'center', render: row => sumSkuForecast(row) },
+  { key: 'totalForecastQty', title: '规格预估合计', width: 130, align: 'center', render: row => (row.forecastQty ?? 0) },
   {
     key: 'totalRequisitionQty',
     title: '备货数量',
     width: 120,
     align: 'center',
-    render: row => sumSkuForecast(row) * 3
+    render: row => (row.forecastQty ?? 0) * 3
   },
   { key: 'skuCount', title: '规格数', width: 90, align: 'center', render: row => row.skus?.length ?? 0 },
   {
@@ -206,18 +200,10 @@ const itemColumns = computed<Columns<ItemDto>>(() => [
 ]);
 
 const rules = reactive<FormRules>({
-  salesForecastId: [{ required: true, message: '请选择销售预测', trigger: 'change', type: 'number' }],
-  applicant: [{ required: true, message: '请输入申请人', trigger: 'blur' }],
-  applicationRegion: [{ required: true, message: '请输入申请区域', trigger: 'blur' }],
-  applicationTime: [{ required: true, message: '请选择申请时间', trigger: 'change', type: 'string' }],
-  storageRegion: [{ required: true, message: '请输入存货地区', trigger: 'blur' }],
+  salesForecastId: [{ required: true, message: '请选择销售预估', trigger: 'change', type: 'number' }],
+  storageRegion: [{ required: true, message: '请选择存货地区', trigger: 'change' }],
   deliveryTime: [{ required: true, message: '请选择交货时间', trigger: 'change', type: 'string' }]
 });
-
-const addItem = () => {
-  if (!state.form.items) state.form.items = [];
-  state.form.items.push(createItem());
-};
 
 const openSkuDialog = (itemIndex: number, skuIndex = -1) => {
   const item = state.form.items?.[itemIndex];
@@ -291,8 +277,8 @@ const validateItems = () => {
         window.$message?.error('请选择供应商!');
         return false;
       }
-      if (sku.forecast === null || sku.forecast === undefined) {
-        window.$message?.error('请输入预测数量!');
+      if (sku.qty === null || sku.qty === undefined) {
+        window.$message?.error('请输入申请数量!');
         return false;
       }
     }
@@ -304,15 +290,16 @@ const buildPayload = (): Distribution.SemiProductRequisitionDto => ({
   ...state.form,
   items: (state.form.items ?? []).map(item => ({
     salesCode: (item.salesCode ?? '').trim(),
-    forecast: item.forecast ?? 0,
+    forecastQty: item.forecastQty ?? 0,
     skus: (item.skus ?? []).map(sku => ({
       spuCode: (sku.spuCode ?? '').trim(),
+      spuDescription: (sku.spuDescription ?? '').trim(),
       diameter: sku.diameter ?? 0,
       base: sku.base ?? 0,
       add: sku.add ?? 0,
       eyeType: sku.eyeType ?? null,
       supplierId: sku.supplierId ?? 0,
-      forecast: sku.forecast ?? 0,
+      qty: sku.qty ?? 0,
       price: sku.price ?? 0
     }))
   }))
@@ -334,7 +321,7 @@ const load = async () => {
     number: data.number ?? null,
     salesForecastId: data.salesForecastId ?? null,
     applicant: data.applicant ?? '',
-    applicationRegion: data.applicationRegion ?? '',
+    applicationDepartmentId: data.applicationDepartmentId ?? null,
     applicationTime: toDate(data.applicationTime),
     storageRegion: data.storageRegion ?? '',
     deliveryTime: toDate(data.deliveryTime),
@@ -343,10 +330,12 @@ const load = async () => {
     items: (data.items ?? []).map(item => ({
       id: item.id,
       salesCode: item.salesCode ?? '',
-      forecast: item.forecast ?? null,
+      qty: item.qty ?? null,
+      forecastQty: item.forecastQty ?? null,
       skus: (item.skus ?? []).map(sku => ({
         id: sku.id,
         spuCode: sku.spuCode ?? '',
+        spuDescription: sku.spuDescription ?? '',
         diameter: sku.diameter ?? null,
         base: sku.base ?? null,
         add: sku.add ?? null,
@@ -354,8 +343,7 @@ const load = async () => {
         supplierId: sku.supplierId ?? null,
         supplierCode: sku.supplierCode ?? null,
         supplierName: sku.supplierName ?? null,
-        forecast: sku.forecast ?? null,
-        requisitionQty: sku.requisitionQty ?? null,
+        qty: sku.qty ?? null,
         price: sku.price ?? null
       }))
     }))
@@ -419,7 +407,7 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="销售预测" path="salesForecastId">
+          <n-form-item label="销售预估" path="salesForecastId">
             <n-select
               v-model:value="state.form.salesForecastId"
               clearable
@@ -436,28 +424,27 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="申请人" path="applicant">
-            <n-input v-model:value="state.form.applicant" clearable />
+          <n-form-item label="申请人">
+            <n-input :value="currentForecast?.creator ?? ''" disabled />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="申请区域" path="applicationRegion">
-            <n-input v-model:value="state.form.applicationRegion" clearable />
+          <n-form-item label="申请部门">
+            <n-input :value="currentForecast?.departmentName ?? ''" disabled />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="申请时间" path="applicationTime">
-            <n-date-picker
-              v-model:formatted-value="state.form.applicationTime"
-              type="date"
-              value-format="yyyy-MM-dd"
-              clearable
-            />
+          <n-form-item label="申请时间">
+            <n-input :value="currentForecast?.creationTime ? dayjs(currentForecast.creationTime).format('YYYY-MM-DD') : ''" disabled />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="存货地区" path="storageRegion">
-            <n-input v-model:value="state.form.storageRegion" clearable />
+            <q-select
+              v-model:value="state.form.storageRegion"
+              :options="state.storageRegionDict"
+              placeholder="请选择存货地区"
+            />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -496,11 +483,6 @@ onMounted(async () => {
               :flex-height="false"
               :row-key="(row: ItemDto) => row.id ?? 0"
             >
-              <template #buttons>
-                <q-button v-if="!readonly" type="primary" icon="fluent-apps-add-in-24-regular" @click="addItem">
-                  添加明细
-                </q-button>
-              </template>
             </q-table>
           </n-form-item>
         </n-gi>

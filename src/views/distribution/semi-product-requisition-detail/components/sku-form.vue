@@ -19,13 +19,13 @@ const ruleFormRef = ref<FormInst>();
 const initData = () => ({
   form: {
     spuCode: '',
+    spuDescription: '',
     diameter: null,
     base: null,
     add: null,
     eyeType: null,
     supplierId: null,
-    forecast: null,
-    requisitionQty: 0,
+    qty: null,
     price: null
   } as Distribution.SemiProductRequisitionItemSkuDto,
   modal: {
@@ -45,7 +45,7 @@ const rules = reactive<FormRules>({
   add: [{ required: true, type: 'number', message: '请输入Add', trigger: 'change' }],
   eyeType: [{ required: true, message: '请选择EyeType', trigger: 'change' }],
   supplierId: [{ required: true, type: 'number', message: '请选择供应商', trigger: 'change' }],
-  forecast: [{ required: true, type: 'number', message: '请输入预测数量', trigger: 'change' }],
+  qty: [{ required: true, type: 'number', message: '请输入申请数量', trigger: 'change' }],
   price: [{ required: true, type: 'number', message: '请输入单价', trigger: 'change' }]
 });
 
@@ -65,8 +65,6 @@ const supplierOptions = computed<SelectOption[]>(() =>
   }))
 );
 
-const requisitionQty = computed(() => (state.form.forecast ?? 0) * 3);
-
 const openDialog = (model?: Distribution.SemiProductRequisitionItemSkuDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
@@ -75,13 +73,13 @@ const openDialog = (model?: Distribution.SemiProductRequisitionItemSkuDto) => {
     state.form = {
       id: model.id,
       spuCode: model.spuCode ?? '',
+      spuDescription: model.spuDescription ?? '',
       diameter: model.diameter ?? null,
       base: model.base ?? null,
       add: model.add ?? null,
       eyeType: model.eyeType ?? null,
       supplierId: model.supplierId ?? null,
-      forecast: model.forecast ?? null,
-      requisitionQty: model.requisitionQty ?? 0,
+      qty: model.qty ?? null,
       price: model.price ?? null
     };
   } else {
@@ -108,13 +106,13 @@ const save = async () => {
   emits('save', {
     id: state.form.id,
     spuCode,
+    spuDescription: (state.form.spuDescription ?? '').trim(),
     diameter: state.form.diameter ?? 0,
     base: state.form.base ?? 0,
     add: state.form.add ?? 0,
     eyeType: state.form.eyeType ?? null,
     supplierId: state.form.supplierId ?? 0,
-    forecast: state.form.forecast ?? 0,
-    requisitionQty: requisitionQty.value,
+    qty: state.form.qty ?? 0,
     price: state.form.price ?? 0
   });
 };
@@ -140,6 +138,11 @@ defineExpose({
         <n-gi :span="8">
           <n-form-item label="毛料代码" path="spuCode">
             <n-input v-model:value="state.form.spuCode" clearable placeholder="请输入毛料代码" />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="8">
+          <n-form-item label="产品描述" path="spuDescription">
+            <n-input v-model:value="state.form.spuDescription" clearable placeholder="请输入产品描述" />
           </n-form-item>
         </n-gi>
         <n-gi :span="8">
@@ -173,18 +176,13 @@ defineExpose({
           </n-form-item>
         </n-gi>
         <n-gi :span="8">
-          <n-form-item label="预测数量" path="forecast">
+          <n-form-item label="申请数量" path="qty">
             <n-input-number
-              v-model:value="state.form.forecast"
+              v-model:value="state.form.qty"
               :show-button="false"
               clearable
-              placeholder="请输入预测数量"
+              placeholder="请输入申请数量"
             />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="8">
-          <n-form-item label="备货数量">
-            <n-input :value="String(requisitionQty)" disabled />
           </n-form-item>
         </n-gi>
         <n-gi :span="8">

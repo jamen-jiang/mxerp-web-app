@@ -4,17 +4,20 @@ import { FormInst, FormRules, NButton, NDatePicker, NInput, NInputNumber, NSelec
 import dayjs from 'dayjs';
 import SalesForecastApi from '@/api/sales-forecast';
 import StoreApi from '@/api/store';
+import DepartmentApi from '@/api/department';
 import { $t } from '@/locales';
-import { useEnumStore } from '@/store/modules';
+import { useAuthStore, useEnumStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
 import { Columns } from '@/components/table/types';
 import { ActionEnum } from '@/enums';
+import { toTree } from '@/utils/array';
 
 defineOptions({ name: 'SalesForecastDetail' });
 
 const route = useRoute();
 const { routerPush } = useRouterPush();
 const enumStore = useEnumStore();
+const authStore = useAuthStore();
 const formRef = ref<FormInst | null>(null);
 
 const toDate = (value?: string | null) => (value ? dayjs(value).format('YYYY-MM-DD') : null);
@@ -35,7 +38,8 @@ const createItem = (): Distribution.SalesForecastItemDto => ({
 const initForm = (): Distribution.SalesForecastDto => ({
   id: route.query.id ? Number(route.query.id) : null,
   number: null,
-  launchDate: null,
+  launchTime: null,
+  departmentId: null,
   customerId: null,
   projectName: null,
   salesRegion: null,
@@ -46,7 +50,8 @@ const state = reactive({
   form: initForm(),
   action: (route.query.action as ActionEnum) ?? ActionEnum.ADD,
   status: null as string | null,
-  stores: [] as Array<BasicData.StoreDto>
+  stores: [] as Array<BasicData.StoreDto>,
+  departments: [] as Array<System.DepartmentDto>
 });
 
 const readonly = computed(() => state.action === ActionEnum.DETAIL);
@@ -130,7 +135,8 @@ const itemColumns = computed<Columns<Distribution.SalesForecastItemDto>>(() => [
 ]);
 
 const rules = reactive<FormRules>({
-  launchDate: [{ required: true, message: '请选择销售日期', trigger: 'change', type: 'string' }],
+  departmentId: [{ type: 'number', required: true, message: '请选择部门', trigger: 'change' }],
+  launchTime: [{ required: true, message: '请选择销售时间', trigger: 'change', type: 'string' }],
   customerId: [{ required: true, message: '请选择客户', trigger: 'change', type: 'number' }],
   salesRegion: [{ required: true, message: '请输入销售地区', trigger: 'blur' }]
 });
@@ -149,7 +155,8 @@ const load = async () => {
   state.form = {
     id: data.id ?? state.form.id,
     number: data.number ?? null,
-    launchDate: toDate(data.launchDate),
+    launchTime: toDate(data.launchTime),
+    departmentId: data.departmentId ?? null,
     customerId: data.customerId ?? null,
     projectName: data.projectName ?? null,
     salesRegion: data.salesRegion ?? null,
@@ -176,7 +183,7 @@ const save = async () => {
     return;
   }
   if (!state.form.items || state.form.items.length === 0) {
-    window.$message?.error('请至少添加一条销售预测明细!');
+    window.$message?.error('请至少添加一条销售预估明细!');
     return;
   }
   if (state.form.id) {
@@ -190,7 +197,7 @@ const save = async () => {
   const id = Number(res.data);
   routerPush({
     name: 'distribution_sales-forecast-detail',
-    query: { title: '销售预测详情', id, action: ActionEnum.DETAIL }
+    query: { title: '销售预估详情', id, action: ActionEnum.DETAIL }
   });
 };
 
@@ -204,6 +211,8 @@ const submit = async () => {
 onMounted(async () => {
   const res = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
   state.stores = res.data ?? [];
+  const departmentRes = await DepartmentApi.getBasicDepartments();
+  state.departments = (departmentRes.data ?? []).filter(x => (authStore.userInfo.departmentIds?.indexOf(x.id ?? 0) ?? -1) != -1);
   await load();
 });
 </script>
@@ -224,18 +233,32 @@ onMounted(async () => {
     <n-form ref="formRef" :model="state.form" :rules="rules" :disabled="readonly">
       <n-grid :x-gap="10" :y-gap="10">
         <n-gi :span="6">
-          <n-form-item label="预测单号">
+          <n-form-item label="预估单号">
             <n-input :value="state.form.number ?? '保存后自动生成'" disabled />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="销售日期" path="launchDate">
+          <n-form-item label="销售时间" path="launchTime">
             <n-date-picker
-              v-model:formatted-value="state.form.launchDate"
+              v-model:formatted-value="state.form.launchTime"
               type="date"
               value-format="yyyy-MM-dd"
               clearable
             />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="6">
+          <n-form-item label="部门" path="departmentId">
+            <n-tree-select
+              clearable
+              v-model:value="state.form.departmentId"
+              :options="toTree(state.departments)"
+              default-expand-all
+              label-field="name"
+              key-field="id"
+              placeholder="请选择部门"
+              show-line
+            ></n-tree-select>
           </n-form-item>
         </n-gi>
         <n-gi :span="6">

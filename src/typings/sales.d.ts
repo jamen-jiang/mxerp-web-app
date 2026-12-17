@@ -204,7 +204,7 @@ declare namespace Sales {
     creationTimeEnd: Date | null;
     isPrinted: boolean | null;
   }
-  interface LeaveWarehouseOrderItemQueryDto extends Base.AuditedEntityDto, Base.Company, Base.SalesSpu, Base.Spu {
+  interface LeaveWarehouseOrderItemExpandedDto extends Base.AuditedEntityDto, Base.Company, Base.SalesSpu, Base.Spu {
     leaveWarehouseOrderId?: number | null;
     leaveStockBatchId?: number | null;
     leaveStockBatchNumber?: string | null;

@@ -1,16 +1,15 @@
 /// <summary>
-/// 铺货(成品备货申请/半成品备货申请/销售预测) 相关类型声明。
+/// 铺货(成品备货申请/半成品备货申请/销售预估) 相关类型声明。
 /// </summary>
 declare namespace Distribution {
   interface EndProductRequisitionRequest extends Base.PagedResultRequestDto {
     number?: string | null;
     customerId?: number | null;
-    applicant?: string | null;
     applicationDepartment?: string | null;
     storageRegion?: string | null;
     status?: string;
-    requestDeliveryDateStart?: string | null;
-    requestDeliveryDateEnd?: string | null;
+    deliveryTimeStart?: string | null;
+    deliveryTimeEnd?: string | null;
     creationTimeStart?: string | null;
     creationTimeEnd?: string | null;
   }
@@ -38,13 +37,12 @@ declare namespace Distribution {
     customerId?: number | null;
     customerCode?: string | null;
     customerName?: string | null;
-    applicant?: string | null;
     storageRegion?: string | null;
     applicationReason?: string | null;
     package?: string | null;
     engraving?: string | null;
-    requestDeliveryDate?: string | null;
-    launchDate?: string | null;
+    deliveryTime?: string | null;
+    launchTime?: string | null;
     remark?: string | null;
     status?: string | null;
     totalQty?: number | null;
@@ -58,7 +56,13 @@ declare namespace Distribution {
     salesForecastNumber?: string | null;
     customerId?: number | null;
     applicant?: string | null;
-    applicationRegion?: string | null;
+    applicationDepartmentId?: number | null;
+    departmentCode?: string | null;
+    departmentNumberCode?: string | null;
+    departmentName?: string | null;
+    departmentCode?: string | null;
+    departmentNumberCode?: string | null;
+    departmentName?: string | null;
     storageRegion?: string | null;
     status?: string;
     applicationTimeStart?: string | null;
@@ -71,14 +75,17 @@ declare namespace Distribution {
 
   interface SemiProductRequisitionItemDto extends Base.EntityDto {
     salesCode?: string | null;
-    forecast?: number | null;
-    totalForecast?: number | null;
+    qty?: number | null;
+    forecastQty?: number | null;
+    totalForecastQty?: number | null;
+    totalQty?: number | null;
     totalRequisitionQty?: number | null;
     skus?: SemiProductRequisitionItemSkuDto[] | null;
   }
 
   interface SemiProductRequisitionItemSkuDto extends Base.EntityDto {
     spuCode?: string | null;
+    spuDescription?: string | null;
     diameter?: number | null;
     base?: number | null;
     add?: number | null;
@@ -86,8 +93,7 @@ declare namespace Distribution {
     supplierId?: number | null;
     supplierCode?: string | null;
     supplierName?: string | null;
-    forecast?: number | null;
-    requisitionQty?: number | null;
+    qty?: number | null;
     price?: number | null;
   }
 
@@ -99,14 +105,20 @@ declare namespace Distribution {
     customerCode?: string | null;
     customerName?: string | null;
     applicant?: string | null;
-    applicationRegion?: string | null;
+    applicationDepartmentId?: number | null;
+    departmentCode?: string | null;
+    departmentNumberCode?: string | null;
+    departmentName?: string | null;
     storageRegion?: string | null;
     applicationTime?: string | null;
     deliveryTime?: string | null;
     applicationReason?: string | null;
     remark?: string | null;
     status?: string | null;
-    totalForecast?: number | null;
+    qty?: number | null;
+    forecastQty?: number | null;
+    totalForecastQty?: number | null;
+    totalQty?: number | null;
     totalRequisitionQty?: number | null;
     itemCount?: number | null;
     items?: SemiProductRequisitionItemDto[] | null;
@@ -114,13 +126,14 @@ declare namespace Distribution {
 
   interface SalesForecastRequest extends Base.PagedResultRequestDto {
     number?: string | null;
+    departmentId?: number | null;
     customerId?: number | null;
     projectName?: string | null;
     salesRegion?: string | null;
     status?: string;
     salesCode?: string | null;
-    launchDateStart?: string | null;
-    launchDateEnd?: string | null;
+    launchTimeStart?: string | null;
+    launchTimeEnd?: string | null;
     creationTimeStart?: string | null;
     creationTimeEnd?: string | null;
   }
@@ -141,7 +154,11 @@ declare namespace Distribution {
 
   interface SalesForecastDto extends Base.AuditedEntityDto {
     number?: string | null;
-    launchDate?: string | null;
+    launchTime?: string | null;
+    departmentId?: number | null;
+    departmentCode?: string | null;
+    departmentNumberCode?: string | null;
+    departmentName?: string | null;
     customerId?: number | null;
     customerCode?: string | null;
     customerName?: string | null;

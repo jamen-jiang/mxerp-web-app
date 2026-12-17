@@ -36,19 +36,21 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     { key: 'index', title: () => $t('common.index'), width: 60, align: 'center', render: (_, index) => index + 1 },
     {
       key: 'number',
-      title: '预测单号',
+      title: '预估单号',
       width: 180,
       fixed: 'left',
       render: row =>
         h(NButton, { text: true, type: 'primary', onClick: () => openDetail(row) }, { default: () => row.number ?? '' })
     },
     {
-      key: 'launchDate',
-      title: '销售日期',
+      key: 'launchTime',
+      title: '销售时间',
       width: 120,
       align: 'center',
-      render: row => formatDateTime(row.launchDate)
+      render: row => formatDateTime(row.launchTime)
     },
+    { key: 'departmentCode', title: '部门代码', width: 120, align: 'center', render: row => row.departmentCode },
+    { key: 'departmentName', title: '部门名称', width: 150, align: 'center', render: row => row.departmentName },
     { key: 'customerCode', title: '客户代码', width: 120, align: 'center', render: row => row.customerCode },
     {
       key: 'customerName',
@@ -68,13 +70,18 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     { key: 'salesRegion', title: '销售地区', width: 120, align: 'center', render: row => row.salesRegion },
     { key: 'totalQty', title: '总数量', width: 100, align: 'center', render: row => row.totalQty ?? 0 },
-    { key: 'itemCount', title: '明细数', width: 90, align: 'center', render: row => row.itemCount ?? 0 },
     {
       key: 'status',
       title: '状态',
       width: 100,
       align: 'center',
       render: row => enumStore.getLabel('SalesForecastStatusEnum', row.status)
+    },
+    {
+      key: 'creator',
+      title: () => $t('Common.Creator'),
+      width: 100,
+      align: 'center'
     },
     {
       key: 'creationTime',
@@ -85,7 +92,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     }
   ] as Columns<Distribution.SalesForecastDto>,
   searchColumns: () => [
-    { type: 'Text', field: 'number', label: '预测单号' },
+    { type: 'Text', field: 'number', label: '预估单号' },
     {
       type: 'Select',
       field: 'customerId',
@@ -98,20 +105,22 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         renderLabel: (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`
       })
     },
+    { type: 'Text', field: 'departmentId', label: '部门Id' },
     { type: 'Text', field: 'projectName', label: '项目名称' },
     { type: 'Text', field: 'salesCode', label: '销售代码' },
-    { type: 'DatePicker', field: ['launchDateStart', 'launchDateEnd'], label: '销售日期' },
+    { type: 'DatePicker', field: ['launchTimeStart', 'launchTimeEnd'], label: '销售时间' },
     { type: 'DatePicker', field: ['creationTimeStart', 'creationTimeEnd'], label: '创建时间' }
   ],
   form: {
     uniqueKeys: [],
     number: null,
+    departmentId: null,
     customerId: null,
     projectName: null,
     salesCode: null,
     status: '',
-    launchDateStart: null,
-    launchDateEnd: null,
+    launchTimeStart: null,
+    launchTimeEnd: null,
     creationTimeStart: null,
     creationTimeEnd: null
   }
@@ -121,7 +130,7 @@ function openDetail(row: Distribution.SalesForecastDto) {
   if (!row.id) return;
   routerPush({
     name: 'distribution_sales-forecast-detail',
-    query: { title: `销售预测详情${row.number ?? ''}`, id: row.id, action: ActionEnum.DETAIL }
+    query: { title: `销售预估详情${row.number ?? ''}`, id: row.id, action: ActionEnum.DETAIL }
   });
 }
 
@@ -132,7 +141,7 @@ const action = (id: number | null | undefined, callback: (ids: Array<number>) =>
   } else {
     ids = (form.value.uniqueKeys ?? []) as Array<number>;
     if (ids.length === 0) {
-      window.$message?.error('请选择销售预测!');
+      window.$message?.error('请选择销售预估!');
       return;
     }
   }
@@ -140,20 +149,20 @@ const action = (id: number | null | undefined, callback: (ids: Array<number>) =>
 };
 
 const add = () => {
-  routerPush({ name: 'distribution_sales-forecast-detail', query: { title: '添加销售预测', action: ActionEnum.ADD } });
+  routerPush({ name: 'distribution_sales-forecast-detail', query: { title: '添加销售预估', action: ActionEnum.ADD } });
 };
 
 const edit = () => {
   action(undefined, ids => {
     if (ids.length > 1) {
-      window.$message?.error('只能选择一个销售预测!');
+      window.$message?.error('只能选择一个销售预估!');
       return;
     }
     const row = data.value?.find(x => x.id === ids[0]);
     if (!row) return;
     routerPush({
       name: 'distribution_sales-forecast-detail',
-      query: { title: `修改销售预测${row.number ?? ''}`, id: row.id, action: ActionEnum.EDIT }
+      query: { title: `修改销售预估${row.number ?? ''}`, id: row.id, action: ActionEnum.EDIT }
     });
   });
 };
@@ -188,7 +197,12 @@ const remove = () => {
 const generate = () => {
   action(undefined, ids => {
     if (ids.length > 1) {
-      window.$message?.error('只能选择一个销售预测!');
+      window.$message?.error('只能选择一个销售预估!');
+      return;
+    }
+    const row = data.value?.find(x => x.id === ids[0]);
+    if (row?.status !== 'Submitted') {
+      window.$message?.error('只有已提交的销售预估才能生成半成品铺货!');
       return;
     }
     SemiProductRequisitionApi.generate(ids[0]).then(res => {
@@ -268,7 +282,7 @@ onActivated(() => {
               取消
             </q-button>
           </template>
-          确定取消选中的销售预测?
+          确定取消选中的销售预估?
         </n-popconfirm>
         <n-popconfirm v-if="form.status === 'Pending'" @positive-click="remove">
           <template #trigger>
@@ -280,7 +294,7 @@ onActivated(() => {
               删除
             </q-button>
           </template>
-          确定删除选中的销售预测?
+          确定删除选中的销售预估?
         </n-popconfirm>
         <q-button
           type="primary"

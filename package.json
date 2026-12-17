@@ -114,6 +114,6 @@
     "node": ">=20.19.0",
     "pnpm": ">=10.5.0"
   },
-  "packageManager": "pnpm@12.25.0",
+  "packageManager": "pnpm@12.29.0",
   "website": "http://8.134.57.25:8013"
 }

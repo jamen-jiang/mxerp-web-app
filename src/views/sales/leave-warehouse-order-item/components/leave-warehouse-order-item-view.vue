@@ -26,7 +26,7 @@ const initData = () => {
   return data;
 };
 const state = reactive(initData());
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.LeaveWarehouseOrderItemQueryDto, Sales.LeaveWarehouseOrderItemQueryRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.LeaveWarehouseOrderItemExpandedDto, Sales.LeaveWarehouseOrderItemQueryRequest>({
   api: LeaveWarehouseOrderItemApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -507,7 +507,7 @@ const leaveWarehouseOrderDetail = (id?: number | null) => {
     routerPush({ name: 'sales_leave-warehouse-order-detail', query: { title: `出仓单详情${row?.number ?? ''}`, id: row?.leaveWarehouseOrderId, action: ActionEnum.DETAIL } });
   });
 };
-const businessOrderDetail = (row: Sales.LeaveWarehouseOrderItemQueryDto) => {
+const businessOrderDetail = (row: Sales.LeaveWarehouseOrderItemExpandedDto) => {
   // if (row.businessOrderType == BusinessOrderTypeEnum.BulkOrder) {
   //   routerPush({ name: 'sales_bulk-order-detail', query: { title: `批量订单详情${row?.businessOrderNumber ?? ''}`, id: row?.businessOrderId, action: ActionEnum.DETAIL } });
   // } else if (row.businessOrderType == BusinessOrderTypeEnum.CustomizedOrder) {
@@ -516,7 +516,7 @@ const businessOrderDetail = (row: Sales.LeaveWarehouseOrderItemQueryDto) => {
   //   routerPush({ name: 'sales_retail-order-detail', query: { title: `散镜订单详情${row?.businessOrderNumber ?? ''}`, id: row?.businessOrderId, action: ActionEnum.DETAIL } });
   // }
 };
-const leaveStockBatchDetail = (row: Sales.LeaveWarehouseOrderItemQueryDto) => {
+const leaveStockBatchDetail = (row: Sales.LeaveWarehouseOrderItemExpandedDto) => {
   // routerPush({
   //   name: 'warehouse_leave-stock-order-detail',
   //   query: { title: `出库单详情${row?.leaveStockOrderNumber ?? ''}`, id: row?.leaveStockOrderId, action: ActionEnum.DETAIL },
