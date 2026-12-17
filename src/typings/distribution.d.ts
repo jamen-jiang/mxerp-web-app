@@ -61,21 +61,33 @@ declare namespace Distribution {
     applicationRegion?: string | null;
     storageRegion?: string | null;
     status?: string;
-    requestDeliveryDateStart?: string | null;
-    requestDeliveryDateEnd?: string | null;
+    applicationTimeStart?: string | null;
+    applicationTimeEnd?: string | null;
+    deliveryTimeStart?: string | null;
+    deliveryTimeEnd?: string | null;
     creationTimeStart?: string | null;
     creationTimeEnd?: string | null;
   }
 
   interface SemiProductRequisitionItemDto extends Base.EntityDto {
+    salesCode?: string | null;
+    forecast?: number | null;
+    totalForecast?: number | null;
+    totalRequisitionQty?: number | null;
+    skus?: SemiProductRequisitionItemSkuDto[] | null;
+  }
+
+  interface SemiProductRequisitionItemSkuDto extends Base.EntityDto {
     spuCode?: string | null;
     diameter?: number | null;
     base?: number | null;
+    add?: number | null;
+    eyeType?: string | null;
     supplierId?: number | null;
     supplierCode?: string | null;
     supplierName?: string | null;
     forecast?: number | null;
-    requisitionNumber?: string | null;
+    requisitionQty?: number | null;
     price?: number | null;
   }
 
@@ -89,11 +101,13 @@ declare namespace Distribution {
     applicant?: string | null;
     applicationRegion?: string | null;
     storageRegion?: string | null;
-    requestDeliveryDate?: string | null;
+    applicationTime?: string | null;
+    deliveryTime?: string | null;
     applicationReason?: string | null;
     remark?: string | null;
     status?: string | null;
     totalForecast?: number | null;
+    totalRequisitionQty?: number | null;
     itemCount?: number | null;
     items?: SemiProductRequisitionItemDto[] | null;
   }
@@ -103,7 +117,6 @@ declare namespace Distribution {
     customerId?: number | null;
     projectName?: string | null;
     salesRegion?: string | null;
-    salesperson?: string | null;
     status?: string;
     salesCode?: string | null;
     launchDateStart?: string | null;
@@ -134,7 +147,6 @@ declare namespace Distribution {
     customerName?: string | null;
     projectName?: string | null;
     salesRegion?: string | null;
-    salesperson?: string | null;
     status?: string | null;
     totalQty?: number | null;
     itemCount?: number | null;

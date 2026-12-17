@@ -1,14 +1,15 @@
 <script lang="tsx" setup>
-import SalesForecastApi from '@/api/sales-forecast';
-import StoreApi from '@/api/store';
-import { license } from '@/constants/license';
-import { ActionEnum } from '@/enums';
-import { useRouterPush } from '@/hooks/common/router';
-import { useEnumStore } from '@/store/modules';
-import { $t } from '@/locales';
-import { Columns } from '@/components/table/types';
 import { NButton } from 'naive-ui';
+import { license } from '@/constants/license';
 import { formatDateTime } from '@/utils/date';
+import SalesForecastApi from '@/api/sales-forecast';
+import SemiProductRequisitionApi from '@/api/semi-product-requisition';
+import StoreApi from '@/api/store';
+import { $t } from '@/locales';
+import { useEnumStore } from '@/store/modules';
+import { useRouterPush } from '@/hooks/common/router';
+import { Columns } from '@/components/table/types';
+import { ActionEnum } from '@/enums';
 
 defineOptions({ name: 'SalesForecast' });
 
@@ -19,12 +20,15 @@ const { routerPush } = useRouterPush();
 
 const state = reactive({
   stores: [] as Array<BasicData.StoreDto>,
-  statusDict: enumStore.getItems('SalesForecastStatusEnum') ?? [],
+  statusDict: enumStore.getItems('SalesForecastStatusEnum') ?? []
 });
 
 const statusLabel = (value: string) => String(enumStore.getLabel('SalesForecastStatusEnum', value) ?? value);
 
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Distribution.SalesForecastDto, Distribution.SalesForecastRequest>({
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<
+  Distribution.SalesForecastDto,
+  Distribution.SalesForecastRequest
+>({
   api: SalesForecastApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: [
@@ -36,18 +40,33 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       width: 180,
       fixed: 'left',
       render: row =>
-        h(
-          NButton,
-          { text: true, type: 'primary', onClick: () => openDetail(row) },
-          { default: () => row.number ?? '' }
-        ),
+        h(NButton, { text: true, type: 'primary', onClick: () => openDetail(row) }, { default: () => row.number ?? '' })
     },
-    { key: 'launchDate', title: '上市日期', width: 120, align: 'center', render: row => formatDateTime(row.launchDate) },
+    {
+      key: 'launchDate',
+      title: '销售日期',
+      width: 120,
+      align: 'center',
+      render: row => formatDateTime(row.launchDate)
+    },
     { key: 'customerCode', title: '客户代码', width: 120, align: 'center', render: row => row.customerCode },
-    { key: 'customerName', title: '客户名称', width: 200, align: 'center', ellipsis: { tooltip: true }, render: row => row.customerName },
-    { key: 'projectName', title: '项目名称', width: 200, align: 'center', ellipsis: { tooltip: true }, render: row => row.projectName },
-    { key: 'salesRegion', title: '销售区域', width: 120, align: 'center', render: row => row.salesRegion },
-    { key: 'salesperson', title: '销售员', width: 120, align: 'center', render: row => row.salesperson },
+    {
+      key: 'customerName',
+      title: '客户名称',
+      width: 200,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => row.customerName
+    },
+    {
+      key: 'projectName',
+      title: '项目名称',
+      width: 200,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => row.projectName
+    },
+    { key: 'salesRegion', title: '销售地区', width: 120, align: 'center', render: row => row.salesRegion },
     { key: 'totalQty', title: '总数量', width: 100, align: 'center', render: row => row.totalQty ?? 0 },
     { key: 'itemCount', title: '明细数', width: 90, align: 'center', render: row => row.itemCount ?? 0 },
     {
@@ -55,9 +74,15 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '状态',
       width: 100,
       align: 'center',
-      render: row => enumStore.getLabel('SalesForecastStatusEnum', row.status),
+      render: row => enumStore.getLabel('SalesForecastStatusEnum', row.status)
     },
-    { key: 'creationTime', title: () => $t('Common.CreationTime'), width: 160, align: 'center', render: row => formatDateTime(row.creationTime) },
+    {
+      key: 'creationTime',
+      title: () => $t('Common.CreationTime'),
+      width: 160,
+      align: 'center',
+      render: row => formatDateTime(row.creationTime)
+    }
   ] as Columns<Distribution.SalesForecastDto>,
   searchColumns: () => [
     { type: 'Text', field: 'number', label: '预测单号' },
@@ -70,35 +95,33 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         options: state.stores,
         labelField: 'code',
         valueField: 'id',
-        renderLabel: (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`,
-      }),
+        renderLabel: (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`
+      })
     },
     { type: 'Text', field: 'projectName', label: '项目名称' },
-    { type: 'Text', field: 'salesperson', label: '销售员' },
     { type: 'Text', field: 'salesCode', label: '销售代码' },
-    { type: 'DatePicker', field: ['launchDateStart', 'launchDateEnd'], label: '上市日期' },
-    { type: 'DatePicker', field: ['creationTimeStart', 'creationTimeEnd'], label: '创建时间' },
+    { type: 'DatePicker', field: ['launchDateStart', 'launchDateEnd'], label: '销售日期' },
+    { type: 'DatePicker', field: ['creationTimeStart', 'creationTimeEnd'], label: '创建时间' }
   ],
   form: {
     uniqueKeys: [],
     number: null,
     customerId: null,
     projectName: null,
-    salesperson: null,
     salesCode: null,
     status: '',
     launchDateStart: null,
     launchDateEnd: null,
     creationTimeStart: null,
-    creationTimeEnd: null,
-  },
+    creationTimeEnd: null
+  }
 });
 
 function openDetail(row: Distribution.SalesForecastDto) {
   if (!row.id) return;
   routerPush({
     name: 'distribution_sales-forecast-detail',
-    query: { title: `销售预测详情${row.number ?? ''}`, id: row.id, action: ActionEnum.DETAIL },
+    query: { title: `销售预测详情${row.number ?? ''}`, id: row.id, action: ActionEnum.DETAIL }
   });
 }
 
@@ -130,7 +153,7 @@ const edit = () => {
     if (!row) return;
     routerPush({
       name: 'distribution_sales-forecast-detail',
-      query: { title: `修改销售预测${row.number ?? ''}`, id: row.id, action: ActionEnum.EDIT },
+      query: { title: `修改销售预测${row.number ?? ''}`, id: row.id, action: ActionEnum.EDIT }
     });
   });
 };
@@ -158,6 +181,23 @@ const remove = () => {
     SalesForecastApi.remove(ids).then(() => {
       window.$message?.success('删除成功!');
       refresh();
+    });
+  });
+};
+
+const generate = () => {
+  action(undefined, ids => {
+    if (ids.length > 1) {
+      window.$message?.error('只能选择一个销售预测!');
+      return;
+    }
+    SemiProductRequisitionApi.generate(ids[0]).then(res => {
+      const id = Number(res.data);
+      window.$message?.success('生成成功!');
+      routerPush({
+        name: 'distribution_semi-product-requisition-detail',
+        query: { title: '半成品备货申请详情', id, action: ActionEnum.EDIT }
+      });
     });
   });
 };
@@ -192,7 +232,12 @@ onActivated(() => {
       :search-form-props="searchFormProps"
     >
       <template #buttons>
-        <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.SalesForecast.System_SalesForecast_Add" @click="add">
+        <q-button
+          type="primary"
+          icon="fluent-apps-add-in-24-regular"
+          :licenses="license.SalesForecast.System_SalesForecast_Add"
+          @click="add"
+        >
           {{ $t('common.add') }}
         </q-button>
         <q-button
@@ -215,16 +260,36 @@ onActivated(() => {
         </q-button>
         <n-popconfirm v-if="form.status === 'Pending'" @positive-click="cancel">
           <template #trigger>
-            <q-button type="error" icon="fluent-dismiss-24-regular" :licenses="license.SalesForecast.System_SalesForecast_Cancel">取消</q-button>
+            <q-button
+              type="error"
+              icon="fluent-dismiss-24-regular"
+              :licenses="license.SalesForecast.System_SalesForecast_Cancel"
+            >
+              取消
+            </q-button>
           </template>
           确定取消选中的销售预测?
         </n-popconfirm>
         <n-popconfirm v-if="form.status === 'Pending'" @positive-click="remove">
           <template #trigger>
-            <q-button type="error" icon="fluent-delete-28-regular" :licenses="license.SalesForecast.System_SalesForecast_Remove">删除</q-button>
+            <q-button
+              type="error"
+              icon="fluent-delete-28-regular"
+              :licenses="license.SalesForecast.System_SalesForecast_Remove"
+            >
+              删除
+            </q-button>
           </template>
           确定删除选中的销售预测?
         </n-popconfirm>
+        <q-button
+          type="primary"
+          icon="fluent-apps-add-in-24-regular"
+          :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Add"
+          @click="generate"
+        >
+          生成半成品铺货
+        </q-button>
       </template>
     </q-table>
   </q-view>

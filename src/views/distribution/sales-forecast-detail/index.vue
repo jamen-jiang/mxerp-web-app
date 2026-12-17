@@ -1,14 +1,14 @@
 <script lang="tsx" setup>
+import { useRoute } from 'vue-router';
+import { FormInst, FormRules, NButton, NDatePicker, NInput, NInputNumber, NSelect } from 'naive-ui';
+import dayjs from 'dayjs';
 import SalesForecastApi from '@/api/sales-forecast';
 import StoreApi from '@/api/store';
-import { ActionEnum } from '@/enums';
-import { useRouterPush } from '@/hooks/common/router';
-import { useEnumStore } from '@/store/modules';
 import { $t } from '@/locales';
+import { useEnumStore } from '@/store/modules';
+import { useRouterPush } from '@/hooks/common/router';
 import { Columns } from '@/components/table/types';
-import { FormInst, FormRules, NButton, NDatePicker, NInput, NInputNumber, NSelect } from 'naive-ui';
-import { useRoute } from 'vue-router';
-import dayjs from 'dayjs';
+import { ActionEnum } from '@/enums';
 
 defineOptions({ name: 'SalesForecastDetail' });
 
@@ -29,7 +29,7 @@ const createItem = (): Distribution.SalesForecastItemDto => ({
   month3Qty: undefined,
   month4Qty: undefined,
   month5Qty: undefined,
-  month6Qty: undefined,
+  month6Qty: undefined
 });
 
 const initForm = (): Distribution.SalesForecastDto => ({
@@ -39,21 +39,25 @@ const initForm = (): Distribution.SalesForecastDto => ({
   customerId: null,
   projectName: null,
   salesRegion: null,
-  salesperson: null,
-  items: [],
+  items: []
 });
 
 const state = reactive({
   form: initForm(),
   action: (route.query.action as ActionEnum) ?? ActionEnum.ADD,
   status: null as string | null,
-  stores: [] as Array<BasicData.StoreDto>,
+  stores: [] as Array<BasicData.StoreDto>
 });
 
 const readonly = computed(() => state.action === ActionEnum.DETAIL);
 const renderStoreLabel = (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`;
 const itemTotal = (row: Distribution.SalesForecastItemDto) =>
-  (row.month1Qty ?? 0) + (row.month2Qty ?? 0) + (row.month3Qty ?? 0) + (row.month4Qty ?? 0) + (row.month5Qty ?? 0) + (row.month6Qty ?? 0);
+  (row.month1Qty ?? 0) +
+  (row.month2Qty ?? 0) +
+  (row.month3Qty ?? 0) +
+  (row.month4Qty ?? 0) +
+  (row.month5Qty ?? 0) +
+  (row.month6Qty ?? 0);
 
 const itemColumns = computed<Columns<Distribution.SalesForecastItemDto>>(() => [
   { key: 'index', title: () => $t('common.index'), width: 55, align: 'center', render: (_, index) => index + 1 },
@@ -61,25 +65,35 @@ const itemColumns = computed<Columns<Distribution.SalesForecastItemDto>>(() => [
     key: 'salesCode',
     title: '销售代码',
     width: 150,
-    render: row => (readonly.value ? row.salesCode : h(NInput, { value: row.salesCode, size: 'small', 'onUpdate:value': v => (row.salesCode = v) })),
+    render: row =>
+      readonly.value
+        ? row.salesCode
+        : h(NInput, { value: row.salesCode, size: 'small', 'onUpdate:value': v => (row.salesCode = v) })
   },
   {
     key: 'salesName',
-    title: '销售名称',
+    title: '品种名称',
     width: 200,
-    render: row => (readonly.value ? row.salesName : h(NInput, { value: row.salesName, size: 'small', 'onUpdate:value': v => (row.salesName = v) })),
+    render: row =>
+      readonly.value
+        ? row.salesName
+        : h(NInput, { value: row.salesName, size: 'small', 'onUpdate:value': v => (row.salesName = v) })
   },
   {
     key: 'brandCode',
-    title: '品牌代码',
+    title: '品牌',
     width: 130,
-    render: row => (readonly.value ? row.brandCode : h(NInput, { value: row.brandCode, size: 'small', 'onUpdate:value': v => (row.brandCode = v) })),
+    render: row =>
+      readonly.value
+        ? row.brandCode
+        : h(NInput, { value: row.brandCode, size: 'small', 'onUpdate:value': v => (row.brandCode = v) })
   },
   {
     key: 'type',
     title: '类型',
     width: 130,
-    render: row => (readonly.value ? row.type : h(NInput, { value: row.type, size: 'small', 'onUpdate:value': v => (row.type = v) })),
+    render: row =>
+      readonly.value ? row.type : h(NInput, { value: row.type, size: 'small', 'onUpdate:value': v => (row.type = v) })
   },
   ...([1, 2, 3, 4, 5, 6] as const).map(month => ({
     key: `month${month}Qty`,
@@ -95,10 +109,10 @@ const itemColumns = computed<Columns<Distribution.SalesForecastItemDto>>(() => [
             size: 'small',
             'onUpdate:value': v => {
               (row as any)[`month${month}Qty`] = v ?? undefined;
-            },
-          }),
+            }
+          })
   })),
-  { key: 'totalQty', title: '6个月合计', width: 100, align: 'center', render: row => itemTotal(row) },
+  { key: 'totalQty', title: '总计', width: 100, align: 'center', render: row => itemTotal(row) },
   {
     key: 'action',
     title: () => $t('common.action'),
@@ -107,15 +121,18 @@ const itemColumns = computed<Columns<Distribution.SalesForecastItemDto>>(() => [
     render: (_, index) =>
       readonly.value
         ? null
-        : h(NButton, { size: 'tiny', type: 'error', text: true, onClick: () => state.form.items?.splice(index, 1) }, { default: () => '删除' }),
-  },
+        : h(
+            NButton,
+            { size: 'tiny', type: 'error', text: true, onClick: () => state.form.items?.splice(index, 1) },
+            { default: () => '删除' }
+          )
+  }
 ]);
 
 const rules = reactive<FormRules>({
-  launchDate: [{ required: true, message: '请选择上市日期', trigger: 'change', type: 'string' }],
+  launchDate: [{ required: true, message: '请选择销售日期', trigger: 'change', type: 'string' }],
   customerId: [{ required: true, message: '请选择客户', trigger: 'change', type: 'number' }],
-  salesRegion: [{ required: true, message: '请输入销售区域', trigger: 'blur' }],
-  salesperson: [{ required: true, message: '请输入销售员', trigger: 'blur' }],
+  salesRegion: [{ required: true, message: '请输入销售地区', trigger: 'blur' }]
 });
 
 const addItem = () => {
@@ -136,7 +153,6 @@ const load = async () => {
     customerId: data.customerId ?? null,
     projectName: data.projectName ?? null,
     salesRegion: data.salesRegion ?? null,
-    salesperson: data.salesperson ?? null,
     items: (data.items ?? []).map(item => ({
       salesCode: item.salesCode ?? '',
       salesName: item.salesName ?? '',
@@ -147,8 +163,8 @@ const load = async () => {
       month3Qty: item.month3Qty ?? undefined,
       month4Qty: item.month4Qty ?? undefined,
       month5Qty: item.month5Qty ?? undefined,
-      month6Qty: item.month6Qty ?? undefined,
-    })),
+      month6Qty: item.month6Qty ?? undefined
+    }))
   };
 };
 
@@ -174,7 +190,7 @@ const save = async () => {
   const id = Number(res.data);
   routerPush({
     name: 'distribution_sales-forecast-detail',
-    query: { title: '销售预测详情', id, action: ActionEnum.DETAIL },
+    query: { title: '销售预测详情', id, action: ActionEnum.DETAIL }
   });
 };
 
@@ -196,7 +212,14 @@ onMounted(async () => {
   <q-view isScroll>
     <template #buttons>
       <q-button v-if="!readonly" type="primary" icon="fluent-save-24-regular" @click="save">保存</q-button>
-      <q-button v-if="state.status === 'Pending' && state.action !== ActionEnum.ADD" type="success" icon="fluent-checkmark-24-regular" @click="submit">提交</q-button>
+      <q-button
+        v-if="state.status === 'Pending' && state.action !== ActionEnum.ADD"
+        type="success"
+        icon="fluent-checkmark-24-regular"
+        @click="submit"
+      >
+        提交
+      </q-button>
     </template>
     <n-form ref="formRef" :model="state.form" :rules="rules" :disabled="readonly">
       <n-grid :x-gap="10" :y-gap="10">
@@ -206,8 +229,13 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="上市日期" path="launchDate">
-            <n-date-picker v-model:formatted-value="state.form.launchDate" type="date" value-format="yyyy-MM-dd" clearable />
+          <n-form-item label="销售日期" path="launchDate">
+            <n-date-picker
+              v-model:formatted-value="state.form.launchDate"
+              type="date"
+              value-format="yyyy-MM-dd"
+              clearable
+            />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -229,13 +257,8 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="销售区域" path="salesRegion">
+          <n-form-item label="销售地区" path="salesRegion">
             <n-input v-model:value="state.form.salesRegion" clearable />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="6">
-          <n-form-item label="销售员" path="salesperson">
-            <n-input v-model:value="state.form.salesperson" clearable />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -247,7 +270,9 @@ onMounted(async () => {
           <n-form-item :show-label="false">
             <q-table :data="state.form.items ?? []" :columns="itemColumns" :flex-height="false">
               <template #buttons>
-                <q-button v-if="!readonly" type="primary" icon="fluent-apps-add-in-24-regular" @click="addItem">添加明细</q-button>
+                <q-button v-if="!readonly" type="primary" icon="fluent-apps-add-in-24-regular" @click="addItem">
+                  添加明细
+                </q-button>
               </template>
             </q-table>
           </n-form-item>

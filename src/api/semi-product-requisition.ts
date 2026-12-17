@@ -1,6 +1,7 @@
 import Alova from '@/alova';
 
 /** 半成品备货申请接口 */
+// oxlint-disable-next-line typescript/no-extraneous-class
 export default class SemiProductRequisitionApi {
   // 半成品备货申请视图
   static query = (params: Distribution.SemiProductRequisitionRequest) => {
@@ -21,6 +22,11 @@ export default class SemiProductRequisitionApi {
   static modify = (data: Distribution.SemiProductRequisitionDto) => {
     const url = '/SemiProductRequisition/Modify';
     return Alova.Put(url, data, { showLoading: true });
+  };
+  // 从销售预测生成半成品铺货(备货申请)
+  static generate = (salesForecastId: number) => {
+    const url = '/SemiProductRequisition/Generate';
+    return Alova.Post<number>(url, undefined, { params: { salesForecastId }, showLoading: true });
   };
   // 半成品备货申请提交
   static submit = (ids: Array<number>) => {
