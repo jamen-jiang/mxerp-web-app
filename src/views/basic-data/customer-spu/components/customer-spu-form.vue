@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
-import CustomerSpuApi from '@/api/customer-spu';
-import { FormInst, FormRules, UploadFileInfo } from 'naive-ui';
-import SalesSpuApi from '@/api/sales-spu';
-import { AttachmentOwnerTypeEnum, ProductTypeEnum } from '@/enums';
 import AttachmentApi from '@/api/attachment';
 import BrandApi from '@/api/brand';
+import CustomerSpuApi from '@/api/customer-spu';
+import SalesSpuApi from '@/api/sales-spu';
+import { AttachmentOwnerTypeEnum, ProductTypeEnum } from '@/enums';
+import { FormInst, FormRules, UploadFileInfo } from 'naive-ui';
 defineOptions({ name: 'CustomerSpuForm' });
 const attachmentUrl = import.meta.env.VITE_ATTACHMENT_URL;
 const emits = defineEmits(['refresh']);
@@ -26,14 +26,14 @@ const state = reactive(initData());
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: state.form.productType ?? '', uniqueKeys: [], companyId: null, code: null },
+  form: { productType: state.form.productType ?? '', uniqueKeys: [], customerGroupId: null, code: null },
   updateValue: (val?: number | null) => {
     const salesSpu = salesSpuProps.options.value.find(x => x.id == val);
     state.form.salesSpuCode = salesSpu?.code;
     state.form.salesSpuName = salesSpu?.name;
-    state.form.companyId = salesSpu?.companyId;
-    state.form.companyCode = salesSpu?.companyCode;
-    state.form.companyName = salesSpu?.companyName;
+    state.form.customerGroupId = salesSpu?.customerGroupId;
+    state.form.customerGroupCode = salesSpu?.customerGroupCode;
+    state.form.customerGroupName = salesSpu?.customerGroupName;
   },
   isLoad: false,
 });
@@ -68,7 +68,7 @@ const openDialog = async (productType: ProductTypeEnum, id: number | undefined) 
     state.form.productType = productType;
   }
   await init();
-  salesSpuProps.updateForm({ productType: productType, companyId: state.form.companyId, uniqueKeys: state.form.salesSpuId ? [state.form.salesSpuId] : [] });
+  salesSpuProps.updateForm({ productType: productType, customerGroupId: state.form.customerGroupId, uniqueKeys: state.form.salesSpuId ? [state.form.salesSpuId] : [] });
   salesSpuProps.start();
 };
 // 关闭弹窗
@@ -159,7 +159,7 @@ onMounted(() => {});
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
               @update-value="salesSpuProps.updateValue"
-              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.customerGroupCode})`"
             />
           </n-form-item>
         </n-gi>

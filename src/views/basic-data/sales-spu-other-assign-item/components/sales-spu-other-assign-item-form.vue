@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
-import SalesSpuOtherAssignItemApi from '@/api/sales-spu-other-assign-item';
 import ProcessApi from '@/api/process';
 import SalesSpuApi from '@/api/sales-spu';
+import SalesSpuOtherAssignItemApi from '@/api/sales-spu-other-assign-item';
 import SpuApi from '@/api/spu';
 import WarehouseApi from '@/api/warehouse';
 import { ProcessTypeEnum, ProductTypeEnum } from '@/enums';
@@ -25,14 +25,14 @@ const state = reactive(initData());
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], companyId: null, code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], customerGroupId: null, code: null },
   updateValue: (val?: number | null) => {
     const salesSpu = salesSpuProps.options.value.find(x => x.id == val);
     state.form.salesSpuCode = salesSpu?.code;
     state.form.salesSpuName = salesSpu?.name;
-    state.form.companyId = salesSpu?.companyId;
-    state.form.companyCode = salesSpu?.companyCode;
-    state.form.companyName = salesSpu?.companyName;
+    state.form.customerGroupId = salesSpu?.customerGroupId;
+    state.form.customerGroupCode = salesSpu?.customerGroupCode;
+    state.form.customerGroupName = salesSpu?.customerGroupName;
   },
   isLoad: false,
 });
@@ -144,7 +144,7 @@ onMounted(() => {});
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
               @update-value="salesSpuProps.updateValue"
-              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.customerGroupCode})`"
             />
           </n-form-item>
         </n-gi>
