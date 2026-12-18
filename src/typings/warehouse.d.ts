@@ -383,7 +383,7 @@ declare namespace Warehouse {
     relationCustomerOrderNumber: string | null;
     relationCustomerPONumber: string | null;
     storeId: number | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCode: string | null;
     customerSpuCode: string | null;
     spuId: number | null;

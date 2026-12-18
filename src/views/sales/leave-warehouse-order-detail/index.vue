@@ -10,6 +10,7 @@ import { FormInst, FormRules } from 'naive-ui';
 import LeaveWarehouseOrderItemForm from './components/leave-warehouse-order-item-form.vue';
 import ItemForm from './components/item-form.vue';
 import CompanyApi from '@/api/company';
+import CustomerGroupApi from '@/api/customer-group';
 import StoreApi from '@/api/store.js';
 defineOptions({ name: 'LeaveWarehouseOrderDetail' });
 const route = useRoute();
@@ -24,6 +25,7 @@ const initData = () => {
     id: route.query.id as unknown as number,
     action: route.query.action as ActionEnum,
     companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
     sendCompanyContacts: [] as Array<BasicData.CompanyContactDto> | undefined,
     deliveryCompanyContacts: [] as Array<BasicData.CompanyContactDto> | undefined,
   };
@@ -37,9 +39,9 @@ const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest
     const store = storeProps.options.value.find(item => item.id == val);
     // state.form.storeCode = store?.code;
     // state.form.storeName = store?.name;
-    state.form.companyId = store?.companyId;
-    state.form.companyCode = store?.companyCode;
-    state.form.companyName = store?.companyName;
+    state.form.customerGroupId = store?.customerGroupId;
+    state.form.customerGroupCode = store?.customerGroupCode;
+    state.form.customerGroupName = store?.customerGroupName;
     const contacts = store?.storeContacts;
     if (contacts && contacts.length >= 1) {
       const contact = contacts[0];
@@ -216,7 +218,7 @@ const itemFormRef = ref();
 const ruleFormRef = ref<FormInst>();
 const rules = reactive<FormRules>({
   type: [{ required: true, message: '请选择类型', trigger: 'change' }],
-  companyId: [{ type: 'number', required: true, message: '请选择公司', trigger: 'change' }],
+  customerGroupId: [{ type: 'number', required: true, message: '请选择客户组', trigger: 'change' }],
   sendCompanyId: [{ type: 'number', required: true, message: '请选择发货公司', trigger: 'change' }],
   sender: [{ type: 'string', required: true, message: '请选择发货人', trigger: 'change' }],
   deliveryCompanyId: [{ type: 'number', required: true, message: '请选择收货公司', trigger: 'change' }],
@@ -226,6 +228,9 @@ const rules = reactive<FormRules>({
 const init = async () => {
   await CompanyApi.getBasicCompanies().then(res => {
     state.companies = res.data;
+  });
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const detail = async () => {
@@ -296,13 +301,13 @@ const sendCompanyContactChange = (val?: string | null) => {
 //   state.form.deliveryAddress = companyContact?.address ?? null;
 // };
 const showAddItemForm = () => {
-  if (state.form.productType != ProductTypeEnum.Accessory && !state.form.companyId) {
-    window.$message?.error('请先选择公司!');
+  if (state.form.productType != ProductTypeEnum.Accessory && !state.form.customerGroupId) {
+    window.$message?.error('请先选择客户组!');
     return;
   }
   leaveWarehouseOrderItemFormRef.value.openDialog(
     state.form.productType,
-    state.form.companyId,
+    state.form.customerGroupId,
     state.form.leaveWarehouseOrderItems?.map(x => `${x.leaveStockBatchId}|${x.salesSpuId ?? null}|${x.spuId}`)
   );
 };
@@ -447,13 +452,13 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="公司" path="companyId">
+          <n-form-item label="客户组" path="customerGroupId">
             <q-select
-              :options="state.companies"
-              v-model:value="state.form.companyId"
+              :options="state.customerGroups"
+              v-model:value="state.form.customerGroupId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`"
               disabled
             />
           </n-form-item>

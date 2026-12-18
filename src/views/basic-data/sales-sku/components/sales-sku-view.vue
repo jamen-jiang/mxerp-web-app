@@ -9,7 +9,7 @@ import SupplierApi from '@/api/supplier';
 import { Columns } from '@/components/table/types';
 import { exportXlsx } from '@/utils/xlsx';
 import SalesSpuApi from '@/api/sales-spu';
-import CompanyApi from '@/api/company';
+import CustomerGroupApi from '@/api/customer-group';
 import { useEventBus } from '@/utils/event-bus';
 import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'SalesSku' });
@@ -26,7 +26,7 @@ const initData = () => {
   let data = {
     salesSpus: [] as Array<Base.ComboBoxItem>,
     suppliers: [] as Array<BasicData.SupplierDto>,
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   };
   return data;
 };
@@ -50,26 +50,26 @@ const getColumns = () => {
       },
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
+      key: 'customerGroupCode',
+      title: '客户组代码',
       width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
+      key: 'customerGroupName',
+      title: '客户组名称',
       width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'salesSpuCode',
@@ -174,21 +174,21 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   form: {
     uniqueKeys: [],
     productType: props.productType,
-    companyId: null,
+    customerGroupId: null,
     salesSpuCode: null,
     specAttributes: null,
   },
   searchColumns: () => [
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -240,8 +240,8 @@ const init = async () => {
   await SalesSpuApi.getBasicSalesSpuComboBoxItems(props.productType ?? '').then(res => {
     state.salesSpus = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const add = () => {

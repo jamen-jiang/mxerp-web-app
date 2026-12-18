@@ -56,15 +56,15 @@ export default class LeaveWarehouseOrderApi {
     return Alova.Download(url, data);
   };
   //导出对账单
-  static exportStatementBill = async (month: string, companyId: number, isShowTitle: boolean) => {
+  static exportStatementBill = async (month: string, customerGroupId: number, isShowTitle: boolean) => {
     let url = '/LeaveWarehouseOrder/ExportStatementBill';
-    let data = { month, companyId, isShowTitle };
+    let data = { month, customerGroupId, isShowTitle };
     return Alova.Blob(url, data, { showLoading: true });
   };
   //导出对账单
-  static exportStatementBillExcelReport = async (month: string, companyId: number, isShowTitle: boolean) => {
+  static exportStatementBillExcelReport = async (month: string, customerGroupId: number, isShowTitle: boolean) => {
     let url = '/LeaveWarehouseOrder/ExportStatementBillExcelReport';
-    const data = { month, companyId, isShowTitle };
+    const data = { month, customerGroupId, isShowTitle };
     return Alova.Download(url, data);
   };
   //批量更新创建时间

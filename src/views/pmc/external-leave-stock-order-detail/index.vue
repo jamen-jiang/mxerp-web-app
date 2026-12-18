@@ -49,9 +49,9 @@ const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest
     const store = storeProps.options.value.find(item => item.id == val);
     state.form.storeCode = store?.code;
     state.form.storeName = store?.name;
-    state.form.companyId = store?.companyId;
-    state.form.companyCode = store?.companyCode;
-    state.form.companyName = store?.companyName;
+    state.form.customerGroupId = store?.customerGroupId;
+    state.form.customerGroupCode = store?.customerGroupCode;
+    state.form.customerGroupName = store?.customerGroupName;
 
     state.form.salesSpuId = null;
     state.form.salesSpuCode = null;
@@ -64,14 +64,14 @@ const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest
     state.form.supplierCode = null;
     state.form.supplierName = null;
     state.form.supplierNumber = null;
-    salesSpuProps.updateForm({ companyId: store?.companyId });
+    salesSpuProps.updateForm({ customerGroupId: store?.customerGroupId });
   },
   isLoad: false,
 });
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: state.form.productType ?? '', uniqueKeys: [], companyId: null, code: null },
+  form: { productType: state.form.productType ?? '', uniqueKeys: [], customerGroupId: null, code: null },
   updateValue: (val?: number | null) => {
     const salesSpu = salesSpuProps.options.value.find(item => item.id == val);
     state.form.salesSpuCode = salesSpu?.code ?? null;
@@ -234,7 +234,7 @@ onMounted(async () => {
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
               @update-value="salesSpuProps.updateValue"
-              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.customerGroupCode})`"
             />
           </n-form-item>
         </n-gi>

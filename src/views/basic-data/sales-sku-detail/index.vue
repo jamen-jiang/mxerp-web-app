@@ -1,4 +1,4 @@
-﻿<script lang="tsx" setup>
+<script lang="tsx" setup>
 import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
 import { license } from '@/constants/license';
 import { useRoute } from 'vue-router';
@@ -26,14 +26,14 @@ const state = reactive(initData());
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: state.form.productType ?? '', uniqueKeys: [], companyId: null, code: null },
+  form: { productType: state.form.productType ?? '', uniqueKeys: [], customerGroupId: null, code: null },
   updateValue: (val?: number | null) => {
     const salesSpu = salesSpuProps.options.value.find(x => x.id == val);
     state.form.salesSpuCode = salesSpu?.code;
     state.form.salesSpuName = salesSpu?.name;
-    state.form.companyId = salesSpu?.companyId;
-    state.form.companyCode = salesSpu?.companyCode;
-    state.form.companyName = salesSpu?.companyName;
+    state.form.customerGroupId = salesSpu?.customerGroupId;
+    state.form.customerGroupCode = salesSpu?.customerGroupCode;
+    state.form.customerGroupName = salesSpu?.customerGroupName;
   },
   isLoad: false,
 });
@@ -88,7 +88,7 @@ const save = async () => {
   });
 };
 const renderSalesSpuLabel = (option: BasicData.SalesSpuDto) => {
-  return `${option.code}(${option.companyCode})`;
+  return `${option.code}(${option.customerGroupCode})`;
 };
 onMounted(async () => {
   await detail();
@@ -126,7 +126,7 @@ onMounted(async () => {
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
               @update-value="salesSpuProps.updateValue"
-              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.customerGroupCode})`"
             />
           </n-form-item>
         </n-gi>

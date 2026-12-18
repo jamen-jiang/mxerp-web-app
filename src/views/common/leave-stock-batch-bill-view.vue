@@ -231,7 +231,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     relationCustomerOrderNumber: null,
     relationCustomerPONumber: null,
     storeId: null,
-    companyId: null,
+    customerGroupId: null,
     creator: null,
     creationTimeStart: prevMonthDate(3),
     creationTimeEnd: endOfDay(),
@@ -374,14 +374,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   ],
 });
 // 打开弹窗
-const openDialog = async (productType: ProductTypeEnum, companyId?: number, notInKeys?: Array<string>) => {
+const openDialog = async (productType: ProductTypeEnum, customerGroupId?: number, notInKeys?: Array<string>) => {
   Object.assign(state, initData());
   state.modal.show = true;
   state.modal.title = '选择出库批次';
   state.productType = productType;
   form.value.productType = productType;
   form.value.notInKeys = notInKeys ?? [];
-  form.value.companyId = companyId ?? null;
+  form.value.customerGroupId = customerGroupId ?? null;
   await init();
   await refresh();
 };

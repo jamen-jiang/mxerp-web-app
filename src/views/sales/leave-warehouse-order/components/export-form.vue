@@ -4,7 +4,7 @@ import { print } from '@/utils/print';
 import dayjs from 'dayjs';
 import { $t } from '@/locales';
 import LeaveWarehouseOrderApi from '@/api/leave-warehouse-order';
-import CompanyApi from '@/api/company';
+import CustomerGroupApi from '@/api/customer-group';
 defineOptions({ name: 'ExportForm' });
 // 定义子组件向父组件传值/事件
 const emits = defineEmits(['refresh']);
@@ -16,8 +16,8 @@ const initData = () => {
       width: 300,
     },
     month: dayjs(new Date()).format('YYYY-MM'),
-    companyId: undefined as number | undefined,
-    companies: [] as BasicData.CompanyDto[],
+    customerGroupId: undefined as number | undefined,
+    customerGroups: [] as BasicData.CustomerGroupDto[],
   };
   return data;
 };
@@ -25,7 +25,7 @@ const state = reactive(initData());
 const ruleFormRef = ref<FormInst>();
 const rules = reactive<FormRules>({
   month: [{ required: true, message: '请输入月份', trigger: 'blur' }],
-  companyId: [{ type: 'number', required: true, message: '请选择公司', trigger: 'change' }],
+  customerGroupId: [{ type: 'number', required: true, message: '请选择客户组', trigger: 'change' }],
 });
 // 打开弹窗
 const openDialog = async () => {
@@ -36,8 +36,8 @@ const openDialog = async () => {
 };
 /** 加载基础数据,字典等 */
 const init = async () => {
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 // 关闭弹窗
@@ -48,7 +48,7 @@ const exportStatementBillExcelReport = async (isShowTitle?: boolean) => {
   if (!ruleFormRef.value) return;
   await ruleFormRef.value.validate(error => {
     if (!error) {
-      LeaveWarehouseOrderApi.exportStatementBillExcelReport(state.month, state.companyId ?? 0, isShowTitle ?? false);
+      LeaveWarehouseOrderApi.exportStatementBillExcelReport(state.month, state.customerGroupId ?? 0, isShowTitle ?? false);
     }
   });
 };
@@ -56,7 +56,7 @@ const billPrint = async (isShowTitle?: boolean) => {
   if (!ruleFormRef.value) return;
   await ruleFormRef.value.validate(error => {
     if (!error) {
-      LeaveWarehouseOrderApi.exportStatementBill(state.month, state.companyId ?? 0, isShowTitle ?? false).then(res => {
+      LeaveWarehouseOrderApi.exportStatementBill(state.month, state.customerGroupId ?? 0, isShowTitle ?? false).then(res => {
         print(res);
       });
     }
@@ -93,14 +93,14 @@ defineExpose({
           </n-form-item>
         </n-gi>
         <n-gi :span="24">
-          <n-form-item label="公司" path="companyId">
+          <n-form-item label="客户组" path="customerGroupId">
             <q-select
-              :options="state.companies"
-              v-model:value="state.companyId"
+              :options="state.customerGroups"
+              v-model:value="state.customerGroupId"
               value-field="id"
               label-field="code"
-              placeholder="请选择公司"
-              :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"
+              placeholder="请选择客户组"
+              :render-label="(option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`"
             />
           </n-form-item>
         </n-gi>

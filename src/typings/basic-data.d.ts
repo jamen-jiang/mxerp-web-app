@@ -11,6 +11,9 @@ declare namespace BasicData {
     companyId?: number | null;
     companyCode?: string | null;
     companyName?: string | null;
+    customerGroupId?: number | null;
+    customerGroupCode?: string | null;
+    customerGroupName?: string | null;
     code?: string | null;
     name?: string | null;
     shortName?: string | null;
@@ -63,7 +66,8 @@ declare namespace BasicData {
   }
   interface GetBasicSalesSpusRequest extends Base.PagedResultRequestDto {
     productType: string;
-    companyId: number | null;
+    companyId?: number | null;
+    customerGroupId?: number | null;
     code: string | null;
   }
   interface SalesSpuDto extends Base.AuditedEntityDto {
@@ -71,6 +75,9 @@ declare namespace BasicData {
     companyId?: number | null;
     companyCode?: string | null;
     companyName?: string | null;
+    customerGroupId?: number | null;
+    customerGroupCode?: string | null;
+    customerGroupName?: string | null;
     code?: string | null;
     name?: string | null;
     description?: string | null;
@@ -609,15 +616,15 @@ declare namespace BasicData {
   }
   interface SalesSkuRequest extends Base.PagedResultRequestDto {
     productType: string;
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCode: string | null;
     specAttributes: Record<string, string | null> | null;
   }
   interface SalesSkuDto extends Base.AuditedEntityDto {
     productType?: string | null;
-    companyId?: number | null;
-    companyCode?: string | null;
-    companyName?: string | null;
+    customerGroupId?: number | null;
+    customerGroupCode?: string | null;
+    customerGroupName?: string | null;
     salesSpuId?: number | null;
     salesSpuCode?: string | null;
     salesSpuName?: string | null;
@@ -704,6 +711,18 @@ declare namespace BasicData {
     telephone?: string | null;
     area?: string | null;
     address?: string | null;
+  }
+  interface CustomerGroupDto extends Base.AuditedEntityDto {
+    type?: string | null;
+    code?: string | null;
+    name?: string | null;
+    payMode?: string | null;
+    address?: string | null;
+    remark?: string | null;
+  }
+  interface CustomerGroupRequest extends Base.PagedResultRequestDto {
+    code: string | null;
+    name: string | null;
   }
   interface SalesSpuOtherAssignItemRequest extends Base.PagedResultRequestDto {
     companyId: number | null;

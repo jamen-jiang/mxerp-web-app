@@ -18,7 +18,7 @@ const initData = () => {
     isShow: false,
     productType: ProductTypeEnum.EndProduct,
     leaveWarehouseOrderItems: [] as Array<Sales.LeaveWarehouseOrderItemDto>,
-    companyId: undefined as number | null | undefined,
+    customerGroupId: undefined as number | null | undefined,
     noInKeys: [] as Array<string>,
   };
   return data;
@@ -28,12 +28,12 @@ const leaveStockBatchBillViewRef = ref();
 //const retailOrderViewRef = ref();
 const numberRef = ref();
 // 打开弹窗
-const openDialog = async (productType: ProductTypeEnum, companyId: number, noInKeys?: Array<string>) => {
+const openDialog = async (productType: ProductTypeEnum, customerGroupId: number, noInKeys?: Array<string>) => {
   Object.assign(state, reactive(initData()));
   state.modal.show = true;
   state.modal.title = '添加出仓单项';
   state.productType = productType;
-  state.companyId = companyId;
+  state.customerGroupId = customerGroupId;
   state.noInKeys = noInKeys ?? [];
 };
 // 关闭弹窗
@@ -246,7 +246,7 @@ const save = async () => {
   closeDialog();
 };
 const showLeaveStockBillView = () => {
-  leaveStockBatchBillViewRef.value.openDialog(state.productType, state.companyId, state.noInKeys.concat(state.leaveWarehouseOrderItems.map(x => `${x.leaveStockBatchId}|${x.salesSpuId}|${x.spuId}`)));
+  leaveStockBatchBillViewRef.value.openDialog(state.productType, state.customerGroupId, state.noInKeys.concat(state.leaveWarehouseOrderItems.map(x => `${x.leaveStockBatchId}|${x.salesSpuId}|${x.spuId}`)));
 };
 const addOrder = async () => {
   await LeaveStockBatchApi.getBillsByNumber(state.number).then(res => {

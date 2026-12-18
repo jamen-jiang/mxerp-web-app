@@ -146,6 +146,11 @@ declare namespace Base {
     companyName?: string | null;
     companyGroup?: string | null;
   }
+  interface CustomerGroup {
+    customerGroupId?: number | null;
+    customerGroupCode?: string | null;
+    customerGroupName?: string | null;
+  }
   interface SalesSpu {
     salesSpuId?: number | null;
     salesSpuCode?: string | null;

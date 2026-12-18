@@ -14,7 +14,7 @@ import { print } from '@/utils/print';
 import { $t } from '@/locales';
 import SpuApi from '@/api/spu';
 import { exportXlsx } from '@/utils/xlsx';
-import CompanyApi from '@/api/company';
+import CustomerGroupApi from '@/api/customer-group';
 import { formatDateTime } from '@/utils/date';
 defineOptions({ name: 'ExternalLeaveStockOrder' });
 const enumStore = useEnumStore();
@@ -30,7 +30,7 @@ const initData = () => {
     salesSpus: [] as Base.ComboBoxItem[],
     externalLeaveStockOrderStatusDict: enumStore.getItems('ExternalLeaveStockOrderStatusEnum'),
     workSteps: [] as Array<BasicData.WorkStepDto>,
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   };
   return data;
 };
@@ -140,24 +140,24 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => row.storeName,
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
+      key: 'customerGroupCode',
+      title: '客户分组代码',
       width: 120,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
+      key: 'customerGroupName',
+      title: '客户分组名称',
       width: 100,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'salesSpuCode',
@@ -567,7 +567,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     customerOrderNumber: null,
     customerPONumber: null,
     storeId: null,
-    companyId: null,
+    customerGroupId: null,
     salesSpuCode: null,
     spuId: null,
     orderOnStart: null,
@@ -616,14 +616,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户分组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -725,8 +725,8 @@ const init = async () => {
   await SalesSpuApi.getBasicSalesSpuComboBoxItems(props.productType).then(res => {
     state.salesSpus = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const add = () => {

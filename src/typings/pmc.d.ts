@@ -5,7 +5,7 @@ declare namespace PMC {
     customerOrderNumber: string | null;
     customerPONumber: string | null;
     storeId: number | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCode: string | null;
     spuId: string | null;
     orderOnStart: Date | null;
@@ -21,7 +21,7 @@ declare namespace PMC {
     inputWorkStepId: number | null;
     creator: string | null;
   }
-  interface ExternalLeaveStockOrderDto extends Base.AuditedEntityDto, Base.Store, Base.Company, Base.SalesSpu, Base.Spu, Base.Supplier {
+  interface ExternalLeaveStockOrderDto extends Base.AuditedEntityDto, Base.Store, Base.CustomerGroup, Base.SalesSpu, Base.Spu, Base.Supplier {
     productType?: string | null;
     number?: string | null;
     customerOrderNumber?: string | null;

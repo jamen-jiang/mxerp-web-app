@@ -352,6 +352,12 @@ declare module '@i18n/types' {
       Other: string;
       Domestic: string;
     };
+    CustomerGroupTypeEnum: {
+      Overseas: string;
+      Sea: string;
+      Other: string;
+      Domestic: string;
+    };
     SpuGroupEnum: {
       Common: string;
       Unusual: string;

@@ -136,7 +136,7 @@ declare namespace Sales {
     productType: string | null;
     type: string | null;
     number: string | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     leaveStockBatchNumber: string | null;
     relationType: string | null;
     relationNumber: string | null;
@@ -147,7 +147,7 @@ declare namespace Sales {
     creationTimeEnd: Date | null;
     isPrinted: boolean | null;
   }
-  interface LeaveWarehouseOrderDto extends Base.AuditedEntityDto, Base.Company {
+  interface LeaveWarehouseOrderDto extends Base.AuditedEntityDto, Base.CustomerGroup {
     productType?: string | null;
     type?: string | null;
     statementNumber?: string | null;
@@ -193,7 +193,7 @@ declare namespace Sales {
     productType: string | null;
     type: string | null;
     number: string | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     leaveStockBatchNumber: string | null;
     relationType: string | null;
     relationNumber: string | null;
@@ -204,7 +204,7 @@ declare namespace Sales {
     creationTimeEnd: Date | null;
     isPrinted: boolean | null;
   }
-  interface LeaveWarehouseOrderItemExpandedDto extends Base.AuditedEntityDto, Base.Company, Base.SalesSpu, Base.Spu {
+  interface LeaveWarehouseOrderItemExpandedDto extends Base.AuditedEntityDto, Base.CustomerGroup, Base.SalesSpu, Base.Spu {
     leaveWarehouseOrderId?: number | null;
     leaveStockBatchId?: number | null;
     leaveStockBatchNumber?: string | null;

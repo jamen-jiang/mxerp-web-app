@@ -5,7 +5,7 @@ import { useEnumStore } from '@/store/modules';
 import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import LeaveWarehouseOrderApi from '@/api/leave-warehouse-order';
 import { useRouterPush } from '@/hooks/common/router';
-import CompanyApi from '@/api/company';
+import CustomerGroupApi from '@/api/customer-group';
 import { print } from '@/utils/print';
 import { license } from '@/constants/license';
 import BatchModifyCreationTimeForm from './batch-modify-creation-time-form.vue';
@@ -28,7 +28,7 @@ const initData = () => {
   let data = {
     leaveWarehouseOrderTypeDict: enumStore.getItems('LeaveWarehouseOrderTypeEnum'),
     businessOrderTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   };
   return data;
 };
@@ -124,24 +124,24 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     //   render: row => row.serialNumber,
     // },
     {
-      key: 'companyCode',
-      title: '公司代码',
+      key: 'customerGroupCode',
+      title: '客户组代码',
       width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
+      key: 'customerGroupName',
+      title: '客户组名称',
       width: 100,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'sendCompanyName',
@@ -301,7 +301,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     type: null,
     number: null,
     // serialNumber: null,
-    companyId: null,
+    customerGroupId: null,
     relationType: null,
     leaveStockBatchNumber: null,
     relationNumber: null,
@@ -333,14 +333,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     // },
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -560,8 +560,8 @@ const exportFormRef = ref();
 const batchModifyCreationTimeFormRef = ref();
 /** 加载基础数据,字典等 */
 const init = async () => {
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const add = () => {
