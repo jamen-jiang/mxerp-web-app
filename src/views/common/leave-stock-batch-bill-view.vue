@@ -6,7 +6,7 @@ import StoreApi from '@/api/store';
 import { ProductTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { prevMonthDate, endOfDay, formatDateTime } from '@/utils/date';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 defineOptions({ name: 'LeaveStockBatchBillView' });
 const dictionaryStore = useDictionaryStore();
 const enumStore = useEnumStore();
@@ -20,7 +20,7 @@ const initData = () => {
       height: 600,
     },
     salesSpus: [] as Base.ComboBoxItem[],
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
     businessOrderTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
     productType: ProductTypeEnum.EndProduct,
   };
@@ -147,24 +147,26 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       vif: () => state.productType != ProductTypeEnum.Accessory,
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
-      width: 120,
+      key: 'customerGroupCode',
+      title: '客户组代码',
+      width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      fixed: 'left',
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
-      width: 120,
+      key: 'customerGroupName',
+      title: '客户组名称',
+      width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyName,
+      fixed: 'left',
+      render: row => row.customerGroupName,
     },
     {
       key: 'salesSpuCode',

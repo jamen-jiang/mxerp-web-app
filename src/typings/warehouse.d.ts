@@ -188,7 +188,7 @@ declare namespace Warehouse {
     relationType: string | null;
     businessType: string | null;
     storeId: number | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     spuId: number | null;
     supplierId: number | null;
     warehouseId: string | null;
@@ -196,7 +196,7 @@ declare namespace Warehouse {
     finishedTimeStart: Date | null;
     finishedTimeEnd: Date | null;
   }
-  interface SpuStockActionLogDto extends Base.EntityDto, Base.Store, Base.Company, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface SpuStockActionLogDto extends Base.EntityDto, Base.Store, Base.CustomerGroup, Base.Spu, Base.Supplier, Base.Warehouse {
     productType?: string | null;
     stockActionOrderType?: string | null;
     stockActionOrderId?: number | null;
@@ -217,7 +217,7 @@ declare namespace Warehouse {
     relationType: string | null;
     businessType: string | null;
     storeId: number | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     spuId: number | null;
     supplierId: number | null;
     warehouseId: string | null;
@@ -226,7 +226,7 @@ declare namespace Warehouse {
     finishedTimeStart: Date | null;
     finishedTimeEnd: Date | null;
   }
-  interface StockActionLogDto extends Base.AuditedEntityDto, Base.Store, Base.Company, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface StockActionLogDto extends Base.AuditedEntityDto, Base.Store, Base.CustomerGroup, Base.Spu, Base.Supplier, Base.Warehouse {
     productType?: string | null;
     stockActionOrderType?: string | null;
     stockActionOrderId?: number | null;
@@ -279,7 +279,7 @@ declare namespace Warehouse {
     relationCustomerPONumber: string | null;
     relationOrderRef: string | null;
     storeId: number | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCode: string | null;
     customerSpuCode: string | null;
     customerSpuBagNumber: string | null;
@@ -296,7 +296,7 @@ declare namespace Warehouse {
     isPrinted: boolean | null;
     status: string;
   }
-  interface LeaveStockBatchDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu, Base.CustomerSpu {
+  interface LeaveStockBatchDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.CustomerGroup, Base.Company, Base.SalesSpu, Base.CustomerSpu {
     productType?: string | null;
     leaveStockPlanId?: number | null;
     number?: string | null;
@@ -394,13 +394,10 @@ declare namespace Warehouse {
     finishedOnEnd: Date | null;
     notInKeys: Array<string>;
   }
-  interface LeaveStockBatchBillDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu, Base.CustomerSpu, Base.Spu {
+  interface LeaveStockBatchBillDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.CustomerGroup, Base.Company, Base.SalesSpu, Base.CustomerSpu, Base.Spu {
     key?: string | null;
     productType?: string | null;
     number?: string | null;
-    companyId?: number | null;
-    companyCode?: string | null;
-    companyName?: string | null;
     departmentId?: number | null;
     departmentCode?: string | null;
     departmentName?: string | null;
@@ -416,7 +413,7 @@ declare namespace Warehouse {
     id?: number | null;
     workStepIds?: Array<number> | null;
   }
-  interface LeaveStockPlanDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {
+  interface LeaveStockPlanDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.CustomerGroup, Base.Company, Base.SalesSpu {
     productType?: string | null;
     departmentId?: number | null;
     departmentCode?: string | null;

@@ -1,10 +1,10 @@
 <script lang="tsx" setup>
 import RetailOrderApi from '@/api/retail-order';
-import { $t } from '@/locales';
-import { exportXlsx } from '@/utils/xlsx';
 import { Columns } from '@/components/table/types';
-import dayjs from 'dayjs';
+import { $t } from '@/locales';
 import { formatDateTime } from '@/utils/date';
+import { exportXlsx } from '@/utils/xlsx';
+import dayjs from 'dayjs';
 defineOptions({ name: 'ScanExportForm' });
 const initData = () => {
   let data = {
@@ -99,25 +99,15 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     //   render: row => row.storeName,
     // },
     {
-      key: 'companyCode',
-      title: '公司代码',
-      width: 120,
+      key: 'customerGroupCode',
+      title: '客户组代码',
+      width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
-    // {
-    //   key: 'companyName',
-    //   title: '公司名称',
-    //   width: 100,
-    //   align: 'center',
-    //   ellipsis: {
-    //     tooltip: true,
-    //   },
-    //   render: row => row.companyName,
-    // },
     {
       key: 'salesSpuCodeR',
       title: '销售产品代码(R)',
@@ -430,24 +420,24 @@ const exportExcel = async () => {
       render: row => row.storeName,
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
-      width: 120,
+      key: 'customerGroupCode',
+      title: '客户组代码',
+      width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
-      width: 100,
+      key: 'customerGroupName',
+      title: '客户组名称',
+      width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'salesSpuCodeR',

@@ -1,18 +1,18 @@
 <script lang="tsx" setup>
-import { license } from '@/constants/license';
-import ImageView from '@/views/common/image-view.vue';
+import CustomerGroupApi from '@/api/customer-group';
 import SalesSpuApi from '@/api/sales-spu';
-import CompanyApi from '@/api/company';
-import { ActionEnum, AttributeScopeEnum } from '@/enums';
-import { useRouterPush } from '@/hooks/common/router';
-import { useAttributeStore, useAuthStore } from '@/store/modules';
+import SpuApi from '@/api/spu';
 import WarehouseApi from '@/api/warehouse';
 import { Columns } from '@/components/table/types';
+import { license } from '@/constants/license';
+import { ActionEnum, AttributeScopeEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
-import SpuApi from '@/api/spu';
-import { exportXlsx } from '@/utils/xlsx';
-import { useEventBus } from '@/utils/event-bus';
+import { useAttributeStore, useAuthStore } from '@/store/modules';
 import { formatDateTime } from '@/utils/date';
+import { useEventBus } from '@/utils/event-bus';
+import { exportXlsx } from '@/utils/xlsx';
+import ImageView from '@/views/common/image-view.vue';
 defineOptions({ name: 'SalesSpu' });
 useEventBus('sales-spu-change', () => refresh());
 const props = defineProps({
@@ -27,7 +27,7 @@ const authStore = useAuthStore();
 const initData = () => {
   let data = {
     warehouses: [] as Array<BasicData.WarehouseDto>,
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   };
   return data;
 };
@@ -65,26 +65,26 @@ const getColumns = () => {
       },
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
+      key: 'customerGroupCode',
+      title: '客户组代码',
       width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: ' companyName',
-      title: '公司名称',
+      key: 'customerGroupName',
+      title: '客户组名称',
       width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'code',
@@ -231,18 +231,18 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   api: SalesSpuApi.query,
   rowKey: row => row.id ?? 0,
   tableColumns: getColumns(),
-  form: { uniqueKeys: [], productType: props.productType, companyId: null, code: null, spuId: null, warehouseId: null },
+  form: { uniqueKeys: [], productType: props.productType, customerGroupId: null, code: null, spuId: null, warehouseId: null },
   searchColumns: () => [
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -373,8 +373,8 @@ const init = async () => {
   await WarehouseApi.getBasicWarehouses().then(res => {
     state.warehouses = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const remove = async (id?: number) => {

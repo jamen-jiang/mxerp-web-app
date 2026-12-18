@@ -1,27 +1,27 @@
 <script lang="tsx" setup>
-import dayjs from 'dayjs';
-import type { DataTableCreateSummary } from 'naive-ui';
-import { license } from '@/constants/license';
-import SkuInfoView from '@/views/common/sku-info-view.vue';
-import WarehouseApi from '@/api/warehouse';
 import BulkOrderApi from '@/api/bulk-order';
-import { ActionEnum, BulkOrderStatusEnum, QtyTypeEnum } from '@/enums';
+import CustomerGroupApi from '@/api/customer-group.js';
+import SalesSpuApi from '@/api/sales-spu';
+import SpuApi from '@/api/spu';
 import StoreApi from '@/api/store';
 import SupplierApi from '@/api/supplier';
-import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate, startOfDay, formatDateTime } from '@/utils/date';
-import { print } from '@/utils/print';
-import BatchModifyForm from './batch-modify-form.vue';
-import BatchModifyCreationTimeForm from './batch-modify-creation-time-form.vue';
+import WarehouseApi from '@/api/warehouse';
 import { Columns } from '@/components/table/types';
+import { license } from '@/constants/license';
+import { ActionEnum, BulkOrderStatusEnum, QtyTypeEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
-import SpuApi from '@/api/spu';
-import SalesSpuApi from '@/api/sales-spu';
-import { exportXlsx } from '@/utils/xlsx';
+import { useDictionaryStore, useEnumStore } from '@/store/modules';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import { useEventBus } from '@/utils/event-bus';
-import CompanyApi from '@/api/company';
+import { print } from '@/utils/print';
+import { exportXlsx } from '@/utils/xlsx';
+import SkuInfoView from '@/views/common/sku-info-view.vue';
+import dayjs from 'dayjs';
+import type { DataTableCreateSummary } from 'naive-ui';
 import { useRoute } from 'vue-router';
+import BatchModifyCreationTimeForm from './batch-modify-creation-time-form.vue';
+import BatchModifyForm from './batch-modify-form.vue';
 defineOptions({ name: 'BulkOrder' });
 useEventBus('bulk-order-change', () => refresh());
 useEventBus('bulk-order-item-assign', () => refresh());
@@ -43,7 +43,7 @@ const initData = () => {
     warehouses: [] as BasicData.WarehouseDto[],
     productTypeDict: enumStore.getItems('ProductTypeEnum'),
     bulkOrderStatusDict: enumStore.getItems('BulkOrderStatusEnum'),
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   };
   return data;
 };
@@ -107,26 +107,26 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
-      width: 80,
+      key: 'customerGroupCode',
+      title: '客户组代码',
+      width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
-      width: 80,
+      key: 'customerGroupName',
+      title: '客户组名称',
+      width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'storeCode',
@@ -371,7 +371,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     status: '',
     isConfirm: null,
     storeId: null,
-    companyId: Number(route.query.companyId) || null,
+    customerGroupId: Number(route.query.customerGroupId) || null,
     salesSpuCode: null,
     customerSpuCode: null,
     customerSpuBagNumber: null,
@@ -429,14 +429,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -851,8 +851,8 @@ const init = async () => {
   await SalesSpuApi.getBasicSalesSpuComboBoxItems(props.productType).then(res => {
     state.salesSpus = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const bulkOrderItems = (row: Sales.BulkOrderDto) => {
@@ -1054,15 +1054,7 @@ onMounted(async () => {
         <n-tab v-for="item in state.bulkOrderStatusDict" :tab="$t(`BulkOrderStatusEnum.${item.value}`)" :name="item.value" />
       </q-tabs>
     </template>
-    <q-table
-      :row-key="rowKey"
-      :data="data"
-      :columns="tableColumns"
-      :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueKeys"
-      :search-form-props="searchFormProps"
-      :summary="summaryColumns"
-    >
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="import" icon="fluent-contract-down-left-28-regular" :licenses="license.BulkOrder.System_BulkOrder_Import" @click="importFile">
           {{ $t('common.import') }}
@@ -1080,7 +1072,9 @@ onMounted(async () => {
         >
           批量更新
         </q-button>
-        <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.BulkOrder.System_BulkOrder_BatchModifyCreationTime" @click="batchModifyCreationTime()">批量更新创建时间</q-button>
+        <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.BulkOrder.System_BulkOrder_BatchModifyCreationTime" @click="batchModifyCreationTime()">
+          批量更新创建时间
+        </q-button>
         <!-- <n-popconfirm v-if="form.status != BulkOrderStatusEnum.Canceled" @positive-click="batchModifySalesLens()">
           <template #trigger>
             <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.System_BulkOrder_BatchModifySalesLens">批量更新销售产品</q-button>

@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-import CompanyApi from '@/api/company';
+import CustomerGroupApi from '@/api/customer-group.js';
 import ProcessApi from '@/api/process.js';
 import RetailOrderApi from '@/api/retail-order';
 import RetailOrderWorkStepApi from '@/api/retail-order-work-step';
@@ -14,7 +14,7 @@ import { ActionEnum, ProcessTypeEnum, ProductTypeEnum, RetailOrderStatusEnum } f
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import { print } from '@/utils/print';
 import { exportXlsx } from '@/utils/xlsx';
 import dayjs from 'dayjs';
@@ -38,7 +38,7 @@ const initData = () => {
     retailOrderStatusDict: enumStore.getItems('RetailOrderStatusEnum'),
     suppliers: [] as BasicData.SupplierDto[],
     warehouses: [] as BasicData.WarehouseDto[],
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
     retailOrderWorkSteps: [] as Array<BasicData.RetailOrderWorkStepDto>,
     orderTrackingScanReasonDict: dictionaryStore.getItems('OrderTrackingScanReason'),
     processes: [] as Array<BasicData.ProcessDto>,
@@ -287,24 +287,26 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => row.storeCityCode,
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
-      width: 80,
+      key: 'customerGroupCode',
+      title: '客户组代码',
+      width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      fixed: 'left',
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
-      width: 80,
+      key: 'customerGroupName',
+      title: '客户组名称',
+      width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyName,
+      fixed: 'left',
+      render: row => row.customerGroupName,
     },
     {
       key: 'salesSpuCodeR',
@@ -1029,7 +1031,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     status: '',
     storeId: null,
     storeCityCode: null,
-    companyId: Number(route.query.companyId) || null,
+    customerGroupId: Number(route.query.customerGroupId) || null,
     salesSpuCodeR: null,
     customerSpuCodeR: null,
     customerSpuBagNumberR: null,
@@ -1097,14 +1099,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1379,8 +1381,8 @@ const init = async () => {
   await SalesSpuApi.getBasicSalesSpuComboBoxItems(ProductTypeEnum.EndProduct).then(res => {
     state.salesSpus = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
   await ProcessApi.getBasicProcesses().then(res => {
     state.processes = res.data;
@@ -1664,15 +1666,7 @@ onMounted(async () => {
         <n-tab :tab="$t(`RetailOrderStatusEnum.${item.value}`)" :name="item.value" v-for="item in state.retailOrderStatusDict"></n-tab>
       </q-tabs>
     </template>
-    <q-table
-      :row-key="rowKey"
-      :data="data"
-      :columns="tableColumns"
-      :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueKeys"
-      :search-form-props="searchFormProps"
-      :summary="summaryColumns"
-    >
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="import" icon="fluent-contract-down-left-28-regular" :licenses="license.RetailOrder.System_RetailOrder_Import" @click="importFile">{{ $t('common.import') }}</q-button>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.RetailOrder.System_RetailOrder_Add" @click="add">{{ $t('common.add') }}</q-button>

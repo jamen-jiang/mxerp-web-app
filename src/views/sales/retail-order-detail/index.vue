@@ -1,20 +1,20 @@
 <script lang="tsx" setup>
-import { useRoute } from 'vue-router';
-import type { FormInst, FormItemRule, FormRules } from 'naive-ui';
-import { ActionEnum, ProcessTypeEnum, ProductTypeEnum, RetailOrderStatusEnum } from '@/enums';
-import { license } from '@/constants/license';
-import { useDictionaryStore, useTabStore } from '@/store/modules';
-import { useRouterPush } from '@/hooks/common/router';
-import SpuApi from '@/api/spu';
-import StoreApi from '@/api/store';
-import SalesSpuApi from '@/api/sales-spu';
-import ProcessApi from '@/api/process';
-import DiameterApi from '@/api/diameter';
-import RetailOrderApi from '@/api/retail-order';
-import WarehouseApi from '@/api/warehouse';
 import BrandApi from '@/api/brand';
 import CustomerSpuApi from '@/api/customer-spu';
+import DiameterApi from '@/api/diameter';
+import ProcessApi from '@/api/process';
+import RetailOrderApi from '@/api/retail-order';
+import SalesSpuApi from '@/api/sales-spu';
+import SpuApi from '@/api/spu';
+import StoreApi from '@/api/store';
+import WarehouseApi from '@/api/warehouse';
+import { license } from '@/constants/license';
+import { ActionEnum, ProcessTypeEnum, ProductTypeEnum, RetailOrderStatusEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
+import { useDictionaryStore, useTabStore } from '@/store/modules';
+import type { FormInst, FormItemRule, FormRules } from 'naive-ui';
+import { useRoute } from 'vue-router';
 defineOptions({ name: 'RetailOrderDetail' });
 const route = useRoute();
 const tabStore = useTabStore();
@@ -90,9 +90,9 @@ const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest
     const store = storeProps.options.value.find(item => item.id == val);
     state.form.storeCode = store?.code;
     state.form.storeName = store?.name;
-    state.form.companyId = store?.companyId;
-    state.form.companyCode = store?.companyCode;
-    state.form.companyName = store?.companyName;
+    state.form.customerGroupId = store?.customerGroupId;
+    state.form.customerGroupCode = store?.customerGroupCode;
+    state.form.customerGroupName = store?.customerGroupName;
     state.form.salesSpuIdR = null;
     state.form.salesSpuCodeR = null;
     state.form.salesSpuNameR = null;
@@ -144,7 +144,7 @@ const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest
 const salesSpuRProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], companyId: null, code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], customerGroupId: null, code: null },
   updateValue: async (val?: number | null) => {
     const salesSpu = salesSpuRProps.options.value.find(item => item.id == val);
     state.form.salesSpuCodeR = salesSpu?.code ?? null;
@@ -183,7 +183,7 @@ const salesSpuRProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesS
 const salesSpuLProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], companyId: null, code: null },
+  form: { productType: ProductTypeEnum.EndProduct, uniqueKeys: [], customerGroupId: null, code: null },
   updateValue: async (val?: number | null) => {
     const salesSpu = salesSpuLProps.options.value.find(item => item.id == val);
     state.form.salesSpuCodeL = salesSpu?.code ?? null;
@@ -627,8 +627,8 @@ onMounted(async () => {
               </n-form-item>
             </n-gi>
             <n-gi :span="6">
-              <n-form-item label="公司">
-                <n-input :value="state.form.companyCode" disabled placeholder="" />
+              <n-form-item label="客户组">
+                <n-input :value="state.form.customerGroupCode" disabled placeholder="" />
               </n-form-item>
             </n-gi>
             <n-gi :span="6">
@@ -662,7 +662,7 @@ onMounted(async () => {
                   @scroll="salesSpuRProps.scroll"
                   @search="salesSpuRProps.search"
                   @update-value="salesSpuRProps.updateValue"
-                  :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
+                  :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.customerGroupCode})`"
                 />
               </n-form-item>
             </n-gi>
@@ -722,7 +722,7 @@ onMounted(async () => {
                   @scroll="salesSpuLProps.scroll"
                   @search="salesSpuLProps.search"
                   @update-value="salesSpuLProps.updateValue"
-                  :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
+                  :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.customerGroupCode})`"
                 />
               </n-form-item>
             </n-gi>

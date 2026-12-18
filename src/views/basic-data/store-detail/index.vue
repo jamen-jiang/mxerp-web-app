@@ -1,15 +1,16 @@
 <script lang="tsx" setup>
-import ContactForm from './components/contact-form.vue';
-import { ActionEnum } from '@/enums';
-import { license } from '@/constants/license';
-import { useRoute } from 'vue-router';
-import { FormInst, FormRules } from 'naive-ui';
-import { useEnumStore, useTabStore } from '@/store/modules';
-import StoreApi from '@/api/store';
-import { $t } from '@/locales';
-import CurrencyApi from '@/api/currency';
 import CompanyApi from '@/api/company.js';
+import CurrencyApi from '@/api/currency';
+import CustomerGroupApi from '@/api/customer-group.js';
+import StoreApi from '@/api/store';
+import { license } from '@/constants/license';
+import { ActionEnum } from '@/enums';
+import { $t } from '@/locales';
+import { useEnumStore, useTabStore } from '@/store/modules';
 import { emitter } from '@/utils/event-bus';
+import { FormInst, FormRules } from 'naive-ui';
+import { useRoute } from 'vue-router';
+import ContactForm from './components/contact-form.vue';
 defineOptions({ name: 'StoreDetail' });
 const enumStore = useEnumStore();
 const route = useRoute();
@@ -19,6 +20,7 @@ const initData = () => {
     form: {} as BasicData.StoreDto,
     currencies: [] as Array<BasicData.CurrencyDto>,
     companies: [] as Array<BasicData.StoreDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
     id: route.query.id as unknown as number | undefined,
     action: route.query.action as ActionEnum,
   };
@@ -114,6 +116,9 @@ const init = async () => {
   await CompanyApi.getBasicCompanies().then(res => {
     state.companies = res.data;
   });
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
+  });
 };
 const detail = async () => {
   if (!state.id) {
@@ -207,10 +212,10 @@ onMounted(async () => {
     <n-form ref="ruleFormRef" :model="state.form" :rules="rules" :disabled="state.action == ActionEnum.DETAIL">
       <n-grid :x-gap="10" :y-gap="10">
         <n-gi :span="6">
-          <n-form-item label="公司" path="companyId">
+          <n-form-item label="客户组" path="customerGroupId">
             <q-select
               :options="state.companies"
-              v-model:value="state.form.companyId"
+              v-model:value="state.form.customerGroupId"
               value-field="id"
               label-field="code"
               :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"

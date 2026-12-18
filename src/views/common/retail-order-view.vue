@@ -1,17 +1,17 @@
 <script lang="tsx" setup>
-import StoreApi from '@/api/store';
+import CustomerGroupApi from '@/api/customer-group';
 import RetailOrderApi from '@/api/retail-order';
 import RetailOrderWorkStepApi from '@/api/retail-order-work-step';
 import SalesSpuApi from '@/api/sales-spu';
+import SpuApi from '@/api/spu';
+import StoreApi from '@/api/store';
 import SupplierApi from '@/api/supplier';
 import WarehouseApi from '@/api/warehouse';
 import { ProductTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import dayjs from 'dayjs';
-import SpuApi from '@/api/spu';
-import CompanyApi from '@/api/company';
 defineOptions({ name: 'RetailOrderView' });
 const dictionaryStore = useDictionaryStore();
 const enumStore = useEnumStore();
@@ -28,7 +28,7 @@ const initData = () => {
     retailOrderStatusDict: enumStore.getItems('RetailOrderStatusEnum'),
     suppliers: [] as BasicData.SupplierDto[],
     warehouses: [] as BasicData.WarehouseDto[],
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
     retailOrderWorkSteps: [] as Array<BasicData.RetailOrderWorkStepDto>,
     orderTrackingScanReasonDict: dictionaryStore.getItems('OrderTrackingScanReason'),
   };
@@ -248,24 +248,24 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => row.storeName,
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
+      key: 'customerGroupCode',
+      title: '客户组代码',
       width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
+      key: 'customerGroupName',
+      title: '客户组名称',
       width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'salesSpuCodeR',
@@ -975,7 +975,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     finishedOnEnd: null,
     status: '',
     storeId: null,
-    companyId: null,
+    customerGroupId: null,
     salesSpuCodeR: null,
     customerSpuCodeR: null,
     customerSpuBagNumberR: null,
@@ -1040,14 +1040,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -1282,8 +1282,8 @@ const init = async () => {
   await SalesSpuApi.getBasicSalesSpuComboBoxItems(ProductTypeEnum.EndProduct).then(res => {
     state.salesSpus = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const save = () => {

@@ -1,19 +1,19 @@
 <script lang="tsx" setup>
-import { getSpecAttributeValue } from '@/utils/spec-attributes';
-import { DataTableCreateSummary } from 'naive-ui';
-import WarehouseApi from '@/api/warehouse';
-import StockActionLogApi from '@/api/stock-action-log';
-import { ActionEnum, AttributeScopeEnum, BusinessOrderTypeEnum, ProductTypeEnum, StockActionOrderTypeEnum } from '@/enums';
-import { useAttributeStore, useDictionaryStore, useEnumStore } from '@/store/modules';
-import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
-import SupplierApi from '@/api/supplier';
-import { $t } from '@/locales';
-import { Columns } from '@/components/table/types';
+import CustomerGroupApi from '@/api/customer-group';
 import SpuApi from '@/api/spu';
-import { exportXlsx } from '@/utils/xlsx';
+import StockActionLogApi from '@/api/stock-action-log';
 import StoreApi from '@/api/store';
-import CompanyApi from '@/api/company';
+import SupplierApi from '@/api/supplier';
+import WarehouseApi from '@/api/warehouse';
+import { Columns } from '@/components/table/types';
+import { ActionEnum, AttributeScopeEnum, BusinessOrderTypeEnum, ProductTypeEnum, StockActionOrderTypeEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
+import { $t } from '@/locales';
+import { useAttributeStore, useDictionaryStore, useEnumStore } from '@/store/modules';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
+import { getSpecAttributeValue } from '@/utils/spec-attributes';
+import { exportXlsx } from '@/utils/xlsx';
+import { DataTableCreateSummary } from 'naive-ui';
 defineOptions({ name: 'StockActionLog' });
 const props = defineProps({
   productType: {
@@ -29,7 +29,7 @@ const initData = () => {
   let data = {
     warehouses: [] as BasicData.WarehouseDto[],
     suppliers: [] as BasicData.SupplierDto[],
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
     enterStockBusinessTypeDict: dictionaryStore.getItems('EnterStockBusinessType'),
     leaveStockBusinessTypeDict: dictionaryStore.getItems('LeaveStockBusinessType'),
     businessTypeDict: [] as Array<Base.ComboBoxItem> | undefined,
@@ -152,24 +152,26 @@ const getColumns = () => {
       //vif: () => props.productType != ProductTypeEnum.Accessory,
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
-      width: 80,
+      key: 'customerGroupCode',
+      title: '客户组代码',
+      width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      fixed: 'left',
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
-      width: 80,
+      key: 'customerGroupName',
+      title: '客户组名称',
+      width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyName,
+      fixed: 'left',
+      render: row => row.customerGroupName,
     },
     {
       key: 'spuCode',
@@ -283,7 +285,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
     relationType: null,
     businessType: null,
     storeId: null,
-    companyId: null,
+    customerGroupId: null,
     spuId: null,
     supplierId: null,
     warehouseId: null,
@@ -339,14 +341,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
     },
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -431,8 +433,8 @@ const init = async () => {
   await SupplierApi.getBasicSuppliers().then(res => {
     state.suppliers = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
   stockActionOrderTypeChange();
 };
@@ -482,15 +484,7 @@ onMounted(async () => {
 
 <template>
   <q-view>
-    <q-table
-      :row-key="rowKey"
-      :data="data"
-      :columns="tableColumns"
-      :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueKeys"
-      :search-form-props="searchFormProps"
-      :summary="summaryColumns"
-    >
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
       </template>

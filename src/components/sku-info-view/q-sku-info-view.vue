@@ -22,7 +22,7 @@ const props = defineProps({
     type: String as PropType<string | null>,
     default: QtyTypeEnum.Qty,
   },
-  companyId: {
+  customerGroupId: {
     type: Number as PropType<number | null | undefined>,
   },
   skuInfos: {
@@ -76,7 +76,7 @@ const state = reactive(initData());
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: props.productType ?? '', companyId: props.companyId ?? null, uniqueKeys: [], code: null },
+  form: { productType: props.productType ?? '', customerGroupId: props.customerGroupId ?? null, uniqueKeys: [], code: null },
   isLoad: false,
 });
 const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
@@ -410,11 +410,7 @@ const addKey = () => {
     if (state.transformSkuInfos.length > 0) {
       state.transformSkuInfos.forEach(x => {
         const specAttributes = JSON.stringify(normalizeSpecAttributes(x.specAttributes));
-        let item = skuInfos.value?.find(a =>
-          props.isSales
-            ? JSON.stringify(normalizeSpecAttributes(a.specAttributes)) === specAttributes
-            : a.skuId == x.skuId && a.warehouseId == x.warehouseId,
-        );
+        let item = skuInfos.value?.find(a => (props.isSales ? JSON.stringify(normalizeSpecAttributes(a.specAttributes)) === specAttributes : a.skuId == x.skuId && a.warehouseId == x.warehouseId));
         if (item) {
           item.salesSpuId = state.salesSpuId;
           item.spuId = state.spuId;
@@ -625,7 +621,7 @@ defineExpose({ salesSpuId: salesSpuId, spuId: spuId, warehouseId: warehouseId, c
               label-field="code"
               @scroll="salesSpuProps.scroll"
               @search="salesSpuProps.search"
-              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.companyCode})`"
+              :render-label="(option: BasicData.SalesSpuDto) => `${option.code}(${option.customerGroupCode})`"
             />
           </n-form-item>
         </n-gi>

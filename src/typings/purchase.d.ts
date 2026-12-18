@@ -61,7 +61,7 @@ declare namespace Purchase {
     relationCustomerPONumber: string | null;
     relationOrderRef: string | null;
     storeId: number | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCode: string | null;
     spuId: number | null;
     supplierId: string | null;
@@ -71,7 +71,7 @@ declare namespace Purchase {
     creationTimeEnd: Date | null;
     status: string;
   }
-  interface PurchaseBatchDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {
+  interface PurchaseBatchDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.CustomerGroup, Base.Company, Base.SalesSpu {
     productType?: string | null;
     number?: string | null;
     purchaseOrderNumber?: string | null;
@@ -115,7 +115,7 @@ declare namespace Purchase {
     purchaseBatchId?: number | null;
     skuInfos?: Array<PurchaseOrderItemDto>;
   }
-  interface PurchasePlanDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.Company, Base.SalesSpu {
+  interface PurchasePlanDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.CustomerGroup, Base.Company, Base.SalesSpu {
     productType?: string | null;
     departmentId?: number | null;
     departmentCode?: string | null;

@@ -1,6 +1,6 @@
 declare namespace BasicData {
   interface StoreRequest extends Base.PagedResultRequestDto {
-    companyId: number | null;
+    customerGroupId: number | null;
     code: string | null;
     name: string | null;
   }
@@ -8,9 +8,6 @@ declare namespace BasicData {
     code: string | null;
   }
   interface StoreDto extends Base.AuditedEntityDto {
-    companyId?: number | null;
-    companyCode?: string | null;
-    companyName?: string | null;
     customerGroupId?: number | null;
     customerGroupCode?: string | null;
     customerGroupName?: string | null;
@@ -59,22 +56,18 @@ declare namespace BasicData {
   }
   interface SalesSpuRequest extends Base.PagedResultRequestDto {
     productType: string | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     code: string | null;
     spuId: number | null;
     warehouseId: number | null;
   }
   interface GetBasicSalesSpusRequest extends Base.PagedResultRequestDto {
     productType: string;
-    companyId?: number | null;
     customerGroupId?: number | null;
     code: string | null;
   }
   interface SalesSpuDto extends Base.AuditedEntityDto {
     productType?: string;
-    companyId?: number | null;
-    companyCode?: string | null;
-    companyName?: string | null;
     customerGroupId?: number | null;
     customerGroupCode?: string | null;
     customerGroupName?: string | null;
@@ -133,7 +126,7 @@ declare namespace BasicData {
   }
   interface CustomerSpuRequest extends Base.PagedResultRequestDto {
     productType: string | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCode: string | null;
     code: string | null;
     name: string | null;
@@ -143,9 +136,9 @@ declare namespace BasicData {
     code?: string | null;
     name?: string | null;
     bagNumber?: string | null;
-    companyId?: number | null;
-    companyCode?: string | null;
-    companyName?: string | null;
+    customerGroupId?: number | null;
+    customerGroupCode?: string | null;
+    customerGroupName?: string | null;
     salesSpuId?: number | null;
     salesSpuCode?: string | null;
     salesSpuName?: string | null;
@@ -725,13 +718,13 @@ declare namespace BasicData {
     name: string | null;
   }
   interface SalesSpuOtherAssignItemRequest extends Base.PagedResultRequestDto {
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCode: string | null;
     coating: string | null;
     spuId: number | null;
     warehouseId: number | null;
   }
-  interface SalesSpuOtherAssignItemDto extends Base.AuditedEntityDto, Base.Company, Base.SalesSpu, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface SalesSpuOtherAssignItemDto extends Base.AuditedEntityDto, Base.CustomerGroup, Base.SalesSpu, Base.Spu, Base.Supplier, Base.Warehouse {
     coating?: string | null;
   }
   /** 成品代码配置分页请求 */

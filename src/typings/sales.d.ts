@@ -15,7 +15,7 @@ declare namespace Sales {
     status: string;
     isConfirm: boolean | null;
     storeId: number | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCode: string | null;
     customerSpuCode: string | null;
     customerSpuBagNumber: string | null;
@@ -23,7 +23,7 @@ declare namespace Sales {
     supplierId: number | null;
     warehouseId: number | null;
   }
-  interface BulkOrderDto extends Base.AuditedEntityDto, Base.Store, Base.Company {
+  interface BulkOrderDto extends Base.AuditedEntityDto, Base.Store, Base.CustomerGroup {
     productType?: string | null;
     isAssign?: boolean;
     number?: string | null;
@@ -82,7 +82,7 @@ declare namespace Sales {
     status: string;
     isConfirm: boolean | null;
     storeId: number | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCode: string | null;
     customerSpuCode: string | null;
     customerSpuBagNumber: string | null;
@@ -90,7 +90,7 @@ declare namespace Sales {
     supplierId: number | null;
     warehouseId: number | null;
   }
-  interface BulkOrderItemQueryDto extends Base.AuditedEntityDto, Base.Store, Base.Company, Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.Spu, Base.Supplier, Base.Warehouse {
+  interface BulkOrderItemQueryDto extends Base.AuditedEntityDto, Base.Store, Base.CustomerGroup, Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.Spu, Base.Supplier, Base.Warehouse {
     isAssign?: boolean;
     isConfirm?: boolean;
     bulkOrderId?: number | null;
@@ -257,7 +257,7 @@ declare namespace Sales {
     status: string;
     storeId: number | null;
     storeCityCode: string | null;
-    companyId: number | null;
+    customerGroupId: number | null;
     salesSpuCodeR: string | null;
     customerSpuCodeR: string | null;
     customerSpuBagNumberR: string | null;
@@ -282,7 +282,7 @@ declare namespace Sales {
   interface RetailOrderDto
     extends Base.AuditedEntityDto,
       Base.Store,
-      Base.Company,
+      Base.CustomerGroup,
       Base.SalesSpuR,
       Base.SalesSpuL,
       Base.CustomerSpuR,

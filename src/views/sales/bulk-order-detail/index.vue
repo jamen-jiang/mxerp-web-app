@@ -44,9 +44,9 @@ const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest
     const store = storeProps.options.value.find(item => item.id == val);
     state.form.storeCode = store?.code;
     state.form.storeName = store?.name;
-    state.form.companyId = store?.companyId;
-    state.form.companyCode = store?.companyCode;
-    state.form.companyName = store?.companyName;
+    state.form.customerGroupId = store?.customerGroupId;
+    state.form.customerGroupCode = store?.customerGroupCode;
+    state.form.customerGroupName = store?.customerGroupName;
   },
   isLoad: false,
 });
@@ -240,7 +240,7 @@ const showSkuInfoView = async (row: Sales.BulkOrderItemDto) => {
 };
 const showAddItemForm = () => {
   if (state.form.storeId) {
-    detailFormRef.value.openDialog(state.form.productType, state.form.storeId, state.form.companyId);
+    detailFormRef.value.openDialog(state.form.productType, state.form.storeId, state.form.customerGroupId);
   } else {
     window.$message?.error('请选择门店');
   }
@@ -256,7 +256,7 @@ const showEditItemForm = () => {
   }
   if (state.form.storeId) {
     const row = state.form.bulkOrderItems.find(x => x.salesSpuId == form.value.uniqueKeys[0]);
-    detailFormRef.value.openDialog(state.form.productType, state.form.storeId, state.form.companyId, row);
+    detailFormRef.value.openDialog(state.form.productType, state.form.storeId, state.form.customerGroupId, row);
   } else {
     window.$message?.error('请选择门店!');
   }

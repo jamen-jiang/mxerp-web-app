@@ -1,19 +1,19 @@
 <script lang="tsx" setup>
-import { license } from '@/constants/license';
-import SalesSpuOtherAssignItemForm from './components/sales-spu-other-assign-item-form.vue';
+import CustomerGroupApi from '@/api/customer-group.js';
 import SalesSpuOtherAssignItemApi from '@/api/sales-spu-other-assign-item';
-import { $t } from '@/locales';
-import { exportXlsx } from '@/utils/xlsx';
-import CompanyApi from '@/api/company.js';
 import SalesSpuApi from '@/api/sales-spu.js';
-import { ProductTypeEnum } from '@/enums/index.js';
 import SpuApi from '@/api/spu.js';
 import WarehouseApi from '@/api/warehouse.js';
+import { license } from '@/constants/license';
+import { ProductTypeEnum } from '@/enums/index.js';
+import { $t } from '@/locales';
 import { formatDateTime } from '@/utils/date';
+import { exportXlsx } from '@/utils/xlsx';
+import SalesSpuOtherAssignItemForm from './components/sales-spu-other-assign-item-form.vue';
 defineOptions({ name: 'SalesSpuOtherAssignItem' });
 const initData = () => {
   let data = {
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
     salesSpus: [] as Array<Base.ComboBoxItem>,
     warehouses: [] as Array<BasicData.WarehouseDto>,
   };
@@ -46,26 +46,26 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
+      key: 'customerGroupCode',
+      title: '客户组代码',
       width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
+      key: 'customerGroupName',
+      title: '客户组名称',
       width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'salesSpuCode',
@@ -192,7 +192,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   ],
   form: {
     uniqueKeys: [],
-    companyId: null,
+    customerGroupId: null,
     salesSpuCode: null,
     coating: null,
     spuId: null,
@@ -201,14 +201,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   searchColumns: () => [
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -261,8 +261,8 @@ const salesSpuOtherAssignItemFormFormRef = ref();
 const importFormRef = ref();
 /** 加载基础数据,字典等 */
 const init = async () => {
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
   await SalesSpuApi.getBasicSalesSpuComboBoxItems(ProductTypeEnum.EndProduct).then(res => {
     state.salesSpus = res.data;

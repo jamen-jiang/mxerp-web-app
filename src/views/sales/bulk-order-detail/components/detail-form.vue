@@ -1,9 +1,9 @@
 <script lang="tsx" setup>
-import { AttachmentOwnerTypeEnum, ProductTypeEnum } from '@/enums';
-import { FormInst, FormRules, UploadFileInfo } from 'naive-ui';
-import SalesSpuApi from '@/api/sales-spu';
 import AttachmentApi from '@/api/attachment';
 import CustomerSpuApi from '@/api/customer-spu';
+import SalesSpuApi from '@/api/sales-spu';
+import { AttachmentOwnerTypeEnum, ProductTypeEnum } from '@/enums';
+import { FormInst, FormRules, UploadFileInfo } from 'naive-ui';
 const attachmentUrl = import.meta.env.VITE_ATTACHMENT_URL;
 defineOptions({ name: 'BulkOrderItemForm' });
 // 定义子组件向父组件传值/事件
@@ -19,7 +19,7 @@ const initData = () => {
     },
     productType: undefined as ProductTypeEnum | undefined,
     storeId: undefined as number | undefined,
-    companyId: undefined as number | undefined,
+    customerGroupId: undefined as number | undefined,
     customerSpus: [] as Array<BasicData.CustomerSpuDto>,
     customerSpu: undefined as BasicData.CustomerSpuDto | undefined,
     attachments: [] as Array<Attachment.AttachmentDto>,
@@ -38,7 +38,7 @@ const state = reactive(initData());
 const salesSpuProps = useSelect<BasicData.SalesSpuDto, BasicData.GetBasicSalesSpusRequest>({
   api: SalesSpuApi.getBasicSalesSpus,
   searchValue: 'code',
-  form: { productType: state.productType ?? '', uniqueKeys: [], companyId: null, code: null },
+  form: { productType: state.productType ?? '', uniqueKeys: [], customerGroupId: null, code: null },
   updateValue: async (val?: number | null) => {
     const salesSpu = salesSpuProps.options.value.find(item => item.id == val);
     if (!salesSpu) {
@@ -67,11 +67,11 @@ const rules = reactive<FormRules>({
   salesSpuId: [{ type: 'number', required: true, message: '请选择销售产品', trigger: 'change' }],
 });
 // 打开弹窗
-const openDialog = async (productType: ProductTypeEnum, storeId: number, companyId: number, model?: Sales.BulkOrderItemDto) => {
+const openDialog = async (productType: ProductTypeEnum, storeId: number, customerGroupId: number, model?: Sales.BulkOrderItemDto) => {
   Object.assign(state, initData());
   state.modal.show = true;
   state.storeId = storeId;
-  state.companyId = companyId;
+  state.customerGroupId = customerGroupId;
   state.productType = productType;
   if (model) {
     state.modal.title = '修改产品';
@@ -170,7 +170,7 @@ onMounted(() => {});
         <n-gi :span="6">
           <n-form-item label="客人产品" path="customerSpuId">
             <q-select
-              :options="state.customerSpus.filter(x => x.companyId == state.companyId && x.salesSpuCode == state.form.salesSpuCode)"
+              :options="state.customerSpus.filter(x => x.customerGroupId == state.customerGroupId && x.salesSpuCode == state.form.salesSpuCode)"
               v-model:value="state.form.customerSpuId"
               value-field="id"
               label-field="code"
@@ -207,7 +207,7 @@ onMounted(() => {});
         </n-gi>
       </n-grid>
     </n-form>
-    <q-sku-info-view is-edit is-sales v-model:sku-infos="state.form.skuInfos" :product-type="state.productType" :company-id="state.companyId"></q-sku-info-view>
+    <q-sku-info-view is-edit is-sales v-model:sku-infos="state.form.skuInfos" :product-type="state.productType" :customer-group-id="state.customerGroupId"></q-sku-info-view>
   </q-modal>
 </template>
 

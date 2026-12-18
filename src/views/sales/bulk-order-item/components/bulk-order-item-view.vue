@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
 import BulkOrderItemApi from '@/api/bulk-order-item';
-import CompanyApi from '@/api/company';
+import CustomerGroupApi from '@/api/customer-group';
 import SalesSpuApi from '@/api/sales-spu';
 import SpuApi from '@/api/spu';
 import StoreApi from '@/api/store';
@@ -11,7 +11,7 @@ import { ActionEnum, BulkOrderStatusEnum, ProductTypeEnum, QtyTypeEnum } from '@
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import { useEventBus } from '@/utils/event-bus';
 import { exportXlsx } from '@/utils/xlsx';
 import SkuInfoView from '@/views/common/sku-info-view.vue';
@@ -34,7 +34,7 @@ const initData = () => {
     suppliers: [] as BasicData.SupplierDto[],
     warehouses: [] as BasicData.WarehouseDto[],
     bulkOrderStatusDict: enumStore.getItems('BulkOrderStatusEnum'),
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   };
   return data;
 };
@@ -107,24 +107,24 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
+      key: 'customerGroupCode',
+      title: '客户组代码',
       width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
+      key: 'customerGroupName',
+      title: '客户组名称',
       width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'storeCode',
@@ -511,7 +511,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     creationTimeEnd: endOfDay(),
     status: '',
     storeId: null,
-    companyId: null,
+    customerGroupId: null,
     salesSpuCode: null,
     customerSpuCode: null,
     customerSpuBagNumber: null,
@@ -573,14 +573,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -724,8 +724,8 @@ const init = async () => {
   await SalesSpuApi.getBasicSalesSpuComboBoxItems(props.productType).then(res => {
     state.salesSpus = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const bulkOrderDetail = (id?: number | null) => {
@@ -818,15 +818,7 @@ onMounted(async () => {
         <n-tab v-for="item in state.bulkOrderStatusDict" :tab="$t(`BulkOrderStatusEnum.${item.value}`)" :name="item.value" />
       </q-tabs>
     </template>
-    <q-table
-      :row-key="rowKey"
-      :data="data"
-      :columns="tableColumns"
-      :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueKeys"
-      :search-form-props="searchFormProps"
-      :summary="summaryColumns"
-    >
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <n-popconfirm
           v-if="form.status == BulkOrderStatusEnum.Pending || form.status == BulkOrderStatusEnum.Delivery || form.status == BulkOrderStatusEnum.PartialDelivered"

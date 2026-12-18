@@ -1,19 +1,19 @@
 <script lang="tsx" setup>
-import DetailForm from './components/detail-form.vue';
-import RoutingForm from './components/routing-form.vue';
-import CompanyApi from '@/api/company';
-import { Columns } from '@/components/table/types';
-import { ActionEnum, AttachmentOwnerTypeEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
-import { license } from '@/constants/license';
-import { useRoute } from 'vue-router';
-import { FormInst, FormRules, UploadFileInfo } from 'naive-ui';
-import { useAttributeStore, useAuthStore, useTabStore } from '@/store/modules';
-import SalesSpuApi from '@/api/sales-spu';
 import AttachmentApi from '@/api/attachment';
 import CurrencyApi from '@/api/currency';
-import { $t } from '@/locales';
+import CustomerGroupApi from '@/api/customer-group.js';
+import SalesSpuApi from '@/api/sales-spu';
 import WorkStepApi from '@/api/work-step';
+import { Columns } from '@/components/table/types';
+import { license } from '@/constants/license';
+import { ActionEnum, AttachmentOwnerTypeEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { $t } from '@/locales';
+import { useAttributeStore, useAuthStore, useTabStore } from '@/store/modules';
 import { emitter } from '@/utils/event-bus';
+import { FormInst, FormRules, UploadFileInfo } from 'naive-ui';
+import { useRoute } from 'vue-router';
+import DetailForm from './components/detail-form.vue';
+import RoutingForm from './components/routing-form.vue';
 defineOptions({ name: 'SalesSpuDetail' });
 const attachmentUrl = import.meta.env.VITE_ATTACHMENT_URL;
 const attributeStore = useAttributeStore();
@@ -30,7 +30,7 @@ const initData = () => {
     action: route.query.action as ActionEnum,
     attributes: attributeStore.attributes,
     workSteps: [] as Array<BasicData.WorkStepDto>,
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   };
   return data;
 };
@@ -197,8 +197,8 @@ const init = async () => {
   await WorkStepApi.getBasicWorkSteps().then(res => {
     state.workSteps = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const detail = async () => {
@@ -287,11 +287,7 @@ const handleRemoveDetail = async () => {
   });
 };
 /** 已添加的分配项产品，作为路线绑定的产品候选 */
-const routingSpus = computed(() =>
-  (state.form.salesSpuAssignItems ?? [])
-    .filter(x => x.spuId != null)
-    .map(x => ({ id: x.spuId as number, code: x.spuCode ?? '', name: x.spuName ?? '' }))
-);
+const routingSpus = computed(() => (state.form.salesSpuAssignItems ?? []).filter(x => x.spuId != null).map(x => ({ id: x.spuId as number, code: x.spuCode ?? '', name: x.spuName ?? '' })));
 const showAddRoutingForm = () => {
   if (!state.form.salesSpuAssignItems || state.form.salesSpuAssignItems.length <= 0) {
     window.$message?.error('请先添加分配项!');
@@ -398,13 +394,13 @@ onMounted(async () => {
     <n-form ref="ruleFormRef" :model="state.form" :rules="rules" :disabled="state.action == ActionEnum.DETAIL">
       <n-grid :x-gap="10" :y-gap="10">
         <n-gi :span="6">
-          <n-form-item label="公司" path="companyId">
+          <n-form-item label="客户组" path="customerGroupId">
             <q-select
-              :options="state.companies"
-              v-model:value="state.form.companyId"
+              :options="state.customerGroups"
+              v-model:value="state.form.customerGroupId"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.CompanyDto) => `${option.code}(${option.name})`"
+              :render-label="(option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`"
               :disabled="state.form.id ? true : false"
             />
           </n-form-item>

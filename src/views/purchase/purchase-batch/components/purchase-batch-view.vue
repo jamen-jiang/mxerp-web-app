@@ -1,25 +1,25 @@
 <script lang="tsx" setup>
-import { license } from '@/constants/license';
-import SkuInfoView from '@/views/common/sku-info-view.vue';
-import WarehouseApi from '@/api/warehouse';
-import { ActionEnum, ProductTypeEnum, PurchaseBatchStatusEnum, QtyTypeEnum } from '@/enums';
+import CustomerGroupApi from '@/api/customer-group.js';
 import PurchaseBatchApi from '@/api/purchase-batch';
-import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
-import SupplierApi from '@/api/supplier';
-import { $t } from '@/locales';
+import SalesSpuApi from '@/api/sales-spu.js';
 import SpuApi from '@/api/spu';
 import StoreApi from '@/api/store';
-import GeneratePurchaseOrderForm from './generate-purchase-order-form.vue';
-import GenerateLeaveStockBatchForm from './generate-leave-stock-batch-form.vue';
-import CompanyApi from '@/api/company';
+import SupplierApi from '@/api/supplier';
+import WarehouseApi from '@/api/warehouse';
+import { license } from '@/constants/license';
+import { ActionEnum, ProductTypeEnum, PurchaseBatchStatusEnum, QtyTypeEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
+import { $t } from '@/locales';
+import { useDictionaryStore, useEnumStore } from '@/store/modules';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
+import { useEventBus } from '@/utils/event-bus.js';
 import { exportXlsx } from '@/utils/xlsx.js';
-import SalesSpuApi from '@/api/sales-spu.js';
+import SkuInfoView from '@/views/common/sku-info-view.vue';
 import { DataTableCreateSummary } from 'naive-ui';
 import ExportDetailForm from './export-detail-form.vue';
 import ExportDetailSummaryForm from './export-detail-summary-form.vue';
-import { useEventBus } from '@/utils/event-bus.js';
+import GenerateLeaveStockBatchForm from './generate-leave-stock-batch-form.vue';
+import GeneratePurchaseOrderForm from './generate-purchase-order-form.vue';
 useEventBus('purchase-batch-generate-purchase-order', () => refresh());
 defineOptions({ name: 'PurchaseBatch' });
 const props = defineProps({
@@ -36,7 +36,7 @@ const initData = () => {
     warehouses: [] as Array<BasicData.WarehouseDto>,
     salesSpus: [] as Base.ComboBoxItem[],
     suppliers: [] as Array<BasicData.SupplierDto>,
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
     purchaseBatchStatusDict: enumStore.getItems('PurchaseBatchStatusEnum'),
     relationTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
   };
@@ -231,24 +231,26 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       vif: () => props.productType != ProductTypeEnum.Accessory,
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
-      width: 80,
+      key: 'customerGroupCode',
+      title: '客户组代码',
+      width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyCode,
+      fixed: 'left',
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
-      width: 80,
+      key: 'customerGroupName',
+      title: '客户组名称',
+      width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => row.companyName,
+      fixed: 'left',
+      render: row => row.customerGroupName,
     },
     {
       key: 'salesSpuCode',
@@ -467,7 +469,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     relationOrderRef: null,
     relationType: null,
     storeId: null,
-    companyId: null,
+    customerGroupId: null,
     salesSpuCode: null,
     spuId: null,
     supplierId: null,
@@ -538,14 +540,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -675,8 +677,8 @@ const init = async () => {
   await SupplierApi.getBasicSuppliers().then(res => {
     state.suppliers = res.data;
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
   await SalesSpuApi.getBasicSalesSpuComboBoxItems(props.productType).then(res => {
     state.salesSpus = res.data;
@@ -781,15 +783,7 @@ onMounted(async () => {
         <n-tab v-for="item in state.purchaseBatchStatusDict" :tab="$t(`PurchaseBatchStatusEnum.${item.value}`)" :name="item.value" />
       </q-tabs>
     </template>
-    <q-table
-      :row-key="rowKey"
-      :data="data"
-      :columns="tableColumns"
-      :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueKeys"
-      :search-form-props="searchFormProps"
-      :summary="summaryColumns"
-    >
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.PurchaseBatch.System_PurchaseBatch_Add" @click="add" v-if="productType != ProductTypeEnum.Accessory">
           {{ $t('common.add') }}

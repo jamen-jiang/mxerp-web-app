@@ -1,21 +1,21 @@
 <script lang="tsx" setup>
-import { license } from '@/constants/license';
+import CustomerGroupApi from '@/api/customer-group';
 import StoreApi from '@/api/store';
+import { license } from '@/constants/license';
+import { ActionEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useEnumStore } from '@/store/modules';
-import { exportXlsx } from '@/utils/xlsx';
-import CompanyApi from '@/api/company';
-import { useRouterPush } from '@/hooks/common/router';
-import { ActionEnum } from '@/enums';
-import { useEventBus } from '@/utils/event-bus';
 import { formatDateTime } from '@/utils/date';
+import { useEventBus } from '@/utils/event-bus';
+import { exportXlsx } from '@/utils/xlsx';
 const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 defineOptions({ name: 'Store' });
 useEventBus('store-change', () => refresh());
 const initData = () => {
   let data = {
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   };
   return data;
 };
@@ -40,26 +40,26 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'companyCode',
-      title: '公司代码',
-      width: 80,
+      key: 'customerGroupCode',
+      title: '客户组代码',
+      width: 150,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyCode,
+      render: row => row.customerGroupCode,
     },
     {
-      key: 'companyName',
-      title: '公司名称',
+      key: 'customerGroupName',
+      title: '客户组名称',
       width: 200,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
       fixed: 'left',
-      render: row => row.companyName,
+      render: row => row.customerGroupName,
     },
     {
       key: 'code',
@@ -271,7 +271,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
   ],
   form: {
-    companyId: null,
+    customerGroupId: null,
     code: null,
     name: null,
     uniqueKeys: [],
@@ -279,14 +279,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   searchColumns: () => [
     {
       type: 'Select',
-      field: 'companyId',
-      label: '公司',
+      field: 'customerGroupId',
+      label: '客户组',
       componentProps() {
         return {
-          options: state.companies,
+          options: state.customerGroups,
           valueField: 'id',
           labelField: 'code',
-          renderLabel: (option: BasicData.CompanyDto) => `${option.code}(${option.name})`,
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
         };
       },
     },
@@ -304,8 +304,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
 });
 const importFormRef = ref();
 const init = async () => {
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const remove = async (id?: number) => {
