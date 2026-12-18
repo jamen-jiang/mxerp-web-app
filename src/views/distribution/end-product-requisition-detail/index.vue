@@ -6,7 +6,7 @@ import { Columns } from '@/components/table/types';
 import { ActionEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
-import { useAuthStore, useEnumStore } from '@/store/modules';
+import { useAuthStore, useEnumStore, useTabStore } from '@/store/modules';
 import { FormInst, FormRules, NButton, NInput, NInputNumber, NSelect } from 'naive-ui';
 import { useRoute } from 'vue-router';
 import { toTree } from '@/utils/array';
@@ -17,6 +17,7 @@ const route = useRoute();
 const { routerPush } = useRouterPush();
 const enumStore = useEnumStore();
 const authStore = useAuthStore();
+const tabStore = useTabStore();
 const formRef = ref<FormInst | null>(null);
 
 const createItem = (): Distribution.EndProductRequisitionItemDto => ({
@@ -189,6 +190,7 @@ const save = async () => {
   const res = await EndProductRequisitionApi.add(state.form);
   window.$message?.success('保存成功!');
   const id = Number(res.data);
+  await tabStore.removeActiveTab();
   routerPush({
     name: 'distribution_end-product-requisition-detail',
     query: { title: '成品备货申请详情', id, action: ActionEnum.DETAIL },

@@ -5,7 +5,7 @@ import SalesForecastApi from '@/api/sales-forecast';
 import StoreApi from '@/api/store';
 import DepartmentApi from '@/api/department';
 import { $t } from '@/locales';
-import { useAuthStore, useEnumStore } from '@/store/modules';
+import { useAuthStore, useEnumStore, useTabStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
 import { Columns } from '@/components/table/types';
 import { ActionEnum } from '@/enums';
@@ -17,6 +17,7 @@ const route = useRoute();
 const { routerPush } = useRouterPush();
 const enumStore = useEnumStore();
 const authStore = useAuthStore();
+const tabStore = useTabStore();
 const formRef = ref<FormInst | null>(null);
 
 const createItem = (): Distribution.SalesForecastItemDto => ({
@@ -192,6 +193,7 @@ const save = async () => {
   const res = await SalesForecastApi.add(state.form);
   window.$message?.success('保存成功!');
   const id = Number(res.data);
+  await tabStore.removeActiveTab();
   routerPush({
     name: 'distribution_sales-forecast-detail',
     query: { title: '销售预估详情', id, action: ActionEnum.DETAIL }
@@ -221,23 +223,27 @@ onMounted(async () => {
 <template>
   <q-view isScroll>
     <template #buttons>
-      <q-button v-if="!readonly" type="primary" icon="fluent-save-24-regular" @click="save">保存</q-button>
+      <q-button v-show="!readonly" type="primary" icon="fluent-save-24-regular" @click="save">保存</q-button>
       <q-button
-        v-if="state.status === 'Pending' && state.action === ActionEnum.DETAIL"
+        v-show="state.status === 'Pending' && state.action === ActionEnum.DETAIL"
         type="warning"
         icon="fluent-draw-shape-24-regular"
         @click="edit"
       >
         修改
       </q-button>
-      <q-button
-        v-if="state.status === 'Pending' && state.action !== ActionEnum.ADD"
-        type="success"
-        icon="fluent-checkmark-24-regular"
-        @click="submit"
-      >
-        提交
-      </q-button>
+      <n-popconfirm @positive-click="submit">
+        <template #trigger>
+          <q-button
+            v-show="state.status === 'Pending' && state.action === ActionEnum.DETAIL"
+            type="error"
+            icon="fluent-mail-inbox-checkmark-24-regular"
+          >
+            提交
+          </q-button>
+        </template>
+        {{ $t('common.confirmCommit') }}
+      </n-popconfirm>
     </template>
     <n-form ref="formRef" :model="state.form" :rules="rules" :disabled="readonly">
       <n-grid :x-gap="10" :y-gap="10">

@@ -524,6 +524,7 @@ const getColumns = () => {
       },
     }
   );
+  debugger;
   state.workSteps.forEach(x => {
     columns.push({
       key: x.code ?? '',

@@ -6,7 +6,7 @@ import SalesForecastApi from '@/api/sales-forecast';
 import SemiProductRequisitionApi from '@/api/semi-product-requisition';
 import SupplierApi from '@/api/supplier';
 import { $t } from '@/locales';
-import { useEnumStore } from '@/store/modules';
+import { useEnumStore, useTabStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
 import { Columns } from '@/components/table/types';
 import { ActionEnum } from '@/enums';
@@ -21,6 +21,7 @@ type ItemDto = Distribution.SemiProductRequisitionItemDto;
 const route = useRoute();
 const { routerPush } = useRouterPush();
 const enumStore = useEnumStore();
+const tabStore = useTabStore();
 const formRef = ref<FormInst | null>(null);
 const skuFormRef = ref<InstanceType<typeof SkuForm> | null>(null);
 
@@ -409,6 +410,7 @@ const save = async () => {
   const res = await SemiProductRequisitionApi.add(payload);
   window.$message?.success('保存成功!');
   const id = Number(res.data);
+  await tabStore.removeActiveTab();
   routerPush({
     name: 'distribution_semi-product-requisition-detail',
     query: { title: '半成品备货申请详情', id, action: ActionEnum.DETAIL }
