@@ -9,7 +9,7 @@ import { useAuthStore, useEnumStore } from '@/store/modules';
 import { $t } from '@/locales';
 import { Columns } from '@/components/table/types';
 import { NButton } from 'naive-ui';
-import { formatDateTime } from '@/utils/date';
+import { formatDate, formatDateTime } from '@/utils/date';
 import { toTree } from '@/utils/array';
 
 defineOptions({ name: 'EndProductRequisition' });
@@ -56,7 +56,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     { key: 'departmentName', title: '申请部门', width: 140, align: 'center', render: row => row.departmentName },
     { key: 'storageRegion', title: '存货地区', width: 120, align: 'center', render: row => row.storageRegion },
     { key: 'deliveryTime', title: '交货时间', width: 120, align: 'center', render: row => formatDateTime(row.deliveryTime) },
-    { key: 'launchTime', title: '销售时间', width: 120, align: 'center', render: row => formatDateTime(row.launchTime) },
+    { key: 'launchTime', title: '销售时间', width: 120, align: 'center', render: row => formatDate(row.launchTime) },
     { key: 'totalQty', title: '总数量', width: 100, align: 'center', render: row => row.totalQty ?? 0 },
     {
       key: 'status',
@@ -169,15 +169,6 @@ const cancel = () => {
   });
 };
 
-const remove = () => {
-  action(undefined, ids => {
-    EndProductRequisitionApi.remove(ids).then(() => {
-      window.$message?.success('删除成功!');
-      refresh();
-    });
-  });
-};
-
 onMounted(async () => {
   const res = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
   state.stores = res.data ?? [];
@@ -227,27 +218,27 @@ onActivated(() => {
         >
           {{ $t('common.modify') }}
         </q-button>
+        <n-popconfirm v-if="form.status === 'Pending'" @positive-click="submit">
+          <template #trigger>
+            <q-button
+              type="error"
+              icon="fluent-mail-inbox-checkmark-24-regular"
+              :licenses="license.EndProductRequisition.System_EndProductRequisition_Submit"
+            >
+              {{ $t('common.commit') }}
+            </q-button>
+          </template>
+          {{ $t('common.confirmCommit') }}
+        </n-popconfirm>
         <q-button
           v-if="form.status === 'Pending'"
-          type="success"
-          icon="fluent-checkmark-24-regular"
-          :licenses="license.EndProductRequisition.System_EndProductRequisition_Submit"
-          @click="submit"
+          type="danger"
+          icon="fluent-backspace-24-regular"
+          :licenses="license.EndProductRequisition.System_EndProductRequisition_Cancel"
+          @click="cancel"
         >
-          提交
+          {{ $t('common.cancel') }}
         </q-button>
-        <n-popconfirm v-if="form.status === 'Pending'" @positive-click="cancel">
-          <template #trigger>
-            <q-button type="error" icon="fluent-dismiss-24-regular" :licenses="license.EndProductRequisition.System_EndProductRequisition_Cancel">取消</q-button>
-          </template>
-          确定取消选中的成品备货申请?
-        </n-popconfirm>
-        <n-popconfirm v-if="form.status === 'Pending'" @positive-click="remove">
-          <template #trigger>
-            <q-button type="error" icon="fluent-delete-28-regular" :licenses="license.EndProductRequisition.System_EndProductRequisition_Remove">删除</q-button>
-          </template>
-          确定删除选中的成品备货申请?
-        </n-popconfirm>
       </template>
     </q-table>
   </q-view>

@@ -473,7 +473,6 @@ export const license = {
     System_SalesForecast_Modify: 'System_SalesForecast_Modify',
     System_SalesForecast_Submit: 'System_SalesForecast_Submit',
     System_SalesForecast_Cancel: 'System_SalesForecast_Cancel',
-    System_SalesForecast_Remove: 'System_SalesForecast_Remove',
   },
   // 半成品备货申请许可证
   SemiProductRequisition: {

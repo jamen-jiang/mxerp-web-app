@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
 import { useRoute } from 'vue-router';
-import { FormInst, FormRules, NInput, NInputNumber } from 'naive-ui';
+import { FormInst, FormRules } from 'naive-ui';
 import dayjs from 'dayjs';
 import SalesForecastApi from '@/api/sales-forecast';
 import SemiProductRequisitionApi from '@/api/semi-product-requisition';
@@ -10,6 +10,7 @@ import { useEnumStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
 import { Columns } from '@/components/table/types';
 import { ActionEnum } from '@/enums';
+import { license } from '@/constants/license';
 import SkuForm from './components/sku-form.vue';
 
 defineOptions({ name: 'SemiProductRequisitionDetail' });
@@ -39,8 +40,9 @@ const initForm = (): Distribution.SemiProductRequisitionDto => ({
   id: route.query.id ? Number(route.query.id) : null,
   number: null,
   salesForecastId: null,
-  applicant: null,
   applicationDepartmentId: null,
+  applicantId: null,
+  applicant: null,
   applicationTime: null,
   storageRegion: null,
   deliveryTime: null,
@@ -74,7 +76,7 @@ const getSkuSignature = (sku: SkuDto) =>
 const skuColumns = (itemIndex: number): Columns<SkuDto> => [
   { key: 'index', title: () => $t('common.index'), width: 55, align: 'center', render: (_, index) => index + 1 },
   { key: 'spuCode', title: '毛料代码', width: 150, align: 'center', render: row => row.spuCode },
-  { key: 'spuDescription', title: '产品描述', width: 200, align: 'center', render: row => row.spuDescription },
+  { key: 'spuDescription', title: '毛料描述', width: 200, align: 'center', render: row => row.spuDescription },
   { key: 'diameter', title: '直径', width: 90, align: 'center', render: row => row.diameter },
   { key: 'base', title: '面弯', width: 90, align: 'center', render: row => row.base },
   { key: 'add', title: 'Add', width: 90, align: 'center', render: row => row.add },
@@ -136,62 +138,19 @@ const itemColumns = computed<Columns<ItemDto>>(() => [
     )
   },
   { key: 'index', title: () => $t('common.index'), width: 55, align: 'center', render: (_, index) => index + 1 },
-  {
-    key: 'salesCode',
-    title: '销售代码',
-    width: 180,
-    align: 'center',
-    render: row =>
-      readonly.value
-        ? row.salesCode
-        : h(NInput, {
-            value: row.salesCode ?? '',
-            size: 'small',
-            clearable: true,
-            placeholder: '请输入销售代码',
-            'onUpdate:value': (v: string) => (row.salesCode = v)
-          })
-  },
+  { key: 'salesCode', title: '销售代码', width: 180, align: 'center', render: row => row.salesCode },
   { key: 'qty', title: '申请数量', width: 130, align: 'center', render: row => (row.skus ?? []).reduce((sum, sku) => sum + (sku.qty ?? 0), 0) },
-  {
-    key: 'forecastQty',
-    title: '预估数量',
-    width: 130,
-    align: 'center',
-    render: row =>
-      readonly.value
-        ? (row.forecastQty ?? 0)
-        : h(NInputNumber, {
-            value: row.forecastQty ?? null,
-            size: 'small',
-            showButton: false,
-            placeholder: '请输入预估数量',
-            'onUpdate:value': (v: number | null) => (row.forecastQty = v)
-          })
-  },
+  { key: 'forecastQty', title: '预估数量', width: 130, align: 'center', render: row => row.forecastQty ?? 0 },
   {
     key: 'totalRequisitionQty',
     title: '备货数量',
     width: 120,
     align: 'center',
     render: row => (row.forecastQty ?? 0) * 3
-  },
-  {
-    key: 'action',
-    title: () => $t('common.action'),
-    width: 80,
-    align: 'center',
-    vif: () => !readonly.value,
-    render: (_, index) => (
-      <QButton size="tiny" type="error" text onClick={() => state.form.items?.splice(index, 1)}>
-        删除
-      </QButton>
-    )
   }
 ]);
 
 const rules = reactive<FormRules>({
-  salesForecastId: [{ required: true, message: '请选择销售预估', trigger: 'change', type: 'number' }],
   storageRegion: [{ required: true, message: '请选择存货地区', trigger: 'change' }],
   deliveryTime: [{ required: true, message: '请选择交货时间', trigger: 'change', type: 'date' }]
 });
@@ -393,8 +352,9 @@ const load = async () => {
       id: data.id ?? state.form.id,
       number: data.number ?? null,
       salesForecastId: data.salesForecastId ?? null,
-      applicant: data.applicant ?? null,
       applicationDepartmentId: data.applicationDepartmentId ?? null,
+      applicantId: data.applicantId ?? null,
+      applicant: data.applicant ?? null,
       applicationTime: data.applicationTime ?? null,
       storageRegion: data.storageRegion ?? null,
       deliveryTime: data.deliveryTime ?? null,
@@ -455,6 +415,10 @@ const save = async () => {
   });
 };
 
+const edit = async () => {
+  state.action = ActionEnum.EDIT;
+};
+
 const submit = async () => {
   if (!state.form.id) return;
   await SemiProductRequisitionApi.submit([state.form.id]);
@@ -470,34 +434,40 @@ onMounted(async () => {
 <template>
   <q-view isScroll>
     <template #buttons>
-      <q-button v-if="!readonly" type="primary" icon="fluent-save-24-regular" @click="save">保存</q-button>
+      <q-button v-show="!readonly" type="primary" icon="fluent-save-24-regular" @click="save">保存</q-button>
       <q-button
-        v-if="state.status === 'Pending' && state.action !== ActionEnum.ADD"
-        type="success"
-        icon="fluent-checkmark-24-regular"
-        @click="submit"
+        v-show="state.status === 'Pending' && state.action === ActionEnum.DETAIL"
+        type="warning"
+        icon="fluent-draw-shape-24-regular"
+        :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Modify"
+        @click="edit"
       >
-        提交
+        修改
       </q-button>
+      <n-popconfirm @positive-click="submit">
+        <template #trigger>
+          <q-button
+            v-show="state.status === 'Pending' && state.action === ActionEnum.DETAIL"
+            type="error"
+            icon="fluent-mail-inbox-checkmark-24-regular"
+            :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Submit"
+          >
+            提交
+          </q-button>
+        </template>
+        {{ $t('common.confirmCommit') }}
+      </n-popconfirm>
     </template>
     <n-form ref="formRef" :model="state.form" :rules="rules" :disabled="readonly">
       <n-grid :x-gap="10" :y-gap="10">
         <n-gi :span="6">
           <n-form-item label="申请单号">
-            <n-input :value="state.form.number ?? '保存后自动生成'" disabled />
+            <n-input :value="state.form.number ?? ''" disabled />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="销售预估" path="salesForecastId">
-            <n-select
-              :value="state.form.salesForecastId"
-              clearable
-              filterable
-              :options="state.forecasts"
-              label-field="number"
-              value-field="id"
-              @update:value="handleForecastChange"
-            />
+          <n-form-item label="销售预估单号" path="salesForecastId">
+            <n-input :value="currentForecast?.number ?? ''" disabled />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -560,11 +530,6 @@ onMounted(async () => {
               :flex-height="false"
               :row-key="(row: ItemDto) => row.id ?? 0"
             >
-              <template #buttons>
-                <q-button v-if="!readonly" type="primary" icon="fluent-apps-add-in-24-regular" @click="addItem">
-                  添加明细
-                </q-button>
-              </template>
             </q-table>
           </n-form-item>
         </n-gi>

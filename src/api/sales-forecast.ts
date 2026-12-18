@@ -32,9 +32,4 @@ export default class SalesForecastApi {
     const url = '/SalesForecast/Cancel';
     return Alova.Put(url, undefined, { params: { ids } });
   };
-  // 销售预估删除
-  static remove = (ids: Array<number>) => {
-    const url = '/SalesForecast/Remove';
-    return Alova.Delete(url, undefined, { params: { ids } });
-  };
 }

@@ -19,9 +19,21 @@ export function createStaticRoutes() {
   [...customRoutes, ...generatedRoutes].forEach(item => {
     if (item.meta?.constant) {
       constantRoutes.push(item);
-    } else {
-      authRoutes.push(item);
+      return;
     }
+
+    const children = ('children' in item ? item.children : []) as ElegantRoute[];
+    const constantChildren = children.filter(child => child.meta?.constant);
+
+    if (constantChildren.length) {
+      constantRoutes.push({
+        ...item,
+        meta: { ...item.meta, hideInMenu: true },
+        children: constantChildren,
+      } as ElegantRoute);
+    }
+
+    authRoutes.push(item);
   });
 
   return {

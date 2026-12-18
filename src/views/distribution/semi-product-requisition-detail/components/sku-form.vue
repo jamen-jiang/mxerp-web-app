@@ -22,8 +22,8 @@ const initData = () => ({
     spuDescription: '',
     diameter: null,
     base: null,
-    add: null,
-    eyeType: null,
+    add: 0,
+    eyeType: 'RL',
     supplierId: null,
     qty: null,
     price: null
@@ -31,8 +31,7 @@ const initData = () => ({
   modal: {
     title: '',
     show: false,
-    width: 900,
-    height: 430
+    width: 600
   }
 });
 
@@ -76,8 +75,8 @@ const openDialog = (model?: Distribution.SemiProductRequisitionItemSkuDto) => {
       spuDescription: model.spuDescription ?? '',
       diameter: model.diameter ?? null,
       base: model.base ?? null,
-      add: model.add ?? null,
-      eyeType: model.eyeType ?? null,
+      add: model.add ?? 0,
+      eyeType: model.eyeType ?? 'RL',
       supplierId: model.supplierId ?? null,
       qty: model.qty ?? null,
       price: model.price ?? null
@@ -128,24 +127,23 @@ defineExpose({
     :title="state.modal.title"
     v-model:show="state.modal.show"
     :width="state.modal.width"
-    :height="state.modal.height"
   >
     <template #buttons>
       <q-button type="primary" icon="fluent-save-28-regular" @click="save">保存</q-button>
     </template>
     <n-form ref="ruleFormRef" :model="state.form" :rules="rules">
       <n-grid :x-gap="10" :y-gap="10">
-        <n-gi :span="8">
+        <n-gi :span="12">
           <n-form-item label="毛料代码" path="spuCode">
             <n-input v-model:value="state.form.spuCode" clearable placeholder="请输入毛料代码" />
           </n-form-item>
         </n-gi>
-        <n-gi :span="8">
-          <n-form-item label="产品描述" path="spuDescription">
-            <n-input v-model:value="state.form.spuDescription" clearable placeholder="请输入产品描述" />
+        <n-gi :span="12">
+          <n-form-item label="毛料描述" path="spuDescription">
+            <n-input v-model:value="state.form.spuDescription" clearable placeholder="请输入毛料描述" />
           </n-form-item>
         </n-gi>
-        <n-gi :span="8">
+        <n-gi :span="12">
           <n-form-item label="直径" path="diameter">
             <n-input-number
               v-model:value="state.form.diameter"
@@ -155,27 +153,27 @@ defineExpose({
             />
           </n-form-item>
         </n-gi>
-        <n-gi :span="8">
+        <n-gi :span="12">
           <n-form-item label="面弯" path="base">
             <n-input-number v-model:value="state.form.base" :show-button="false" clearable placeholder="请输入面弯" />
           </n-form-item>
         </n-gi>
-        <n-gi :span="8">
+        <n-gi :span="12">
           <n-form-item label="Add" path="add">
-            <n-input-number v-model:value="state.form.add" :show-button="false" clearable placeholder="请输入Add" />
+            <n-input-number v-model:value="state.form.add" :show-button="false" clearable disabled placeholder="请输入Add" />
           </n-form-item>
         </n-gi>
-        <n-gi :span="8">
+        <n-gi :span="12">
           <n-form-item label="EyeType" path="eyeType">
-            <n-select v-model:value="state.form.eyeType" clearable :options="eyeTypeOptions" />
+            <n-select v-model:value="state.form.eyeType" clearable disabled :options="eyeTypeOptions" />
           </n-form-item>
         </n-gi>
-        <n-gi :span="8">
+        <n-gi :span="12">
           <n-form-item label="供应商" path="supplierId">
             <n-select v-model:value="state.form.supplierId" clearable filterable :options="supplierOptions" />
           </n-form-item>
         </n-gi>
-        <n-gi :span="8">
+        <n-gi :span="12">
           <n-form-item label="申请数量" path="qty">
             <n-input-number
               v-model:value="state.form.qty"
@@ -185,7 +183,7 @@ defineExpose({
             />
           </n-form-item>
         </n-gi>
-        <n-gi :span="8">
+        <n-gi :span="12">
           <n-form-item label="单价" path="price">
             <n-input-number v-model:value="state.form.price" :show-button="false" clearable placeholder="请输入单价" />
           </n-form-item>

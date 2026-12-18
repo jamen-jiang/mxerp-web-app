@@ -198,6 +198,10 @@ const save = async () => {
   });
 };
 
+const edit = () => {
+  state.action = ActionEnum.EDIT;
+};
+
 const submit = async () => {
   if (!state.form.id) return;
   await SalesForecastApi.submit([state.form.id]);
@@ -218,6 +222,14 @@ onMounted(async () => {
   <q-view isScroll>
     <template #buttons>
       <q-button v-if="!readonly" type="primary" icon="fluent-save-24-regular" @click="save">保存</q-button>
+      <q-button
+        v-if="state.status === 'Pending' && state.action === ActionEnum.DETAIL"
+        type="warning"
+        icon="fluent-draw-shape-24-regular"
+        @click="edit"
+      >
+        修改
+      </q-button>
       <q-button
         v-if="state.status === 'Pending' && state.action !== ActionEnum.ADD"
         type="success"

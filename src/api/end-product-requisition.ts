@@ -32,9 +32,4 @@ export default class EndProductRequisitionApi {
     const url = '/EndProductRequisition/Cancel';
     return Alova.Put(url, undefined, { params: { ids } });
   };
-  // 成品备货申请删除
-  static remove = (ids: Array<number>) => {
-    const url = '/EndProductRequisition/Remove';
-    return Alova.Delete(url, undefined, { params: { ids } });
-  };
 }

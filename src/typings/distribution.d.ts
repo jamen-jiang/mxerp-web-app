@@ -16,7 +16,7 @@ declare namespace Distribution {
 
   interface EndProductRequisitionItemDto extends Base.EntityDto {
     spuCode?: string | null;
-    description?: string | null;
+    spuDescription?: string | null;
     month1Qty?: number | null;
     month2Qty?: number | null;
     month3Qty?: number | null;
@@ -57,8 +57,9 @@ declare namespace Distribution {
     salesForecastId?: number | null;
     salesForecastNumber?: string | null;
     customerId?: number | null;
-    applicant?: string | null;
     applicationDepartmentId?: number | null;
+    applicantId?: number | null;
+    applicant?: string | null;
     storageRegion?: string | null;
     status?: string | null;
     applicationTimeStart?: Date | null;
@@ -104,8 +105,9 @@ declare namespace Distribution {
     status?: string | null;
     applicationReason?: string | null;
     remark?: string | null;
-    applicant?: string | null;
     applicationDepartmentId?: number | null;
+    applicantId?: number | null;
+    applicant?: string | null;
     departmentCode?: string | null;
     departmentNumberCode?: string | null;
     departmentName?: string | null;

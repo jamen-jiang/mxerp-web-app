@@ -123,8 +123,9 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     number: null,
     salesForecastNumber: null,
     customerId: null,
-    applicant: null,
     applicationDepartmentId: null,
+    applicantId: null,
+    applicant: null,
     storageRegion: null,
     status: '',
     applicationTimeStart: null,
@@ -191,15 +192,6 @@ const cancel = () => {
   });
 };
 
-const remove = () => {
-  action(undefined, ids => {
-    SemiProductRequisitionApi.remove(ids).then(() => {
-      window.$message?.success('删除成功!');
-      refresh();
-    });
-  });
-};
-
 onMounted(async () => {
   const res = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
   state.stores = res.data ?? [];
@@ -239,39 +231,27 @@ onActivated(() => {
         >
           {{ $t('common.modify') }}
         </q-button>
+        <n-popconfirm v-if="form.status === 'Pending'" @positive-click="submit">
+          <template #trigger>
+            <q-button
+              type="error"
+              icon="fluent-mail-inbox-checkmark-24-regular"
+              :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Submit"
+            >
+              {{ $t('common.commit') }}
+            </q-button>
+          </template>
+          {{ $t('common.confirmCommit') }}
+        </n-popconfirm>
         <q-button
           v-if="form.status === 'Pending'"
-          type="success"
-          icon="fluent-checkmark-24-regular"
-          :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Submit"
-          @click="submit"
+          type="danger"
+          icon="fluent-backspace-24-regular"
+          :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Cancel"
+          @click="cancel"
         >
-          提交
+          {{ $t('common.cancel') }}
         </q-button>
-        <n-popconfirm v-if="form.status === 'Pending'" @positive-click="cancel">
-          <template #trigger>
-            <q-button
-              type="error"
-              icon="fluent-dismiss-24-regular"
-              :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Cancel"
-            >
-              取消
-            </q-button>
-          </template>
-          确定取消选中的半成品备货申请?
-        </n-popconfirm>
-        <n-popconfirm v-if="form.status === 'Pending'" @positive-click="remove">
-          <template #trigger>
-            <q-button
-              type="error"
-              icon="fluent-delete-28-regular"
-              :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Remove"
-            >
-              删除
-            </q-button>
-          </template>
-          确定删除选中的半成品备货申请?
-        </n-popconfirm>
       </template>
     </q-table>
   </q-view>

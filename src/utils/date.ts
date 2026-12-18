@@ -47,3 +47,15 @@ export const formatDateTime = (d?: number | string | Date | null) => {
   const date = dayjs(d);
   return date.isValid() ? date.format('YYYY-MM-DD HH:mm:ss') : String(d);
 };
+
+/**
+ * 格式化日期为 yyyy-MM-dd
+ *
+ * @param d 日期（Date / 时间戳 / 字符串）
+ * @returns 格式化后的字符串，空值返回空字符串
+ */
+export const formatDate = (d?: number | string | Date | null) => {
+  if (d === null || d === undefined || d === '') return '';
+  const date = dayjs(d);
+  return date.isValid() ? date.format('YYYY-MM-DD') : String(d);
+};

@@ -235,7 +235,27 @@ export const useRouteStore = defineStore(SetupStoreId.Route, () => {
 
   /** handle constant and auth routes */
   function handleConstantAndAuthRoutes() {
-    const allRoutes = filterRoutesByDev([...constantRoutes.value, ...authRoutes.value]);
+    const constantRouteMap = new Map(constantRoutes.value.map(route => [route.name, route]));
+
+    const mergedAuthRoutes = authRoutes.value.map(route => {
+      const constantRoute = constantRouteMap.get(route.name);
+
+      if (!constantRoute?.children?.length) return route;
+
+      const childNames = new Set(route.children?.map(child => child.name));
+      const missingChildren = constantRoute.children.filter(child => !childNames.has(child.name));
+
+      return {
+        ...route,
+        children: [...(route.children ?? []), ...missingChildren]
+      } as ElegantConstRoute;
+    });
+
+    const mergedConstantRoutes = constantRoutes.value.filter(
+      route => !mergedAuthRoutes.some(authRoute => authRoute.name === route.name)
+    );
+
+    const allRoutes = filterRoutesByDev([...mergedConstantRoutes, ...mergedAuthRoutes]);
 
     const sortRoutes = sortRoutesByOrder(allRoutes);
 

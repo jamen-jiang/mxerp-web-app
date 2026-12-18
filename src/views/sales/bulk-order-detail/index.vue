@@ -1,18 +1,18 @@
 <script lang="tsx" setup>
-import DetailForm from './components/detail-form.vue';
-import SkuInfoView from '@/views/common/sku-info-view.vue';
-import ImageView from '@/views/common/image-view.vue';
 import BulkOrderApi from '@/api/bulk-order';
 import StoreApi from '@/api/store';
-import { ActionEnum, BulkOrderStatusEnum, ProductTypeEnum } from '@/enums';
 import { license } from '@/constants/license';
-import { useRoute } from 'vue-router';
-import dayjs from 'dayjs';
-import { FormInst, FormRules } from 'naive-ui';
-import { useDictionaryStore, useTabStore } from '@/store/modules';
+import { ActionEnum, BulkOrderStatusEnum, ProductTypeEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
+import { useDictionaryStore, useTabStore } from '@/store/modules';
 import { emitter } from '@/utils/event-bus';
+import ImageView from '@/views/common/image-view.vue';
+import SkuInfoView from '@/views/common/sku-info-view.vue';
+import dayjs from 'dayjs';
+import { FormInst, FormRules } from 'naive-ui';
+import { useRoute } from 'vue-router';
+import DetailForm from './components/detail-form.vue';
 defineOptions({ name: 'BulkOrderDetail' });
 const route = useRoute();
 const tabStore = useTabStore();

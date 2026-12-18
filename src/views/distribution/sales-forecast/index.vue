@@ -1,7 +1,7 @@
 <script lang="tsx" setup>
 import { NButton } from 'naive-ui';
 import { license } from '@/constants/license';
-import { formatDateTime } from '@/utils/date';
+import { formatDate, formatDateTime } from '@/utils/date';
 import SalesForecastApi from '@/api/sales-forecast';
 import StoreApi from '@/api/store';
 import { $t } from '@/locales';
@@ -51,7 +51,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       title: '销售时间',
       width: 120,
       align: 'center',
-      render: row => formatDateTime(row.launchTime)
+      render: row => formatDate(row.launchTime)
     },
     { key: 'departmentCode', title: '部门代码', width: 120, align: 'center', render: row => row.departmentCode },
     { key: 'departmentName', title: '部门名称', width: 150, align: 'center', render: row => row.departmentName },
@@ -189,15 +189,6 @@ const cancel = () => {
   });
 };
 
-const remove = () => {
-  action(undefined, ids => {
-    SalesForecastApi.remove(ids).then(() => {
-      window.$message?.success('删除成功!');
-      refresh();
-    });
-  });
-};
-
 const generate = () => {
   action(undefined, ids => {
     if (ids.length > 1) {
@@ -263,42 +254,31 @@ onActivated(() => {
         >
           {{ $t('common.modify') }}
         </q-button>
+        <n-popconfirm v-if="form.status === 'Pending'" @positive-click="submit">
+          <template #trigger>
+            <q-button
+              type="error"
+              icon="fluent-mail-inbox-checkmark-24-regular"
+              :licenses="license.SalesForecast.System_SalesForecast_Submit"
+            >
+              {{ $t('common.commit') }}
+            </q-button>
+          </template>
+          {{ $t('common.confirmCommit') }}
+        </n-popconfirm>
         <q-button
           v-if="form.status === 'Pending'"
-          type="success"
-          icon="fluent-checkmark-24-regular"
-          :licenses="license.SalesForecast.System_SalesForecast_Submit"
-          @click="submit"
+          type="danger"
+          icon="fluent-backspace-24-regular"
+          :licenses="license.SalesForecast.System_SalesForecast_Cancel"
+          @click="cancel"
         >
-          提交
+          {{ $t('common.cancel') }}
         </q-button>
-        <n-popconfirm v-if="form.status === 'Pending'" @positive-click="cancel">
-          <template #trigger>
-            <q-button
-              type="error"
-              icon="fluent-dismiss-24-regular"
-              :licenses="license.SalesForecast.System_SalesForecast_Cancel"
-            >
-              取消
-            </q-button>
-          </template>
-          确定取消选中的销售预估?
-        </n-popconfirm>
-        <n-popconfirm v-if="form.status === 'Pending'" @positive-click="remove">
-          <template #trigger>
-            <q-button
-              type="error"
-              icon="fluent-delete-28-regular"
-              :licenses="license.SalesForecast.System_SalesForecast_Remove"
-            >
-              删除
-            </q-button>
-          </template>
-          确定删除选中的销售预估?
-        </n-popconfirm>
         <q-button
-          type="primary"
-          icon="fluent-apps-add-in-24-regular"
+          v-if="form.status === 'Submitted'"
+          type="success"
+          icon="fluent-mail-inbox-checkmark-24-regular"
           :licenses="license.SemiProductRequisition.System_SemiProductRequisition_Add"
           @click="generate"
         >

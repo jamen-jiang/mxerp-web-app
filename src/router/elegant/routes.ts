@@ -72,7 +72,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.basic-data_attribute-detail',
         meta: {
           title: 'basic-data_attribute-detail',
-          i18nKey: 'route.basic-data_attribute-detail'
+          i18nKey: 'route.basic-data_attribute-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -99,7 +103,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.basic-data_company-detail',
         meta: {
           title: 'basic-data_company-detail',
-          i18nKey: 'route.basic-data_company-detail'
+          i18nKey: 'route.basic-data_company-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -144,7 +152,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.basic-data_dictionary-detail',
         meta: {
           title: 'basic-data_dictionary-detail',
-          i18nKey: 'route.basic-data_dictionary-detail'
+          i18nKey: 'route.basic-data_dictionary-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -225,7 +237,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.basic-data_sales-sku-detail',
         meta: {
           title: 'basic-data_sales-sku-detail',
-          i18nKey: 'route.basic-data_sales-sku-detail'
+          i18nKey: 'route.basic-data_sales-sku-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -243,7 +259,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.basic-data_sales-spu-detail',
         meta: {
           title: 'basic-data_sales-spu-detail',
-          i18nKey: 'route.basic-data_sales-spu-detail'
+          i18nKey: 'route.basic-data_sales-spu-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -270,7 +290,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.basic-data_sku-detail',
         meta: {
           title: 'basic-data_sku-detail',
-          i18nKey: 'route.basic-data_sku-detail'
+          i18nKey: 'route.basic-data_sku-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -306,7 +330,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.basic-data_spu-detail',
         meta: {
           title: 'basic-data_spu-detail',
-          i18nKey: 'route.basic-data_spu-detail'
+          i18nKey: 'route.basic-data_spu-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -324,7 +352,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.basic-data_store-detail',
         meta: {
           title: 'basic-data_store-detail',
-          i18nKey: 'route.basic-data_store-detail'
+          i18nKey: 'route.basic-data_store-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -398,7 +430,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.distribution_end-product-requisition-detail',
         meta: {
           title: 'distribution_end-product-requisition-detail',
-          i18nKey: 'route.distribution_end-product-requisition-detail'
+          i18nKey: 'route.distribution_end-product-requisition-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -416,7 +452,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.distribution_sales-forecast-detail',
         meta: {
           title: 'distribution_sales-forecast-detail',
-          i18nKey: 'route.distribution_sales-forecast-detail'
+          i18nKey: 'route.distribution_sales-forecast-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -434,7 +474,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.distribution_semi-product-requisition-detail',
         meta: {
           title: 'distribution_semi-product-requisition-detail',
-          i18nKey: 'route.distribution_semi-product-requisition-detail'
+          i18nKey: 'route.distribution_semi-product-requisition-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       }
     ]
@@ -481,7 +525,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.event_order-event-detail',
         meta: {
           title: 'event_order-event-detail',
-          i18nKey: 'route.event_order-event-detail'
+          i18nKey: 'route.event_order-event-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       }
     ]
@@ -646,7 +694,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.pmc_external-leave-stock-order-detail',
         meta: {
           title: 'pmc_external-leave-stock-order-detail',
-          i18nKey: 'route.pmc_external-leave-stock-order-detail'
+          i18nKey: 'route.pmc_external-leave-stock-order-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -684,7 +736,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.purchase_purchase-batch-detail',
         meta: {
           title: 'purchase_purchase-batch-detail',
-          i18nKey: 'route.purchase_purchase-batch-detail'
+          i18nKey: 'route.purchase_purchase-batch-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -711,7 +767,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.purchase_purchase-order-detail',
         meta: {
           title: 'purchase_purchase-order-detail',
-          i18nKey: 'route.purchase_purchase-order-detail'
+          i18nKey: 'route.purchase_purchase-order-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       }
     ]
@@ -749,7 +809,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.purchase-requisition_purchase-requisition-order-detail',
         meta: {
           title: 'purchase-requisition_purchase-requisition-order-detail',
-          i18nKey: 'route.purchase-requisition_purchase-requisition-order-detail'
+          i18nKey: 'route.purchase-requisition_purchase-requisition-order-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -836,7 +900,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.sales_bulk-order-detail',
         meta: {
           title: 'sales_bulk-order-detail',
-          i18nKey: 'route.sales_bulk-order-detail'
+          i18nKey: 'route.sales_bulk-order-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -881,7 +949,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.sales_leave-warehouse-order-detail',
         meta: {
           title: 'sales_leave-warehouse-order-detail',
-          i18nKey: 'route.sales_leave-warehouse-order-detail'
+          i18nKey: 'route.sales_leave-warehouse-order-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -917,7 +989,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.sales_retail-order-detail',
         meta: {
           title: 'sales_retail-order-detail',
-          i18nKey: 'route.sales_retail-order-detail'
+          i18nKey: 'route.sales_retail-order-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       }
     ]
@@ -1047,7 +1123,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.warehouse_enter-stock-order-detail',
         meta: {
           title: 'warehouse_enter-stock-order-detail',
-          i18nKey: 'route.warehouse_enter-stock-order-detail'
+          i18nKey: 'route.warehouse_enter-stock-order-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -1083,7 +1163,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.warehouse_inventory-order-detail',
         meta: {
           title: 'warehouse_inventory-order-detail',
-          i18nKey: 'route.warehouse_inventory-order-detail'
+          i18nKey: 'route.warehouse_inventory-order-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -1101,7 +1185,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.warehouse_leave-stock-batch-detail',
         meta: {
           title: 'warehouse_leave-stock-batch-detail',
-          i18nKey: 'route.warehouse_leave-stock-batch-detail'
+          i18nKey: 'route.warehouse_leave-stock-batch-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {
@@ -1119,7 +1207,11 @@ export const generatedRoutes: GeneratedRoute[] = [
         component: 'view.warehouse_leave-stock-order-detail',
         meta: {
           title: 'warehouse_leave-stock-order-detail',
-          i18nKey: 'route.warehouse_leave-stock-order-detail'
+          i18nKey: 'route.warehouse_leave-stock-order-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
         }
       },
       {

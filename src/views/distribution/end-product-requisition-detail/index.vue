@@ -21,7 +21,7 @@ const formRef = ref<FormInst | null>(null);
 
 const createItem = (): Distribution.EndProductRequisitionItemDto => ({
   spuCode: '',
-  description: '',
+  spuDescription: '',
   month1Qty: undefined,
   month2Qty: undefined,
   month3Qty: undefined,
@@ -56,7 +56,9 @@ const state = reactive({
   status: null as string | null,
   stores: [] as Array<BasicData.StoreDto>,
   departments: [] as Array<System.DepartmentDto>,
-  storageRegionDict: enumStore.getItems('StorageRegionEnum') ?? []
+  storageRegionDict: enumStore.getItems('EndProductRequisitionStorageRegionEnum') ?? [],
+  packageDict: enumStore.getItems('EndProductRequisitionPackageEnum') ?? [],
+  engravingDict: enumStore.getItems('EndProductRequisitionEngravingEnum') ?? []
 });
 
 const readonly = computed(() => state.action === ActionEnum.DETAIL);
@@ -78,16 +80,20 @@ const itemColumns = computed<Columns<Distribution.EndProductRequisitionItemDto>>
   { key: 'index', title: () => $t('common.index'), width: 55, align: 'center', render: (_, index) => index + 1 },
   {
     key: 'spuCode',
-    title: '产品代码',
+    title: '镜片代码',
     width: 140,
     render: row => (readonly.value ? row.spuCode : h(NInput, { value: row.spuCode, size: 'small', 'onUpdate:value': v => (row.spuCode = v) })),
   },
   {
-    key: 'description',
+    key: 'spuDescription',
     title: '镜片描述',
     width: 220,
-    render: row => (readonly.value ? row.description : h(NInput, { value: row.description, size: 'small', 'onUpdate:value': v => (row.description = v) })),
+    render: row => (readonly.value ? row.spuDescription : h(NInput, { value: row.spuDescription, size: 'small', 'onUpdate:value': v => (row.spuDescription = v) })),
   },
+  { key: 'minSph', title: '最小SPH', width: 100, render: row => numberCell(row, 'minSph') },
+  { key: 'maxSph', title: '最大SPH', width: 100, render: row => numberCell(row, 'maxSph') },
+  { key: 'minCyl', title: '最小CYL', width: 100, render: row => numberCell(row, 'minCyl') },
+  { key: 'maxCyl', title: '最大CYL', width: 100, render: row => numberCell(row, 'maxCyl') },
   ...([1, 2, 3, 4, 5, 6] as const).map(month => ({
     key: `month${month}Qty`,
     title: `第${month}个月`,
@@ -96,10 +102,6 @@ const itemColumns = computed<Columns<Distribution.EndProductRequisitionItemDto>>
   })),
   { key: 'totalQty', title: '6个月合计', width: 100, align: 'center', render: row => itemTotal(row) },
   { key: 'price', title: '单价', width: 110, render: row => numberCell(row, 'price') },
-  { key: 'minSph', title: '最小SPH', width: 100, render: row => numberCell(row, 'minSph') },
-  { key: 'maxSph', title: '最大SPH', width: 100, render: row => numberCell(row, 'maxSph') },
-  { key: 'minCyl', title: '最小CYL', width: 100, render: row => numberCell(row, 'minCyl') },
-  { key: 'maxCyl', title: '最大CYL', width: 100, render: row => numberCell(row, 'maxCyl') },
   {
     key: 'action',
     title: () => $t('common.action'),
@@ -113,6 +115,8 @@ const rules = reactive<FormRules>({
   departmentId: [{ required: true, message: '请选择申请部门', trigger: 'change', type: 'number' }],
   customerId: [{ required: true, message: '请选择客户', trigger: 'change', type: 'number' }],
   storageRegion: [{ required: true, message: '请选择存货地区', trigger: 'change' }],
+  package: [{ required: true, message: '请选择包装要求', trigger: 'change' }],
+  engraving: [{ required: true, message: '请选择打嘪要求', trigger: 'change' }],
   applicationReason: [{ required: true, message: '请输入申请原因', trigger: 'blur' }],
   deliveryTime: [{ required: true, message: '请选择交货时间', trigger: 'change', type: 'date' }],
   launchTime: [{ required: true, message: '请选择销售时间', trigger: 'change', type: 'date' }],
@@ -149,7 +153,7 @@ const load = async () => {
     remark: data.remark ?? null,
     items: (data.items ?? []).map(item => ({
       spuCode: item.spuCode ?? '',
-      description: item.description ?? '',
+      spuDescription: item.spuDescription ?? '',
       month1Qty: item.month1Qty ?? undefined,
       month2Qty: item.month2Qty ?? undefined,
       month3Qty: item.month3Qty ?? undefined,
@@ -213,7 +217,7 @@ onMounted(async () => {
       <n-grid :x-gap="10" :y-gap="10">
         <n-gi :span="6">
           <n-form-item label="申请单号">
-            <n-input :value="state.form.number ?? '保存后自动生成'" disabled />
+            <n-input :value="state.form.number ?? ''" disabled />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -255,18 +259,18 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
+          <n-form-item label="Package" path="package">
+            <q-select v-model:value="state.form.package" :options="state.packageDict" placeholder="请选择包装要求" />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="6">
+          <n-form-item label="Engraving" path="engraving">
+            <q-select v-model:value="state.form.engraving" :options="state.engravingDict" placeholder="请选择打嘪要求" />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="6">
           <n-form-item label="状态">
             <n-input :value="enumStore.getLabel('EndProductRequisitionStatusEnum', state.status) ?? '待提交'" disabled />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="6">
-          <n-form-item label="Package">
-            <n-input v-model:value="state.form.package" clearable />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="6">
-          <n-form-item label="Engraving">
-            <n-input v-model:value="state.form.engraving" clearable />
           </n-form-item>
         </n-gi>
         <n-gi :span="24">

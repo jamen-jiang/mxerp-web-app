@@ -33,9 +33,4 @@ export default class SemiProductRequisitionApi {
     const url = '/SemiProductRequisition/Cancel';
     return Alova.Put(url, undefined, { params: { ids } });
   };
-  // 半成品备货申请删除
-  static remove = (ids: Array<number>) => {
-    const url = '/SemiProductRequisition/Remove';
-    return Alova.Delete(url, undefined, { params: { ids } });
-  };
 }
