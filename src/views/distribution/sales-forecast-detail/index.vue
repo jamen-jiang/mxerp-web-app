@@ -2,7 +2,7 @@
 import { useRoute } from 'vue-router';
 import { FormInst, FormRules, NButton, NInput, NInputNumber, NSelect } from 'naive-ui';
 import SalesForecastApi from '@/api/sales-forecast';
-import StoreApi from '@/api/store';
+import CustomerGroupApi from '@/api/customer-group';
 import DepartmentApi from '@/api/department';
 import { $t } from '@/locales';
 import { useAuthStore, useEnumStore, useTabStore } from '@/store/modules';
@@ -48,12 +48,12 @@ const state = reactive({
   form: initForm(),
   action: (route.query.action as ActionEnum) ?? ActionEnum.ADD,
   status: null as string | null,
-  stores: [] as Array<BasicData.StoreDto>,
+  customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   departments: [] as Array<System.DepartmentDto>
 });
 
 const readonly = computed(() => state.action === ActionEnum.DETAIL);
-const renderStoreLabel = (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`;
+const renderCustomerGroupLabel = (option: BasicData.CustomerGroupDto) => `${option.code ?? ''}(${option.name ?? ''})`;
 const itemTotal = (row: Distribution.SalesForecastItemDto) =>
   (row.month1Qty ?? 0) +
   (row.month2Qty ?? 0) +
@@ -212,8 +212,8 @@ const submit = async () => {
 };
 
 onMounted(async () => {
-  const res = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
-  state.stores = res.data ?? [];
+  const res = await CustomerGroupApi.getBasicCustomerGroups();
+  state.customerGroups = res.data ?? [];
   const departmentRes = await DepartmentApi.getBasicDepartments();
   state.departments = (departmentRes.data ?? []).filter(x => (authStore.userInfo.departmentIds?.indexOf(x.id ?? 0) ?? -1) != -1);
   await load();
@@ -277,10 +277,10 @@ onMounted(async () => {
               v-model:value="state.form.customerId"
               clearable
               filterable
-              :options="state.stores"
+              :options="state.customerGroups"
               label-field="name"
               value-field="id"
-              :render-label="renderStoreLabel"
+              :render-label="renderCustomerGroupLabel"
             />
           </n-form-item>
         </n-gi>

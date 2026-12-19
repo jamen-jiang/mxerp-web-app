@@ -17,7 +17,7 @@ declare namespace Event {
     cc?: string | null;
     remark?: string | null;
     companies?: Array<BasicData.CompanyDto> | null;
-    companyIds?: Array<number> | null;
+    customerGroupIds?: Array<number> | null;
     creationTime?: Date | null;
     lastModificationTime?: Date | null;
   }

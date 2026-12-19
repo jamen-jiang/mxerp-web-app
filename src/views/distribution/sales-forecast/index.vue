@@ -3,7 +3,7 @@ import { NButton } from 'naive-ui';
 import { license } from '@/constants/license';
 import { formatDate, formatDateTime } from '@/utils/date';
 import SalesForecastApi from '@/api/sales-forecast';
-import StoreApi from '@/api/store';
+import CustomerGroupApi from '@/api/customer-group';
 import { $t } from '@/locales';
 import { useEnumStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
@@ -18,7 +18,7 @@ const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 
 const state = reactive({
-  stores: [] as Array<BasicData.StoreDto>,
+  customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   statusDict: enumStore.getItems('SalesForecastStatusEnum') ?? []
 });
 
@@ -103,10 +103,10 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       label: '客户',
       componentProps: () => ({
         clearable: true,
-        options: state.stores,
+        options: state.customerGroups,
         labelField: 'code',
         valueField: 'id',
-        renderLabel: (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`
+        renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code ?? ''}(${option.name ?? ''})`
       })
     },
     { type: 'Text', field: 'departmentId', label: '部门Id' },
@@ -208,8 +208,8 @@ const generate = () => {
 };
 
 onMounted(async () => {
-  const res = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
-  state.stores = res.data ?? [];
+  const res = await CustomerGroupApi.getBasicCustomerGroups();
+  state.customerGroups = res.data ?? [];
 });
 
 onActivated(() => {

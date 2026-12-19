@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
 import EndProductRequisitionApi from '@/api/end-product-requisition';
-import StoreApi from '@/api/store';
+import CustomerGroupApi from '@/api/customer-group';
 import DepartmentApi from '@/api/department';
 import { license } from '@/constants/license';
 import { ActionEnum } from '@/enums';
@@ -21,7 +21,7 @@ const authStore = useAuthStore();
 const { routerPush } = useRouterPush();
 
 const state = reactive({
-  stores: [] as Array<BasicData.StoreDto>,
+  customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   departments: [] as Array<System.DepartmentDto>,
   statusDict: enumStore.getItems('EndProductRequisitionStatusEnum') ?? [],
 });
@@ -75,10 +75,10 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       label: '客户',
       componentProps: () => ({
         clearable: true,
-        options: state.stores,
+        options: state.customerGroups,
         labelField: 'code',
         valueField: 'id',
-        renderLabel: (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`,
+        renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code ?? ''}(${option.name ?? ''})`,
       }),
     },
     {
@@ -170,8 +170,8 @@ const cancel = () => {
 };
 
 onMounted(async () => {
-  const res = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
-  state.stores = res.data ?? [];
+  const res = await CustomerGroupApi.getBasicCustomerGroups();
+  state.customerGroups = res.data ?? [];
   const departmentRes = await DepartmentApi.getBasicDepartments();
   state.departments = (departmentRes.data ?? []).filter(x => (authStore.userInfo.departmentIds?.indexOf(x.id ?? 0) ?? -1) != -1);
 });

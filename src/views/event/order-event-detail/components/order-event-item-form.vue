@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-import CompanyApi from '@/api/company';
+import CustomerGroupApi from '@/api/customer-group';
 import DepartmentApi from '@/api/department';
 import { ActionEnum } from '@/enums';
 import { toTree } from '@/utils/array';
@@ -18,7 +18,7 @@ const initData = () => {
     action: ActionEnum.ADD,
     form: {} as Event.OrderEventItemDto,
     departments: [] as Array<System.DepartmentTreeDto>,
-    companies: [] as Array<BasicData.CompanyDto>,
+    customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   };
   return data;
 };
@@ -26,7 +26,7 @@ const id = ref(-1);
 const state = reactive(initData());
 const ruleFormRef = ref<FormInst>();
 const rules = reactive<FormRules>({
-  companyIds: [{ type: 'array', required: true, message: '请选择公司', trigger: 'change' }],
+  customerGroupIds: [{ type: 'array', required: true, message: '请选择客户组', trigger: 'change' }],
 });
 // 打开弹窗
 const openDialog = async (model?: Event.OrderEventItemDto) => {
@@ -35,6 +35,8 @@ const openDialog = async (model?: Event.OrderEventItemDto) => {
   if (model) {
     state.modal.title = '修改';
     state.form = model;
+    state.form.customerGroupIds =
+      model.customerGroupIds ?? model.companies?.map(x => x.id).filter((id): id is number => id != null) ?? [];
     state.action = ActionEnum.EDIT;
   } else {
     state.modal.title = '添加';
@@ -52,8 +54,8 @@ const init = async () => {
   await DepartmentApi.getBasicDepartments().then(res => {
     state.departments = toTree(res.data);
   });
-  await CompanyApi.getBasicCompanies().then(res => {
-    state.companies = res.data;
+  await CustomerGroupApi.getBasicCustomerGroups().then(res => {
+    state.customerGroups = res.data;
   });
 };
 const save = async () => {
@@ -85,14 +87,14 @@ onMounted(() => {});
     <n-form ref="ruleFormRef" :model="state.form" :rules="rules" label-width="120px">
       <n-grid :x-gap="10">
         <n-gi :span="24">
-          <n-form-item label="公司" path="companyIds">
+          <n-form-item label="客户组" path="customerGroupIds">
             <q-select
               multiple
-              :options="state.companies"
-              v-model:value="state.form.companyIds"
+              :options="state.customerGroups"
+              v-model:value="state.form.customerGroupIds"
               value-field="id"
               label-field="code"
-              :render-label="(option: BasicData.CompanyDto) => `${option.code}`"
+              :render-label="(option: BasicData.CustomerGroupDto) => `${option.code}`"
             />
           </n-form-item>
         </n-gi>

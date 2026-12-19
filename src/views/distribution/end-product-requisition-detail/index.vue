@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
 import EndProductRequisitionApi from '@/api/end-product-requisition';
-import StoreApi from '@/api/store';
+import CustomerGroupApi from '@/api/customer-group';
 import DepartmentApi from '@/api/department';
 import { Columns } from '@/components/table/types';
 import { ActionEnum } from '@/enums';
@@ -55,7 +55,7 @@ const state = reactive({
   form: initForm(),
   action: (route.query.action as ActionEnum) ?? ActionEnum.ADD,
   status: null as string | null,
-  stores: [] as Array<BasicData.StoreDto>,
+  customerGroups: [] as Array<BasicData.CustomerGroupDto>,
   departments: [] as Array<System.DepartmentDto>,
   storageRegionDict: enumStore.getItems('EndProductRequisitionStorageRegionEnum') ?? [],
   packageDict: enumStore.getItems('EndProductRequisitionPackageEnum') ?? [],
@@ -63,7 +63,7 @@ const state = reactive({
 });
 
 const readonly = computed(() => state.action === ActionEnum.DETAIL);
-const renderStoreLabel = (option: BasicData.StoreDto) => `${option.code ?? ''}(${option.name ?? ''})`;
+const renderCustomerGroupLabel = (option: BasicData.CustomerGroupDto) => `${option.code ?? ''}(${option.name ?? ''})`;
 const itemTotal = (row: Distribution.EndProductRequisitionItemDto) =>
   (row.month1Qty ?? 0) + (row.month2Qty ?? 0) + (row.month3Qty ?? 0) + (row.month4Qty ?? 0) + (row.month5Qty ?? 0) + (row.month6Qty ?? 0);
 
@@ -129,8 +129,8 @@ const addItem = () => {
 };
 
 const load = async () => {
-  const storeRes = await StoreApi.getBasicStores({ code: null, uniqueKeys: [] });
-  state.stores = storeRes.data ?? [];
+  const customerGroupRes = await CustomerGroupApi.getBasicCustomerGroups();
+  state.customerGroups = customerGroupRes.data ?? [];
 
   const departmentRes = await DepartmentApi.getBasicDepartments();
   state.departments = (departmentRes.data ?? []).filter(x => (authStore.userInfo.departmentIds?.indexOf(x.id ?? 0) ?? -1) != -1);
@@ -238,7 +238,7 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="客户" path="customerId">
-            <n-select v-model:value="state.form.customerId" clearable filterable :options="state.stores" label-field="name" value-field="id" :render-label="renderStoreLabel" />
+            <n-select v-model:value="state.form.customerId" clearable filterable :options="state.customerGroups" label-field="name" value-field="id" :render-label="renderCustomerGroupLabel" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
