@@ -351,12 +351,6 @@ const local: import('@i18n/types').Schema = {
     Other: 'Other',
     Domestic: 'Domestic',
   },
-  CustomerGroupTypeEnum: {
-    Overseas: 'Overseas',
-    Sea: 'Sea',
-    Other: 'Other',
-    Domestic: 'Domestic',
-  },
   SpuGroupEnum: {
     Common: 'Common',
     Unusual: 'Unusual',
