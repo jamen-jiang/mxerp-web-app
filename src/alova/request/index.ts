@@ -53,29 +53,33 @@ class Request {
         if (data.type == 'application/octet-stream') {
           return response;
         }
-        if (data.constructor.name == 'Blob') {
+        if (typeof Blob !== 'undefined' && data instanceof Blob) {
           // 下载接口: 正常响应是 xlsx/zip/pdf 等二进制文件, 直接放行;
           // 只有错误响应会被后端写成 JSON, 这时才解析出 message。
           if (!/(json|text)/i.test(data.type)) {
             return response;
           }
-          const reader = new FileReader();
-          return new Promise((_resolve, reject) => {
-            // 处理load事件。该事件在读取操作完成时触发
-            reader.onload = (e: any) => {
-              try {
-                const result = JSON.parse(e.target.result);
-                return reject(new AxiosError(result.message, String(result.status)));
-              } catch {
-                return reject(new AxiosError('下载失败', '500'));
-              }
-            };
-            reader.readAsText(data);
-          });
+
+          let text = '';
+          try {
+            text = await data.text();
+          } catch {
+            throw new AxiosError('下载失败', '500');
+          }
+
+          let result: any;
+          try {
+            result = JSON.parse(text);
+          } catch {
+            throw new AxiosError('下载失败', '500');
+          }
+
+          throw new AxiosError(result.message, String(result.status));
         }
         return data;
       },
       onError: async (error, _method) => {
+        debugger;
         // 接收到异常响应的处理开始
         // 优先使用后端信封里的 message: 业务异常的真正原因(如"品牌代码不能为空")只在这里,
         // 按状态码写死文案会把它吞掉。下载/导出类请求的响应体是 Blob, 需要先读文本再解析。

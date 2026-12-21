@@ -7,6 +7,20 @@ import { ProgressStatus } from 'naive-ui/es/progress';
 
 defineOptions({ name: 'DownloadView' });
 
+// 解析 Content-Disposition: 优先 filename*(RFC 5987), 回退 filename
+const parseFileName = (disposition?: string) => {
+  if (!disposition) return undefined;
+  const extended = /filename\*=UTF-8''([^;]+)/i.exec(disposition)?.[1];
+  const plain = /filename="?([^";]+)"?/i.exec(disposition)?.[1];
+  const code = (extended ?? plain)?.trim().replace(/^"|"$/g, '');
+  if (!code) return undefined;
+  try {
+    return decodeURIComponent(code);
+  } catch {
+    return code;
+  }
+};
+
 const initData = () => {
   let data = {
     title: '下载进度',
@@ -56,8 +70,7 @@ const openDialog = (method: Method<RespondedAlovaGenerics<AlovaGenericsType, Axi
     .then(response => {
       if (!response) return;
       state.blob = new Blob([response.data], { type: response.headers['content-type']?.toString() });
-      const fileNameCode = response.headers['content-disposition'].split(';')[1].split('filename=')[1];
-      state.fileName = decodeURIComponent(fileNameCode);
+      state.fileName = parseFileName(response.headers['content-disposition']?.toString());
       state.progress.downloading = false;
       FileSaver.saveAs(state.blob, state.fileName);
       state.progress.status = 'success';
