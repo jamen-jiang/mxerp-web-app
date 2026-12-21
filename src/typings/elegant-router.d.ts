@@ -57,13 +57,6 @@ declare module "@elegant-router/types" {
     "basic-data_unit": "/basic-data/unit";
     "basic-data_warehouse": "/basic-data/warehouse";
     "basic-data_work-step": "/basic-data/work-step";
-    "distribution": "/distribution";
-    "distribution_end-product-requisition": "/distribution/end-product-requisition";
-    "distribution_end-product-requisition-detail": "/distribution/end-product-requisition-detail";
-    "distribution_sales-forecast": "/distribution/sales-forecast";
-    "distribution_sales-forecast-detail": "/distribution/sales-forecast-detail";
-    "distribution_semi-product-requisition": "/distribution/semi-product-requisition";
-    "distribution_semi-product-requisition-detail": "/distribution/semi-product-requisition-detail";
     "event": "/event";
     "event_error-event": "/event/error-event";
     "event_notification-event": "/event/notification-event";
@@ -182,7 +175,6 @@ declare module "@elegant-router/types" {
     | "500"
     | "about"
     | "basic-data"
-    | "distribution"
     | "event"
     | "file"
     | "home"
@@ -257,12 +249,6 @@ declare module "@elegant-router/types" {
     | "basic-data_unit"
     | "basic-data_warehouse"
     | "basic-data_work-step"
-    | "distribution_end-product-requisition-detail"
-    | "distribution_end-product-requisition"
-    | "distribution_sales-forecast-detail"
-    | "distribution_sales-forecast"
-    | "distribution_semi-product-requisition-detail"
-    | "distribution_semi-product-requisition"
     | "event_error-event"
     | "event_notification-event"
     | "event_order-event-detail"
