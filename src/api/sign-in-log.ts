@@ -1,4 +1,4 @@
-import Alova from '@/alova';
+import Ky from '@/ky';
 
 /**
  * @description 登录日志接口
@@ -7,6 +7,6 @@ export default class SignInLogApi {
   //登录日志页面
   static query = (params: LogCenter.SignInLogRequest) => {
     const url = '/SignInLog/Query';
-    return Alova.Get<Base.PagedResultDto<LogCenter.SignInLogDto>>(url, { params, showLoading: true });
+    return Ky.Get<Base.PagedResultDto<LogCenter.SignInLogDto>>(url, { params, showLoading: true });
   };
 }

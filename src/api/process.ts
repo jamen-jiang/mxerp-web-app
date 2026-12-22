@@ -1,4 +1,4 @@
-import Alova from '@/alova';
+import Ky from '@/ky';
 
 /**
  * @description 工序接口
@@ -6,44 +6,44 @@ import Alova from '@/alova';
 export default class ProcessApi {
   static getBasicProcesses() {
     let url = '/Process/GetBasicProcesses';
-    return Alova.Get<Array<BasicData.ProcessDto>>(url);
+    return Ky.Get<Array<BasicData.ProcessDto>>(url);
   }
   //工序视图
   static query = (params: BasicData.ProcessRequest) => {
     let url = '/Process/Query';
-    return Alova.Get<Base.PagedResultDto<BasicData.ProcessDto>>(url, { params, showLoading: true });
+    return Ky.Get<Base.PagedResultDto<BasicData.ProcessDto>>(url, { params, showLoading: true });
   };
   //工序详情
   static detail = (id: Number) => {
     let url = '/Process/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.ProcessDto>(url, { params, showLoading: true });
+    return Ky.Get<BasicData.ProcessDto>(url, { params, showLoading: true });
   };
   //工序添加
   static add = (data: BasicData.ProcessDto) => {
     let url = '/Process/Add';
-    return Alova.Post(url, data, { showLoading: true });
+    return Ky.Post(url, data, { showLoading: true });
   };
   //工序修改
   static modify = (data: BasicData.ProcessDto) => {
     let url = '/Process/Modify';
-    return Alova.Put(url, data, { showLoading: true });
+    return Ky.Put(url, data, { showLoading: true });
   };
   //工序删除
   static remove = (ids: Array<Number>) => {
     let url = '/Process/Remove';
     const params = { ids };
-    return Alova.Delete(url, undefined, { params, showLoading: true });
+    return Ky.Delete(url, undefined, { params, showLoading: true });
   };
   //工序导入
   static import = (file: File) => {
     let url = '/Process/Import';
     let data = { file };
-    return Alova.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
+    return Ky.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //工序导入模版导出
   static exportTemplate = () => {
     let url = '/Process/ExportTemplate';
-    return Alova.Download(url, undefined);
+    return Ky.Download(url, undefined);
   };
 }

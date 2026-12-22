@@ -69,6 +69,7 @@
     "file-saver": "^2.0.5",
     "highlight.js": "^11.9.0",
     "json5": "2.2.3",
+    "ky": "2.3.0",
     "mitt": "^3.0.1",
     "naive-ui": "2.45.3",
     "nprogress": "0.2.0",

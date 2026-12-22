@@ -1,4 +1,4 @@
-import Alova from '@/alova';
+import Ky from '@/ky';
 
 /**
  * @description 国际化接口
@@ -8,11 +8,11 @@ export default class I18nApi {
   static query = (type: string, relationId?: number) => {
     let url = '/I18n/Query';
     let params = { type, relationId };
-    return Alova.Get<Array<BasicData.I18nDto>>(url, { params, showLoading: true });
+    return Ky.Get<Array<BasicData.I18nDto>>(url, { params, showLoading: true });
   };
   //国际化设置
   static set = (data: Array<BasicData.I18nDto>) => {
     let url = '/I18n/Set';
-    return Alova.Put(url, { i18ns: data }, { showLoading: true });
+    return Ky.Put(url, { i18ns: data }, { showLoading: true });
   };
 }

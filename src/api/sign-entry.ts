@@ -1,4 +1,4 @@
-import Alova from '@/alova';
+import Ky from '@/ky';
 
 /**
  * @description 登录登出接口
@@ -11,13 +11,13 @@ export default class SignEntryApi {
    */
   static signIn = (data: SignEntry.SignInRequest) => {
     const url = '/SignEntry/SignIn';
-    return Alova.Post<SignEntry.SignInDto>(url, data, { showLoading: true });
+    return Ky.Post<SignEntry.SignInDto>(url, data, { showLoading: true });
   };
 
   static refreshToken = (refreshToken: string) => {
     const url = '/SignEntry/RefreshToken';
     const data: SignEntry.RefreshTokenRequest = { refreshToken: refreshToken };
-    return Alova.Post<SignEntry.SignInDto>(url, data);
+    return Ky.Post<SignEntry.SignInDto>(url, data);
   };
   /**
    * @description 登出
@@ -26,6 +26,6 @@ export default class SignEntryApi {
   static signOut = (refreshToken: string) => {
     const url = '/SignEntry/SignOut';
     const data: SignEntry.RefreshTokenRequest = { refreshToken: refreshToken };
-    return Alova.Post(url, data, { showLoading: true });
+    return Ky.Post(url, data, { showLoading: true });
   };
 }

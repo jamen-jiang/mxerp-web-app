@@ -76,10 +76,6 @@ const openDialog = async (productType: ProductTypeEnum, storeId: number, custome
   if (model) {
     state.modal.title = '修改产品';
     state.form = model;
-    debugger;
-    await AttachmentApi.get(model.attachmentIds ?? []).then(res => {
-      state.attachments = res.data;
-    });
   } else {
     state.modal.title = '添加产品';
   }
@@ -121,7 +117,6 @@ const save = async () => {
       state.form.skuInfos?.forEach(item => {
         state.form.qty = (state.form.qty ?? 0) + (item.qty ?? 0);
       });
-      state.form.attachmentIds = state.attachments?.map(item => item.id ?? 0);
       emits('save', state.form);
     }
   });
@@ -189,13 +184,6 @@ onMounted(() => {});
         <n-gi :span="24">
           <n-form-item label="包装信息" path="packetInfo">
             <n-input v-model:value="state.form.packetInfo" />
-          </n-form-item>
-        </n-gi>
-      </n-grid>
-      <n-grid :x-gap="10">
-        <n-gi :span="24">
-          <n-form-item label="镜袋图片">
-            <n-upload :file-list="files" list-type="image-card" @change="handleImgUpload" />
           </n-form-item>
         </n-gi>
       </n-grid>

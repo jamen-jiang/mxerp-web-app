@@ -1,4 +1,4 @@
-import Alova from '@/alova';
+import Ky from '@/ky';
 
 /**
  * @description 角色接口
@@ -6,33 +6,33 @@ import Alova from '@/alova';
 export default class RoleApi {
   static getBasicRoles = () => {
     let url = '/Role/GetBasicRoles';
-    return Alova.Get<Array<System.RoleDto>>(url);
+    return Ky.Get<Array<System.RoleDto>>(url);
   };
   //角色视图
   static query = (params: System.RoleRequest) => {
     let url = '/Role/Query';
-    return Alova.Get<Base.PagedResultDto<System.RoleDto>>(url, { params, showLoading: true });
+    return Ky.Get<Base.PagedResultDto<System.RoleDto>>(url, { params, showLoading: true });
   };
   //角色详情
   static detail = (id: Number) => {
     let url = '/Role/Detail';
     let params = { id: id };
-    return Alova.Get<System.RoleDto>(url, { params, showLoading: true });
+    return Ky.Get<System.RoleDto>(url, { params, showLoading: true });
   };
   //角色添加
   static add = (data: System.RoleDto) => {
     let url = '/Role/Add';
-    return Alova.Post(url, data, { showLoading: true });
+    return Ky.Post(url, data, { showLoading: true });
   };
   //角色修改
   static modify = (data: System.RoleDto) => {
     let url = '/Role/Modify';
-    return Alova.Put(url, data, { showLoading: true });
+    return Ky.Put(url, data, { showLoading: true });
   };
   //角色删除
   static remove = (ids: Array<Number>) => {
     let url = '/Role/Remove';
     const params = { ids };
-    return Alova.Delete(url, undefined, { params, showLoading: true });
+    return Ky.Delete(url, undefined, { params, showLoading: true });
   };
 }

@@ -1,32 +1,16 @@
 <script lang="tsx" setup>
-import { AlovaGenericsType } from '@/alova/request/type';
-import { Method, RespondedAlovaGenerics } from 'alova';
-import { AxiosError, AxiosResponse } from 'axios';
 import FileSaver from 'file-saver';
 import { ProgressStatus } from 'naive-ui/es/progress';
+import type { DownloadTask, RequestError } from '@/ky';
 
 defineOptions({ name: 'DownloadView' });
 
-// 解析 Content-Disposition: 优先 filename*(RFC 5987), 回退 filename
-const parseFileName = (disposition?: string) => {
-  if (!disposition) return undefined;
-  const extended = /filename\*=UTF-8''([^;]+)/i.exec(disposition)?.[1];
-  const plain = /filename="?([^";]+)"?/i.exec(disposition)?.[1];
-  const code = (extended ?? plain)?.trim().replace(/^"|"$/g, '');
-  if (!code) return undefined;
-  try {
-    return decodeURIComponent(code);
-  } catch {
-    return code;
-  }
-};
-
 const initData = () => {
-  let data = {
+  const data = {
     title: '下载进度',
     show: false,
     width: 400,
-    method: undefined as Method<RespondedAlovaGenerics<AlovaGenericsType, AxiosResponse<Blob, any>, unknown>> | undefined,
+    task: undefined as DownloadTask | undefined,
     blob: undefined as Blob | undefined,
     fileName: undefined as string | undefined,
     progress: {
@@ -36,16 +20,16 @@ const initData = () => {
     },
     timer: undefined as NodeJS.Timeout | undefined,
     errorMessage: undefined as string | undefined,
-    offEvent: Function as () => void,
+    offEvent: () => {},
   };
   return data;
 };
 const state = reactive(initData());
 // 打开弹窗
-const openDialog = (method: Method<RespondedAlovaGenerics<AlovaGenericsType, AxiosResponse<Blob, any>, unknown>>) => {
+const openDialog = (task: DownloadTask) => {
   Object.assign(state, initData());
   state.show = true;
-  state.method = method;
+  state.task = task;
   state.timer = setInterval(() => {
     if (state.progress.percentage >= 90) {
       clearInterval(state.timer);
@@ -53,36 +37,34 @@ const openDialog = (method: Method<RespondedAlovaGenerics<AlovaGenericsType, Axi
     }
     state.progress.percentage = Math.round((state.progress.percentage + 1) * 100) / 100;
   }, 2000);
-  state.offEvent = state.method.onDownload(event => {
-    if (event.total < event.loaded) {
+  state.offEvent = state.task.onDownload(event => {
+    // fetch 拿不到总大小时 total 为 0, 无法计算百分比
+    if (!event.total || event.total < event.loaded) {
       state.offEvent();
       return;
     }
-    // console.log('文件大小：', event.total);
-    // console.log('已下载：', event.loaded);
     clearInterval(state.timer);
     const percentage = Math.round((event.loaded * 100) / event.total);
     if (state.progress.percentage < percentage) {
       state.progress.percentage = percentage;
     }
   });
-  state.method
-    .then(response => {
-      if (!response) return;
-      state.blob = new Blob([response.data], { type: response.headers['content-type']?.toString() });
-      state.fileName = parseFileName(response.headers['content-disposition']?.toString());
+  state.task
+    .then(result => {
+      state.blob = result.data;
+      state.fileName = result.fileName;
       state.progress.downloading = false;
       FileSaver.saveAs(state.blob, state.fileName);
       state.progress.status = 'success';
       state.show = false;
     })
-    .catch((error: AxiosError) => {
+    .catch((error: RequestError) => {
       errorDownload(error.message);
     });
 };
 const updateShow = (val: boolean) => {
   if (!val) {
-    state.method?.abort();
+    state.task?.abort();
   }
 };
 const errorDownload = (errorMessage?: string) => {

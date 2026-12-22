@@ -59,7 +59,6 @@ declare namespace Sales {
     oweQty?: number | null;
     pendingLeaveStockQty?: number | null;
     skuInfos?: Array<BulkOrderItemSkuInfoDto> | null;
-    attachmentIds?: Array<number> | null;
   }
   interface BulkOrderItemSkuInfoDto extends Base.SkuInfoDto {
     bulkOrderId?: number | null;
@@ -113,7 +112,6 @@ declare namespace Sales {
     oweQty?: number | null;
     pendingLeaveStockQty?: number | null;
     skuInfos?: Array<BulkOrderItemSkuInfoDto> | null;
-    attachmentIds?: Array<number> | null;
   }
   interface GenerateBatchFromBulkOrder {
     bulkOrderId?: number | null;

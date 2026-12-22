@@ -118,22 +118,6 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
         tooltip: true,
       },
     },
-    {
-      key: 'operate',
-      title: () => $t('common.action'),
-      width: 130,
-      align: 'center',
-      fixed: 'right',
-      render: row => {
-        if (row.attachmentIds && row.attachmentIds.length > 0) {
-          return (
-            <QButton type="primary" size="tiny" onClick={() => showImage(row.attachmentIds!)}>
-              查看镜袋图片
-            </QButton>
-          );
-        }
-      },
-    },
   ],
 });
 const imageViewRef = ref();

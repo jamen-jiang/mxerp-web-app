@@ -1,4 +1,4 @@
-import Alova from '@/alova';
+import Ky from '@/ky';
 
 /**
  * @description 字典接口
@@ -7,32 +7,32 @@ export default class DictionaryApi {
   //字典页面
   static query = (params: BasicData.DictionaryRequest) => {
     let url = '/Dictionary/Query';
-    return Alova.Get<Base.PagedResultDto<BasicData.DictionaryDto>>(url, { params, showLoading: true });
+    return Ky.Get<Base.PagedResultDto<BasicData.DictionaryDto>>(url, { params, showLoading: true });
   };
   //字典详情
   static detail = (id: Number) => {
     let url = '/Dictionary/Detail';
     let params = { id: id };
-    return Alova.Get<BasicData.DictionaryDto>(url, { params, showLoading: true });
+    return Ky.Get<BasicData.DictionaryDto>(url, { params, showLoading: true });
   };
   //字典添加
   static add = (data: BasicData.DictionaryDto) => {
     let url = '/Dictionary/Add';
-    return Alova.Post(url, data, { showLoading: true });
+    return Ky.Post(url, data, { showLoading: true });
   };
   //字典修改
   static modify = (data: BasicData.DictionaryDto) => {
     let url = '/Dictionary/Modify';
-    return Alova.Put(url, data, { showLoading: true });
+    return Ky.Put(url, data, { showLoading: true });
   };
   //字典删除
   static remove = (ids: Array<Number>) => {
     let url = '/Dictionary/Remove';
     const params = { ids };
-    return Alova.Delete(url, undefined, { params, showLoading: true });
+    return Ky.Delete(url, undefined, { params, showLoading: true });
   };
   static getComboBoxs = () => {
     let url = '/Dictionary/GetComboBoxs';
-    return Alova.Get<Array<Base.ComboBox>>(url);
+    return Ky.Get<Array<Base.ComboBox>>(url);
   };
 }

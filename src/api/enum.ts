@@ -1,4 +1,4 @@
-import Alova from '@/alova';
+import Ky from '@/ky';
 
 /**
  * @description 枚举接口
@@ -6,6 +6,6 @@ import Alova from '@/alova';
 export default class EnumApi {
   static getComboBoxs = () => {
     let url = '/Enum/GetComboBoxs';
-    return Alova.Get<Array<Base.ComboBox>>(url);
+    return Ky.Get<Array<Base.ComboBox>>(url);
   };
 }

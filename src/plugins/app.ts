@@ -1,18 +1,18 @@
 import { h } from 'vue';
 import type { App } from 'vue';
 import { NButton } from 'naive-ui';
-import { isAxiosError } from 'axios';
+import { isRequestError } from '@/ky';
 import { $t } from '@/locales';
 
 export function setupAppErrorHandle(app: App) {
   app.config.errorHandler = (err, vm, info) => {
     // eslint-disable-next-line no-console
     console.error(err, vm, info);
-    if (isAxiosError(err)) window.$message?.error(err.message);
+    if (isRequestError(err)) window.$message?.error(err.message);
   };
 
   window.addEventListener('unhandledrejection', event => {
-    if (isAxiosError(event.reason)) window.$message?.error(event.reason.message);
+    if (isRequestError(event.reason)) window.$message?.error(event.reason.message);
   });
 }
 

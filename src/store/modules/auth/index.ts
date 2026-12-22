@@ -133,10 +133,6 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
   async function refreshToken() {
     const refreshToken = localStg.get('refreshToken') || '';
     const refreshTokenMethod = SignEntryApi.refreshToken(refreshToken);
-    // set the refreshToken role, so that the request will not be intercepted
-    refreshTokenMethod.meta = {
-      authRole: 'refreshToken',
-    };
     try {
       const { data } = await refreshTokenMethod;
       localStg.set('token', data.token);

@@ -1,4 +1,4 @@
-import Alova from '@/alova';
+import Ky from '@/ky';
 
 /**
  * @description 权限接口
@@ -8,11 +8,11 @@ export default class PrivilegeApi {
   static getPrivileges = (master: string, masterValue: number) => {
     let url = '/Privilege/GetPrivileges';
     let params = { master, masterValue };
-    return Alova.Get<Array<System.PrivilegeDto>>(url, { params });
+    return Ky.Get<Array<System.PrivilegeDto>>(url, { params });
   };
   //设置权限
   static changePrivileges = (data: System.PrivilegeSetRequest) => {
     let url = '/Privilege/ChangePrivileges';
-    return Alova.Post(url, data);
+    return Ky.Post(url, data);
   };
 }
