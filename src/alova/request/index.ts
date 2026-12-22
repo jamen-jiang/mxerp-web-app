@@ -8,6 +8,9 @@ import { customRequestAdapter } from './requestAdapter';
 import { errorHandle, getAuthorization, openDownloadDialog } from './shared';
 import { AlovaGenericsType, CustomMethodCreateConfig, CustomRequestAdapter, CustomRequestOptions } from './type';
 
+// 后端统一返回 200, 业务状态写在 ApiResult 信封里
+const isApiResult = (data: unknown): data is Base.ApiResult => typeof data === 'object' && data !== null && 'isSuccess' in data && 'status' in data;
+
 class Request {
   // alova 实例
   private instance: Alova<AlovaGenericsType>;
@@ -76,6 +79,12 @@ class Request {
 
           throw new AxiosError(result.message, String(result.status));
         }
+
+        // 业务失败(参数校验/权限/业务异常等): HTTP 200 + 信封 isSuccess=false
+        if (isApiResult(data) && !data.isSuccess) {
+          throw new AxiosError(data.message, String(data.status));
+        }
+
         return data;
       },
       onError: async (error, _method) => {
