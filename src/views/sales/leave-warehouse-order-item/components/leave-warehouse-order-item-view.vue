@@ -1,11 +1,11 @@
 <script lang="tsx" setup>
-import { ActionEnum, BusinessOrderTypeEnum, ProductTypeEnum } from '@/enums';
 import CustomerGroupApi from '@/api/customer-group';
-import { useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
 import LeaveWarehouseOrderItemApi from '@/api/leave-warehouse-order-item';
+import { ActionEnum, ProductTypeEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
+import { useEnumStore } from '@/store/modules';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import { exportXlsx } from '@/utils/xlsx';
 import { DataTableCreateSummary } from 'naive-ui';
 defineOptions({ name: 'LeaveWarehouseOrderItem' });
@@ -174,7 +174,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     {
       key: 'customerGroupName',
       title: '客户组名称',
-      width: 100,
+      width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
@@ -546,15 +546,7 @@ onMounted(async () => {
 
 <template>
   <q-view>
-    <q-table
-      :row-key="rowKey"
-      :data="data"
-      :columns="tableColumns"
-      :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueKeys"
-      :search-form-props="searchFormProps"
-      :summary="summaryColumns"
-    >
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
       </template>

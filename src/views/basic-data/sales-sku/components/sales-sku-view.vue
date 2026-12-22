@@ -1,17 +1,17 @@
 <script lang="tsx" setup>
-import { license } from '@/constants/license';
+import CustomerGroupApi from '@/api/customer-group';
 import SalesSkuApi from '@/api/sales-sku';
-import { useRouterPush } from '@/hooks/common/router';
-import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
-import { $t } from '@/locales';
-import { useAttributeStore } from '@/store/modules';
+import SalesSpuApi from '@/api/sales-spu';
 import SupplierApi from '@/api/supplier';
 import { Columns } from '@/components/table/types';
-import { exportXlsx } from '@/utils/xlsx';
-import SalesSpuApi from '@/api/sales-spu';
-import CustomerGroupApi from '@/api/customer-group';
-import { useEventBus } from '@/utils/event-bus';
+import { license } from '@/constants/license';
+import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
+import { $t } from '@/locales';
+import { useAttributeStore } from '@/store/modules';
 import { formatDateTime } from '@/utils/date';
+import { useEventBus } from '@/utils/event-bus';
+import { exportXlsx } from '@/utils/xlsx';
 defineOptions({ name: 'SalesSku' });
 useEventBus('sales-sku-change', () => refresh());
 const props = defineProps({

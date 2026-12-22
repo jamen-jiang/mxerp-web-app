@@ -422,7 +422,7 @@ const exportExcel = async () => {
     {
       key: 'customerGroupCode',
       title: '客户组代码',
-      width: 150,
+      width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
@@ -432,7 +432,7 @@ const exportExcel = async () => {
     {
       key: 'customerGroupName',
       title: '客户组名称',
-      width: 200,
+      width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,

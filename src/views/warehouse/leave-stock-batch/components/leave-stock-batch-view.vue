@@ -339,23 +339,21 @@ const getColumns = () => {
     {
       key: 'customerGroupCode',
       title: '客户组代码',
-      width: 150,
+      width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      fixed: 'left',
       render: row => row.customerGroupCode,
     },
     {
       key: 'customerGroupName',
       title: '客户组名称',
-      width: 200,
+      width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      fixed: 'left',
       render: row => row.customerGroupName,
     },
     {

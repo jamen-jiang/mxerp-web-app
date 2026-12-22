@@ -1,13 +1,13 @@
 <script lang="tsx" setup>
-import { Columns } from '@/components/table/types';
-import { ActionEnum, BusinessOrderTypeEnum, ProductTypeEnum } from '@/enums';
-import { useEnumStore } from '@/store/modules';
-import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
-import LeaveWarehouseOrderApi from '@/api/leave-warehouse-order';
-import { useRouterPush } from '@/hooks/common/router';
 import CustomerGroupApi from '@/api/customer-group';
-import { print } from '@/utils/print';
+import LeaveWarehouseOrderApi from '@/api/leave-warehouse-order';
+import { Columns } from '@/components/table/types';
 import { license } from '@/constants/license';
+import { ActionEnum, ProductTypeEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
+import { useEnumStore } from '@/store/modules';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
+import { print } from '@/utils/print';
 import BatchModifyCreationTimeForm from './batch-modify-creation-time-form.vue';
 import ExportForm from './export-form.vue';
 // import LeaveWarehouseOrderForm from './leave-warehouse-order-form.vue';
@@ -136,7 +136,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     {
       key: 'customerGroupName',
       title: '客户组名称',
-      width: 100,
+      width: 80,
       align: 'center',
       ellipsis: {
         tooltip: true,
@@ -657,15 +657,7 @@ onMounted(async () => {
 
 <template>
   <q-view>
-    <q-table
-      :row-key="rowKey"
-      :data="data"
-      :columns="tableColumns"
-      :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueKeys"
-      :search-form-props="searchFormProps"
-      :summary="summaryColumns"
-    >
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.LeaveWarehouseOrder.System_LeaveWarehouseOrder_Add" @click="add">{{ $t('common.add') }}</q-button>
         <q-button type="warning" icon="fluent-draw-shape-24-regular" :licenses="license.LeaveWarehouseOrder.System_LeaveWarehouseOrder_Modify" @click="detail()">
