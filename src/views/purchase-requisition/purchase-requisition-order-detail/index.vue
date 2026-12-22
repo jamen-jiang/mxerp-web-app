@@ -1,18 +1,18 @@
 <script lang="tsx" setup>
-import DetailForm from './components/detail-form.vue';
-import { ActionEnum, AttributeScopeEnum, ProductTypeEnum, PurchaseRequisitionOrderStatusEnum } from '@/enums';
-import { license } from '@/constants/license';
-import { useRoute } from 'vue-router';
-import { DataTableCreateSummary, FormInst, FormRules } from 'naive-ui';
-import { useAttributeStore, useAuthStore, useTabStore } from '@/store/modules';
-import { $t } from '@/locales';
-import PurchaseRequisitionOrderApi from '@/api/purchase-requisition-order';
-import { useRouterPush } from '@/hooks/common/router';
-import DepartmentApi from '@/api/department';
-import dayjs from 'dayjs';
 import CompanyApi from '@/api/company';
+import DepartmentApi from '@/api/department';
+import PurchaseRequisitionOrderApi from '@/api/purchase-requisition-order';
+import { license } from '@/constants/license';
+import { ActionEnum, AttributeScopeEnum, ProductTypeEnum, PurchaseRequisitionOrderStatusEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
+import { $t } from '@/locales';
+import { useAttributeStore, useAuthStore, useTabStore } from '@/store/modules';
 import { toTree } from '@/utils/array';
 import { emitter } from '@/utils/event-bus';
+import dayjs from 'dayjs';
+import { DataTableCreateSummary, FormInst, FormRules } from 'naive-ui';
+import { useRoute } from 'vue-router';
+import DetailForm from './components/detail-form.vue';
 defineOptions({ name: 'PurchaseRequisitionOrderDetail' });
 const route = useRoute();
 const tabStore = useTabStore();
@@ -26,6 +26,7 @@ const initData = () => {
       purchaseRequisitionOrderItems: [],
     } as PurchaseRequisition.PurchaseRequisitionOrderDto,
     id: route.query.id as unknown as number | undefined,
+    number: route.query.number as unknown as string | undefined,
     action: route.query.action as ActionEnum,
     companies: [] as Array<BasicData.CompanyDto>,
     departments: [] as Array<System.DepartmentDto>,
@@ -207,12 +208,11 @@ const init = async () => {
   });
 };
 const detail = async () => {
-  if (!state.id) {
-    return;
+  if (state.id || state.number) {
+    await PurchaseRequisitionOrderApi.detail(state.id, state.number).then(res => {
+      state.form = res.data;
+    });
   }
-  await PurchaseRequisitionOrderApi.detail(state.id).then(res => {
-    state.form = res.data;
-  });
 };
 const edit = async () => {
   state.action = ActionEnum.EDIT;
@@ -235,7 +235,7 @@ const add = async () => {
   const { data } = await PurchaseRequisitionOrderApi.add(state.form);
   window.$message?.success('保存成功!');
   await tabStore.removeActiveTab();
-  routerPush({ name: 'purchase-requisition_purchase-requisition-order-detail', query: { title: `申购单详情${data.number}`, id: data.id, action: ActionEnum.DETAIL } });
+  routerPush({ name: 'purchase-requisition_purchase-requisition-order-detail', query: { title: `申购单详情${data}`, number: data, action: ActionEnum.DETAIL } });
 };
 const modify = async () => {
   if (!ruleFormRef.value) return;
@@ -376,14 +376,7 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="24">
-          <q-table
-            :data="state.form.purchaseRequisitionOrderItems"
-            :columns="tableColumns"
-            :row-key="rowKey"
-            v-model:checked-row-keys="form.uniqueKeys"
-            :summary="summaryColumns"
-            :flex-height="false"
-          >
+          <q-table :data="state.form.purchaseRequisitionOrderItems" :columns="tableColumns" :row-key="rowKey" v-model:checked-row-keys="form.uniqueKeys" :summary="summaryColumns" :flex-height="false">
             <template #buttons>
               <q-button type="primary" :disabled="state.action == ActionEnum.DETAIL" icon="fluent-apps-add-in-24-regular" @click="showAddItemForm">添加</q-button>
               <q-button type="warning" :disabled="state.action == ActionEnum.DETAIL" icon="fluent-draw-shape-24-regular" @click="showEditItemForm">修改</q-button>

@@ -14,9 +14,9 @@ export default class PurchaseRequisitionOrderApi {
     return Alova.Get<Array<PurchaseRequisition.PurchaseRequisitionOrderItemDto>>(url, { params, showLoading: true });
   };
   // 申购单详情
-  static detail = async (id: number) => {
+  static detail = (id?: Number, number?: string) => {
     const url = '/PurchaseRequisitionOrder/Detail';
-    const params = { id };
+    let params = { id, number };
     return Alova.Get<PurchaseRequisition.PurchaseRequisitionOrderDto>(url, { params, showLoading: true });
   };
   // 申购单添加
