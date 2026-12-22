@@ -25,7 +25,6 @@ declare namespace Purchase {
     positionId?: number | null;
     positionCategory?: string | null;
     positionCode?: string | null;
-    skuItems?: string | null;
     qty?: number | null;
     enterStockQty?: number | null;
     oweQty?: number | null;
@@ -120,7 +119,6 @@ declare namespace Purchase {
     departmentId?: number | null;
     departmentCode?: string | null;
     departmentName?: string | null;
-    skuItems?: string | null;
     qty?: number | null;
     purchaseQty?: number | null;
     status?: string;

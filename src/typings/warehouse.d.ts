@@ -13,7 +13,6 @@ declare namespace Warehouse {
   interface InventoryOrderDto extends Base.AuditedEntityDto {
     productType?: string | null;
     number?: string | null;
-    skuItems?: string | null;
     qty?: number | null;
     profitQty?: number | null;
     lossQty?: number | null;
@@ -89,7 +88,6 @@ declare namespace Warehouse {
     relationType?: string | null;
     relationNumber?: string | null;
     businessType?: string | null;
-    skuItems?: string | null;
     qty?: number | null;
     reversalQty?: number | null;
     //originalQty?: number | null;
@@ -134,7 +132,6 @@ declare namespace Warehouse {
     relationType?: string | null;
     relationNumber?: string | null;
     businessType?: string | null;
-    skuItems?: string | null;
     qty?: number | null;
     reversalQty?: number | null;
     status?: string;
@@ -315,7 +312,6 @@ declare namespace Warehouse {
     finishedTime?: Date | null;
     remark?: string | null;
     skuInfos: Array<LeaveStockBatchItemDto>;
-    leaveStockBatchSpus?: Array<LeaveStockBatchSpuDto>;
     leaveStockBatchWorkSteps?: Array<LeaveStockBatchWorkStepDto>;
     workStepIds?: Array<number> | null;
     leaveStockBatchTrackings?: Array<LeaveStockBatchTrackingDto>;
@@ -325,34 +321,6 @@ declare namespace Warehouse {
   interface LeaveStockBatchItemDto extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoDto {
     leaveStockBatchId?: number | null;
     relationItemId?: number | null;
-  }
-  interface LeaveStockBatchSpuDto {
-    leaveStockBatchId: number;
-    salesSpuId?: number | null;
-    salesSpuCode?: string | null;
-    salesSpuName?: string | null;
-    salesSpuDescription?: string | null;
-    customerSpuId?: number | null;
-    customerSpuCode?: string | null;
-    customerSpuBagNumber?: string | null;
-    brandId?: number | null;
-    brandCode?: string | null;
-    brandName?: string | null;
-    skuId: number;
-    spuId: number;
-    spuCode: string;
-    spuName: string;
-    spuDescription: string;
-    supplierId?: number | null;
-    supplierCode: string;
-    supplierOldCode?: string | null;
-    supplierName: string;
-    warehouseId: number;
-    warehouseCode: string;
-    warehouseName: string;
-    qty: number;
-    leaveStockQty: number;
-    billingQty: number;
   }
   interface LeaveStockBatchWorkStepDto {
     id?: number | null;
@@ -418,7 +386,6 @@ declare namespace Warehouse {
     departmentId?: number | null;
     departmentCode?: string | null;
     departmentName?: string | null;
-    skuItems?: string | null;
     qty?: number | null;
     status?: string;
     remark?: string | null;

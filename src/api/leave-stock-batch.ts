@@ -26,12 +26,6 @@ export default class LeaveStockBatchApi {
     let params = { id: id };
     return Ky.Get<Array<Warehouse.LeaveStockBatchItemDto>>(url, { params, showLoading: true });
   };
-  //出库批次SPU列表
-  static getSpus = (id: Number) => {
-    let url = '/LeaveStockBatch/GetSpus';
-    let params = { id: id };
-    return Ky.Get<Array<Warehouse.LeaveStockBatchSpuDto>>(url, { params, showLoading: true });
-  };
   //出库批次取消
   static cancel = (ids: Array<Number>, remark: string) => {
     let url = '/LeaveStockBatch/Cancel';

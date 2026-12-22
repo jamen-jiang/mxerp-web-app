@@ -74,18 +74,6 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'skuItems',
-      title: '产品列表',
-      width: 300,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => {
-        return row.skuItems;
-      },
-    },
-    {
       key: 'qty',
       title: '盘点数量',
       width: 100,
