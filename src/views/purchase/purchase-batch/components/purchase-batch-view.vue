@@ -251,51 +251,6 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => row.customerGroupName,
     },
     {
-      key: 'salesSpuCode',
-      title: '销售产品代码',
-      width: 120,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.salesSpuCode,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    {
-      key: 'salesSpuName',
-      title: '销售产品名称',
-      width: 120,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.salesSpuName,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    {
-      key: 'salesSpuDescription',
-      title: '销售产品描述',
-      width: 120,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => row.salesSpuDescription,
-      vif: () => props.productType != ProductTypeEnum.Accessory,
-    },
-    {
-      key: 'skuItems',
-      title: '产品列表',
-      width: 300,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => {
-        return row.skuItems;
-      },
-    },
-    {
       key: 'qty',
       title: '数量',
       width: 100,

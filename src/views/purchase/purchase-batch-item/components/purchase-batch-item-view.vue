@@ -1,6 +1,11 @@
 <script lang="tsx" setup>
 import CustomerGroupApi from '@/api/customer-group';
 import PurchaseBatchItemApi from '@/api/purchase-batch-item';
+import SalesSpuApi from '@/api/sales-spu.js';
+import SpuApi from '@/api/spu.js';
+import StoreApi from '@/api/store.js';
+import SupplierApi from '@/api/supplier.js';
+import WarehouseApi from '@/api/warehouse.js';
 import { ActionEnum, ProductTypeEnum, PurchaseBatchStatusEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
@@ -22,25 +27,28 @@ const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 const initData = () => {
   const data = {
-    businessOrderTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
-    purchaseBatchStatusDict: enumStore.getItems('PurchaseBatchStatusEnum'),
     customerGroups: [] as Array<BasicData.CustomerGroupDto>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
+    salesSpus: [] as Base.ComboBoxItem[],
+    suppliers: [] as Array<BasicData.SupplierDto>,
+    purchaseBatchStatusDict: enumStore.getItems('PurchaseBatchStatusEnum'),
+    relationTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
   };
   return data;
 };
 const state = reactive(initData());
-
-const textColumn = (key: keyof Purchase.PurchaseBatchItemExpandedDto, title: string, width = 120) => {
-  return {
-    key,
-    title,
-    width,
-    align: 'center' as const,
-    ellipsis: { tooltip: true },
-    render: (row: Purchase.PurchaseBatchItemExpandedDto) => (row[key] as string | undefined) ?? '',
-  };
-};
-
+const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
+  api: StoreApi.getBasicStores,
+  searchValue: 'code',
+  form: { uniqueKeys: [], code: null },
+  isLoad: true,
+});
+const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
+  api: SpuApi.getBasicSpus,
+  searchValue: 'code',
+  form: { productType: props.productType, uniqueKeys: [], code: null },
+  isLoad: true,
+});
 const purchaseBatchDetail = (row: Purchase.PurchaseBatchItemExpandedDto) => {
   routerPush({
     name: 'purchase_purchase-batch-detail',
@@ -68,6 +76,20 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
+      key: 'relationItemId',
+      title: '关联项Id',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      fixed: 'left',
+      render: row => {
+        return row.relationItemId;
+      },
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
       key: 'number',
       title: '采购批次号',
       width: 180,
@@ -85,19 +107,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'productType',
-      title: '产品类型',
-      width: 100,
+      key: 'purchaseOrderNumber',
+      title: '采购单号',
+      width: 170,
       align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => {
-        return row.productType ? $t(`ProductTypeEnum.${row.productType}`) : row.productType;
-      },
+      ellipsis: { tooltip: true },
+      fixed: 'left',
+      render: row => row.purchaseOrderNumber,
     },
-    textColumn('purchaseOrderNumber', '采购单号', 170),
-    textColumn('purchasePlanId', '采购计划Id', 110),
     {
       key: 'relationType',
       title: '关联类型',
@@ -110,18 +127,268 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         return row.relationType ? $t(`BusinessOrderTypeEnum.${row.relationType}`) : row.relationType;
       },
     },
-    textColumn('relationNumber', '关联号', 170),
-    textColumn('relationCustomerOrderNumber', '关联客户单号', 150),
-    textColumn('relationCustomerPONumber', '关联客户PO号', 150),
-    textColumn('relationOrderRef', '业务单公司订单编号', 160),
-    textColumn('departmentCode', '部门代码', 100),
-    textColumn('departmentName', '部门名称', 120),
-    textColumn('companyCode', '公司代码', 100),
-    textColumn('companyName', '公司名称', 150),
-    textColumn('storeCode', '门店代码', 100),
-    textColumn('storeName', '门店名称', 120),
-    textColumn('customerGroupCode', '客户组代码', 100),
-    textColumn('customerGroupName', '客户组名称', 120),
+    {
+      key: 'relationNumber',
+      title: '关联号',
+      width: 170,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => {
+        return (
+          <QButton text type="primary">
+            {row.relationNumber}
+          </QButton>
+        );
+      },
+    },
+    {
+      key: 'relationCustomerOrderNumber',
+      title: '关联客户单号',
+      width: 150,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => {
+        return row.relationCustomerOrderNumber;
+      },
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'relationCustomerPONumber',
+      title: '关联客户PO号',
+      width: 150,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => {
+        return row.relationOrderRef;
+      },
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'relationOrderRef',
+      title: '业务单公司订单编号',
+      width: 160,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.relationOrderRef as string | undefined) ?? '',
+    },
+    {
+      key: 'departmentCode',
+      title: '部门代码',
+      width: 100,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => row.departmentCode,
+      vif: () => props.productType == ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'departmentName',
+      title: '部门名称',
+      width: 120,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => row.departmentName,
+      vif: () => props.productType == ProductTypeEnum.Accessory,
+    },
+    // {
+    //   key: 'companyCode',
+    //   title: '公司代码',
+    //   width: 100,
+    //   align: 'center',
+    //   ellipsis: { tooltip: true },
+    //   render: row => (row.companyCode as string | undefined) ?? '',
+    // },
+    // {
+    //   key: 'companyName',
+    //   title: '公司名称',
+    //   width: 150,
+    //   align: 'center',
+    //   ellipsis: { tooltip: true },
+    //   render: row => (row.companyName as string | undefined) ?? '',
+    // },
+    {
+      key: 'storeCode',
+      title: '门店代码',
+      width: 100,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => row.storeCode,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'storeName',
+      title: '门店名称',
+      width: 120,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => row.storeName,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'customerGroupCode',
+      title: '客户组代码',
+      width: 100,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => row.customerGroupCode,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'customerGroupName',
+      title: '客户组名称',
+      width: 120,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => row.customerGroupName,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
+    },
+    {
+      key: 'salesSpuCode',
+      title: '销售产品代码',
+      width: 150,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.salesSpuCode as string | undefined) ?? '',
+    },
+    {
+      key: 'salesSpuName',
+      title: '销售产品名称',
+      width: 150,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.salesSpuName as string | undefined) ?? '',
+    },
+    {
+      key: 'salesSpuDescription',
+      title: '销售产品描述',
+      width: 180,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.salesSpuDescription as string | undefined) ?? '',
+    },
+    // {
+    //   key: 'customerSpuCode',
+    //   title: '客人产品代码',
+    //   width: 150,
+    //   align: 'center',
+    //   ellipsis: { tooltip: true },
+    //   render: row => (row.customerSpuCode as string | undefined) ?? '',
+    // },
+    // {
+    //   key: 'customerSpuBagNumber',
+    //   title: '客人产品镜袋编号',
+    //   width: 150,
+    //   align: 'center',
+    //   ellipsis: { tooltip: true },
+    //   render: row => (row.customerSpuBagNumber as string | undefined) ?? '',
+    // },
+    // {
+    //   key: 'brandCode',
+    //   title: '品牌代码',
+    //   width: 100,
+    //   align: 'center',
+    //   ellipsis: { tooltip: true },
+    //   render: row => (row.brandCode as string | undefined) ?? '',
+    // },
+    // {
+    //   key: 'brandName',
+    //   title: '品牌名称',
+    //   width: 120,
+    //   align: 'center',
+    //   ellipsis: { tooltip: true },
+    //   render: row => (row.brandName as string | undefined) ?? '',
+    // },
+    {
+      key: 'spuCode',
+      title: '产品代码',
+      width: 150,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.spuCode as string | undefined) ?? '',
+    },
+    {
+      key: 'spuName',
+      title: '产品名称',
+      width: 150,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.spuName as string | undefined) ?? '',
+    },
+    {
+      key: 'spuDescription',
+      title: '产品描述',
+      width: 180,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.spuDescription as string | undefined) ?? '',
+    },
+    {
+      key: 'supplierCode',
+      title: '供应商代码',
+      width: 120,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.supplierCode as string | undefined) ?? '',
+    },
+    {
+      key: 'supplierName',
+      title: '供应商名称',
+      width: 150,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.supplierName as string | undefined) ?? '',
+    },
+    {
+      key: 'warehouseCode',
+      title: '仓库代码',
+      width: 100,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.warehouseCode as string | undefined) ?? '',
+    },
+    {
+      key: 'warehouseName',
+      title: '仓库名称',
+      width: 120,
+      align: 'center',
+      ellipsis: { tooltip: true },
+      render: row => (row.warehouseName as string | undefined) ?? '',
+    },
+    {
+      key: 'qty',
+      title: '数量',
+      width: 100,
+      align: 'center',
+    },
+    {
+      key: 'purchaseQty',
+      title: '已采购数量',
+      width: 100,
+      align: 'center',
+    },
+    {
+      key: 'leaveStockQty',
+      title: '已出货数量',
+      width: 100,
+      align: 'center',
+    },
+    {
+      key: 'pendingLeaveStockQty',
+      title: '待出货数量',
+      width: 110,
+      align: 'center',
+    },
+    {
+      key: 'canLeaveStockQty',
+      title: '可出货数量',
+      width: 110,
+      align: 'center',
+    },
+    {
+      key: 'oweQty',
+      title: '欠数',
+      width: 100,
+      align: 'center',
+    },
     {
       key: 'status',
       title: '状态',
@@ -134,58 +401,6 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
         return $t(`PurchaseBatchStatusEnum.${row.status}`);
       },
     },
-    textColumn('salesSpuCode', '销售产品代码', 150),
-    textColumn('salesSpuName', '销售产品名称', 150),
-    textColumn('salesSpuDescription', '销售产品描述', 180),
-    textColumn('customerSpuCode', '客人产品代码', 150),
-    textColumn('customerSpuBagNumber', '客人产品镜袋编号', 150),
-    textColumn('brandCode', '品牌代码', 100),
-    textColumn('brandName', '品牌名称', 120),
-    textColumn('spuCode', '产品代码', 150),
-    textColumn('spuName', '产品名称', 150),
-    textColumn('spuDescription', '产品描述', 180),
-    textColumn('supplierCode', '供应商代码', 120),
-    textColumn('supplierName', '供应商名称', 150),
-    textColumn('warehouseCode', '仓库代码', 100),
-    textColumn('warehouseName', '仓库名称', 120),
-    {
-      key: 'qty',
-      title: '数量',
-      width: 100,
-      align: 'center',
-    },
-    {
-      key: 'purchaseQty',
-      title: '采购数量',
-      width: 100,
-      align: 'center',
-    },
-    {
-      key: 'leaveStockQty',
-      title: '出库数量',
-      width: 100,
-      align: 'center',
-    },
-    {
-      key: 'oweQty',
-      title: '欠数',
-      width: 100,
-      align: 'center',
-    },
-    {
-      key: 'pendingLeaveStockQty',
-      title: '待出库数量',
-      width: 110,
-      align: 'center',
-    },
-    {
-      key: 'canLeaveStockQty',
-      title: '可出库数量',
-      width: 110,
-      align: 'center',
-    },
-    textColumn('remark', '备注', 250),
-    textColumn('finisher', '完成人', 100),
     {
       key: 'finishedTime',
       title: '完成时间',
@@ -193,18 +408,23 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       align: 'center',
       render: row => formatDateTime(row.finishedTime),
     },
-    textColumn('canceler', '取消人', 100),
     {
-      key: 'canceledTime',
-      title: '取消时间',
-      width: 160,
+      key: 'remark',
+      title: '备注',
+      width: 250,
       align: 'center',
-      render: row => formatDateTime(row.canceledTime),
+      ellipsis: { tooltip: true },
+      render: row => (row.remark as string | undefined) ?? '',
     },
-    textColumn('creator', '创建人', 100),
+    {
+      key: 'creator',
+      title: () => $t('Common.Creator'),
+      width: 100,
+      align: 'center',
+    },
     {
       key: 'creationTime',
-      title: '创建时间',
+      title: () => $t('Common.CreationTime'),
       width: 160,
       align: 'center',
       render: row => formatDateTime(row.creationTime),
@@ -227,8 +447,6 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     storeId: null,
     customerGroupId: null,
     salesSpuCode: null,
-    customerSpuCode: null,
-    customerSpuBagNumber: null,
     spuId: null,
     supplierId: null,
     warehouseId: null,
@@ -250,27 +468,16 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'Select',
-      field: 'customerGroupId',
-      label: '客户组',
-      componentProps() {
-        return {
-          options: state.customerGroups,
-          valueField: 'id',
-          labelField: 'code',
-          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
-        };
-      },
-    },
-    {
-      type: 'Select',
       field: 'relationType',
       label: '关联类型',
       componentProps() {
-        return {
-          options: state.businessOrderTypeDict,
-          renderLabel: (option: Base.ComboBoxItem) => $t(`BusinessOrderTypeEnum.${option.value}`),
-        };
+        return { options: state.relationTypeDict };
       },
+    },
+    {
+      type: 'Number',
+      field: 'relationItemId',
+      label: '关联项Id',
     },
     {
       type: 'Text',
@@ -288,19 +495,83 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       label: '关联客户PO号',
     },
     {
-      type: 'Text',
+      type: 'Select',
+      field: 'storeId',
+      label: '门店',
+      componentProps() {
+        return {
+          options: storeProps.options.value,
+          valueField: 'id',
+          labelField: 'code',
+          onScroll: storeProps.scroll,
+          onSearch: storeProps.search,
+          renderLabel: (option: BasicData.StoreDto) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Select',
+      field: 'customerGroupId',
+      label: '客户组',
+      componentProps() {
+        return {
+          options: state.customerGroups,
+          valueField: 'id',
+          labelField: 'code',
+          renderLabel: (option: BasicData.CustomerGroupDto) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Select',
       field: 'salesSpuCode',
-      label: '销售产品代码',
+      label: '销售产品',
+      componentProps() {
+        return {
+          options: state.salesSpus,
+        };
+      },
     },
     {
-      type: 'Text',
-      field: 'customerSpuCode',
-      label: '客人产品代码',
+      type: 'Select',
+      field: 'spuId',
+      label: '产品',
+      componentProps() {
+        return {
+          options: spuProps.options.value,
+          valueField: 'id',
+          labelField: 'code',
+          onScroll: spuProps.scroll,
+          onSearch: spuProps.search,
+          renderLabel: (option: BasicData.SpuDto) => `${option.code}(${option.name})`,
+        };
+      },
     },
     {
-      type: 'Text',
-      field: 'customerSpuBagNumber',
-      label: '客人产品镜袋编号',
+      type: 'Select',
+      field: 'supplierId',
+      label: '供应商',
+      componentProps() {
+        return {
+          options: state.suppliers,
+          valueField: 'id',
+          labelField: 'code',
+          renderLabel: (option: BasicData.SupplierDto) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
+      type: 'Select',
+      field: 'warehouseId',
+      label: '仓库',
+      componentProps() {
+        return {
+          options: state.warehouses,
+          valueField: 'id',
+          labelField: 'code',
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
+        };
+      },
     },
     {
       type: 'Text',
@@ -311,14 +582,6 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       type: 'DatePicker',
       field: ['creationTimeStart', 'creationTimeEnd'],
       label: '创建时间',
-    },
-    {
-      type: 'Select',
-      field: 'status',
-      label: '状态',
-      componentProps() {
-        return { options: state.purchaseBatchStatusDict };
-      },
     },
   ],
 });
@@ -370,8 +633,17 @@ const summaryColumns: DataTableCreateSummary<Purchase.PurchaseBatchItemExpandedD
   };
 };
 const init = async () => {
+  await WarehouseApi.getBasicWarehouses().then(res => {
+    state.warehouses = res.data;
+  });
+  await SupplierApi.getBasicSuppliers().then(res => {
+    state.suppliers = res.data;
+  });
   await CustomerGroupApi.getBasicCustomerGroups().then(res => {
     state.customerGroups = res.data;
+  });
+  await SalesSpuApi.getBasicSalesSpuComboBoxItems(props.productType).then(res => {
+    state.salesSpus = res.data;
   });
 };
 const exportExcel = async () => {

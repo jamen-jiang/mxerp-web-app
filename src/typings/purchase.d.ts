@@ -77,7 +77,6 @@ declare namespace Purchase {
     departmentId?: number | null;
     departmentCode?: string | null;
     departmentName?: string | null;
-    skuItems?: string | null;
     qty?: number | null;
     purchaseQty?: number | null;
     leaveStockQty?: number | null;
@@ -110,8 +109,6 @@ declare namespace Purchase {
     storeId: number | null;
     customerGroupId: number | null;
     salesSpuCode: string | null;
-    customerSpuCode: string | null;
-    customerSpuBagNumber: string | null;
     spuId: number | null;
     supplierId: number | null;
     warehouseId: number | null;
@@ -120,7 +117,18 @@ declare namespace Purchase {
     creationTimeEnd: Date | null;
     status: string;
   }
-  interface PurchaseBatchItemExpandedDto extends Base.AuditedEntityDto {
+  interface PurchaseBatchItemExpandedDto
+    extends Base.AuditedEntityDto,
+      Base.Relation,
+      Base.Store,
+      Base.CustomerGroup,
+      Base.Company,
+      Base.SalesSpu,
+      Base.CustomerSpu,
+      Base.Brand,
+      Base.Spu,
+      Base.Supplier,
+      Base.Warehouse {
     uniqueKey?: string | null;
     purchaseBatchId?: number | null;
     productType?: string | null;
@@ -137,49 +145,15 @@ declare namespace Purchase {
     departmentId?: number | null;
     departmentCode?: string | null;
     departmentName?: string | null;
-    companyId?: number | null;
-    companyCode?: string | null;
-    companyName?: string | null;
-    storeId?: number | null;
-    storeCode?: string | null;
-    storeName?: string | null;
-    customerGroupId?: number | null;
-    customerGroupCode?: string | null;
-    customerGroupName?: string | null;
-    status?: string | null;
-    remark?: string | null;
-    finisherId?: number | null;
-    finisher?: string | null;
-    finishedTime?: Date | null;
-    cancelerId?: number | null;
-    canceler?: string | null;
-    canceledTime?: Date | null;
-    salesSpuId?: number | null;
-    salesSpuCode?: string | null;
-    salesSpuName?: string | null;
-    salesSpuDescription?: string | null;
-    customerSpuId?: number | null;
-    customerSpuCode?: string | null;
-    customerSpuBagNumber?: string | null;
-    brandId?: number | null;
-    brandCode?: string | null;
-    brandName?: string | null;
-    spuId?: number | null;
-    spuCode?: string | null;
-    spuName?: string | null;
-    spuDescription?: string | null;
-    supplierId?: number | null;
-    supplierCode?: string | null;
-    supplierName?: string | null;
-    warehouseId?: number | null;
-    warehouseCode?: string | null;
-    warehouseName?: string | null;
     qty?: number | null;
     purchaseQty?: number | null;
     leaveStockQty?: number | null;
     oweQty?: number | null;
     pendingLeaveStockQty?: number | null;
     canLeaveStockQty?: number | null;
+    status?: string | null;
+    finishedTime?: Date | null;
+    remark?: string | null;
   }
   interface GenerateLeaveStockBatchFromPurchaseBatch {
     purchaseBatchId?: number | null;
