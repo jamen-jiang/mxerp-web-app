@@ -177,6 +177,9 @@ declare namespace Sales {
     leaveWarehouseOrderId?: number | null;
     leaveStockBatchId?: number | null;
     leaveStockBatchNumber?: string | null;
+    warehouseId: number;
+    warehouseCode: string;
+    warehouseName: string;
     relationType?: string | null;
     relationId?: number | null;
     relationNumber?: string | null;
@@ -206,6 +209,9 @@ declare namespace Sales {
     leaveWarehouseOrderId?: number | null;
     leaveStockBatchId?: number | null;
     leaveStockBatchNumber?: string | null;
+    warehouseId: number;
+    warehouseCode: string;
+    warehouseName: string;
     relationType?: string | null;
     relationId?: number | null;
     relationNumber?: string | null;

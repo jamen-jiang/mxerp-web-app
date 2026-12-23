@@ -417,6 +417,9 @@ declare namespace Warehouse {
     departmentId?: number | null;
     departmentCode?: string | null;
     departmentName?: string | null;
+    warehouseId?: number | null;
+    warehouseCode?: string | null;
+    warehouseName?: string | null;
     qty?: number | null;
   }
   interface AddLeaveStockBatchTrackingRequest {

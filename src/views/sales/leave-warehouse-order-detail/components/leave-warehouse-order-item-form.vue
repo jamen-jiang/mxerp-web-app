@@ -41,7 +41,7 @@ const closeDialog = () => {
   state.modal.show = false;
 };
 const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.LeaveWarehouseOrderItemDto, Base.PagedResultRequestDto>({
-  rowKey: row => `${row.leaveStockBatchId}|${row.salesSpuId ?? null}|${row.spuId}`,
+  rowKey: row => `${row.leaveStockBatchId}|${row.salesSpuId ?? null}|${row.spuId}|${row.warehouseId}`,
   tableColumns: [
     {
       key: 'key',
@@ -236,6 +236,9 @@ const setLeaveWarehouseItems = (leaveStockBatchBills: Array<Warehouse.LeaveStock
       spuId: item.spuId,
       spuCode: item.spuCode,
       spuName: item.spuName,
+      warehouseId: item.warehouseId ?? 0,
+      warehouseCode: item.warehouseCode ?? '',
+      warehouseName: item.warehouseName ?? '',
       qty: item.qty,
     };
     state.leaveWarehouseOrderItems.push(leaveWarehouseItem);
@@ -246,13 +249,13 @@ const save = async () => {
   closeDialog();
 };
 const showLeaveStockBillView = () => {
-  leaveStockBatchBillViewRef.value.openDialog(state.productType, state.customerGroupId, state.noInKeys.concat(state.leaveWarehouseOrderItems.map(x => `${x.leaveStockBatchId}|${x.salesSpuId}|${x.spuId}`)));
+  leaveStockBatchBillViewRef.value.openDialog(state.productType, state.customerGroupId, state.noInKeys.concat(state.leaveWarehouseOrderItems.map(x => `${x.leaveStockBatchId}|${x.salesSpuId}|${x.spuId}|${x.warehouseId}`)));
 };
 const addOrder = async () => {
   await LeaveStockBatchApi.getBillsByNumber(state.number).then(res => {
     let isFlag = true;
     for (let item of res.data) {
-      if (state.leaveWarehouseOrderItems?.find(x => `${x.leaveStockBatchId}|${x.salesSpuId}|${x.spuId}` == item.key)) {
+      if (state.leaveWarehouseOrderItems?.find(x => `${x.leaveStockBatchId}|${x.salesSpuId}|${x.spuId}|${x.warehouseId}` == item.key)) {
         window.$message?.error(`出库批次${item.number}已存在!`);
         isFlag = false;
       }
