@@ -4,7 +4,6 @@ import { router } from '@/router';
 import { getRouteName, getRoutePath } from '@/router/elegant/transform';
 import { createStaticRoutes, getAuthVueRoutes } from '@/router/routes';
 import { ROOT_ROUTE } from '@/router/routes/builtin';
-import { fetchIsRouteExist } from '@/service/api';
 import { toTree } from '@/utils/array';
 import type { CustomRoute, ElegantConstRoute, LastLevelRouteKey, RouteKey, RouteMap } from '@elegant-router/types';
 import { useBoolean } from '@sa/hooks';
@@ -247,13 +246,11 @@ export const useRouteStore = defineStore(SetupStoreId.Route, () => {
 
       return {
         ...route,
-        children: [...(route.children ?? []), ...missingChildren]
+        children: [...(route.children ?? []), ...missingChildren],
       } as ElegantConstRoute;
     });
 
-    const mergedConstantRoutes = constantRoutes.value.filter(
-      route => !mergedAuthRoutes.some(authRoute => authRoute.name === route.name)
-    );
+    const mergedConstantRoutes = constantRoutes.value.filter(route => !mergedAuthRoutes.some(authRoute => authRoute.name === route.name));
 
     const allRoutes = filterRoutesByDev([...mergedConstantRoutes, ...mergedAuthRoutes]);
 
@@ -327,9 +324,9 @@ export const useRouteStore = defineStore(SetupStoreId.Route, () => {
       return isRouteExistByRouteName(routeName, staticAuthRoutes);
     }
 
-    const { data } = await fetchIsRouteExist(routeName);
+    // const { data } = await fetchIsRouteExist(routeName);
 
-    return data;
+    // return data;
   }
 
   /**

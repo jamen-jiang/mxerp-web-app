@@ -5,7 +5,7 @@ export default class SpuStockActionLogApi {
   // 出入库记录分页查询
   static query = (params: Warehouse.SpuStockActionLogRequest) => {
     const url = '/SpuStockActionLog/Query';
-    return Ky.Get<Base.PagedResultDto<Warehouse.SpuStockActionLogDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<Warehouse.SpuStockActionLogDto>>(url, { params, showLoading: true });
   };
   // 获取范围
   static getSkuInfos = (
@@ -20,6 +20,6 @@ export default class SpuStockActionLogApi {
   ) => {
     const url = '/SpuStockActionLog/GetSkuInfos';
     const params = { productType, stockActionOrderType, stockActionOrderId, relationType, storeId, companyId, spuId, warehouseId };
-    return Ky.Get<Array<Base.SkuInfoDto>>(url, { params, showLoading: true });
+    return Ky.get<Array<Base.SkuInfoDto>>(url, { params, showLoading: true });
   };
 }

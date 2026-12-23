@@ -7,44 +7,44 @@ export default class PositionApi {
   //获取仓位列表基础数据
   static getBasicPositions = () => {
     let url = '/Position/GetBasicPositions';
-    return Ky.Get(url);
+    return Ky.get(url);
   };
   //仓位视图
   static query = (params: BasicData.PositionRequest) => {
     let url = '/Position/Query';
-    return Ky.Get<Base.PagedResultDto<BasicData.PositionDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<BasicData.PositionDto>>(url, { params, showLoading: true });
   };
   //仓位详情
   static detail = (id: Number) => {
     let url = '/Position/Detail';
     let params = { id: id };
-    return Ky.Get<BasicData.PositionDto>(url, { params, showLoading: true });
+    return Ky.get<BasicData.PositionDto>(url, { params, showLoading: true });
   };
   //仓位添加
   static add = (data: BasicData.PositionDto) => {
     let url = '/Position/Add';
-    return Ky.Post(url, data, { showLoading: true });
+    return Ky.post(url, data, { showLoading: true });
   };
   //仓位修改
   static modify = (data: BasicData.PositionDto) => {
     let url = '/Position/Modify';
-    return Ky.Put(url, data, { showLoading: true });
+    return Ky.put(url, data, { showLoading: true });
   };
   //仓位删除
   static remove = (ids: Array<Number>) => {
     let url = '/Position/Remove';
     const params = { ids };
-    return Ky.Delete(url, undefined, { params, showLoading: true });
+    return Ky.delete(url, undefined, { params, showLoading: true });
   };
   // //仓位导入
   // static import = (file: File) => {
   //   let url = '/Position/Import';
   //   let data = { file };
-  //   return Ky.Upload(url, data, { showLoading: true });
+  //   return Ky.upload(url, data, { showLoading: true });
   // };
   // //仓位导入模版导出
   // static exportTemplate = () => {
   //   let url = '/Position/ExportTemplate';
-  //   return Ky.Download(url, undefined);
+  //   return Ky.download(url, undefined);
   // };
 }

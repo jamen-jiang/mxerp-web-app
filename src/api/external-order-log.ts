@@ -7,12 +7,12 @@ export default class ExternalOrderLogApi {
   //外部订单日志页面
   static query = (params: LogCenter.ExternalOrderLogRequest) => {
     let url = '/ExternalOrderLog/Query';
-    return Ky.Get<Base.PagedResultDto<LogCenter.ExternalOrderLogDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<LogCenter.ExternalOrderLogDto>>(url, { params, showLoading: true });
   };
   //外部订单日志详情
   static detail = (id: Number) => {
     let url = '/ExternalOrderLog/Detail';
     let params = { id: id };
-    return Ky.Get<LogCenter.ExternalOrderLogDto>(url, { params, showLoading: true });
+    return Ky.get<LogCenter.ExternalOrderLogDto>(url, { params, showLoading: true });
   };
 }

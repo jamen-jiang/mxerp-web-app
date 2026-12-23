@@ -7,12 +7,12 @@ export default class StockApi {
   //库存管理视图
   static query = (params: Warehouse.StockRequest) => {
     let url = '/Stock/Query';
-    return Ky.Get<Base.PagedResultDto<Warehouse.StockDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<Warehouse.StockDto>>(url, { params, showLoading: true });
   };
   //库存详情
   static detail = (productType: string, skuId: number, warehouseId: number) => {
     let url = '/Stock/Detail';
     const params = { productType, skuId, warehouseId };
-    return Ky.Get<Warehouse.StockDto>(url, { params });
+    return Ky.get<Warehouse.StockDto>(url, { params });
   };
 }

@@ -11,13 +11,13 @@ export default class SignEntryApi {
    */
   static signIn = (data: SignEntry.SignInRequest) => {
     const url = '/SignEntry/SignIn';
-    return Ky.Post<SignEntry.SignInDto>(url, data, { showLoading: true });
+    return Ky.post<SignEntry.SignInDto>(url, data, { showLoading: true });
   };
 
   static refreshToken = (refreshToken: string) => {
     const url = '/SignEntry/RefreshToken';
     const data: SignEntry.RefreshTokenRequest = { refreshToken: refreshToken };
-    return Ky.Post<SignEntry.SignInDto>(url, data);
+    return Ky.post<SignEntry.SignInDto>(url, data);
   };
   /**
    * @description 登出
@@ -26,6 +26,6 @@ export default class SignEntryApi {
   static signOut = (refreshToken: string) => {
     const url = '/SignEntry/SignOut';
     const data: SignEntry.RefreshTokenRequest = { refreshToken: refreshToken };
-    return Ky.Post(url, data, { showLoading: true });
+    return Ky.post(url, data, { showLoading: true });
   };
 }

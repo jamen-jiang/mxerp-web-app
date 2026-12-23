@@ -7,6 +7,6 @@ export default class LeaveWarehouseOrderItemApi {
   //出仓单项视图
   static query = (params: Sales.LeaveWarehouseOrderItemQueryRequest) => {
     let url = '/LeaveWarehouseOrderItem/Query';
-    return Ky.Get<Base.PagedResultDto<Sales.LeaveWarehouseOrderItemExpandedDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<Sales.LeaveWarehouseOrderItemExpandedDto>>(url, { params, showLoading: true });
   };
 }

@@ -7,33 +7,33 @@ export default class AttributeApi {
   //获取属性列表基础数据
   static getBasicAttributes = () => {
     let url = '/Attribute/GetBasicAttributes';
-    return Ky.Get(url);
+    return Ky.get(url);
   };
   //属性视图
   static query = (params: BasicData.AttributeRequest) => {
     let url = '/Attribute/Query';
-    return Ky.Get<Base.PagedResultDto<BasicData.AttributeDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<BasicData.AttributeDto>>(url, { params, showLoading: true });
   };
   //属性详情
   static detail = (id: Number) => {
     let url = '/Attribute/Detail';
     let params = { id: id };
-    return Ky.Get<BasicData.AttributeDto>(url, { params, showLoading: true });
+    return Ky.get<BasicData.AttributeDto>(url, { params, showLoading: true });
   };
   //属性添加
   static add = (data: BasicData.AttributeDto) => {
     let url = '/Attribute/Add';
-    return Ky.Post(url, data, { showLoading: true });
+    return Ky.post(url, data, { showLoading: true });
   };
   //属性修改
   static modify = (data: BasicData.AttributeDto) => {
     let url = '/Attribute/Modify';
-    return Ky.Put(url, data, { showLoading: true });
+    return Ky.put(url, data, { showLoading: true });
   };
   //属性删除
   static remove = (ids: Array<Number>) => {
     let url = '/Attribute/Remove';
     const params = { ids };
-    return Ky.Delete(url, undefined, { params, showLoading: true });
+    return Ky.delete(url, undefined, { params, showLoading: true });
   };
 }

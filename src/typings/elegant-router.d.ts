@@ -84,6 +84,7 @@ declare module "@elegant-router/types" {
     "purchase_purchase-batch": "/purchase/purchase-batch";
     "purchase_purchase-batch-detail": "/purchase/purchase-batch-detail";
     "purchase_purchase-batch-generate-purchase-order": "/purchase/purchase-batch-generate-purchase-order";
+    "purchase_purchase-batch-item": "/purchase/purchase-batch-item";
     "purchase_purchase-order": "/purchase/purchase-order";
     "purchase_purchase-order-detail": "/purchase/purchase-order-detail";
     "purchase-requisition": "/purchase-requisition";
@@ -128,6 +129,7 @@ declare module "@elegant-router/types" {
     "warehouse_inventory-order-detail": "/warehouse/inventory-order-detail";
     "warehouse_leave-stock-batch": "/warehouse/leave-stock-batch";
     "warehouse_leave-stock-batch-detail": "/warehouse/leave-stock-batch-detail";
+    "warehouse_leave-stock-batch-item": "/warehouse/leave-stock-batch-item";
     "warehouse_leave-stock-order": "/warehouse/leave-stock-order";
     "warehouse_leave-stock-order-detail": "/warehouse/leave-stock-order-detail";
     "warehouse_spu-stock": "/warehouse/spu-stock";
@@ -271,6 +273,7 @@ declare module "@elegant-router/types" {
     | "purchase-requisition_purchase-requisition-order"
     | "purchase_purchase-batch-detail"
     | "purchase_purchase-batch-generate-purchase-order"
+    | "purchase_purchase-batch-item"
     | "purchase_purchase-batch"
     | "purchase_purchase-order-detail"
     | "purchase_purchase-order"
@@ -305,6 +308,7 @@ declare module "@elegant-router/types" {
     | "warehouse_inventory-order-detail"
     | "warehouse_inventory-order"
     | "warehouse_leave-stock-batch-detail"
+    | "warehouse_leave-stock-batch-item"
     | "warehouse_leave-stock-batch"
     | "warehouse_leave-stock-order-detail"
     | "warehouse_leave-stock-order"

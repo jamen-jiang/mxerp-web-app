@@ -7,44 +7,44 @@ export default class EmployeeApi {
   //获取员工列表基础数据
   static getBasicEmployees = () => {
     let url = '/Employee/GetBasicEmployees';
-    return Ky.Get<Array<BasicData.EmployeeDto>>(url);
+    return Ky.get<Array<BasicData.EmployeeDto>>(url);
   };
   //员工视图
   static query = (params: BasicData.EmployeeRequest) => {
     let url = '/Employee/Query';
-    return Ky.Get<Base.PagedResultDto<BasicData.EmployeeDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<BasicData.EmployeeDto>>(url, { params, showLoading: true });
   };
   //员工详情
   static detail = (id: Number) => {
     let url = '/Employee/Detail';
     let params = { id: id };
-    return Ky.Get<BasicData.EmployeeDto>(url, { params, showLoading: true });
+    return Ky.get<BasicData.EmployeeDto>(url, { params, showLoading: true });
   };
   //员工添加
   static add = (data: BasicData.EmployeeDto) => {
     let url = '/Employee/Add';
-    return Ky.Post(url, data, { showLoading: true });
+    return Ky.post(url, data, { showLoading: true });
   };
   //员工修改
   static modify = (data: BasicData.EmployeeDto) => {
     let url = '/Employee/Modify';
-    return Ky.Put(url, data, { showLoading: true });
+    return Ky.put(url, data, { showLoading: true });
   };
   //员工删除
   static remove = (ids: Array<Number>) => {
     let url = '/Employee/Remove';
     const params = { ids };
-    return Ky.Delete(url, undefined, { params, showLoading: true });
+    return Ky.delete(url, undefined, { params, showLoading: true });
   };
   //员工导入
   static import = (file: File) => {
     let url = '/Employee/Import';
     let data = { file };
-    return Ky.Upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
+    return Ky.upload<Array<Base.OperationResultDto>>(url, data, { showLoading: true });
   };
   //员工导入模版导出
   static exportTemplate = () => {
     let url = '/Employee/ExportTemplate';
-    return Ky.Download(url, undefined);
+    return Ky.download(url, undefined);
   };
 }

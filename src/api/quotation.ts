@@ -7,11 +7,11 @@ export default class QuotationApi {
   //报价视图
   static query = (params: Quotation.QuotationRequest) => {
     let url = '/Quotation/Query';
-    return Ky.Get<Base.PagedResultDto<Quotation.QuotationDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<Quotation.QuotationDto>>(url, { params, showLoading: true });
   };
   //导出
   static export = (data: Quotation.QuotationRequest) => {
     let url = '/Quotation/Export';
-    return Ky.Download(url, data);
+    return Ky.download(url, data);
   };
 }

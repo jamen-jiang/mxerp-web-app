@@ -7,57 +7,57 @@ export default class EnterStockOrderApi {
   //入库单视图
   static query = (params: Warehouse.EnterStockOrderRequest) => {
     let url = '/EnterStockOrder/Query';
-    return Ky.Get<Base.PagedResultDto<Warehouse.EnterStockOrderDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<Warehouse.EnterStockOrderDto>>(url, { params, showLoading: true });
   };
   //入库单详情
   static detail = (id?: Number, number?: string) => {
     let url = '/EnterStockOrder/Detail';
     let params = { id, number };
-    return Ky.Get<Warehouse.EnterStockOrderDto>(url, { params, showLoading: true });
+    return Ky.get<Warehouse.EnterStockOrderDto>(url, { params, showLoading: true });
   };
   //入库单项列表
   static getSkuInfos = (id: Number) => {
     let url = '/EnterStockOrder/GetSkuInfos';
     let params = { id: id };
-    return Ky.Get<Array<Warehouse.EnterStockOrderItemDto>>(url, { params, showLoading: true });
+    return Ky.get<Array<Warehouse.EnterStockOrderItemDto>>(url, { params, showLoading: true });
   };
   //入库单添加
   static add = (data: Warehouse.EnterStockOrderDto) => {
     let url = '/EnterStockOrder/Add';
-    return Ky.Post<string>(url, data, { showLoading: true });
+    return Ky.post<string>(url, data, { showLoading: true });
   };
   //入库单修改
   static modify = (data: Warehouse.EnterStockOrderDto) => {
     let url = '/EnterStockOrder/Modify';
-    return Ky.Put<Warehouse.EnterStockOrderDto>(url, data, { showLoading: true });
+    return Ky.put<Warehouse.EnterStockOrderDto>(url, data, { showLoading: true });
   };
   //入库单审核
   static check = (ids: Array<Number>) => {
     let url = '/EnterStockOrder/Check';
     const params = { ids };
-    return Ky.Put(url, undefined, { params, showLoading: true });
+    return Ky.put(url, undefined, { params, showLoading: true });
   };
   //入库单弃审
   static unCheck = (ids: Array<Number>, remark: string) => {
     let url = '/EnterStockOrder/UnCheck';
     const params = { ids, remark };
-    return Ky.Put(url, undefined, { params, showLoading: true });
+    return Ky.put(url, undefined, { params, showLoading: true });
   };
   //入库单取消
   static cancel = (ids: Array<Number>, remark: string) => {
     let url = '/EnterStockOrder/Cancel';
     const params = { ids, remark };
-    return Ky.Put(url, undefined, { params, showLoading: true });
+    return Ky.put(url, undefined, { params, showLoading: true });
   };
   //入库单冲销
   static reversal = (data: Warehouse.GenerateRedEnterStockOrder) => {
     let url = '/EnterStockOrder/Reversal';
-    return Ky.Post(url, data, { showLoading: true });
+    return Ky.post(url, data, { showLoading: true });
   };
   //导出明细列表
   static exportDetail = (ids: Array<number>) => {
     let url = '/EnterStockOrder/ExportDetail';
     const data = { ids };
-    return Ky.Download(url, data);
+    return Ky.download(url, data);
   };
 }

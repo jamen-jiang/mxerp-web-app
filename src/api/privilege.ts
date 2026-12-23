@@ -8,11 +8,11 @@ export default class PrivilegeApi {
   static getPrivileges = (master: string, masterValue: number) => {
     let url = '/Privilege/GetPrivileges';
     let params = { master, masterValue };
-    return Ky.Get<Array<System.PrivilegeDto>>(url, { params });
+    return Ky.get<Array<System.PrivilegeDto>>(url, { params });
   };
   //设置权限
   static changePrivileges = (data: System.PrivilegeSetRequest) => {
     let url = '/Privilege/ChangePrivileges';
-    return Ky.Post(url, data);
+    return Ky.post(url, data);
   };
 }

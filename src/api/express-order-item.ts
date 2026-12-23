@@ -7,6 +7,6 @@ export default class ExpressOrderItemApi {
   //快递单视图
   static query = (params: Warehouse.ExpressOrderItemRequest) => {
     let url = '/ExpressOrderItem/Query';
-    return Ky.Get<Base.PagedResultDto<Warehouse.ExpressOrderItemDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<Warehouse.ExpressOrderItemDto>>(url, { params, showLoading: true });
   };
 }

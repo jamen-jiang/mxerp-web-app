@@ -676,6 +676,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'purchase_purchase-batch-item',
+        path: '/purchase/purchase-batch-item',
+        component: 'view.purchase_purchase-batch-item',
+        meta: {
+          title: 'purchase_purchase-batch-item',
+          i18nKey: 'route.purchase_purchase-batch-item'
+        }
+      },
+      {
         name: 'purchase_purchase-order',
         path: '/purchase/purchase-order',
         component: 'view.purchase_purchase-order',
@@ -1113,6 +1122,15 @@ export const generatedRoutes: GeneratedRoute[] = [
           multiTab: true,
           hideInMenu: true,
           constant: true
+        }
+      },
+      {
+        name: 'warehouse_leave-stock-batch-item',
+        path: '/warehouse/leave-stock-batch-item',
+        component: 'view.warehouse_leave-stock-batch-item',
+        meta: {
+          title: 'warehouse_leave-stock-batch-item',
+          i18nKey: 'route.warehouse_leave-stock-batch-item'
         }
       },
       {

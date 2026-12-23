@@ -7,6 +7,6 @@ export default class SignInLogApi {
   //登录日志页面
   static query = (params: LogCenter.SignInLogRequest) => {
     const url = '/SignInLog/Query';
-    return Ky.Get<Base.PagedResultDto<LogCenter.SignInLogDto>>(url, { params, showLoading: true });
+    return Ky.get<Base.PagedResultDto<LogCenter.SignInLogDto>>(url, { params, showLoading: true });
   };
 }
