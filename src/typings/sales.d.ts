@@ -177,9 +177,9 @@ declare namespace Sales {
     leaveWarehouseOrderId?: number | null;
     leaveStockBatchId?: number | null;
     leaveStockBatchNumber?: string | null;
-    warehouseId: number;
-    warehouseCode: string;
-    warehouseName: string;
+    warehouseId?: number | null;
+    warehouseCode?: string | null;
+    warehouseName?: string | null;
     relationType?: string | null;
     relationId?: number | null;
     relationNumber?: string | null;
@@ -196,6 +196,7 @@ declare namespace Sales {
     number: string | null;
     customerGroupId: number | null;
     leaveStockBatchNumber: string | null;
+    warehouseId: number | null;
     relationType: string | null;
     relationNumber: string | null;
     relationCustomerOrderNumber: string | null;
@@ -209,9 +210,9 @@ declare namespace Sales {
     leaveWarehouseOrderId?: number | null;
     leaveStockBatchId?: number | null;
     leaveStockBatchNumber?: string | null;
-    warehouseId: number;
-    warehouseCode: string;
-    warehouseName: string;
+    warehouseId?: number | null;
+    warehouseCode?: string | null;
+    warehouseName?: string | null;
     relationType?: string | null;
     relationId?: number | null;
     relationNumber?: string | null;
@@ -256,8 +257,8 @@ declare namespace Sales {
     creator: string | null;
     creationTimeStart: Date | null;
     creationTimeEnd: Date | null;
-    finishedOnStart: Date | null;
-    finishedOnEnd: Date | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
     status: string;
     storeId: number | null;
     storeCityCode: string | null;

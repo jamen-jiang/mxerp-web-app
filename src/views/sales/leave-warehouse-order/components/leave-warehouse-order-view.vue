@@ -512,6 +512,30 @@ const itemColumns = ref<Columns<Sales.LeaveWarehouseOrderItemDto>>([
     },
   },
   {
+    key: 'warehouseCode',
+    title: '仓库代码',
+    width: 100,
+    align: 'center',
+    ellipsis: {
+      tooltip: true,
+    },
+    render: row => {
+      return row.warehouseCode;
+    },
+  },
+  {
+    key: 'warehouseName',
+    title: '仓库名称',
+    width: 120,
+    align: 'center',
+    ellipsis: {
+      tooltip: true,
+    },
+    render: row => {
+      return row.warehouseName;
+    },
+  },
+  {
     key: 'qty',
     title: '出仓数量',
     width: 100,

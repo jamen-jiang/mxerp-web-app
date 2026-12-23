@@ -65,8 +65,15 @@ const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest
   isLoad: true,
 });
 const state = reactive(initData());
+type LeaveWarehouseItemKey = {
+  leaveStockBatchId?: number | null;
+  salesSpuId?: number | null;
+  spuId?: number | null;
+  warehouseId?: number | null;
+};
+const getItemKey = (item: LeaveWarehouseItemKey) => `${item.leaveStockBatchId ?? 0}|${item.salesSpuId ?? 0}|${item.spuId ?? 0}|${item.warehouseId ?? 0}`;
 const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Sales.LeaveWarehouseOrderItemDto, Base.PagedResultRequestDto>({
-  rowKey: row => `${row.leaveStockBatchId}|${row.salesSpuId ?? null}|${row.spuId}`,
+  rowKey: row => getItemKey(row),
   tableColumns: [
     {
       type: 'selection',
@@ -197,6 +204,30 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
       },
     },
     {
+      key: 'warehouseCode',
+      title: '仓库代码',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.warehouseCode;
+      },
+    },
+    {
+      key: 'warehouseName',
+      title: '仓库名称',
+      width: 120,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => {
+        return row.warehouseName;
+      },
+    },
+    {
       key: 'qty',
       title: '出仓数量',
       width: 100,
@@ -308,7 +339,7 @@ const showAddItemForm = () => {
   leaveWarehouseOrderItemFormRef.value.openDialog(
     state.form.productType,
     state.form.customerGroupId,
-    state.form.leaveWarehouseOrderItems?.map(x => `${x.leaveStockBatchId}|${x.salesSpuId ?? null}|${x.spuId}`)
+    state.form.leaveWarehouseOrderItems?.map(x => getItemKey(x))
   );
 };
 const showEditItemForm = () => {
@@ -320,13 +351,13 @@ const showEditItemForm = () => {
     window.$message?.error('只能选择一项!');
     return;
   }
-  const row = state.form.leaveWarehouseOrderItems?.find(x => `${x.leaveStockBatchId}|${x.salesSpuId ?? null}|${x.spuId}` == form.value.uniqueKeys[0]);
+  const row = state.form.leaveWarehouseOrderItems?.find(x => getItemKey(x) == form.value.uniqueKeys[0]);
   itemFormRef.value.openDialog(state.form.productType, row);
 };
 const handleSaveItem = async (model: Sales.LeaveWarehouseOrderItemDto) => {
   if (!state.form.leaveWarehouseOrderItems) state.form.leaveWarehouseOrderItems = [];
   if (state.form.leaveWarehouseOrderItems.indexOf(model) == -1) {
-    if (state.form.leaveWarehouseOrderItems.find(item => item.leaveStockBatchId == model.leaveStockBatchId && item.salesSpuId == model.salesSpuId && item.spuId == model.spuId)) {
+    if (state.form.leaveWarehouseOrderItems.find(item => getItemKey(item) == getItemKey(model))) {
       window.$message?.error(`出库批次${model.leaveStockBatchNumber}已存在!`);
       return;
     }
@@ -338,7 +369,7 @@ const handleSaveItem = async (model: Sales.LeaveWarehouseOrderItemDto) => {
 const handleSaveItems = async (items: Array<Sales.LeaveWarehouseOrderItemDto>) => {
   let isFlag = true;
   for (let item of items) {
-    if (state.form.leaveWarehouseOrderItems?.find(x => x.leaveStockBatchId == item.leaveStockBatchId && x.salesSpuId == item.salesSpuId && x.spuId == item.spuId)) {
+    if (state.form.leaveWarehouseOrderItems?.find(x => getItemKey(x) == getItemKey(item))) {
       window.$message?.error(`出库批次${item.leaveStockBatchNumber}已存在!`);
       isFlag = false;
     }
@@ -354,7 +385,7 @@ const handleRemoveItem = async () => {
     return;
   }
   form.value.uniqueKeys.forEach(key => {
-    let index = state.form.leaveWarehouseOrderItems?.findIndex(x => `${x.leaveStockBatchId}|${x.salesSpuId ?? null}|${x.spuId}` == key) ?? -1;
+    let index = state.form.leaveWarehouseOrderItems?.findIndex(x => getItemKey(x) == key) ?? -1;
     if (index != -1) {
       state.form.leaveWarehouseOrderItems?.splice(index, 1);
     }

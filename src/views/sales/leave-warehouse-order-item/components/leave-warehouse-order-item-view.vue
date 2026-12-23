@@ -1,6 +1,7 @@
 <script lang="tsx" setup>
 import CustomerGroupApi from '@/api/customer-group';
 import LeaveWarehouseOrderItemApi from '@/api/leave-warehouse-order-item';
+import WarehouseApi from '@/api/warehouse';
 import { ActionEnum, ProductTypeEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
@@ -22,6 +23,7 @@ const initData = () => {
     leaveWarehouseOrderTypeDict: enumStore.getItems('LeaveWarehouseOrderTypeEnum'),
     businessOrderTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
     customerGroups: [] as Array<BasicData.CustomerGroupDto>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
   };
   return data;
 };
@@ -333,6 +335,26 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
+      key: 'warehouseCode',
+      title: '仓库代码',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.warehouseCode,
+    },
+    {
+      key: 'warehouseName',
+      title: '仓库名称',
+      width: 120,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.warehouseName,
+    },
+    {
       key: 'qty',
       title: '出仓数量',
       width: 100,
@@ -392,6 +414,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     customerGroupId: null,
     relationType: null,
     leaveStockBatchNumber: null,
+    warehouseId: null,
     relationNumber: null,
     relationCustomerOrderNumber: null,
     relationCustomerPONumber: null,
@@ -436,6 +459,19 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       type: 'Text',
       field: 'leaveStockBatchNumber',
       label: '出库批次号',
+    },
+    {
+      type: 'Select',
+      field: 'warehouseId',
+      label: '仓库',
+      componentProps() {
+        return {
+          options: state.warehouses,
+          valueField: 'id',
+          labelField: 'code',
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
+        };
+      },
     },
     {
       type: 'Select',
@@ -495,6 +531,9 @@ const summaryColumns: DataTableCreateSummary<Sales.BulkOrderItemDto> = pageData 
 const init = async () => {
   await CustomerGroupApi.getBasicCustomerGroups().then(res => {
     state.customerGroups = res.data;
+  });
+  await WarehouseApi.getBasicWarehouses().then(res => {
+    state.warehouses = res.data;
   });
 };
 const leaveWarehouseOrderDetail = (id?: number | null) => {

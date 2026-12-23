@@ -287,8 +287,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     creator: null,
     creationTimeStart: prevMonthDate(3),
     creationTimeEnd: endOfDay(),
-    finishedOnStart: null,
-    finishedOnEnd: null,
+    finishedTimeStart: null,
+    finishedTimeEnd: null,
     status: LeaveStockOrderStatusEnum.Pending,
   },
   searchColumns: () => [
@@ -374,7 +374,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'DatePicker',
-      field: ['finishedOnStart', 'finishedOnEnd'],
+      field: ['finishedTimeStart', 'finishedTimeEnd'],
       label: '扣账时间',
     },
   ],

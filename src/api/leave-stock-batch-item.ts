@@ -9,6 +9,12 @@ export default class LeaveStockBatchItemApi {
     let url = '/LeaveStockBatchItem/Query';
     return Ky.get<Base.PagedResultDto<Warehouse.LeaveStockBatchItemExpandedDto>>(url, { params, showLoading: true });
   };
+  //按单号查询可开单的出库批次项列表
+  static getByNumber = (number: string) => {
+    let url = '/LeaveStockBatchItem/GetByNumber';
+    const params = { number };
+    return Ky.get<Array<Warehouse.LeaveStockBatchItemExpandedDto>>(url, { params, showLoading: true });
+  };
   //导出明细
   static exportDetail = (uniqueKeys: Array<string>, qtyType?: string | null) => {
     let url = '/LeaveStockBatchItem/ExportDetail';

@@ -101,6 +101,16 @@ onMounted(() => {});
           </n-form-item>
         </n-gi>
         <n-gi :span="12">
+          <n-form-item label="仓库代码">
+            <n-input :value="state.form.warehouseCode" placeholder="" disabled />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="12">
+          <n-form-item label="仓库名称">
+            <n-input :value="state.form.warehouseName" placeholder="" disabled />
+          </n-form-item>
+        </n-gi>
+        <n-gi :span="12">
           <n-form-item label="出仓数量" path="qty">
             <n-input-number v-model:value="state.form.qty" :min="0" />
           </n-form-item>

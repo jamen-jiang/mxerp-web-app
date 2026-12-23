@@ -122,8 +122,8 @@ declare namespace Warehouse {
     creator: string | null;
     creationTimeStart: Date | null;
     creationTimeEnd: Date | null;
-    finishedOnStart: Date | null;
-    finishedOnEnd: Date | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
     status: string;
   }
   interface LeaveStockOrderDto extends Base.AuditedEntityDto {
@@ -288,8 +288,8 @@ declare namespace Warehouse {
     creator: string | null;
     creationTimeStart: Date | null;
     creationTimeEnd: Date | null;
-    finishedOnStart: Date | null;
-    finishedOnEnd: Date | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
     isPrinted: boolean | null;
     status: string;
   }
@@ -346,10 +346,12 @@ declare namespace Warehouse {
     creator: string | null;
     creationTimeStart: Date | null;
     creationTimeEnd: Date | null;
-    finishedOnStart: Date | null;
-    finishedOnEnd: Date | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
     isPrinted: boolean | null;
     status: string;
+    onlyBillable?: boolean | null;
+    notInKeys?: Array<string>;
   }
   interface LeaveStockBatchItemExpandedDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.CustomerGroup, Base.SalesSpu, Base.CustomerSpu, Base.Spu, Base.Warehouse {
     uniqueKey?: string | null;
@@ -359,8 +361,12 @@ declare namespace Warehouse {
     leaveStockPlanId?: number | null;
     purchaseBatchId?: number | null;
     purchaseBatchNumber?: string | null;
+    departmentId?: number | null;
+    departmentCode?: string | null;
+    departmentName?: string | null;
     qty?: number | null;
     leaveStockQty?: number | null;
+    billingQty?: number | null;
     isPrinted?: boolean;
     status?: string | null;
     finishedTime?: Date | null;
@@ -406,8 +412,8 @@ declare namespace Warehouse {
     creator: string | null;
     creationTimeStart: Date | null;
     creationTimeEnd: Date | null;
-    finishedOnStart: Date | null;
-    finishedOnEnd: Date | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
     notInKeys: Array<string>;
   }
   interface LeaveStockBatchBillDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.CustomerGroup, Base.Company, Base.SalesSpu, Base.CustomerSpu, Base.Spu {

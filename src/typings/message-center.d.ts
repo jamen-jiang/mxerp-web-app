@@ -5,8 +5,8 @@ declare namespace MessageCenter {
     subject: string | null;
     from: string | null;
     name: string | null;
-    sendedOnStart: Date | null;
-    sendedOnEnd: Date | null;
+    sendedTimeStart: Date | null;
+    sendedTimeEnd: Date | null;
     isSuccess: boolean | null;
   }
   interface EmailDto extends Base.AuditedEntityDto {
@@ -19,7 +19,7 @@ declare namespace MessageCenter {
     isSuccess?: boolean;
     errorMessage?: string | null;
     exception?: string | null;
-    sendedOn?: Date | null;
+    sendedTime?: Date | null;
 
     emailAttachments?: Array<EmailAttachmentDto> | null;
   }

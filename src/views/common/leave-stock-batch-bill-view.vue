@@ -1,9 +1,10 @@
 <script lang="tsx" setup>
-import LeaveStockBatchApi from '@/api/leave-stock-batch';
+import LeaveStockBatchItemApi from '@/api/leave-stock-batch-item';
 import SalesSpuApi from '@/api/sales-spu';
 import SpuApi from '@/api/spu';
 import StoreApi from '@/api/store';
-import { ProductTypeEnum } from '@/enums';
+import WarehouseApi from '@/api/warehouse';
+import { LeaveStockBatchStatusEnum, ProductTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import { useDictionaryStore, useEnumStore } from '@/store/modules';
 import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
@@ -21,12 +22,14 @@ const initData = () => {
     },
     salesSpus: [] as Base.ComboBoxItem[],
     customerGroups: [] as Array<BasicData.CustomerGroupDto>,
+    warehouses: [] as Array<BasicData.WarehouseDto>,
     businessOrderTypeDict: enumStore.getItems('BusinessOrderTypeEnum'),
     productType: ProductTypeEnum.EndProduct,
   };
   return data;
 };
 const state = reactive(initData());
+const getBillableQty = (row: Warehouse.LeaveStockBatchItemExpandedDto) => (row.leaveStockQty ?? 0) - (row.billingQty ?? 0);
 const storeProps = useSelect<BasicData.StoreDto, BasicData.GetBasicStoresRequest>({
   api: StoreApi.getBasicStores,
   searchValue: 'code',
@@ -39,10 +42,10 @@ const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
   form: { productType: state.productType, uniqueKeys: [], code: null },
   isLoad: true,
 });
-const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.LeaveStockBatchBillDto, Warehouse.LeaveStockBatchBillRequest>({
-  api: LeaveStockBatchApi.getBills,
+const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form } = useTable<Warehouse.LeaveStockBatchItemExpandedDto, Warehouse.LeaveStockBatchItemQueryRequest>({
+  api: LeaveStockBatchItemApi.query,
   immediate: false,
-  rowKey: row => row.key ?? '',
+  rowKey: row => row.uniqueKey ?? '',
   tableColumns: [
     {
       type: 'selection',
@@ -189,6 +192,17 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       vif: () => state.productType != ProductTypeEnum.Accessory,
     },
     {
+      key: 'customerSpuBagNumber',
+      title: '客人产品镜袋编号',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.customerSpuBagNumber,
+      vif: () => state.productType != ProductTypeEnum.Accessory,
+    },
+    {
       key: 'spuCode',
       title: '产品代码',
       width: 150,
@@ -199,12 +213,42 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       render: row => row.spuCode,
     },
     {
+      key: 'spuName',
+      title: '产品名称',
+      width: 150,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.spuName,
+    },
+    {
+      key: 'warehouseCode',
+      title: '仓库代码',
+      width: 100,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.warehouseCode,
+    },
+    {
+      key: 'warehouseName',
+      title: '仓库名称',
+      width: 120,
+      align: 'center',
+      ellipsis: {
+        tooltip: true,
+      },
+      render: row => row.warehouseName,
+    },
+    {
       key: 'qty',
       title: '可开单数量',
       width: 100,
       align: 'center',
       render: row => {
-        return row.qty;
+        return getBillableQty(row);
       },
     },
     {
@@ -225,21 +269,32 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     uniqueKeys: [],
     productType: state.productType,
     number: null,
+    purchaseBatchNumber: null,
     relationType: null,
     relationId: null,
+    relationItemId: null,
     relationNumber: null,
     relationCustomerOrderNumber: null,
     relationCustomerPONumber: null,
+    relationOrderRef: null,
     storeId: null,
     customerGroupId: null,
     creator: null,
     creationTimeStart: prevMonthDate(3),
     creationTimeEnd: endOfDay(),
-    finishedOnStart: null,
-    finishedOnEnd: null,
+    finishedTimeStart: null,
+    finishedTimeEnd: null,
     salesSpuCode: null,
     customerSpuCode: null,
+    customerSpuBagNumber: null,
     spuId: null,
+    supplierId: null,
+    warehouseId: null,
+    noInputWorkStepId: null,
+    inputWorkStepId: null,
+    isPrinted: null,
+    status: LeaveStockBatchStatusEnum.Finished,
+    onlyBillable: true,
     notInKeys: [],
   },
   searchColumns: () => [
@@ -357,6 +412,19 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
+      type: 'Select',
+      field: 'warehouseId',
+      label: '仓库',
+      componentProps() {
+        return {
+          options: state.warehouses,
+          valueField: 'id',
+          labelField: 'code',
+          renderLabel: (option: BasicData.WarehouseDto) => `${option.code}(${option.name})`,
+        };
+      },
+    },
+    {
       type: 'Text',
       field: 'creator',
       label: '创建人',
@@ -368,7 +436,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'DatePicker',
-      field: ['finishedOnStart', 'finishedOnEnd'],
+      field: ['finishedTimeStart', 'finishedTimeEnd'],
       label: '完成时间',
     },
   ],
@@ -380,6 +448,8 @@ const openDialog = async (productType: ProductTypeEnum, customerGroupId?: number
   state.modal.title = '选择出库批次';
   state.productType = productType;
   form.value.productType = productType;
+  form.value.status = LeaveStockBatchStatusEnum.Finished;
+  form.value.onlyBillable = true;
   form.value.notInKeys = notInKeys ?? [];
   form.value.customerGroupId = customerGroupId ?? null;
   await init();
@@ -394,13 +464,16 @@ const init = async () => {
   await SalesSpuApi.getBasicSalesSpuComboBoxItems(state.productType ?? '').then(res => {
     state.salesSpus = res.data;
   });
+  await WarehouseApi.getBasicWarehouses().then(res => {
+    state.warehouses = res.data;
+  });
 };
 const save = () => {
   if (form.value.uniqueKeys.length <= 0) {
     window.$message?.error('请选择出库批次!');
     return;
   }
-  const rows = data.value?.filter(x => form.value.uniqueKeys.indexOf(x.key ?? '') != -1);
+  const rows = data.value?.filter(x => form.value.uniqueKeys.indexOf(x.uniqueKey ?? '') != -1);
   emits('choose', rows);
   closeDialog();
 };

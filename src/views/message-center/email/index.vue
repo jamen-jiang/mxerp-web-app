@@ -105,14 +105,14 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'sendedOn',
+      key: 'sendedTime',
       title: '发送时间',
       width: 160,
       align: 'center',
       ellipsis: {
         tooltip: true,
       },
-      render: row => formatDateTime(row.sendedOn),
+      render: row => formatDateTime(row.sendedTime),
     },
     {
       key: 'isSuccess',
@@ -160,7 +160,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
   ],
-  form: { uniqueKeys: [], to: null, cc: null, subject: null, from: null, name: null, sendedOnStart: prevMonthDate(3), sendedOnEnd: endOfDay(), isSuccess: null },
+  form: { uniqueKeys: [], to: null, cc: null, subject: null, from: null, name: null, sendedTimeStart: prevMonthDate(3), sendedTimeEnd: endOfDay(), isSuccess: null },
   searchColumns: () => [
     {
       type: 'Text',
@@ -189,7 +189,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
     },
     {
       type: 'DatePicker',
-      field: ['sendedOnStart', 'sendedOnEnd'],
+      field: ['sendedTimeStart', 'sendedTimeEnd'],
       label: '操作时间',
     },
     {

@@ -14,8 +14,8 @@ declare namespace PMC {
     deliveryOnEnd: Date | null;
     creationTimeStart: Date | null;
     creationTimeEnd: Date | null;
-    finishedOnStart: Date | null;
-    finishedOnEnd: Date | null;
+    finishedTimeStart: Date | null;
+    finishedTimeEnd: Date | null;
     status: string;
     noInputWorkStepId: number | null;
     inputWorkStepId: number | null;
