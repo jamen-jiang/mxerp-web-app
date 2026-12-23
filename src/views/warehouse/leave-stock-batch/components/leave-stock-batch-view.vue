@@ -882,7 +882,7 @@ onMounted(async () => {
           是否打印捡料单?
         </n-popconfirm>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
-        <q-button v-if="props.productType == ProductTypeEnum.EndProduct" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()">导出明细</q-button>
+        <q-button v-if="props.productType != ProductTypeEnum.Accessory" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()">导出明细</q-button>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportPackingList()" v-if="props.productType == ProductTypeEnum.EndProduct">导出装箱明细</q-button>
         <q-button
           v-if="form.status == LeaveStockBatchStatusEnum.Pending"

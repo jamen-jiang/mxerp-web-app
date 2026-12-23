@@ -1,19 +1,19 @@
 <script lang="tsx" setup>
-import { license } from '@/constants/license';
-import SkuInfoView from '@/views/common/sku-info-view.vue';
-import WarehouseApi from '@/api/warehouse';
-import { ActionEnum, BusinessOrderTypeEnum, EnterStockOrderStatusEnum, ProductTypeEnum, QtyTypeEnum } from '@/enums';
 import EnterStockOrderApi from '@/api/enter-stock-order';
-import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
-import SupplierApi from '@/api/supplier';
-import { $t } from '@/locales';
 import SpuApi from '@/api/spu';
-import { exportXlsx } from '@/utils/xlsx.js';
-import GenerateRedEnterStockOrderForm from './generate-red-enter-stock-order-form.vue';
+import SupplierApi from '@/api/supplier';
+import WarehouseApi from '@/api/warehouse';
+import { license } from '@/constants/license';
+import { ActionEnum, BusinessOrderTypeEnum, EnterStockOrderStatusEnum, ProductTypeEnum, QtyTypeEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
+import { $t } from '@/locales';
+import { useDictionaryStore, useEnumStore } from '@/store/modules';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import { useEventBus } from '@/utils/event-bus';
+import { exportXlsx } from '@/utils/xlsx.js';
+import SkuInfoView from '@/views/common/sku-info-view.vue';
 import { DataTableCreateSummary } from 'naive-ui';
+import GenerateRedEnterStockOrderForm from './generate-red-enter-stock-order-form.vue';
 defineOptions({ name: 'EnterStockOrder' });
 useEventBus('enter-stock-order-change', () => {
   refresh();
@@ -469,15 +469,7 @@ onMounted(async () => {
         <n-tab v-for="item in state.enterStockOrderStatusDict" :tab="$t(`EnterStockOrderStatusEnum.${item.value}`)" :name="item.value" />
       </q-tabs>
     </template>
-    <q-table
-      :row-key="rowKey"
-      :data="data"
-      :columns="tableColumns"
-      :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueKeys"
-      :search-form-props="searchFormProps"
-      :summary="summaryColumns"
-    >
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.EnterStockOrder.System_EnterStockOrder_Add" @click="add">{{ $t('common.add') }}</q-button>
         <q-button
@@ -529,7 +521,7 @@ onMounted(async () => {
           来货条码入库
         </q-button> -->
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
-        <q-button v-if="props.productType === ProductTypeEnum.EndProduct" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()">导出明细</q-button>
+        <q-button v-if="props.productType != ProductTypeEnum.Accessory" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()">导出明细</q-button>
       </template>
     </q-table>
     <sku-info-view ref="skuInfoViewRef"></sku-info-view>

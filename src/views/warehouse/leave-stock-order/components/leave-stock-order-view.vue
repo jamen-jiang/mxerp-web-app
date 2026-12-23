@@ -1,21 +1,21 @@
 <script lang="tsx" setup>
-import { license } from '@/constants/license';
-import SkuInfoView from '@/views/common/sku-info-view.vue';
-import WarehouseApi from '@/api/warehouse';
-import { ActionEnum, BusinessOrderTypeEnum, LeaveStockOrderStatusEnum, QtyTypeEnum, ProductTypeEnum } from '@/enums';
 import LeaveStockOrderApi from '@/api/leave-stock-order';
-import { useDictionaryStore, useEnumStore } from '@/store/modules';
-import { useRouterPush } from '@/hooks/common/router';
-import { endOfDay, prevMonthDate, formatDateTime } from '@/utils/date';
-import SupplierApi from '@/api/supplier';
-import { $t } from '@/locales';
-import GenerateRedLeaveStockOrderForm from './generate-red-leave-stock-order-form.vue';
-import ExportSpuUsageDetailsForm from './export-spu-usage-details-form.vue';
 import SpuApi from '@/api/spu';
-import { exportXlsx } from '@/utils/xlsx';
-import { DataTableCreateSummary } from 'naive-ui';
-import { useEventBus } from '@/utils/event-bus';
+import SupplierApi from '@/api/supplier';
+import WarehouseApi from '@/api/warehouse';
 import { Columns } from '@/components/table/types/index.js';
+import { license } from '@/constants/license';
+import { ActionEnum, BusinessOrderTypeEnum, LeaveStockOrderStatusEnum, ProductTypeEnum, QtyTypeEnum } from '@/enums';
+import { useRouterPush } from '@/hooks/common/router';
+import { $t } from '@/locales';
+import { useDictionaryStore, useEnumStore } from '@/store/modules';
+import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
+import { useEventBus } from '@/utils/event-bus';
+import { exportXlsx } from '@/utils/xlsx';
+import SkuInfoView from '@/views/common/sku-info-view.vue';
+import { DataTableCreateSummary } from 'naive-ui';
+import ExportSpuUsageDetailsForm from './export-spu-usage-details-form.vue';
+import GenerateRedLeaveStockOrderForm from './generate-red-leave-stock-order-form.vue';
 defineOptions({ name: 'EndProductLeaveStockOrder' });
 useEventBus('leave-stock-order-change', () => {
   refresh();
@@ -509,15 +509,7 @@ onMounted(async () => {
         <n-tab v-for="item in state.leaveStockOrderStatusDict" :tab="$t(`LeaveStockOrderStatusEnum.${item.value}`)" :name="item.value" />
       </q-tabs>
     </template>
-    <q-table
-      :row-key="rowKey"
-      :data="data"
-      :columns="tableColumns"
-      :pagination="pagination"
-      v-model:checked-row-keys="form.uniqueKeys"
-      :search-form-props="searchFormProps"
-      :summary="summaryColumns"
-    >
+    <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="primary" icon="fluent-apps-add-in-24-regular" :licenses="license.LeaveStockOrder.System_LeaveStockOrder_Add" @click="add">
           {{ $t('common.add') }}
@@ -576,7 +568,7 @@ onMounted(async () => {
         </q-button>
         -->
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
-        <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()" v-if="props.productType == ProductTypeEnum.EndProduct">导出明细</q-button>
+        <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()" v-if="props.productType != ProductTypeEnum.Accessory">导出明细</q-button>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="showExportSpuUsageDetailsForm">导出产品用量明细</q-button>
         <!-- <q-button
           v-if="form.businessOrderType != BusinessOrderTypeEnum.RetailOrder && form.status == LeaveStockOrderStatusEnum.Pending"

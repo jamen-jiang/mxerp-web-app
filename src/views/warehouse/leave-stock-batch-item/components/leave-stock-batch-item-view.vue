@@ -7,8 +7,8 @@ import { $t } from '@/locales';
 import { useEnumStore } from '@/store/modules';
 import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import { exportXlsx } from '@/utils/xlsx';
-import ExportDetailForm from './export-detail-form.vue';
 import type { DataTableCreateSummary } from 'naive-ui';
+import ExportDetailForm from './export-detail-form.vue';
 
 defineOptions({ name: 'LeaveStockBatchItem' });
 const props = defineProps({
@@ -349,12 +349,29 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   ],
 });
 const summaryColumns: DataTableCreateSummary<Warehouse.LeaveStockBatchItemExpandedDto> = pageData => {
-  const sum = (getter: (row: Warehouse.LeaveStockBatchItemExpandedDto) => number | null | undefined) =>
-    pageData.reduce((prevValue, row) => prevValue + (getter(row) ?? 0), 0);
+  const sum = (getter: (row: Warehouse.LeaveStockBatchItemExpandedDto) => number | null | undefined) => pageData.reduce((prevValue, row) => prevValue + (getter(row) ?? 0), 0);
   return {
-    qty: { value: h('span', { style: { color: 'red' } }, sum(row => row.qty)) },
-    leaveStockQty: { value: h('span', { style: { color: 'red' } }, sum(row => row.leaveStockQty)) },
-    billingQty: { value: h('span', { style: { color: 'red' } }, sum(row => row.billingQty)) },
+    qty: {
+      value: h(
+        'span',
+        { style: { color: 'red' } },
+        sum(row => row.qty)
+      ),
+    },
+    leaveStockQty: {
+      value: h(
+        'span',
+        { style: { color: 'red' } },
+        sum(row => row.leaveStockQty)
+      ),
+    },
+    billingQty: {
+      value: h(
+        'span',
+        { style: { color: 'red' } },
+        sum(row => row.billingQty)
+      ),
+    },
   };
 };
 const init = async () => {
@@ -374,7 +391,7 @@ const getSelectedUniqueKeys = () => {
       rows
         .filter(row => selectedKeys.has(row.uniqueKey ?? ''))
         .map(row => row.uniqueKey ?? '')
-        .filter(Boolean),
+        .filter(Boolean)
     ),
   ];
   if (!uniqueKeys.length) {
@@ -409,7 +426,7 @@ onMounted(async () => {
     <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
-        <q-button v-if="props.productType == ProductTypeEnum.EndProduct" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()">导出明细</q-button>
+        <q-button v-if="props.productType != ProductTypeEnum.Accessory" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()">导出明细</q-button>
         <q-button v-if="props.productType == ProductTypeEnum.EndProduct" type="export" icon="fluent-expand-up-right-28-regular" @click="exportPackingList()">导出装箱明细</q-button>
       </template>
     </q-table>

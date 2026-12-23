@@ -1,15 +1,15 @@
 <script lang="tsx" setup>
 import CustomerGroupApi from '@/api/customer-group';
 import PurchaseBatchItemApi from '@/api/purchase-batch-item';
-import { ActionEnum, PurchaseBatchStatusEnum, ProductTypeEnum } from '@/enums';
+import { ActionEnum, ProductTypeEnum, PurchaseBatchStatusEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useEnumStore } from '@/store/modules';
 import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import { exportXlsx } from '@/utils/xlsx';
+import type { DataTableCreateSummary } from 'naive-ui';
 import ExportDetailForm from './export-detail-form.vue';
 import ExportDetailSummaryForm from './export-detail-summary-form.vue';
-import type { DataTableCreateSummary } from 'naive-ui';
 
 defineOptions({ name: 'PurchaseBatchItem' });
 const props = defineProps({
@@ -422,8 +422,8 @@ onMounted(async () => {
     <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps" :summary="summaryColumns">
       <template #buttons>
         <q-button type="export" icon="fluent-expand-up-right-28-regular" @click="exportExcel">{{ $t('common.export') }}</q-button>
-        <q-button v-if="props.productType == ProductTypeEnum.EndProduct" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()">导出明细</q-button>
-        <q-button v-if="props.productType == ProductTypeEnum.EndProduct" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailSummaryExcel()">导出明细汇总</q-button>
+        <q-button v-if="props.productType != ProductTypeEnum.Accessory" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailExcel()">导出明细</q-button>
+        <q-button v-if="props.productType != ProductTypeEnum.Accessory" type="export" icon="fluent-expand-up-right-28-regular" @click="exportDetailSummaryExcel()">导出明细汇总</q-button>
       </template>
     </q-table>
     <ExportDetailForm ref="exportDetailFormRef"></ExportDetailForm>
