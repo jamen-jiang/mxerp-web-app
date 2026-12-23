@@ -205,6 +205,7 @@ const getColumns = () => {
         tooltip: true,
       },
       render: row => row.customerGroupCode,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
     },
     {
       key: 'customerGroupName',
@@ -215,6 +216,7 @@ const getColumns = () => {
         tooltip: true,
       },
       render: row => row.customerGroupName,
+      vif: () => props.productType != ProductTypeEnum.Accessory,
     },
     {
       key: 'purchaseBatchNumber',
