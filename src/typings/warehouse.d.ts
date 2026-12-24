@@ -396,38 +396,6 @@ declare namespace Warehouse {
     employeeId?: number | null;
     employeeName?: string | null;
   }
-  interface LeaveStockBatchBillRequest extends Base.PagedResultRequestDto {
-    productType: string | null;
-    number: string | null;
-    relationType: string | null;
-    relationId: number | null;
-    relationNumber: string | null;
-    relationCustomerOrderNumber: string | null;
-    relationCustomerPONumber: string | null;
-    storeId: number | null;
-    customerGroupId: number | null;
-    salesSpuCode: string | null;
-    customerSpuCode: string | null;
-    spuId: number | null;
-    creator: string | null;
-    creationTimeStart: Date | null;
-    creationTimeEnd: Date | null;
-    finishedTimeStart: Date | null;
-    finishedTimeEnd: Date | null;
-    notInKeys: Array<string>;
-  }
-  interface LeaveStockBatchBillDto extends Base.AuditedEntityDto, Base.Relation, Base.Store, Base.CustomerGroup, Base.Company, Base.SalesSpu, Base.CustomerSpu, Base.Spu {
-    key?: string | null;
-    productType?: string | null;
-    number?: string | null;
-    departmentId?: number | null;
-    departmentCode?: string | null;
-    departmentName?: string | null;
-    warehouseId?: number | null;
-    warehouseCode?: string | null;
-    warehouseName?: string | null;
-    qty?: number | null;
-  }
   interface AddLeaveStockBatchTrackingRequest {
     leaveStockBatchNumber?: string | null;
     workStepId?: number | null;

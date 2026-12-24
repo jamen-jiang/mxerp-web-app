@@ -82,15 +82,4 @@ export default class LeaveStockBatchApi {
     const data = { ids };
     return Ky.blob(url, data, { showLoading: true });
   };
-  //出库单视图
-  static getBills = (data: Warehouse.LeaveStockBatchBillRequest) => {
-    let url = '/LeaveStockBatch/GetBills';
-    return Ky.post<Base.PagedResultDto<Warehouse.LeaveStockBatchBillDto>>(url, data, { showLoading: true });
-  };
-  //出库单视图
-  static getBillsByNumber = (number: string) => {
-    let url = '/LeaveStockBatch/GetBillsByNumber';
-    const params = { number };
-    return Ky.get<Array<Warehouse.LeaveStockBatchBillDto>>(url, { params, showLoading: true });
-  };
 }
