@@ -77,7 +77,7 @@ const leaveStockPlanTable = reactive(
       //   render: row => {
       //     let content: Array<string> = [];
       //     attributeStore.attributes
-      //       .filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == ProductTypeEnum.Accessory)
+      //       .filter(x => x.entityType == EntityTypeEnum.Spu)
       //       .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
       //       .forEach(item => {
       //         let value = row.spuAttributes ? (row.spuAttributes[item.code!] ?? '') : '';
@@ -171,7 +171,7 @@ const purchasePlanTable = reactive(
       //   render: row => {
       //     let content: Array<string> = [];
       //     attributeStore.attributes
-      //       .filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == ProductTypeEnum.Accessory)
+      //       .filter(x => x.entityType == EntityTypeEnum.Spu)
       //       .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
       //       .forEach(item => {
       //         let value = row.spuAttributes ? (row.spuAttributes[item.code!] ?? '') : '';

@@ -6,6 +6,7 @@ export enum SetupStoreId {
   Tab = 'tab-store',
   dictionary = 'dictionary-store',
   attribute = 'attribute-store',
+  specAttribute = 'spec-attribute-store',
   i18n = 'i18n-store',
   socket = 'socket-store',
   SignalR = 'signalr-store',
@@ -18,12 +19,11 @@ export enum OrganizationTypeEnum {
   Company = 'Company',
   Department = 'Department',
 }
-export enum AttributeScopeEnum {
+export enum EntityTypeEnum {
   Spu = 'Spu',
   Sku = 'Sku',
   SalesSpu = 'SalesSpu',
   SalesSku = 'SalesSku',
-  Common = 'Common',
 }
 /// <summary>
 /// 输入类型

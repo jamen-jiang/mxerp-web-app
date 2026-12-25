@@ -6,7 +6,7 @@ import SalesSpuApi from '@/api/sales-spu';
 import WorkStepApi from '@/api/work-step';
 import { Columns } from '@/components/table/types';
 import { license } from '@/constants/license';
-import { ActionEnum, AttachmentOwnerTypeEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { ActionEnum, AttachmentOwnerTypeEnum, EntityTypeEnum, ProductTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import { useAttributeStore, useAuthStore, useTabStore } from '@/store/modules';
 import { emitter } from '@/utils/event-bus';
@@ -459,7 +459,7 @@ onMounted(async () => {
     </n-form>
     <q-attribute-form
       ref="attributeFormRef"
-      :attributes="state.attributes.filter(x => x.scope == AttributeScopeEnum.SalesSpu && x.productType == state.form.productType)"
+      :attributes="state.attributes.filter(x => x.entityType == EntityTypeEnum.SalesSpu && x.productType == state.form.productType)"
       v-model:value="state.form.attributes"
       :disabled="state.action == ActionEnum.DETAIL"
     ></q-attribute-form>

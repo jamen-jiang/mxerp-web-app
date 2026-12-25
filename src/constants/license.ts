@@ -500,6 +500,13 @@ export const license = {
     System_Attribute_Modify: 'System_Attribute_Modify',
     System_Attribute_Remove: 'System_Attribute_Remove',
   },
+  // 规格属性许可证
+  SpecAttribute: {
+    System_SpecAttribute_View: 'System_SpecAttribute_View',
+    System_SpecAttribute_Add: 'System_SpecAttribute_Add',
+    System_SpecAttribute_Modify: 'System_SpecAttribute_Modify',
+    System_SpecAttribute_Remove: 'System_SpecAttribute_Remove',
+  },
   // 产品许可证
   Spu: {
     System_Spu_View: 'System_Spu_View',

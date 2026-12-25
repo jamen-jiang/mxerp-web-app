@@ -1,5 +1,6 @@
 export * from './app';
 export * from './attribute';
+export * from './spec-attribute';
 export * from './auth';
 export * from './dictionary';
 export * from './enum';

@@ -1,9 +1,9 @@
-﻿<script lang="tsx" setup>
-import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+<script lang="tsx" setup>
+import { ActionEnum, EntityTypeEnum } from '@/enums';
 import { license } from '@/constants/license';
 import { useRoute } from 'vue-router';
 import { FormInst, FormRules } from 'naive-ui';
-import { useAttributeStore, useTabStore } from '@/store/modules';
+import { useAttributeStore, useSpecAttributeStore, useTabStore } from '@/store/modules';
 import SpuApi from '@/api/spu';
 import { $t } from '@/locales';
 import CurrencyApi from '@/api/currency';
@@ -15,6 +15,7 @@ import { emitter } from '@/utils/event-bus';
 import { emptySpecAttributes, normalizeSpecAttributes } from '@/utils/spec-attributes';
 defineOptions({ name: 'SkuDetail' });
 const attributeStore = useAttributeStore();
+const specAttributeStore = useSpecAttributeStore();
 const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
@@ -39,14 +40,8 @@ const spuProps = useSelect<BasicData.SpuDto, BasicData.GetBasicSpusRequest>({
 });
 const ruleFormRef = ref<FormInst>();
 const otherAttributeFormRef = ref();
-const isEndProduct = computed(() => state.form.productType === ProductTypeEnum.EndProduct);
-const isSemiProduct = computed(() => state.form.productType === ProductTypeEnum.SemiProduct);
-const specAttributes = computed(() => {
-  if (!state.form.specAttributes) {
-    state.form.specAttributes = emptySpecAttributes();
-  }
-  return state.form.specAttributes;
-});
+const specAttributeFormRef = ref();
+const specAttributeDefinitions = computed(() => specAttributeStore.specAttributes.filter(x => x.productType === state.form.productType));
 const rules = reactive<FormRules>({
   spuId: [{ type: 'number', required: true, message: '请选择产品', trigger: 'change' }],
   //brandId: [{ type: 'number', required: true, message: '请选择品牌', trigger: 'change' }],
@@ -66,6 +61,9 @@ const rules = reactive<FormRules>({
 });
 /** 加载基础数据,字典等 */
 const init = async () => {
+  if (!specAttributeStore.isInitSpecAttributes) {
+    await specAttributeStore.init();
+  }
   await CurrencyApi.getBasicCurrencies().then(res => {
     state.currencies = res.data;
   });
@@ -97,6 +95,7 @@ const save = async () => {
   if (!ruleFormRef.value) return;
   await ruleFormRef.value.validate(async error => {
     if (!error) {
+      await specAttributeFormRef.value.validate();
       await otherAttributeFormRef.value.validate();
       state.form.specAttributes = normalizeSpecAttributes(state.form.specAttributes);
       if (!state.form.id) {
@@ -176,13 +175,7 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="单位" path="unitId">
-            <q-select
-              v-model:value="state.form.unitId"
-              :options="state.units"
-              value-field="id"
-              label-field="code"
-              :render-label="(option: BasicData.UnitDto) => `${option.code}(${option.name})`"
-            />
+            <q-select v-model:value="state.form.unitId" :options="state.units" value-field="id" label-field="code" :render-label="(option: BasicData.UnitDto) => `${option.code}(${option.name})`" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -201,51 +194,18 @@ onMounted(async () => {
             <n-input-number v-model:value="state.form.moq" :min="0" />
           </n-form-item>
         </n-gi>
-        <n-gi :span="6" v-if="isEndProduct">
-          <n-form-item label="SPH">
-            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.sph" />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="6" v-if="isEndProduct">
-          <n-form-item label="CYL">
-            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.cyl" />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="6" v-if="isSemiProduct">
-          <n-form-item label="眼别">
-            <n-select
-              :disabled="!!state.form.id"
-              v-model:value="specAttributes.eyeType"
-              :options="[
-                { label: 'R', value: 'R' },
-                { label: 'L', value: 'L' },
-                { label: 'RL', value: 'RL' },
-              ]"
-              clearable
-            />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="6" v-if="isSemiProduct">
-          <n-form-item label="直径">
-            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.diameter" />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="6" v-if="isSemiProduct">
-          <n-form-item label="基弧">
-            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.base" />
-          </n-form-item>
-        </n-gi>
-        <n-gi :span="6" v-if="isSemiProduct">
-          <n-form-item label="加光">
-            <n-input-number :disabled="!!state.form.id" v-model:value="specAttributes.add" />
-          </n-form-item>
-        </n-gi>
       </n-grid>
     </n-form>
+    <q-spec-attribute-form
+      ref="specAttributeFormRef"
+      :attributes="specAttributeDefinitions"
+      v-model:value="state.form.specAttributes"
+      :disabled="state.action === ActionEnum.DETAIL"
+    ></q-spec-attribute-form>
     <q-attribute-form
       ref="otherAttributeFormRef"
-      :attributes="state.attributes.filter(x => x.scope == AttributeScopeEnum.Sku && !x.isKey && x.productType == state.form.productType)"
-      v-model:value="state.form.otherAttributes"
+      :attributes="state.attributes.filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == state.form.productType)"
+      v-model:value="state.form.attributes"
       :disabled="state.action == ActionEnum.DETAIL"
     ></q-attribute-form>
   </q-view>

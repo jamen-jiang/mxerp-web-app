@@ -2,15 +2,16 @@
 import { license } from '@/constants/license';
 import SkuApi from '@/api/sku';
 import { useRouterPush } from '@/hooks/common/router';
-import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { ActionEnum, EntityTypeEnum, ProductTypeEnum } from '@/enums';
 import { $t } from '@/locales';
-import { useAttributeStore } from '@/store/modules';
+import { useAttributeStore, useSpecAttributeStore } from '@/store/modules';
 import SupplierApi from '@/api/supplier';
 import { Columns } from '@/components/table/types';
 import { exportXlsx } from '@/utils/xlsx';
 import SpuApi from '@/api/spu';
 import { useEventBus } from '@/utils/event-bus';
 import { formatDateTime } from '@/utils/date';
+import { getSpecAttributeValue } from '@/utils/spec-attributes';
 defineOptions({ name: 'Sku' });
 useEventBus('sku-change', () => refresh());
 const props = defineProps({
@@ -21,6 +22,7 @@ const props = defineProps({
 });
 const { routerPush } = useRouterPush();
 const attributeStore = useAttributeStore();
+const specAttributeStore = useSpecAttributeStore();
 const initData = () => {
   let data = {
     suppliers: [] as Array<BasicData.SupplierDto>,
@@ -198,8 +200,23 @@ const getColumns = () => {
       },
     }
   );
+  specAttributeStore.specAttributes
+    .filter(x => x.productType == props.productType)
+    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
+    .forEach(item => {
+      columns.push({
+        key: item.code!,
+        title: item.name!,
+        width: 150,
+        align: 'center',
+        ellipsis: {
+          tooltip: true,
+        },
+        render: row => getSpecAttributeValue(row.specAttributes, item.code),
+      });
+    });
   attributeStore.attributes
-    .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == props.productType)
+    .filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == props.productType)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
       columns.push({
@@ -297,12 +314,22 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      type: 'Attribute',
+      type: 'SpecAttribute',
       field: 'specAttributes',
+      label: '规格属性',
+      componentProps() {
+        return {
+          attributes: specAttributeStore.specAttributes.filter(x => x.productType == props.productType),
+        };
+      },
+    },
+    {
+      type: 'Attribute',
+      field: 'attributes',
       label: '属性',
       componentProps() {
         return {
-          attributes: attributeStore.attributes.filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == props.productType),
+          attributes: attributeStore.attributes.filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == props.productType),
         };
       },
     },

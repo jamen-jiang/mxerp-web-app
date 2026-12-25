@@ -2,6 +2,7 @@
 import { call } from 'naive-ui/es/_utils';
 import SearchFromItem from './components/search-form-item.vue';
 import AttributeSearchFormItem from './components/attribute-search-form-item.vue'; // 补充导入（原代码缺失，但模板使用了，故加上）
+import SpecAttributeSearchFormItem from './components/spec-attribute-search-form-item.vue';
 import { FormSchema, Recordable, searchFormProps } from './types';
 import { $t } from '@/locales';
 
@@ -17,34 +18,38 @@ const getAttributes = (schema: FormSchema): BasicData.AttributeDto[] => {
   return attributes.filter(attr => attr.isFilter);
 };
 
+const getSpecAttributes = (schema: FormSchema): BasicData.SpecAttributeDto[] => {
+  const componentProps = typeof schema.componentProps === 'function' ? schema.componentProps() : (schema.componentProps ?? {});
+  return (componentProps.attributes as BasicData.SpecAttributeDto[]) || [];
+};
+
 // 动态 schemas（支持 vif）
 const schemas = computed(() => {
   return props.schemas.filter(x => (x.vif ? x.vif(props.form) : true));
 });
 
-// 计算属性字段总数（用于折叠，原逻辑：长度-1）
-const attributeLength = computed(() => {
-  let length = 0;
-  schemas.value.forEach(schema => {
+// 实际渲染的表单项总数（空属性组不占位置，用于判断是否显示展开/收起）
+const fieldCount = computed(() => {
+  return schemas.value.reduce((total, schema) => {
     if (schema.type === 'Attribute') {
-      const attributes = getAttributes(schema);
-      attributes?.forEach(() => {
-        length += 1;
-      });
+      return total + getAttributes(schema).length;
     }
-  });
-  return length === 0 ? 0 : length - 1;
+    if (schema.type === 'SpecAttribute') {
+      return total + getSpecAttributes(schema).length;
+    }
+    return total + 1;
+  }, 0);
 });
 
-// 获取原始 schemas 中前 currentIndex 个表单项占用的总格子数（注意：currentIndex 是过滤后的索引，但内部使用原始 props.schemas，这是原 bug，保留）
+// 获取当前 schema 之前实际渲染的表单项数
 const getIndex = (currentIndex: number) => {
   let index = 0;
   for (let i = 0; i < currentIndex; i++) {
-    const attributes = getAttributes(schemas.value[i]); // 注意：这里用的是 props.schemas 而非 schemas.value
-    if (attributes.length > 0) {
-      attributes.forEach(() => {
-        index += 1;
-      });
+    const schema = schemas.value[i];
+    if (schema.type === 'Attribute') {
+      index += getAttributes(schema).length;
+    } else if (schema.type === 'SpecAttribute') {
+      index += getSpecAttributes(schema).length;
     } else {
       index += 1;
     }
@@ -58,17 +63,16 @@ const form = computed({
     let newForm = props.form;
     // 原代码在 getter 中创建新的 reactive 对象并赋值给 newForm[schema.field]
     // 注意：每次访问 form 都会重新执行此逻辑，可能覆盖之前的值，但这是原行为，保留
-    const formData = reactive<Record<string, any>>({});
     schemas.value.forEach(schema => {
-      if (schema.type === 'Attribute') {
-        const attributes = getAttributes(schema);
-        const initial: Record<string, any> = {};
+      if (schema.type === 'Attribute' || schema.type === 'SpecAttribute') {
+        const attributes = schema.type === 'Attribute' ? getAttributes(schema) : getSpecAttributes(schema);
+        const current = (newForm[schema.field as string] as Record<string, any> | null | undefined) ?? {};
+        const initial: Record<string, any> = { ...current };
         attributes?.forEach(attr => {
-          const defaultValue = newForm[schema.field as string] ? newForm[schema.field as string][attr.code!] : null;
+          const defaultValue = current[attr.code!] !== undefined ? current[attr.code!] : null;
           initial[attr.code!] = defaultValue;
         });
-        Object.assign(formData, initial);
-        newForm[schema.field as string] = formData;
+        newForm[schema.field as string] = reactive(initial);
       }
     });
     return newForm;
@@ -121,14 +125,25 @@ const updateFormItem = (field: any, value: any) => {
     <n-grid :x-gap="10" :y-gap="10" :cols="4">
       <template v-for="(schema, index) in schemas" :key="index">
         <!-- Attribute 类型：循环每个属性 -->
-        <n-gi
-          v-if="schema.type === 'Attribute'"
-          v-for="(attribute, attributeIndex) in getAttributes(schema).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))"
-          :key="`${index}-${attribute.code}`"
-          :class="conditionFold && index + attributeIndex >= initShowLength ? 'hidden' : ''"
-        >
-          <attribute-search-form-item :schema="schema" :record="form" :attribute="attribute" @update:form-item="updateFormItem" />
-        </n-gi>
+        <template v-if="schema.type === 'Attribute'">
+          <n-gi
+            v-for="(attribute, attributeIndex) in getAttributes(schema).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))"
+            :key="`${index}-${attribute.code}`"
+            :class="conditionFold && getIndex(index) + attributeIndex >= initShowLength ? 'hidden' : ''"
+          >
+            <attribute-search-form-item :schema="schema" :record="form" :attribute="attribute" @update:form-item="updateFormItem" />
+          </n-gi>
+        </template>
+        <!-- SpecAttribute 类型：循环每个规格属性 -->
+        <template v-else-if="schema.type === 'SpecAttribute'">
+          <n-gi
+            v-for="(attribute, attributeIndex) in getSpecAttributes(schema).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))"
+            :key="`${index}-spec-${attribute.code}`"
+            :class="conditionFold && getIndex(index) + attributeIndex >= initShowLength ? 'hidden' : ''"
+          >
+            <spec-attribute-search-form-item :schema="schema" :record="form" :attribute="attribute" @update:form-item="updateFormItem" />
+          </n-gi>
+        </template>
         <!-- 普通字段 -->
         <n-gi v-else :class="conditionFold && getIndex(index) >= initShowLength ? 'hidden' : ''">
           <search-from-item :schema="schema" :record="form" @update:form-item="updateFormItem" />
@@ -144,7 +159,7 @@ const updateFormItem = (field: any, value: any) => {
             {{ $t('common.reset') }}
           </q-button>
           <q-button
-            v-if="schemas.length + attributeLength > props.initShowLength"
+            v-if="fieldCount > props.initShowLength"
             :icon="conditionFold ? 'fluent:chevron-down-48-regular' : 'fluent:chevron-up-48-regular'"
             type="primary"
             text

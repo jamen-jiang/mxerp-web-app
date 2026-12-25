@@ -293,12 +293,11 @@ declare module '@i18n/types' {
       Approve: string;
       PurchaseCheck: string;
     };
-    AttributeScopeEnum: {
+    EntityTypeEnum: {
       Spu: string;
       Sku: string;
       SalesSpu: string;
       SalesSku: string;
-      Common: string;
     };
     InputTypeEnum: {
       Text: string;

@@ -51,6 +51,7 @@ declare namespace Warehouse {
     supplierId: number | null;
     warehouseId: number | null;
     specAttributes: BasicData.SpecAttributesDto | null;
+    attributes?: Record<string, string | null> | null;
     isGreaterThanZero: boolean | null;
     isFreezeQtyGreaterThanZero: boolean | null;
   }
@@ -219,6 +220,7 @@ declare namespace Warehouse {
     supplierId: number | null;
     warehouseId: string | null;
     specAttributes: BasicData.SpecAttributesDto | null;
+    attributes?: Record<string, string | null> | null;
     creator: string | null;
     finishedTimeStart: Date | null;
     finishedTimeEnd: Date | null;

@@ -19,7 +19,7 @@ const { routerPush } = useRouterPush();
 const enumStore = useEnumStore();
 const initData = () => {
   let data = {
-    attributeScopeDict: enumStore.getItems('AttributeScopeEnum'),
+    attributeScopeDict: enumStore.getItems('EntityTypeEnum'),
     dataTypeDict: enumStore.getItems('DataTypeEnum'),
     inputTypeDict: enumStore.getItems('InputTypeEnum'),
   };
@@ -59,8 +59,8 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      key: 'scope',
-      title: '范围',
+      key: 'entityType',
+      title: '实体类型',
       width: 100,
       align: 'center',
       ellipsis: {
@@ -68,7 +68,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
       fixed: 'left',
       render: row => {
-        return $t(`AttributeScopeEnum.${row.scope}`);
+        return $t(`EntityTypeEnum.${row.entityType}`);
       },
     },
     {
@@ -113,18 +113,6 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
       render: row => {
         return $t(`DataTypeEnum.${row.dataType}`);
-      },
-    },
-    {
-      key: 'isKey',
-      title: '是否关键属性',
-      width: 100,
-      align: 'center',
-      ellipsis: {
-        tooltip: true,
-      },
-      render: row => {
-        return <QSwitch value={row.isKey} disabled />;
       },
     },
     {
@@ -196,7 +184,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
   form: {
     uniqueKeys: [],
     productType: props.productType,
-    scope: '',
+    entityType: '',
     code: null,
     name: null,
   },
@@ -322,7 +310,7 @@ const remove = (id?: number) => {
 /** 加载基础数据,字典等 */
 const init = async () => {};
 const add = () => {
-  routerPush({ name: 'basic-data_attribute-detail', query: { title: '添加属性', productType: form.value.productType, action: ActionEnum.ADD } });
+  routerPush({ name: 'basic-data_attribute-detail', query: { title: '添加属性', productType: form.value.productType, entityType: form.value.entityType, action: ActionEnum.ADD } });
 };
 const edit = (id?: number) => {
   action(id, (ids: Array<number>) => {
@@ -356,8 +344,8 @@ onMounted(async () => {
 <template>
   <q-view>
     <template #tabs>
-      <q-tabs v-model:value="form.scope" hasDefault @update:value="refresh">
-        <n-tab v-for="item in state.attributeScopeDict" :tab="$t(`AttributeScopeEnum.${item.value}`)" :name="item.value" />
+      <q-tabs v-model:value="form.entityType" hasDefault @update:value="refresh">
+        <n-tab v-for="item in state.attributeScopeDict" :tab="$t(`EntityTypeEnum.${item.value}`)" :name="item.value" />
       </q-tabs>
     </template>
     <q-table :row-key="rowKey" :data="data" :columns="tableColumns" :pagination="pagination" v-model:checked-row-keys="form.uniqueKeys" :search-form-props="searchFormProps">

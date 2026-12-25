@@ -2,7 +2,7 @@
 import { license } from '@/constants/license';
 import SpuApi from '@/api/spu';
 import { useRouterPush } from '@/hooks/common/router';
-import { ActionEnum, AttributeScopeEnum } from '@/enums';
+import { ActionEnum, EntityTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import { useAttributeStore } from '@/store/modules';
 import SupplierApi from '@/api/supplier';
@@ -214,7 +214,7 @@ const getColumns = () => {
     }
   );
   attributeStore.attributes
-    .filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == props.productType)
+    .filter(x => x.entityType == EntityTypeEnum.Spu && x.productType == props.productType)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
       columns.push({
@@ -307,7 +307,7 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       label: '属性',
       componentProps() {
         return {
-          attributes: attributeStore.attributes.filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == props.productType),
+          attributes: attributeStore.attributes.filter(x => x.entityType == EntityTypeEnum.Spu && x.productType == props.productType),
         };
       },
     },

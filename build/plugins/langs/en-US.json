@@ -292,12 +292,11 @@
     "Approve": "Approve",
     "PurchaseCheck": "PurchaseCheck"
   },
-  "AttributeScopeEnum": {
+  "EntityTypeEnum": {
     "Spu": "Spu",
     "Sku": "Sku",
     "SalesSpu": "SalesSpu",
-    "SalesSku": "SalesSku",
-    "Common": "Common"
+    "SalesSku": "SalesSku"
   },
   "InputTypeEnum": {
     "Text": "Text",

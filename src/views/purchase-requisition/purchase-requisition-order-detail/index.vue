@@ -3,7 +3,7 @@ import CompanyApi from '@/api/company';
 import DepartmentApi from '@/api/department';
 import PurchaseRequisitionOrderApi from '@/api/purchase-requisition-order';
 import { license } from '@/constants/license';
-import { ActionEnum, AttributeScopeEnum, ProductTypeEnum, PurchaseRequisitionOrderStatusEnum } from '@/enums';
+import { ActionEnum, EntityTypeEnum, ProductTypeEnum, PurchaseRequisitionOrderStatusEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useAttributeStore, useAuthStore, useTabStore } from '@/store/modules';
@@ -150,7 +150,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
       render: row => {
         let content: Array<string> = [];
         attributeStore.attributes
-          .filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == ProductTypeEnum.Accessory)
+          .filter(x => x.entityType == EntityTypeEnum.Spu && x.productType == ProductTypeEnum.Accessory)
           .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
           .forEach(item => {
             let value = row.spuAttributes ? (row.spuAttributes[item.code!] ?? '') : '';

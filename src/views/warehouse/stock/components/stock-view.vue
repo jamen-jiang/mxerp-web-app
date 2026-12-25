@@ -3,8 +3,8 @@ import { getSpecAttributeValue } from '@/utils/spec-attributes';
 import StockApi from '@/api/stock';
 import SupplierApi from '@/api/supplier';
 import WarehouseApi from '@/api/warehouse';
-import { useAttributeStore, useEnumStore } from '@/store/modules';
-import { AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { useAttributeStore, useEnumStore, useSpecAttributeStore } from '@/store/modules';
+import { EntityTypeEnum, ProductTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import SpuApi from '@/api/spu';
 import { exportXlsx } from '@/utils/xlsx';
@@ -18,6 +18,7 @@ const props = defineProps({
 });
 const enumStore = useEnumStore();
 const attributeStore = useAttributeStore();
+const specAttributeStore = useSpecAttributeStore();
 const initData = () => {
   let data = {
     warehouses: [] as Array<BasicData.WarehouseDto>,
@@ -72,8 +73,23 @@ const getColumns = () => {
       render: row => row.spuName,
     }
   );
+  specAttributeStore.specAttributes
+    .filter(x => x.productType == props.productType)
+    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
+    .forEach(item => {
+      columns.push({
+        key: item.code!,
+        title: item.name!,
+        width: 100,
+        align: 'center',
+        ellipsis: {
+          tooltip: true,
+        },
+        render: row => getSpecAttributeValue(row.specAttributes, item.code),
+      });
+    });
   attributeStore.attributes
-    .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == props.productType)
+    .filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == props.productType)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
       columns.push({
@@ -236,12 +252,22 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form }
       },
     },
     {
-      type: 'Attribute',
+      type: 'SpecAttribute',
       field: 'specAttributes',
+      label: '规格属性',
+      componentProps() {
+        return {
+          attributes: specAttributeStore.specAttributes.filter(x => x.productType == props.productType),
+        };
+      },
+    },
+    {
+      type: 'Attribute',
+      field: 'attributes',
       label: '属性',
       componentProps() {
         return {
-          attributes: attributeStore.attributes.filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == props.productType),
+          attributes: attributeStore.attributes.filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == props.productType),
         };
       },
     },

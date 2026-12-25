@@ -2,7 +2,7 @@
 import { getSpecAttributeValue } from '@/utils/spec-attributes';
 import { FormInst, FormRules } from 'naive-ui';
 import WarehouseApi from '@/api/warehouse';
-import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { ActionEnum, EntityTypeEnum, ProductTypeEnum } from '@/enums';
 import SkuView from '@/views/common/sku-view.vue';
 import { useAttributeStore } from '@/store/modules';
 defineOptions({ name: 'DetailForm' });
@@ -52,7 +52,7 @@ const closeDialog = () => {
 const spuAttributes = computed(() => {
   let content: Array<string> = [];
   attributeStore.attributes
-    .filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == state.productType)
+    .filter(x => x.entityType == EntityTypeEnum.Spu && x.productType == state.productType)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
       let value = state.form.spuAttributes ? (state.form.spuAttributes[item.code!] ?? '') : '';
@@ -66,7 +66,7 @@ const spuAttributes = computed(() => {
 const specAttributes = computed(() => {
   let content: Array<string> = [];
   attributeStore.attributes
-    .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == state.productType)
+    .filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == state.productType)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
       let value = state.form.specAttributes ? (getSpecAttributeValue(state.form.specAttributes, item.code) ?? '') : '';

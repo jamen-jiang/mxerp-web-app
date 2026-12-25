@@ -249,6 +249,8 @@
     "basic-data": "基础资料",
     "basic-data_attribute": "属性资料",
     "basic-data_attribute-detail": "属性详情",
+    "basic-data_spec-attribute": "规格属性资料",
+    "basic-data_spec-attribute-detail": "规格属性详情",
     "basic-data_spu": "产品资料",
     "basic-data_spu-detail": "产品详情",
     "basic-data_sku": "Sku资料",

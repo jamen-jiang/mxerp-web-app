@@ -1,5 +1,5 @@
 <script lang="tsx" setup>
-import { ActionEnum, AttachmentOwnerTypeEnum, AttributeScopeEnum } from '@/enums';
+import { ActionEnum, AttachmentOwnerTypeEnum, EntityTypeEnum } from '@/enums';
 import { license } from '@/constants/license';
 import { useRoute } from 'vue-router';
 import { FormInst, FormRules, UploadFileInfo } from 'naive-ui';
@@ -208,13 +208,7 @@ onMounted(async () => {
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="单位" path="unitId">
-            <q-select
-              v-model:value="state.form.unitId"
-              :options="state.units"
-              value-field="id"
-              label-field="code"
-              :render-label="(option: BasicData.UnitDto) => `${option.code}(${option.name})`"
-            />
+            <q-select v-model:value="state.form.unitId" :options="state.units" value-field="id" label-field="code" :render-label="(option: BasicData.UnitDto) => `${option.code}(${option.name})`" />
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
@@ -254,7 +248,7 @@ onMounted(async () => {
     </n-form>
     <q-attribute-form
       ref="attributeFormRef"
-      :attributes="state.attributes.filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == state.form.productType)"
+      :attributes="state.attributes.filter(x => x.entityType == EntityTypeEnum.Spu && x.productType == state.form.productType)"
       v-model:value="state.form.attributes"
       :disabled="state.action == ActionEnum.DETAIL"
     ></q-attribute-form>

@@ -249,6 +249,8 @@
     "basic-data": "BasicData",
     "basic-data_attribute": "Attribute",
     "basic-data_attribute-detail": "AttributeDetail",
+    "basic-data_spec-attribute": "SpecAttribute",
+    "basic-data_spec-attribute-detail": "SpecAttributeDetail",
     "basic-data_spu": "Spu",
     "basic-data_spu-detail": "SpuDetail",
     "basic-data_sku": "Sku",

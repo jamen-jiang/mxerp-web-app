@@ -11,6 +11,8 @@ export interface EventMap {
   'sku-change': void;
   //属性变更
   'attribute-change': void;
+  //规格属性变更
+  'spec-attribute-change': void;
   //产品品牌变更
   'spu-brand-change': void;
   //单位变更

@@ -3,7 +3,7 @@ import { getSpecAttributeValue } from '@/utils/spec-attributes';
 import { useRoute } from 'vue-router';
 import type { DataTableCreateSummary } from 'naive-ui';
 import LeaveStockBatchApi from '@/api/leave-stock-batch';
-import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { ActionEnum, EntityTypeEnum, ProductTypeEnum } from '@/enums';
 import { useDictionaryStore, useTabStore, useEnumStore, useAttributeStore } from '@/store/modules';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
@@ -117,7 +117,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
       render: row => {
         let content: Array<string> = [];
         attributeStore.attributes
-          .filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == state.form.productType)
+          .filter(x => x.entityType == EntityTypeEnum.Spu && x.productType == state.form.productType)
           .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
           .forEach(item => {
             let value = row.spuAttributes ? (row.spuAttributes[item.code!] ?? '') : '';
@@ -140,7 +140,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
       render: row => {
         let content: Array<string> = [];
         attributeStore.attributes
-          .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == state.form.productType)
+          .filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == state.form.productType)
           .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
           .forEach(item => {
             let value = row.specAttributes ? (getSpecAttributeValue(row.specAttributes, item.code) ?? '') : '';

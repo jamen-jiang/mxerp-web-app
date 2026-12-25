@@ -16,8 +16,8 @@ const route = useRoute();
 const tabStore = useTabStore();
 const initData = () => {
   let data = {
-    form: { productType: route.query.productType } as BasicData.AttributeDto,
-    attributeScopeDict: enumStore.getItems('AttributeScopeEnum'),
+    form: { productType: route.query.productType, entityType: route.query.entityType } as BasicData.AttributeDto,
+    attributeScopeDict: enumStore.getItems('EntityTypeEnum'),
     dataTypeDict: enumStore.getItems('DataTypeEnum'),
     inputTypeDict: enumStore.getItems('InputTypeEnum'),
     id: route.query.id as unknown as number | undefined,
@@ -116,7 +116,7 @@ const itemFormRef = ref();
 const validateRuleFormRef = ref();
 const ruleFormRef = ref<FormInst>();
 const rules = reactive<FormRules>({
-  scope: [{ required: true, message: '请选择范围', trigger: 'change' }],
+  entityType: [{ required: true, message: '请选择实体类型', trigger: 'change' }],
   code: [
     { required: true, message: '请输入代码', trigger: 'blur' },
     { max: 50, message: '不能多于50个字符', trigger: 'blur' },
@@ -265,11 +265,11 @@ onMounted(async () => {
     <n-form ref="ruleFormRef" :model="state.form" :rules="rules" :disabled="state.action == ActionEnum.DETAIL">
       <n-grid :x-gap="10" :y-gap="10">
         <n-gi :span="6">
-          <n-form-item label="范围" path="scope">
+          <n-form-item label="范围" path="entityType">
             <q-select
-              v-model:value="state.form.scope"
+              v-model:value="state.form.entityType"
               :options="state.attributeScopeDict"
-              :render-label="(option: Base.ComboBoxItem) => $t(`AttributeScopeEnum.${option.value}`)"
+              :render-label="(option: Base.ComboBoxItem) => $t(`EntityTypeEnum.${option.value}`)"
               :disabled="state.form.id ? true : false"
             />
           </n-form-item>
@@ -300,9 +300,6 @@ onMounted(async () => {
           </n-form-item>
         </n-gi>
         <n-gi :span="6">
-          <n-form-item label="是否关键属性" path="isKey">
-            <q-switch v-model:value="state.form.isKey" :disabled="state.form.id ? true : false" />
-          </n-form-item>
         </n-gi>
         <n-gi :span="6">
           <n-form-item label="是否必填" path="isRequired">

@@ -3,7 +3,7 @@ import { MaybeArray } from 'naive-ui/es/_utils';
 import { IsAny, Paths } from 'type-fest';
 import { ExtractPublicPropsTypes } from '../../utils';
 export type Recordable<T = any> = Record<string, T>;
-export type ComponentType = 'Text' | 'Number' | 'NumberRange' | 'Select' | 'DatePicker' | 'Radio' | 'TreeSelect' | 'Attribute';
+export type ComponentType = 'Text' | 'Number' | 'NumberRange' | 'Select' | 'DatePicker' | 'Radio' | 'TreeSelect' | 'Attribute' | 'SpecAttribute';
 export interface FormSchema<T = any> extends Omit<FormItemGiProps, 'labelProps'> {
   field: IsAny<T> extends true ? string | [string, string] : Paths<T> | [Paths<T>, Paths<T>];
   type: ComponentType;
@@ -65,3 +65,19 @@ export const attributeSearchFormItemProps = {
   },
 } as const;
 export type AttributeSearchFormItemProps = ExtractPublicPropsTypes<typeof attributeSearchFormItemProps>;
+
+export const specAttributeSearchFormItemProps = {
+  schema: {
+    type: {} as PropType<FormSchema<any>>,
+    default: {},
+  },
+  record: {
+    type: Object as PropType<Recordable>,
+    default: {},
+  },
+  attribute: {
+    type: Object as PropType<BasicData.SpecAttributeDto>,
+    default: {},
+  },
+} as const;
+export type SpecAttributeSearchFormItemProps = ExtractPublicPropsTypes<typeof specAttributeSearchFormItemProps>;

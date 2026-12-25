@@ -5,7 +5,7 @@
  * @since 2022-09-22
  */
 import AttributeApi from '@/api/attribute';
-import { AttributeScopeEnum, ProductTypeEnum, SetupStoreId } from '@/enums';
+import { EntityTypeEnum, ProductTypeEnum, SetupStoreId } from '@/enums';
 import { defineStore } from 'pinia';
 
 // 创建store，defineStore调用后返回函数，调用该函数获得Store实体
@@ -23,10 +23,10 @@ export const useAttributeStore = defineStore(SetupStoreId.attribute, () => {
   function get(code: string): BasicData.AttributeDto | undefined {
     return attributes.value.find(x => x.code == code);
   }
-  function getContent(scope: AttributeScopeEnum, productType: ProductTypeEnum, record?: Record<string, any>): string | undefined {
+  function getContent(scope: EntityTypeEnum, productType: ProductTypeEnum, record?: Record<string, any>): string | undefined {
     let content: Array<string> = [];
     attributes.value
-      .filter(x => x.scope == scope && x.productType == productType)
+      .filter(x => x.entityType == scope && x.productType == productType)
       .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
       .forEach(item => {
         let value = record ? (record[item.code!] ?? '') : '';

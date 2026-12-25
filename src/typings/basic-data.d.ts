@@ -489,18 +489,17 @@ declare namespace BasicData {
   }
   interface AttributeRequest extends Base.PagedResultRequestDto {
     productType: string;
-    scope: string;
+    entityType: string;
     code: string | null;
     name: string | null;
   }
   interface AttributeDto extends Base.AuditedEntityDto {
     productType?: string | null;
-    scope?: string | null;
+    entityType?: string | null;
     code?: string | null;
     name?: string | null;
     inputType?: string | null;
     dataType?: string | null;
-    isKey?: boolean;
     isRequired?: boolean;
     isFilter?: boolean;
     sort?: number | null;
@@ -517,6 +516,35 @@ declare namespace BasicData {
   }
   interface AttributeValidateRuleDto extends Base.EntityDto {
     attributeId?: number | null;
+    expression?: string | null;
+    errorMessage?: string | null;
+    sort?: number | null;
+  }
+  interface SpecAttributeRequest extends Base.PagedResultRequestDto {
+    productType: string;
+    code: string | null;
+    name: string | null;
+  }
+  interface SpecAttributeDto extends Base.AuditedEntityDto {
+    productType?: string | null;
+    code?: string | null;
+    name?: string | null;
+    inputType?: string | null;
+    dataType?: string | null;
+    sort?: number | null;
+    remark?: string | null;
+    specAttributeItems?: Array<SpecAttributeItemDto>;
+    specAttributeValidateRules?: Array<SpecAttributeValidateRuleDto>;
+  }
+  interface SpecAttributeItemDto extends Base.EntityDto {
+    specAttributeId?: number | null;
+    value?: string | null;
+    name?: string | null;
+    isDefault?: boolean;
+    sort?: number | null;
+  }
+  interface SpecAttributeValidateRuleDto extends Base.EntityDto {
+    specAttributeId?: number | null;
     expression?: string | null;
     errorMessage?: string | null;
     sort?: number | null;
@@ -575,6 +603,7 @@ declare namespace BasicData {
     opc: string | null;
     supplierId: number | null;
     specAttributes: Record<string, string | null> | null;
+    attributes?: Record<string, string | null> | null;
   }
   interface SkuDto extends Base.AuditedEntityDto {
     productType?: string | null;
@@ -604,7 +633,6 @@ declare namespace BasicData {
     remark?: string | null;
     spuAttributes?: Record<string, any>;
     specAttributes?: SpecAttributesDto | null;
-    otherAttributes?: Record<string, any>;
     attributes?: Record<string, any>;
   }
   interface SalesSkuRequest extends Base.PagedResultRequestDto {
@@ -612,6 +640,7 @@ declare namespace BasicData {
     customerGroupId: number | null;
     salesSpuCode: string | null;
     specAttributes: Record<string, string | null> | null;
+    attributes?: Record<string, string | null> | null;
   }
   interface SalesSkuDto extends Base.AuditedEntityDto {
     productType?: string | null;
@@ -626,7 +655,6 @@ declare namespace BasicData {
     remark?: string | null;
     salesSpuAttributes?: Record<string, any>;
     specAttributes?: SpecAttributesDto | null;
-    otherAttributes?: Record<string, any>;
     attributes?: Record<string, any>;
   }
   interface TaxRateRequest extends Base.PagedResultRequestDto {

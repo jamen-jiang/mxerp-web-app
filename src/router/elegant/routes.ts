@@ -307,6 +307,28 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'basic-data_spec-attribute',
+        path: '/basic-data/spec-attribute',
+        component: 'view.basic-data_spec-attribute',
+        meta: {
+          title: 'basic-data_spec-attribute',
+          i18nKey: 'route.basic-data_spec-attribute'
+        }
+      },
+      {
+        name: 'basic-data_spec-attribute-detail',
+        path: '/basic-data/spec-attribute-detail',
+        component: 'view.basic-data_spec-attribute-detail',
+        meta: {
+          title: 'basic-data_spec-attribute-detail',
+          i18nKey: 'route.basic-data_spec-attribute-detail',
+          keepAlive: true,
+          multiTab: true,
+          hideInMenu: true,
+          constant: true
+        }
+      },
+      {
         name: 'basic-data_spu',
         path: '/basic-data/spu',
         component: 'view.basic-data_spu',

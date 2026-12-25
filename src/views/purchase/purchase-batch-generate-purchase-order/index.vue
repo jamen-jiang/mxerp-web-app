@@ -4,7 +4,7 @@ import CompanyApi from '@/api/company';
 import PositionApi from '@/api/position';
 import PurchaseBatchApi from '@/api/purchase-batch';
 import { license } from '@/constants/license';
-import { AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { EntityTypeEnum, ProductTypeEnum } from '@/enums';
 import { $t } from '@/locales';
 import { useAttributeStore, useTabStore } from '@/store/modules';
 import { emitter } from '@/utils/event-bus';
@@ -132,7 +132,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
       render: row => {
         let content: Array<string> = [];
         attributeStore.attributes
-          .filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == state.productType)
+          .filter(x => x.entityType == EntityTypeEnum.Spu && x.productType == state.productType)
           .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
           .forEach(item => {
             let value = row.spuAttributes ? (row.spuAttributes[item.code!] ?? '') : '';
@@ -155,7 +155,7 @@ const { rowKey, tableColumns, pagination, refresh, searchFormProps, form } = use
       render: row => {
         let content: Array<string> = [];
         attributeStore.attributes
-          .filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == state.productType)
+          .filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == state.productType)
           .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
           .forEach(item => {
             let value = row.specAttributes ? (getSpecAttributeValue(row.specAttributes, item.code) ?? '') : '';

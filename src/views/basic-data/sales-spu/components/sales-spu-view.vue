@@ -5,7 +5,7 @@ import SpuApi from '@/api/spu';
 import WarehouseApi from '@/api/warehouse';
 import { Columns } from '@/components/table/types';
 import { license } from '@/constants/license';
-import { ActionEnum, AttributeScopeEnum } from '@/enums';
+import { ActionEnum, EntityTypeEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
 import { useAttributeStore, useAuthStore } from '@/store/modules';
@@ -161,7 +161,7 @@ const getColumns = () => {
     }
   );
   attributeStore.attributes
-    .filter(x => x.scope == AttributeScopeEnum.SalesSpu && x.productType == props.productType)
+    .filter(x => x.entityType == EntityTypeEnum.SalesSpu && x.productType == props.productType)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
       columns.push({

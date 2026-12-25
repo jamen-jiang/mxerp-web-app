@@ -6,10 +6,10 @@ import StoreApi from '@/api/store';
 import SupplierApi from '@/api/supplier';
 import WarehouseApi from '@/api/warehouse';
 import { Columns } from '@/components/table/types';
-import { ActionEnum, AttributeScopeEnum, BusinessOrderTypeEnum, ProductTypeEnum, StockActionOrderTypeEnum } from '@/enums';
+import { ActionEnum, EntityTypeEnum, BusinessOrderTypeEnum, ProductTypeEnum, StockActionOrderTypeEnum } from '@/enums';
 import { useRouterPush } from '@/hooks/common/router';
 import { $t } from '@/locales';
-import { useAttributeStore, useDictionaryStore, useEnumStore } from '@/store/modules';
+import { useAttributeStore, useDictionaryStore, useEnumStore, useSpecAttributeStore } from '@/store/modules';
 import { endOfDay, formatDateTime, prevMonthDate } from '@/utils/date';
 import { getSpecAttributeValue } from '@/utils/spec-attributes';
 import { exportXlsx } from '@/utils/xlsx';
@@ -25,6 +25,7 @@ const dictionaryStore = useDictionaryStore();
 const enumStore = useEnumStore();
 const { routerPush } = useRouterPush();
 const attributeStore = useAttributeStore();
+const specAttributeStore = useSpecAttributeStore();
 const initData = () => {
   let data = {
     warehouses: [] as BasicData.WarehouseDto[],
@@ -208,8 +209,23 @@ const getColumns = () => {
       },
     }
   );
+  specAttributeStore.specAttributes
+    .filter(x => x.productType == props.productType)
+    .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
+    .forEach(item => {
+      columns.push({
+        key: item.code!,
+        title: item.name!,
+        width: 100,
+        align: 'center',
+        ellipsis: {
+          tooltip: true,
+        },
+        render: row => getSpecAttributeValue(row.specAttributes, item.code),
+      });
+    });
   attributeStore.attributes
-    .filter(x => x.scope == AttributeScopeEnum.Sku && x.isKey && x.productType == props.productType)
+    .filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == props.productType)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
       columns.push({
@@ -391,12 +407,22 @@ const { rowKey, data, tableColumns, pagination, refresh, searchFormProps, form, 
       },
     },
     {
-      type: 'Attribute',
+      type: 'SpecAttribute',
       field: 'specAttributes',
+      label: '规格属性',
+      componentProps() {
+        return {
+          attributes: specAttributeStore.specAttributes.filter(x => x.productType == props.productType),
+        };
+      },
+    },
+    {
+      type: 'Attribute',
+      field: 'attributes',
       label: '属性',
       componentProps() {
         return {
-          attributes: attributeStore.attributes.filter(x => x.scope == AttributeScopeEnum.Sku && x.productType == props.productType),
+          attributes: attributeStore.attributes.filter(x => x.entityType == EntityTypeEnum.Sku && x.productType == props.productType),
         };
       },
     },

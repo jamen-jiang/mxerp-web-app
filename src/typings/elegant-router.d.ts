@@ -47,6 +47,8 @@ declare module "@elegant-router/types" {
     "basic-data_sku": "/basic-data/sku";
     "basic-data_sku-detail": "/basic-data/sku-detail";
     "basic-data_smd-customer": "/basic-data/smd-customer";
+    "basic-data_spec-attribute": "/basic-data/spec-attribute";
+    "basic-data_spec-attribute-detail": "/basic-data/spec-attribute-detail";
     "basic-data_spu": "/basic-data/spu";
     "basic-data_spu-brand": "/basic-data/spu-brand";
     "basic-data_spu-detail": "/basic-data/spu-detail";
@@ -241,6 +243,8 @@ declare module "@elegant-router/types" {
     | "basic-data_sku-detail"
     | "basic-data_sku"
     | "basic-data_smd-customer"
+    | "basic-data_spec-attribute-detail"
+    | "basic-data_spec-attribute"
     | "basic-data_spu-brand"
     | "basic-data_spu-detail"
     | "basic-data_spu"

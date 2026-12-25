@@ -292,12 +292,11 @@ const local: import('@i18n/types').Schema = {
     Approve: '批准',
     PurchaseCheck: '采购审核',
   },
-  AttributeScopeEnum: {
+  EntityTypeEnum: {
     Spu: '产品',
     Sku: 'Sku',
     SalesSpu: '销售产品',
     SalesSku: '销售Sku',
-    Common: '公用',
   },
   InputTypeEnum: {
     Text: '文本输入框',

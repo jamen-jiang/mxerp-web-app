@@ -1,6 +1,6 @@
 <script lang="tsx" setup>
 import { FormInst, FormRules } from 'naive-ui';
-import { ActionEnum, AttributeScopeEnum, ProductTypeEnum } from '@/enums';
+import { ActionEnum, EntityTypeEnum, ProductTypeEnum } from '@/enums';
 import SkuView from '@/views/common/sku-view.vue';
 import { useAttributeStore } from '@/store/modules';
 defineOptions({ name: 'PurchaseRequisitionOrderDetailForm' });
@@ -34,7 +34,7 @@ const rules = reactive<FormRules>({
 const spuAttributes = computed(() => {
   let content: Array<string> = [];
   attributeStore.attributes
-    .filter(x => x.scope == AttributeScopeEnum.Spu && x.productType == ProductTypeEnum.Accessory)
+    .filter(x => x.entityType == EntityTypeEnum.Spu && x.productType == ProductTypeEnum.Accessory)
     .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0))
     .forEach(item => {
       let value = state.form.spuAttributes ? (state.form.spuAttributes[item.code!] ?? '') : '';
