@@ -87,11 +87,40 @@ declare namespace Purchase {
     finishedTime?: Date | null;
     remark?: string | null;
     skuInfos: Array<PurchaseBatchItemDto>;
+    purchaseBatchSpus?: Array<PurchaseBatchSpuDto>;
     auditLogs?: Array<LogCenter.AuditLogDto>;
   }
   interface PurchaseBatchItemDto extends Base.SalesSpu, Base.CustomerSpu, Base.Brand, Base.SkuInfoDto {
     id?: number | null;
     purchaseBatchId?: number | null;
+  }
+  interface PurchaseBatchSpuDto {
+    purchaseBatchId: number;
+    salesSpuId?: number | null;
+    salesSpuCode?: string | null;
+    salesSpuName?: string | null;
+    salesSpuDescription?: string | null;
+    customerSpuId?: number | null;
+    customerSpuCode?: string | null;
+    customerSpuBagNumber?: string | null;
+    brandId?: number | null;
+    brandCode?: string | null;
+    brandName?: string | null;
+    skuId: number;
+    spuId: number;
+    spuCode: string;
+    spuName: string;
+    spuDescription: string;
+    supplierId?: number | null;
+    supplierCode: string;
+    supplierOldCode?: string | null;
+    supplierName: string;
+    warehouseId: number;
+    warehouseCode: string;
+    warehouseName: string;
+    qty: number;
+    purchaseQty: number;
+    leaveStockQty: number;
   }
   interface PurchaseBatchItemQueryRequest extends Base.PagedResultRequestDto {
     productType: string | null;
